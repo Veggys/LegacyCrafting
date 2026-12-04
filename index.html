@@ -244,6 +244,12 @@ td[data-est]::after{content:" est.";font-size:11px;font-style:italic;color:var(-
 .ovw td .badge{margin-left:8px}
 .ovw small{display:block;font-size:12px}
 .feeline{font-size:14px;color:var(--muted)}
+.mbanner{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,var(--band),var(--band2));color:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(16,30,70,.18);cursor:var(--curp,pointer)}
+.mbanner:hover{filter:brightness(1.08)}.mbanner:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mb-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(127,196,255,.18);color:#9fd2ff}
+.mb-tx{flex:1;display:grid;gap:2px;font-size:14px;color:#d6def0}.mb-tx b{font-size:16px;color:#fff}
+.mb-go{flex:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--gold);color:#1b2333;white-space:nowrap}
+@media(max-width:600px){.mbanner{flex-wrap:wrap}.mb-go{width:100%;text-align:center}}
 .legend{list-style:none;padding:0;margin:14px 0 6px;display:grid;gap:8px}
 .legend li{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px}.legend li>:first-child{justify-self:start}
 .legend .star{width:30px;text-align:center;font-size:16px}
@@ -284,6 +290,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 <div class="panel" id="alchemy" role="tabpanel" aria-labelledby="t-alchemy" hidden>
 <section class="band"><div class="wrap">
   <div class="sec-head"><h2>Alchemy</h2><span><span class="brname">1–150</span> · ~<span data-total="alchemy">2g 95s</span> <span class="togo" hidden></span><br><span class="feeline" data-fees='{"1": [3610, 3], "2": [15000, 0], "3": [98000, 0]}'></span></span></div>
+  
   <div class="brk" role="group" aria-label="Skill range" data-p="alchemy"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-alchemy">Your current Alchemy skill</label><input id="sk-alchemy" class="skill" data-p="alchemy" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="alchemy">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
   <div class="cols">
@@ -310,6 +317,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 <div class="panel" id="enchanting" role="tabpanel" aria-labelledby="t-enchanting" hidden>
 <section class="band"><div class="wrap">
   <div class="sec-head"><h2>Enchanting</h2><span><span class="brname">1–150</span> · ~<span data-total="enchanting">3g 17s</span> <span class="togo" hidden></span><br><span class="feeline" data-fees='{"1": [1810, 4], "2": [18500, 2], "3": [54400, 4]}'></span></span></div>
+  <a class="mbanner" href="#ench-macros"><span class="mb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 19 15 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="7" r="3" fill="currentColor"/><path d="M17 1.5v2M17 10.5v2M11.5 7h2M20.5 7h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="mb-tx"><b>One-key enchanting macros</b><span>Keep pressing one key to enchant your gear over and over. There’s a macro for each slot, ready to copy.</span></span><span class="mb-go">Jump to macros <span aria-hidden="true">↓</span></span></a>
   <div class="brk" role="group" aria-label="Skill range" data-p="enchanting"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-enchanting">Your current Enchanting skill</label><input id="sk-enchanting" class="skill" data-p="enchanting" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="enchanting">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
   <div class="cols">
@@ -348,6 +356,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 <div class="panel" id="engineering" role="tabpanel" aria-labelledby="t-engineering" hidden>
 <section class="band"><div class="wrap">
   <div class="sec-head"><h2>Engineering</h2><span><span class="brname">1–150</span> · ~<span data-total="engineering">5g 42s</span> <span class="togo" hidden></span><br><span class="feeline" data-fees='{"1": [3130, 1], "2": [64450, 0], "3": [34400, 0]}'></span></span></div>
+  
   <div class="brk" role="group" aria-label="Skill range" data-p="engineering"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-engineering">Your current Engineering skill</label><input id="sk-engineering" class="skill" data-p="engineering" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="engineering">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
   <div class="cols">
@@ -374,6 +383,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 <div class="panel" id="leatherworking" role="tabpanel" aria-labelledby="t-leatherworking" hidden>
 <section class="band"><div class="wrap">
   <div class="sec-head"><h2>Leatherworking</h2><span><span class="brname">1–150</span> · ~<span data-total="leatherworking">9g 02s</span> <span class="togo" hidden></span><br><span class="feeline" data-fees='{"1": [3810, 1], "2": [67400, 0], "3": [34000, 0]}'></span></span></div>
+  
   <div class="brk" role="group" aria-label="Skill range" data-p="leatherworking"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-leatherworking">Your current Leatherworking skill</label><input id="sk-leatherworking" class="skill" data-p="leatherworking" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="leatherworking">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
   <div class="cols">
@@ -400,6 +410,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 <div class="panel" id="blacksmithing" role="tabpanel" aria-labelledby="t-blacksmithing" hidden>
 <section class="band"><div class="wrap">
   <div class="sec-head"><h2>Blacksmithing</h2><span><span class="brname">1–150</span> · ~<span data-total="blacksmithing">13g 01s</span> <span class="togo" hidden></span><br><span class="feeline" data-fees='{"1": [10160, 1], "2": [86000, 0], "3": [75000, 0]}'></span></span></div>
+  
   <div class="brk" role="group" aria-label="Skill range" data-p="blacksmithing"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-blacksmithing">Your current Blacksmithing skill</label><input id="sk-blacksmithing" class="skill" data-p="blacksmithing" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="blacksmithing">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
   <div class="cols">
@@ -426,6 +437,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 <div class="panel" id="tailoring" role="tabpanel" aria-labelledby="t-tailoring" hidden>
 <section class="band"><div class="wrap">
   <div class="sec-head"><h2>Tailoring</h2><span><span class="brname">1–150</span> · ~<span data-total="tailoring">14g 61s</span> <span class="togo" hidden></span><br><span class="feeline" data-fees='{"1": [9310, 1], "2": [81750, 0], "3": [126000, 1]}'></span></span></div>
+  
   <div class="brk" role="group" aria-label="Skill range" data-p="tailoring"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-tailoring">Your current Tailoring skill</label><input id="sk-tailoring" class="skill" data-p="tailoring" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="tailoring">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
   <div class="cols">
