@@ -703,7 +703,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
     const panel=document.getElementById(b.dataset.p);
     const items=[...panel.querySelectorAll('table.shop.ah td[data-item]')].map(td=>[td.dataset.item,+td.dataset.qty]).filter(x=>x[1]>0);
     const name=document.getElementById('t-'+b.dataset.p).textContent.trim();
-    const txt=b.dataset.exp==='auctionator'?['Craft150 '+name,...items.map(x=>`"${x[0]}"`)].join('^'):items.map(x=>`${x[1]} ${x[0]}`).join('\n');
+    const txt=b.dataset.exp==='auctionator'?['Craft150 '+name,...items.map(x=>`"${x[0]}";;;;;;;;;;;#;;${x[1]}`)].join('^'):items.map(x=>`${x[1]} ${x[0]}`).join('\n');
     const old=b.textContent;
     try{await navigator.clipboard.writeText(txt);b.textContent=items.length?'Copied':'Nothing left to buy';b.classList.add('done')}
     catch(err){b.textContent='Copy failed';b.title=txt}
