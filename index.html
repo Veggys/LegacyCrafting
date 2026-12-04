@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crafting to 150 Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a guild officer's field manual — practical, sure of itself, a touch of Azeroth.
+   IDEA: a profession trainer's recipe ledger: steps, reagents, and the one macro that does the work.
+   PICTURE: a glowing runed rod laid across a cured hide, drawn in SVG, in the opening band.
+   COLOUR and TYPE: deep arcane blue band, white pages, uncommon-item green accent; Cinzel titles, Inter body.
+   LAYOUT: full-width header band, sticky section links, then two long ledger sections with tables and macro drop-downs. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1524);--ink:light-dark(#141a26,#e7ecf5);--muted:light-dark(#5a6475,#9aa6ba);--line:light-dark(#dfe3ea,#26324a);--band:#14306b;--band2:#0c1f47;--gold:#e8c66a;--green:light-dark(#1f8a33,#4fd36a);--card:light-dark(#f5f7fb,#152038);--code:light-dark(#0f1a30,#0a1120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;margin-top:34px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+p{max-width:68ch}.muted{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--band),var(--band2));color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.hero p{color:#d6def0;font-size:17px}
+.hero .tag{display:inline-block;color:var(--gold);font-weight:600;font-size:14px;margin-bottom:14px}
+.hero svg{width:100%;height:auto;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:#c8d3ea}
+.facts b{display:block;font-size:24px;color:#fff;font-family:Cinzel,Georgia,serif}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">WoW Forever · Legacy points</span>
+      <h1>Crafting professions to 150, the cheap way</h1>
+      <p>Shopping lists, step-by-step recipes and training stops for all six crafting professions, plus a one-key enchanting macro. Each one gives a Legacy point at 150, 225 and 300.</p>
+      <div class="facts"><span><b>6</b>crafting professions</span><span><b>~<span id="f-cheap">2g 72s</span></b>cheapest (<span id="f-cheapname">Alchemy</span>)</span><span><b>~<span id="f-all">46g 09s</span></b>all six to 150</span></div>
+    </div>
+    <svg viewBox="0 0 420 300" role="img" aria-label="A glowing runed enchanting rod resting on a cured leather hide">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fd2ff" stop-opacity=".9"/><stop offset="1" stop-color="#9fd2ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#7d5130"/></linearGradient>
+        <linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3e8ef"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa7b8"/></linearGradient>
+      </defs>
+      <ellipse cx="210" cy="262" rx="170" ry="18" fill="#000" opacity=".25"/>
+      <path d="M70 120 C40 150 60 200 90 228 C130 262 190 250 230 258 C290 270 350 240 360 196 C372 150 340 112 300 96 C250 76 200 92 160 84 C120 76 92 98 70 120Z" fill="url(#hide)"/>
+      <path d="M92 132 C76 156 86 196 110 214 C146 240 196 230 232 238 C282 248 330 226 338 192 C346 158 322 128 290 116 C248 100 206 112 168 104 C132 98 108 112 92 132Z" fill="none" stroke="#f1d2a8" stroke-width="2" stroke-dasharray="6 7" opacity=".7"/>
+      <circle cx="318" cy="88" r="70" fill="url(#glow)"/>
+      <g transform="rotate(-24 210 170)">
+        <rect x="70" y="162" width="250" height="14" rx="7" fill="url(#rod)"/>
+        <rect x="70" y="173" width="250" height="3" fill="#000" opacity=".15"/>
+        <g fill="#2f6fe0" opacity=".85"><rect x="110" y="165" width="6" height="8" rx="1"/><rect x="140" y="165" width="10" height="8" rx="1"/><rect x="176" y="165" width="6" height="8" rx="1"/><rect x="204" y="165" width="12" height="8" rx="1"/><rect x="240" y="165" width="6" height="8" rx="1"/></g>
+        <circle cx="330" cy="169" r="18" fill="#7fc4ff"/><circle cx="330" cy="169" r="11" fill="#e8f5ff"/><circle cx="325" cy="164" r="4" fill="#fff"/>
+        <circle cx="64" cy="169" r="10" fill="#c3ccd8"/>
+      </g>
+      <g fill="#cfe9ff"><circle cx="360" cy="52" r="2.5"/><circle cx="284" cy="40" r="2"/><circle cx="380" cy="118" r="2"/><circle cx="262" cy="70" r="1.6"/></g>
+    </svg>
+  </div>
+</header>
+<style>
+.pick{background:var(--card);border-bottom:1px solid var(--line)}
+.pick .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;align-items:center;padding-block:18px}
+.pick .q{font-weight:600;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:var(--curp,pointer)}
+.opt:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.opt[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--band)}
+.opt.horde[aria-pressed=true]{background:#8c1d18}
+.opt.alliance[aria-pressed=true]{background:#1f4fa3}
+.pnote{grid-column:1/-1;margin:0}
+@media(max-width:600px){.pick .wrap{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="pick" aria-label="Your faction and city"><div class="wrap" style="max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)">
+  <div class="q" id="q-fac">What faction are you?</div>
+  <div class="opts" role="group" aria-labelledby="q-fac">
+    <button class="opt alliance" type="button" data-fac="alliance" aria-pressed="true">Alliance</button>
+    <button class="opt horde" type="button" data-fac="horde" aria-pressed="false">Horde</button>
+  </div>
+  <div class="q" id="q-city">What city will you craft in?</div>
+  <div class="opts" role="group" aria-labelledby="q-city" id="cities"></div>
+  <p class="muted pnote" id="pnote">Trainer lists, training stops and live-price links below follow your choice.</p>
+</div></section>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .scroll{overflow-y:hidden;display:flex;gap:4px;max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+.tabs a{flex:none;color:var(--muted);text-decoration:none;font-weight:600;font-size:16px;padding:0 18px;min-height:52px;display:flex;align-items:center;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid var(--green);outline-offset:-4px}
+.tabs a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+.panel[hidden]{display:none}
+.tabs a img{width:22px;height:22px;margin-right:8px;flex:none}
+body{cursor:var(--cur,auto)}
+a,button,summary{cursor:var(--curp,pointer)}
+@media(max-width:900px){.tabs{position:static}}
+</style>
+<nav class="tabs" aria-label="Professions"><div class="scroll" role="tablist"><a href="#costs" role="tab" id="t-costs" aria-controls="costs" aria-selected="true">Overview</a><a href="#alchemy" role="tab" id="t-alchemy" aria-controls="alchemy" aria-selected="false">Alchemy</a><a href="#enchanting" role="tab" id="t-enchanting" aria-controls="enchanting" aria-selected="false">Enchanting</a><a href="#engineering" role="tab" id="t-engineering" aria-controls="engineering" aria-selected="false">Engineering</a><a href="#leatherworking" role="tab" id="t-leatherworking" aria-controls="leatherworking" aria-selected="false">Leatherworking</a><a href="#blacksmithing" role="tab" id="t-blacksmithing" aria-controls="blacksmithing" aria-selected="false">Blacksmithing</a><a href="#tailoring" role="tab" id="t-tailoring" aria-controls="tailoring" aria-selected="false">Tailoring</a></div></nav>
+<style>
+table{width:100%;border-collapse:collapse;margin:14px 0 6px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:600;border-bottom:0}
+.hl td{background:color-mix(in srgb,var(--green) 10%,transparent)}
+.badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--green);color:#fff;font-size:12px;font-weight:600;vertical-align:1px}
+tr.train td{background:color-mix(in srgb,var(--gold) 16%,transparent);font-weight:500}
+tr.train b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:12px;padding:16px 18px;margin-top:18px}
+.box h4{margin:0 0 6px;font-size:16px}
+.tip{border-left:3px solid var(--green);padding:4px 0 4px 14px;margin:16px 0}
+</style>
+<style>
+.tabs .scroll{scrollbar-width:none}.tabs .scroll::-webkit-scrollbar{display:none}
+.tabs a{padding:0 12px;font-size:15px}
+@media(min-width:700px){.tabs .scroll{flex-wrap:wrap;overflow:visible;max-width:1240px;padding:0 max(2vw,12px);gap:0}}
+.plink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.plink:hover{text-decoration-color:var(--green)}
+a.live{color:var(--ink);text-decoration:underline dotted var(--green);text-underline-offset:3px}
+a.live::after{content:" ↗";color:var(--green);font-size:12px}
+a.live:hover,a.live:focus-visible{color:var(--green)}
+.copy.sm{min-height:44px;padding:0 12px;font-size:13px;white-space:nowrap}
+.trainers td{vertical-align:middle}
+@media(max-width:600px){.stack td.n{text-align:start}}
+.livehint{margin-top:2px}
+</style>
+<section class="band panel" id="costs" role="tabpanel" aria-labelledby="t-costs"><div class="wrap">
+  <h2>What each profession costs to 150</h2>
+  <p>Only the six crafting professions give Legacy points: one each at skill 150, 225 and 300. Gathering professions don't count. Start with the cheap ones. Click a profession for its full guide.</p>
+  <table class="stack"><thead><tr><th>Profession</th><th class="n">Materials to 150</th><th>Biggest costs</th></tr></thead><tbody><tr data-prof="alchemy" class=hl><td><a class="plink" href="#alchemy">Alchemy</a><span class=badge>Cheapest</span></td><td class="n">~<span data-total="alchemy">2g 71s</span></td><td>60 Briarthorn, 83 Peacebloom</td></tr><tr data-prof="enchanting"><td><a class="plink" href="#enchanting">Enchanting</a></td><td class="n">~<span data-total="enchanting">2g 83s</span></td><td>259 Strange Dust, 1 Silver Rod</td></tr><tr data-prof="engineering"><td><a class="plink" href="#engineering">Engineering</a></td><td class="n">~<span data-total="engineering">6g 02s</span></td><td>40 Heavy Stone, 80 Bronze Bar</td></tr><tr data-prof="leatherworking"><td><a class="plink" href="#leatherworking">Leatherworking</a></td><td class="n">~<span data-total="leatherworking">7g 89s</span></td><td>25 Heavy Hide, 152 Medium Leather</td></tr><tr data-prof="blacksmithing"><td><a class="plink" href="#blacksmithing">Blacksmithing</a></td><td class="n">~<span data-total="blacksmithing">12g 19s</span></td><td>238 Bronze Bar, 90 Heavy Stone</td></tr><tr data-prof="tailoring"><td><a class="plink" href="#tailoring">Tailoring</a></td><td class="n">~<span data-total="tailoring">14g 41s</span></td><td>115 Mageweave Cloth, 220 Silk Cloth</td></tr></tbody></table>
+  <p class="muted">Auction house prices from the US Normal (PvE) <span class="facname">Alliance</span> auction house as of <b class="asof">December 3, 2026</b>, refreshed daily. Tap any auction house item in a guide for its live price. Prices move daily, so check your own auction house before buying. Vendor items use Classic vendor prices. Training costs (5s Journeyman, 50s Expert) and tools like the Blacksmith Hammer aren't included. Material counts follow the wow-professions.com Forever guides.</p>
+  <h3>Every profession, the same rhythm</h3>
+  <p>Train <b>Journeyman</b> (5s, level 10+) at skill 75, or you stop gaining points. Blacksmithing and Tailoring also need <b>Expert</b> (50s, level 20+) at 140 for their last recipe. Everyone else only needs Expert to go past 150. The training stops are marked in gold in each guide's steps.</p>
+</div></section>
+<style>
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sec-head span{color:var(--muted);font-size:15px}
+.price{font-variant-numeric:tabular-nums}
+</style>
+<style>
+#ench-macros{background:var(--card)}
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:14px 18px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--muted);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+summary small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.mbody{padding:0 18px 18px}
+.mbar{display:flex;justify-content:flex-end;margin-bottom:8px}
+pre.macro{background:var(--code);color:#cfe3ff;border-radius:8px;padding:14px 16px;margin:0;font:14px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.copy{font:600 14px Inter,system-ui,sans-serif;background:var(--green);color:#fff;border:0;border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.copy.done{background:var(--band)}
+ol.how{padding-left:22px}ol.how li{margin:6px 0}
+</style>
+<div class="panel" id="alchemy" role="tabpanel" aria-labelledby="t-alchemy" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Alchemy 1–150</h2><span>Main path · ~<span data-total="alchemy">2g 71s</span></span></div>
+  <div class="cols">
+    <div><h3>Buy from the auction house</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td><a class="live pricelink" data-slug="briarthorn" href="https://wowfah.com/us/normal/alliance/item/briarthorn" title="Live price on your auction house">Briarthorn</a></td><td class="n">60</td><td class="n" data-item="Briarthorn" data-qty="60">1g 05s</td></tr><tr><td><a class="live pricelink" data-slug="peacebloom" href="https://wowfah.com/us/normal/alliance/item/peacebloom" title="Live price on your auction house">Peacebloom</a></td><td class="n">83</td><td class="n" data-item="Peacebloom" data-qty="83">60s</td></tr><tr><td><a class="live pricelink" data-slug="earthroot" href="https://wowfah.com/us/normal/alliance/item/earthroot" title="Live price on your auction house">Earthroot</a></td><td class="n">46</td><td class="n" data-item="Earthroot" data-qty="46">32s</td></tr><tr><td><a class="live pricelink" data-slug="mageroyal" href="https://wowfah.com/us/normal/alliance/item/mageroyal" title="Live price on your auction house">Mageroyal</a></td><td class="n">55</td><td class="n" data-item="Mageroyal" data-qty="55">24s</td></tr><tr><td><a class="live pricelink" data-slug="stranglekelp" href="https://wowfah.com/us/normal/alliance/item/stranglekelp" title="Live price on your auction house">Stranglekelp</a></td><td class="n">10</td><td class="n" data-item="Stranglekelp" data-qty="10">18s</td></tr><tr><td><a class="live pricelink" data-slug="silverleaf" href="https://wowfah.com/us/normal/alliance/item/silverleaf" title="Live price on your auction house">Silverleaf</a></td><td class="n">55</td><td class="n" data-item="Silverleaf" data-qty="55">15s</td></tr><tr><td><a class="live pricelink" data-slug="firefin-snapper" href="https://wowfah.com/us/normal/alliance/item/firefin-snapper" title="Live price on your auction house">Firefin Snapper</a></td><td class="n">40</td><td class="n" data-item="Firefin Snapper" data-qty="40">12s</td></tr></tbody></table><p class="muted livehint">Tap an item for its live price.</p><p class="muted">Firefin Snapper is a fish. Buy it or catch it in coastal zones. Mageroyal and Stranglekelp have the thinnest price data, so check your auction house.</p></div>
+    <div><h3>Buy from a vendor</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td>Empty Vial</td><td class="n">155</td><td class="n" data-item="Empty Vial" data-qty="155">6s</td></tr></tbody></table><p class="muted">Sold by Alchemy Supply and Trade Supply vendors. The list includes 2 spare vials.</p></div>
+  </div>
+  
+  <h3>Steps</h3>
+  <table class="stack"><thead><tr><th>Skill</th><th>Recipe</th><th class="n">Crafts</th><th>Materials</th></tr></thead><tbody><tr><td>1–11</td><td>Elixir of Minor Force</td><td class="n">10</td><td>10 Silverleaf, 10 Empty Vial</td></tr><tr><td>11–56</td><td>Elixir of Minor Defense</td><td class="n">45</td><td>45 Silverleaf, 45 Peacebloom, 45 Empty Vial</td></tr><tr><td>56–70</td><td>Minor Mana Potion</td><td class="n">15</td><td>15 Mageroyal, 15 Peacebloom, 15 Empty Vial</td></tr><tr><td>70–75</td><td>Elixir of Minor Fortitude</td><td class="n">~5</td><td>10 Earthroot, 5 Peacebloom, 5 Empty Vial</td></tr><tr class="train"><td>75</td><td colspan="3"><b>Train Journeyman Alchemy</b> (5s, level 10+) from <span class="trn" data-p="alchemy" data-r="J">Lilyssia Nightbreeze (Stormwind) or Tally Berryfizz (Ironforge)</span>. No skill above 75 until you do.</td></tr><tr><td>75–90</td><td>Elixir of Minor Fortitude</td><td class="n">~18</td><td>36 Earthroot, 18 Peacebloom, 18 Empty Vial</td></tr><tr><td>90–120</td><td>Elixir of Wisdom</td><td class="n">30</td><td>30 Mageroyal, 60 Briarthorn, 30 Empty Vial</td></tr><tr><td>120–130</td><td>Lesser Mana Potion</td><td class="n">10</td><td>10 Mageroyal, 10 Stranglekelp, 10 Empty Vial</td></tr><tr><td>130–150</td><td>Fire Oil</td><td class="n">20</td><td>40 Firefin Snapper, 20 Empty Vial</td></tr><tr class="train"><td>150</td><td colspan="3"><b>Optional: train Expert Alchemy</b> (50s, level 20+) from <span class="trn" data-p="alchemy" data-r="X">Ainethil (Darnassus) or Sylvanna Forestmoon (Darnassus)</span> to go past 150.</td></tr></tbody></table>
+  <div class="tip"><b>Alternative for 70–90:</b> Rage Potion (20 crafts: 20 Sharp Claw, 20 Briarthorn, 20 Empty Vial). The recipe is a limited-supply vendor item (Alliance: Xandar Goodbeard, Loch Modan. Horde: Hagrus, Orgrimmar), so it may be sold out.</div><div class="tip"><b>Keep 32 Fire Oil.</b> Each craft makes 2, and the Elixir of Fire Power at 150 uses them.</div><div class="tip"><b>Selling potions:</b> most of what you make here vendors for little. Minor Mana Potions and Elixirs of Wisdom sometimes sell on the auction house.</div>
+  <h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody><tr data-f="alliance" data-c="Stormwind City" data-r="A" data-n="Tel&#x27;Athir"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Tel%27Athir" title="Map on Wowhead Classic">Tel&#x27;Athir</a></td><td>Mage Quarter, Stormwind City</td><td class="n">55.5, 85.4</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 55.5 85.4 Tel&#x27;Athir">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="A" data-n="Vosur Brakthel"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Vosur+Brakthel" title="Map on Wowhead Classic">Vosur Brakthel</a></td><td>Tinker Town, Ironforge</td><td class="n">67.0, 54.2</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 67.0 54.2 Vosur Brakthel">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="J" data-n="Lilyssia Nightbreeze"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Lilyssia+Nightbreeze" title="Map on Wowhead Classic">Lilyssia Nightbreeze</a></td><td>Mage Quarter, Stormwind City</td><td class="n">55.5, 85.4</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 55.5 85.4 Lilyssia Nightbreeze">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="J" data-n="Tally Berryfizz"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Tally+Berryfizz" title="Map on Wowhead Classic">Tally Berryfizz</a></td><td>Tinker Town, Ironforge</td><td class="n">67.2, 54.2</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 67.2 54.2 Tally Berryfizz">Copy /way</button></td></tr><tr data-f="alliance" data-c="Darnassus" data-r="X" data-n="Ainethil"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Ainethil" title="Map on Wowhead Classic">Ainethil</a></td><td>Craftsmen&#x27;s Terrace, Darnassus</td><td class="n">55.5, 23.1</td><td><button class="copy sm" type="button" data-copy="/way Darnassus 55.5 23.1 Ainethil">Copy /way</button></td></tr><tr data-f="alliance" data-c="Darnassus" data-r="X" data-n="Sylvanna Forestmoon"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Sylvanna+Forestmoon" title="Map on Wowhead Classic">Sylvanna Forestmoon</a></td><td>Craftsmen&#x27;s Terrace, Darnassus</td><td class="n">56.1, 24.3</td><td><button class="copy sm" type="button" data-copy="/way Darnassus 56.1 24.3 Sylvanna Forestmoon">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="A" data-n="Whuut"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Whuut" title="Map on Wowhead Classic">Whuut</a></td><td>The Drag, Orgrimmar</td><td class="n">55.5, 33.4</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 55.5 33.4 Whuut">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="A" data-n="Doctor Martin Felben"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Doctor+Martin+Felben" title="Map on Wowhead Classic">Doctor Martin Felben</a></td><td>The Apothecarium, Undercity</td><td class="n">46.5, 74.6</td><td><button class="copy sm" type="button" data-copy="/way Undercity 46.5 74.6 Doctor Martin Felben">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="A" data-n="Kray"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Kray" title="Map on Wowhead Classic">Kray</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">47.1, 34.6</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 47.1 34.6 Kray">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="J" data-n="Yelmak"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Yelmak" title="Map on Wowhead Classic">Yelmak</a></td><td>The Drag, Orgrimmar</td><td class="n">56.4, 33.8</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 56.4 33.8 Yelmak">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="J" data-n="Doctor Marsh"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Doctor+Marsh" title="Map on Wowhead Classic">Doctor Marsh</a></td><td>The Apothecarium, Undercity</td><td class="n">51.6, 75.4</td><td><button class="copy sm" type="button" data-copy="/way Undercity 51.6 75.4 Doctor Marsh">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="J" data-n="Bena Winterhoof"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Bena+Winterhoof" title="Map on Wowhead Classic">Bena Winterhoof</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">46.6, 33.2</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 46.6 33.2 Bena Winterhoof">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="X" data-n="Doctor Herbert Halsey"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Doctor+Herbert+Halsey" title="Map on Wowhead Classic">Doctor Herbert Halsey</a></td><td>The Apothecarium, Undercity</td><td class="n">48.3, 72.3</td><td><button class="copy sm" type="button" data-copy="/way Undercity 48.3 72.3 Doctor Herbert Halsey">Copy /way</button></td></tr></tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot (Wowhead Classic: capital cities are unchanged in Forever). <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Coordinates from warcrafttavern.com.</p>
+</div></section>
+</div>
+<div class="panel" id="enchanting" role="tabpanel" aria-labelledby="t-enchanting" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Enchanting 1–150</h2><span>Strange Dust route · ~<span data-total="enchanting">2g 83s</span></span></div>
+  <div class="cols">
+    <div><h3>Buy from the auction house</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td><a class="live pricelink" data-slug="strange-dust" href="https://wowfah.com/us/normal/alliance/item/strange-dust" title="Live price on your auction house">Strange Dust</a></td><td class="n">259</td><td class="n" data-item="Strange Dust" data-qty="259">2g 59s</td></tr><tr><td><a class="live pricelink" data-slug="lesser-magic-essence" href="https://wowfah.com/us/normal/alliance/item/lesser-magic-essence" title="Live price on your auction house">Lesser Magic Essence</a></td><td class="n">4</td><td class="n" data-item="Lesser Magic Essence" data-qty="4">6s</td></tr><tr><td><a class="live pricelink" data-slug="silver-rod" href="https://wowfah.com/us/normal/alliance/item/silver-rod" title="Live price on your auction house">Silver Rod</a></td><td class="n">1</td><td class="n" data-item="Silver Rod" data-qty="1">8s</td></tr><tr><td><a class="live pricelink" data-slug="shadowgem" href="https://wowfah.com/us/normal/alliance/item/shadowgem" title="Live price on your auction house">Shadowgem</a></td><td class="n">1</td><td class="n" data-item="Shadowgem" data-qty="1">7s</td></tr></tbody></table><p class="muted livehint">Tap an item for its live price.</p><p class="muted">Buy about 25 extra Strange Dust (~25s). Crafts stop giving a point every time once a recipe turns yellow.</p></div>
+    <div><h3>Buy from a vendor</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td>Mote of Magic</td><td class="n">20</td><td class="n" data-item="Mote of Magic" data-qty="20">2s</td></tr><tr><td>Copper Rod</td><td class="n">1</td><td class="n" data-item="Copper Rod" data-qty="1">1s</td></tr></tbody></table><p class="muted">Enchanting Supply vendor next to the trainer in each capital. Don't make Motes from Strange Dust. The vendor's 10c is far cheaper.</p></div>
+  </div>
+  <div class="box"><h4>Gear you'll enchant</h4><p style="margin:0">Enchanting levels by putting enchants on real gear. You can enchant the same piece over and over, since each new enchant replaces the last. Bring one cheap piece for each slot: <b>bracers, chest, cloak and boots</b>. Wear them while you level, because the macro enchants whatever is equipped.</p></div>
+  <h3>Steps</h3>
+  <table class="stack"><thead><tr><th>Skill</th><th>Recipe</th><th class="n">Crafts</th><th>Slot</th></tr></thead><tbody><tr><td>1–2</td><td>Runed Copper Rod</td><td class="n">1</td><td>Crafted from the window</td></tr><tr><td>2–21</td><td>Enchant Bracer - Inferior Stamina</td><td class="n">19</td><td>Bracers (9)</td></tr><tr><td>21–75</td><td>Enchant Chest - Inferior Stamina</td><td class="n">~54</td><td>Chest (5)</td></tr><tr class="train"><td>75</td><td colspan="3"><b>Train Journeyman Enchanting</b> (5s, level 10+) from <span class="trn" data-p="enchanting" data-r="J">Lucan Cordell (Stormwind), Gimble Thistlefuzz (Ironforge) or Taladan (Darnassus)</span>. No skill above 75 until you do.</td></tr><tr><td>75–85</td><td>Enchant Chest - Inferior Stamina</td><td class="n">~16</td><td>Chest (5)</td></tr><tr><td>85–100</td><td>Enchant Bracer - Minor Stamina</td><td class="n">15</td><td>Bracers (9)</td></tr><tr><td>100–109</td><td>Enchant Cloak - Minor Protection</td><td class="n">9</td><td>Cloak (15)</td></tr><tr><td>109–110</td><td>Runed Silver Rod</td><td class="n">1</td><td>Crafted from the window</td></tr><tr><td>110–130</td><td>Enchant Cloak - Minor Protection</td><td class="n">~29</td><td>Cloak (15)</td></tr><tr><td>130–150</td><td>Enchant Boots - Minor Stamina</td><td class="n">20</td><td>Boots (8)</td></tr><tr class="train"><td>150</td><td colspan="3"><b>Optional: train Expert Enchanting</b> (50s, level 20+) from <span class="trn" data-p="enchanting" data-r="X">Kitta Firewind (Elwynn Forest)</span> to go past 150.</td></tr></tbody></table>
+  <div class="tip"><b>At 109:</b> check the Runed Silver Rod recipe at the trainer. In Classic it also took Greater Magic Essence. If yours does, it's about 4s each on the auction house.</div><div class="tip"><b>Optional:</b> disenchanting gives skill points too, so break down any spare greens before the bracer step.</div>
+  <h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody><tr data-f="alliance" data-c="Stormwind City" data-r="A" data-n="Betty Quin"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Betty+Quin" title="Map on Wowhead Classic">Betty Quin</a></td><td>Mage Quarter, Stormwind City</td><td class="n">53.2, 74.0</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 53.2 74.0 Betty Quin">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="A" data-n="Thonys Pillarstone"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Thonys+Pillarstone" title="Map on Wowhead Classic">Thonys Pillarstone</a></td><td>The Great Forge, Ironforge</td><td class="n">60.6, 44.8</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 60.6 44.8 Thonys Pillarstone">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="J" data-n="Lucan Cordell"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Lucan+Cordell" title="Map on Wowhead Classic">Lucan Cordell</a></td><td>Mage Quarter, Stormwind City</td><td class="n">52.9, 74.3</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 52.9 74.3 Lucan Cordell">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="J" data-n="Gimble Thistlefuzz"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Gimble+Thistlefuzz" title="Map on Wowhead Classic">Gimble Thistlefuzz</a></td><td>The Great Forge, Ironforge</td><td class="n">60.2, 45.6</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 60.2 45.6 Gimble Thistlefuzz">Copy /way</button></td></tr><tr data-f="alliance" data-c="Darnassus" data-r="J" data-n="Taladan"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Taladan" title="Map on Wowhead Classic">Taladan</a></td><td>Craftsmen&#x27;s Terrace, Darnassus</td><td class="n">58.6, 13.6</td><td><button class="copy sm" type="button" data-copy="/way Darnassus 58.6 13.6 Taladan">Copy /way</button></td></tr><tr data-f="alliance" data-c="Elwynn Forest" data-r="X" data-n="Kitta Firewind"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Kitta+Firewind" title="Map on Wowhead Classic">Kitta Firewind</a></td><td>Tower of Azora, Elwynn Forest</td><td class="n">64.9, 70.7</td><td><button class="copy sm" type="button" data-copy="/way Elwynn Forest 64.9 70.7 Kitta Firewind">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="A" data-n="Jhag"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Jhag" title="Map on Wowhead Classic">Jhag</a></td><td>The Drag, Orgrimmar</td><td class="n">53.6, 38.2</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 53.6 38.2 Jhag">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="A" data-n="Malcomb Wynn"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Malcomb+Wynn" title="Map on Wowhead Classic">Malcomb Wynn</a></td><td>The Apothecarium, Undercity</td><td class="n">62.6, 60.6</td><td><button class="copy sm" type="button" data-copy="/way Undercity 62.6 60.6 Malcomb Wynn">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="A" data-n="Mot Dawnstrider"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Mot+Dawnstrider" title="Map on Wowhead Classic">Mot Dawnstrider</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">45.0, 38.1</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 45.0 38.1 Mot Dawnstrider">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="J" data-n="Godan"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Godan" title="Map on Wowhead Classic">Godan</a></td><td>The Drag, Orgrimmar</td><td class="n">53.6, 38.3</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 53.6 38.3 Godan">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="J" data-n="Lavinia Crowe"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Lavinia+Crowe" title="Map on Wowhead Classic">Lavinia Crowe</a></td><td>The Apothecarium, Undercity</td><td class="n">62.5, 61.3</td><td><button class="copy sm" type="button" data-copy="/way Undercity 62.5 61.3 Lavinia Crowe">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="J" data-n="Teg Dawnstrider"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Teg+Dawnstrider" title="Map on Wowhead Classic">Teg Dawnstrider</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">45.2, 38.5</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 45.2 38.5 Teg Dawnstrider">Copy /way</button></td></tr><tr data-f="horde" data-c="Stonetalon Mountains" data-r="X" data-n="Hgarth"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Hgarth" title="Map on Wowhead Classic">Hgarth</a></td><td>Sun Rock Retreat, Stonetalon Mountains</td><td class="n">49.2, 57.2</td><td><button class="copy sm" type="button" data-copy="/way Stonetalon Mountains 49.2 57.2 Hgarth">Copy /way</button></td></tr></tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot (Wowhead Classic: capital cities are unchanged in Forever). <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Coordinates from warcrafttavern.com.</p>
+</div></section>
+<section class="band" id="ench-macros"><div class="wrap">
+  <h2>Enchanting macros</h2>
+  <p>One macro per gear slot. It uses whichever recipe is selected in your Enchanting window and applies it to that equipped slot.</p>
+  <ol class="how">
+    <li>Open the Enchanting window and <b>select the recipe</b> for your current step. Keep the window open.</li>
+    <li>Equip the cheap piece for that slot.</li>
+    <li><b>Press the macro twice per craft.</b> The first press starts the enchant and the "replace enchant?" popup appears. The second press clicks Yes.</li>
+    <li>Wait for the cast bar to finish, then repeat.</li>
+  </ol>
+  <div id="macros"></div>
+  <p class="muted">If the second press doesn't confirm, click Yes on the popup yourself. Each macro is about 200 characters, under the 255-character limit. Runed rods are regular crafts, so make those with the window's button.</p>
+</div></section>
+</div>
+<div class="panel" id="engineering" role="tabpanel" aria-labelledby="t-engineering" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Engineering 1–150</h2><span>Main path · ~<span data-total="engineering">6g 02s</span></span></div>
+  <div class="cols">
+    <div><h3>Buy from the auction house</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td><a class="live pricelink" data-slug="heavy-stone" href="https://wowfah.com/us/normal/alliance/item/heavy-stone" title="Live price on your auction house">Heavy Stone</a></td><td class="n">40</td><td class="n" data-item="Heavy Stone" data-qty="40">1g 51s</td></tr><tr><td><a class="live pricelink" data-slug="bronze-bar" href="https://wowfah.com/us/normal/alliance/item/bronze-bar" title="Live price on your auction house">Bronze Bar</a></td><td class="n">80</td><td class="n" data-item="Bronze Bar" data-qty="80">1g 50s</td></tr><tr><td><a class="live pricelink" data-slug="moss-agate" href="https://wowfah.com/us/normal/alliance/item/moss-agate" title="Live price on your auction house">Moss Agate</a></td><td class="n">10</td><td class="n" data-item="Moss Agate" data-qty="10">92s</td></tr><tr><td><a class="live pricelink" data-slug="copper-bar" href="https://wowfah.com/us/normal/alliance/item/copper-bar" title="Live price on your auction house">Copper Bar</a></td><td class="n">62</td><td class="n" data-item="Copper Bar" data-qty="62">68s</td></tr><tr><td><a class="live pricelink" data-slug="coarse-stone" href="https://wowfah.com/us/normal/alliance/item/coarse-stone" title="Live price on your auction house">Coarse Stone</a></td><td class="n">51</td><td class="n" data-item="Coarse Stone" data-qty="51">51s</td></tr><tr><td><a class="live pricelink" data-slug="silver-bar" href="https://wowfah.com/us/normal/alliance/item/silver-bar" title="Live price on your auction house">Silver Bar</a></td><td class="n">5</td><td class="n" data-item="Silver Bar" data-qty="5">34s</td></tr><tr><td><a class="live pricelink" data-slug="wool-cloth" href="https://wowfah.com/us/normal/alliance/item/wool-cloth" title="Live price on your auction house">Wool Cloth</a></td><td class="n">15</td><td class="n" data-item="Wool Cloth" data-qty="15">20s</td></tr><tr><td><a class="live pricelink" data-slug="linen-cloth" href="https://wowfah.com/us/normal/alliance/item/linen-cloth" title="Live price on your auction house">Linen Cloth</a></td><td class="n">45</td><td class="n" data-item="Linen Cloth" data-qty="45">9s</td></tr><tr><td><a class="live pricelink" data-slug="rough-stone" href="https://wowfah.com/us/normal/alliance/item/rough-stone" title="Live price on your auction house">Rough Stone</a></td><td class="n">56</td><td class="n" data-item="Rough Stone" data-qty="56">3s</td></tr></tbody></table><p class="muted livehint">Tap an item for its live price.</p><p class="muted">No Moss Agate? Make extra Heavy Blasting Powder at 125–135 instead of Standard Scopes.</p></div>
+    <div><h3>Buy from a vendor</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td>Weak Flux</td><td class="n">25</td><td class="n" data-item="Weak Flux" data-qty="25">24s</td></tr></tbody></table><p class="muted">Engineering Supply vendors sell Weak Flux. You also need a <b>Blacksmith Hammer</b> (Blacksmithing or Engineering Supply vendor), which isn't in the total.</p></div>
+  </div>
+  
+  <h3>Steps</h3>
+  <table class="stack"><thead><tr><th>Skill</th><th>Recipe</th><th class="n">Crafts</th><th>Materials</th></tr></thead><tbody><tr><td>1–35</td><td>Rough Blasting Powder</td><td class="n">56</td><td>56 Rough Stone</td></tr><tr><td>35–55</td><td>Handful of Copper Bolts</td><td class="n">28</td><td>28 Copper Bar</td></tr><tr><td>55–56</td><td>Arclight Spanner</td><td class="n">1</td><td>6 Copper Bar (keep it, it&#x27;s a tool)</td></tr><tr><td>56–75</td><td>Rough Copper Bomb</td><td class="n">28</td><td>28 Copper Bar, 28 Handful of Copper Bolts, 56 Rough Blasting Powder, 28 Linen Cloth</td></tr><tr class="train"><td>75</td><td colspan="3"><b>Train Journeyman Engineering</b> (5s, level 10+) from <span class="trn" data-p="engineering" data-r="J">Lilliam Sparkspindle (Stormwind) or Trixie Quikswitch (Ironforge)</span>. No skill above 75 until you do.</td></tr><tr><td>75–95</td><td>Coarse Blasting Powder</td><td class="n">51</td><td>51 Coarse Stone</td></tr><tr><td>95–100</td><td>Coarse Dynamite</td><td class="n">17</td><td>51 Coarse Blasting Powder, 17 Linen Cloth</td></tr><tr><td>100–105</td><td>Silver Contact</td><td class="n">5</td><td>5 Silver Bar</td></tr><tr><td>105–125</td><td>Bronze Tube</td><td class="n">25</td><td>50 Bronze Bar, 25 Weak Flux</td></tr><tr><td>125–135</td><td>Standard Scope</td><td class="n">10</td><td>10 Bronze Tube, 10 Moss Agate</td></tr><tr><td>135–150</td><td>Heavy Blasting Powder</td><td class="n">40</td><td>40 Heavy Stone</td></tr><tr><td>135–150</td><td>Whirring Bronze Gizmo</td><td class="n">15</td><td>30 Bronze Bar, 15 Wool Cloth</td></tr><tr class="train"><td>150</td><td colspan="3"><b>Optional: train Expert Engineering</b> (50s, level 20+) from <span class="trn" data-p="engineering" data-r="X">Springspindle Fizzlegear (Ironforge)</span> to go past 150.</td></tr></tbody></table>
+  <div class="tip"><b>135–150:</b> make both recipes, Heavy Blasting Powder first. If you go past 150, the Mechanical Sheep at 160 needs 15 Gizmos and 30 Powder.</div><div class="tip"><b>Keep</b> the Arclight Spanner and the Blacksmith Hammer in your bags. Most Engineering recipes need them.</div>
+  <h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody><tr data-f="alliance" data-c="Stormwind City" data-r="A" data-n="Sprite Jumpsprocket"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Sprite+Jumpsprocket" title="Map on Wowhead Classic">Sprite Jumpsprocket</a></td><td>Dwarven District, Stormwind City</td><td class="n">62.0, 30.7</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 62.0 30.7 Sprite Jumpsprocket">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="A" data-n="Jemma Quikswitch"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Jemma+Quikswitch" title="Map on Wowhead Classic">Jemma Quikswitch</a></td><td>Tinker Town, Ironforge</td><td class="n">68.0, 44.5</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 68.0 44.5 Jemma Quikswitch">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="J" data-n="Lilliam Sparkspindle"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Lilliam+Sparkspindle" title="Map on Wowhead Classic">Lilliam Sparkspindle</a></td><td>Dwarven District, Stormwind City</td><td class="n">62.0, 30.6</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 62.0 30.6 Lilliam Sparkspindle">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="J" data-n="Trixie Quikswitch"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Trixie+Quikswitch" title="Map on Wowhead Classic">Trixie Quikswitch</a></td><td>Tinker Town, Ironforge</td><td class="n">68.2, 44.2</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 68.2 44.2 Trixie Quikswitch">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="X" data-n="Springspindle Fizzlegear"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Springspindle+Fizzlegear" title="Map on Wowhead Classic">Springspindle Fizzlegear</a></td><td>Tinker Town, Ironforge</td><td class="n">68.8, 45.2</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 68.8 45.2 Springspindle Fizzlegear">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="A" data-n="Thund"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Thund" title="Map on Wowhead Classic">Thund</a></td><td>Valley of Honor, Orgrimmar</td><td class="n">75.4, 24.6</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 75.4 24.6 Thund">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="A" data-n="Graham Van Talen"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Graham+Van+Talen" title="Map on Wowhead Classic">Graham Van Talen</a></td><td>The Rogues&#x27; Quarter, Undercity</td><td class="n">75.6, 74.7</td><td><button class="copy sm" type="button" data-copy="/way Undercity 75.6 74.7 Graham Van Talen">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="J" data-n="Nogg"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Nogg" title="Map on Wowhead Classic">Nogg</a></td><td>Valley of Honor, Orgrimmar</td><td class="n">75.8, 25.2</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 75.8 25.2 Nogg">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="J" data-n="Franklin Lloyd"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Franklin+Lloyd" title="Map on Wowhead Classic">Franklin Lloyd</a></td><td>The Rogues&#x27; Quarter, Undercity</td><td class="n">76.5, 75.0</td><td><button class="copy sm" type="button" data-copy="/way Undercity 76.5 75.0 Franklin Lloyd">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="X" data-n="Roxxik"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Roxxik" title="Map on Wowhead Classic">Roxxik</a></td><td>Valley of Honor, Orgrimmar</td><td class="n">76.0, 25.0</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 76.0 25.0 Roxxik">Copy /way</button></td></tr></tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot (Wowhead Classic: capital cities are unchanged in Forever). <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Coordinates from warcrafttavern.com.</p>
+</div></section>
+</div>
+<div class="panel" id="leatherworking" role="tabpanel" aria-labelledby="t-leatherworking" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Leatherworking 1–150</h2><span>Main path · ~<span data-total="leatherworking">7g 89s</span></span></div>
+  <div class="cols">
+    <div><h3>Buy from the auction house</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td><a class="live pricelink" data-slug="heavy-hide" href="https://wowfah.com/us/normal/alliance/item/heavy-hide" title="Live price on your auction house">Heavy Hide</a></td><td class="n">25</td><td class="n" data-item="Heavy Hide" data-qty="25">2g 99s</td></tr><tr><td><a class="live pricelink" data-slug="medium-leather" href="https://wowfah.com/us/normal/alliance/item/medium-leather" title="Live price on your auction house">Medium Leather</a></td><td class="n">152</td><td class="n" data-item="Medium Leather" data-qty="152">1g 33s</td></tr><tr><td><a class="live pricelink" data-slug="light-leather" href="https://wowfah.com/us/normal/alliance/item/light-leather" title="Live price on your auction house">Light Leather</a></td><td class="n">247</td><td class="n" data-item="Light Leather" data-qty="247">96s</td></tr><tr><td><a class="live pricelink" data-slug="medium-hide" href="https://wowfah.com/us/normal/alliance/item/medium-hide" title="Live price on your auction house">Medium Hide</a></td><td class="n">20</td><td class="n" data-item="Medium Hide" data-qty="20">89s</td></tr><tr><td><a class="live pricelink" data-slug="ruined-leather-scraps" href="https://wowfah.com/us/normal/alliance/item/ruined-leather-scraps" title="Live price on your auction house">Ruined Leather Scraps</a></td><td class="n">105</td><td class="n" data-item="Ruined Leather Scraps" data-qty="105">17s</td></tr><tr><td><a class="live pricelink" data-slug="light-hide" href="https://wowfah.com/us/normal/alliance/item/light-hide" title="Live price on your auction house">Light Hide</a></td><td class="n">10</td><td class="n" data-item="Light Hide" data-qty="10">10s</td></tr></tbody></table><p class="muted livehint">Tap an item for its live price.</p><p class="muted">Heavy Hide is over a third of the cost and its price swings a lot. Buy it on a dip.</p></div>
+    <div><h3>Buy from a vendor</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td>Fine Thread</td><td class="n">72</td><td class="n" data-item="Fine Thread" data-qty="72">72s</td></tr><tr><td>Salt</td><td class="n">105</td><td class="n" data-item="Salt" data-qty="105">52s</td></tr><tr><td>Coarse Thread</td><td class="n">124</td><td class="n" data-item="Coarse Thread" data-qty="124">12s</td></tr><tr><td>Gray Dye</td><td class="n">20</td><td class="n" data-item="Gray Dye" data-qty="20">7s</td></tr></tbody></table><p class="muted">Sold by the Leatherworking Supply vendor near most trainers.</p></div>
+  </div>
+  
+  <h3>Steps</h3>
+  <table class="stack"><thead><tr><th>Skill</th><th>Recipe</th><th class="n">Crafts</th><th>Materials</th></tr></thead><tbody><tr><td>1–30</td><td>Light Leather</td><td class="n">35</td><td>105 Ruined Leather Scraps</td></tr><tr><td>30–40</td><td>Cured Light Hide</td><td class="n">10</td><td>10 Light Hide, 10 Salt</td></tr><tr><td>40–70</td><td>Embossed Leather Gloves</td><td class="n">30</td><td>90 Light Leather, 60 Coarse Thread</td></tr><tr><td>70–75</td><td>Embossed Leather Pants</td><td class="n">5</td><td>5 Cured Light Hide, 30 Light Leather, 10 Coarse Thread</td></tr><tr class="train"><td>75</td><td colspan="3"><b>Train Journeyman Leatherworking</b> (5s, level 10+) from <span class="trn" data-p="leatherworking" data-r="J">Simon Tanner (Stormwind), Fimble Finespindle (Ironforge) or Faldron (Darnassus)</span>. No skill above 75 until you do.</td></tr><tr><td>75–80</td><td>Embossed Leather Pants</td><td class="n">5</td><td>5 Cured Light Hide, 30 Light Leather, 10 Coarse Thread</td></tr><tr><td>80–95</td><td>Cured Medium Hide</td><td class="n">20</td><td>20 Medium Hide, 20 Salt</td></tr><tr><td>95–105</td><td>Fine Leather Belt</td><td class="n">22</td><td>132 Light Leather, 44 Coarse Thread</td></tr><tr><td>105–125</td><td>Dark Leather Belt</td><td class="n">20</td><td>20 Fine Leather Belt, 20 Cured Medium Hide, 40 Fine Thread, 20 Gray Dye</td></tr><tr><td>125–130</td><td>Heavy Leather</td><td class="n">8</td><td>40 Medium Leather</td></tr><tr><td>130–143</td><td>Cured Heavy Hide</td><td class="n">25</td><td>25 Heavy Hide, 75 Salt</td></tr><tr><td>143–150</td><td>Hillman&#x27;s Leather Gloves</td><td class="n">8</td><td>112 Medium Leather, 32 Fine Thread</td></tr><tr class="train"><td>150</td><td colspan="3"><b>Optional: train Expert Leatherworking</b> (50s, level 20+) from <span class="trn" data-p="leatherworking" data-r="X">Telonis (Darnassus)</span> to go past 150.</td></tr></tbody></table>
+  <div class="tip"><b>Light Leather:</b> buy 247. The steps use 282, but the first 35 come from the scraps you turn into leather at 1–30.</div><div class="tip"><b>Keep the 8 Heavy Leather</b> you make at 125–130. Later steps use it.</div>
+  <h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody><tr data-f="alliance" data-c="Stormwind City" data-r="A" data-n="Randal Worth"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Randal+Worth" title="Map on Wowhead Classic">Randal Worth</a></td><td>Old Town, Stormwind City</td><td class="n">71.9, 62.6</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 71.9 62.6 Randal Worth">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="A" data-n="Gretta Finespindle"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Gretta+Finespindle" title="Map on Wowhead Classic">Gretta Finespindle</a></td><td>The Great Forge, Ironforge</td><td class="n">39.6, 33.8</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 39.6 33.8 Gretta Finespindle">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="J" data-n="Simon Tanner"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Simon+Tanner" title="Map on Wowhead Classic">Simon Tanner</a></td><td>Old Town, Stormwind City</td><td class="n">71.9, 62.7</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 71.9 62.7 Simon Tanner">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="J" data-n="Fimble Finespindle"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Fimble+Finespindle" title="Map on Wowhead Classic">Fimble Finespindle</a></td><td>The Great Forge, Ironforge</td><td class="n">39.8, 33.5</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 39.8 33.5 Fimble Finespindle">Copy /way</button></td></tr><tr data-f="alliance" data-c="Darnassus" data-r="J" data-n="Faldron"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Faldron" title="Map on Wowhead Classic">Faldron</a></td><td>Craftsmen&#x27;s Terrace, Darnassus</td><td class="n">64.4, 21.6</td><td><button class="copy sm" type="button" data-copy="/way Darnassus 64.4 21.6 Faldron">Copy /way</button></td></tr><tr data-f="alliance" data-c="Darnassus" data-r="X" data-n="Telonis"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Telonis" title="Map on Wowhead Classic">Telonis</a></td><td>Craftsmen&#x27;s Terrace, Darnassus</td><td class="n">64.6, 21.5</td><td><button class="copy sm" type="button" data-copy="/way Darnassus 64.6 21.5 Telonis">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="A" data-n="Kamari"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Kamari" title="Map on Wowhead Classic">Kamari</a></td><td>The Drag, Orgrimmar</td><td class="n">63.1, 45.1</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 63.1 45.1 Kamari">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="A" data-n="Dan Golthas"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Dan+Golthas" title="Map on Wowhead Classic">Dan Golthas</a></td><td>The Rogues&#x27; Quarter, Undercity</td><td class="n">71.3, 59.8</td><td><button class="copy sm" type="button" data-copy="/way Undercity 71.3 59.8 Dan Golthas">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="A" data-n="Mak"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Mak" title="Map on Wowhead Classic">Mak</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">42.4, 43.1</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 42.4 43.1 Mak">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="J" data-n="Karolek"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Karolek" title="Map on Wowhead Classic">Karolek</a></td><td>The Drag, Orgrimmar</td><td class="n">62.6, 44.8</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 62.6 44.8 Karolek">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="J" data-n="Arthur Moore"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Arthur+Moore" title="Map on Wowhead Classic">Arthur Moore</a></td><td>The Rogues&#x27; Quarter, Undercity</td><td class="n">70.6, 58.5</td><td><button class="copy sm" type="button" data-copy="/way Undercity 70.6 58.5 Arthur Moore">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="J" data-n="Tarn"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Tarn" title="Map on Wowhead Classic">Tarn</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">42.5, 43.0</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 42.5 43.0 Tarn">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="X" data-n="Una"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Una" title="Map on Wowhead Classic">Una</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">41.7, 42.7</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 41.7 42.7 Una">Copy /way</button></td></tr></tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot (Wowhead Classic: capital cities are unchanged in Forever). <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Coordinates from warcrafttavern.com.</p>
+</div></section>
+</div>
+<div class="panel" id="blacksmithing" role="tabpanel" aria-labelledby="t-blacksmithing" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Blacksmithing 1–150</h2><span>Main path · ~<span data-total="blacksmithing">12g 19s</span></span></div>
+  <div class="cols">
+    <div><h3>Buy from the auction house</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td><a class="live pricelink" data-slug="bronze-bar" href="https://wowfah.com/us/normal/alliance/item/bronze-bar" title="Live price on your auction house">Bronze Bar</a></td><td class="n">238</td><td class="n" data-item="Bronze Bar" data-qty="238">4g 47s</td></tr><tr><td><a class="live pricelink" data-slug="heavy-stone" href="https://wowfah.com/us/normal/alliance/item/heavy-stone" title="Live price on your auction house">Heavy Stone</a></td><td class="n">90</td><td class="n" data-item="Heavy Stone" data-qty="90">3g 41s</td></tr><tr><td><a class="live pricelink" data-slug="iron-bar" href="https://wowfah.com/us/normal/alliance/item/iron-bar" title="Live price on your auction house">Iron Bar</a></td><td class="n">60</td><td class="n" data-item="Iron Bar" data-qty="60">1g 95s</td></tr><tr><td><a class="live pricelink" data-slug="coarse-stone" href="https://wowfah.com/us/normal/alliance/item/coarse-stone" title="Live price on your auction house">Coarse Stone</a></td><td class="n">120</td><td class="n" data-item="Coarse Stone" data-qty="120">1g 20s</td></tr><tr><td><a class="live pricelink" data-slug="silver-bar" href="https://wowfah.com/us/normal/alliance/item/silver-bar" title="Live price on your auction house">Silver Bar</a></td><td class="n">14</td><td class="n" data-item="Silver Bar" data-qty="14">94s</td></tr><tr><td><a class="live pricelink" data-slug="rough-stone" href="https://wowfah.com/us/normal/alliance/item/rough-stone" title="Live price on your auction house">Rough Stone</a></td><td class="n">198</td><td class="n" data-item="Rough Stone" data-qty="198">12s</td></tr></tbody></table><p class="muted livehint">Tap an item for its live price.</p><p class="muted">Silver Bar pricey? See the Bronze Warhammer alternative under the steps.</p></div>
+    <div><h3>Buy from a vendor</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td>Green Dye</td><td class="n">10</td><td class="n" data-item="Green Dye" data-qty="10">10s</td></tr></tbody></table><p class="muted">Green Dye is sold by Leatherworking Supply vendors. You also need a <b>Blacksmith Hammer</b> from the vendor beside the trainer, which isn't in the total.</p></div>
+  </div>
+  
+  <h3>Steps</h3>
+  <table class="stack"><thead><tr><th>Skill</th><th>Recipe</th><th class="n">Crafts</th><th>Materials</th></tr></thead><tbody><tr><td>1–25</td><td>Rough Sharpening Stone</td><td class="n">30</td><td>30 Rough Stone</td></tr><tr><td>25–75</td><td>Rough Grinding Stone</td><td class="n">84</td><td>168 Rough Stone</td></tr><tr class="train"><td>75</td><td colspan="3"><b>Train Journeyman Blacksmithing</b> (5s, level 10+) from <span class="trn" data-p="blacksmithing" data-r="J">Therum Deepforge (Stormwind) or Rotgath Stonebeard (Ironforge)</span>. No skill above 75 until you do.</td></tr><tr><td>75–84</td><td>Coarse Grinding Stone</td><td class="n">60</td><td>120 Coarse Stone (keep all 60, later steps use them)</td></tr><tr><td>84–95</td><td>Rough Bronze Leggings</td><td class="n">11</td><td>66 Bronze Bar</td></tr><tr><td>95–100</td><td>Patterned Bronze Bracers</td><td class="n">5</td><td>25 Bronze Bar, 10 Coarse Grinding Stone</td></tr><tr><td>100–115</td><td>Heavy Grinding Stone</td><td class="n">30</td><td>90 Heavy Stone</td></tr><tr><td>115–126</td><td>Patterned Bronze Bracers</td><td class="n">11</td><td>55 Bronze Bar, 22 Coarse Grinding Stone</td></tr><tr><td>126–136</td><td>Silvered Bronze Boots</td><td class="n">10</td><td>60 Bronze Bar, 10 Silver Bar, 20 Coarse Grinding Stone</td></tr><tr><td>136–140</td><td>Silvered Bronze Gauntlets</td><td class="n">4</td><td>32 Bronze Bar, 4 Silver Bar, 8 Coarse Grinding Stone</td></tr><tr class="train"><td>140</td><td colspan="3"><b>Train Expert Blacksmithing</b> (50s, level 20+) from <span class="trn" data-p="blacksmithing" data-r="X">Bengus Deepforge (Ironforge)</span>. Only Expert trainers teach Green Iron Bracers.</td></tr><tr><td>140–150</td><td>Green Iron Bracers</td><td class="n">~10</td><td>60 Iron Bar, 10 Green Dye</td></tr></tbody></table>
+  <div class="tip"><b>Alternative for 126–140:</b> Bronze Warhammer, 14 crafts: 112 Bronze Bar, 14 Strong Flux (Blacksmithing Supply vendor) and 14 Medium Leather. Use it if Silver Bar is expensive.</div><div class="tip"><b>Sell the extras:</b> the 30 Heavy Grinding Stones and the bronze gear aren't needed later, so list or vendor them.</div>
+  <h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody><tr data-f="alliance" data-c="Stormwind City" data-r="A" data-n="Dane Lindgren"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Dane+Lindgren" title="Map on Wowhead Classic">Dane Lindgren</a></td><td>Dwarven District, Stormwind City</td><td class="n">63.8, 37.2</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 63.8 37.2 Dane Lindgren">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="A" data-n="Groum Stonebeard"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Groum+Stonebeard" title="Map on Wowhead Classic">Groum Stonebeard</a></td><td>The Great Forge, Ironforge</td><td class="n">52.2, 41.4</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 52.2 41.4 Groum Stonebeard">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="J" data-n="Therum Deepforge"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Therum+Deepforge" title="Map on Wowhead Classic">Therum Deepforge</a></td><td>Dwarven District, Stormwind City</td><td class="n">63.4, 37.0</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 63.4 37.0 Therum Deepforge">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="J" data-n="Rotgath Stonebeard"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Rotgath+Stonebeard" title="Map on Wowhead Classic">Rotgath Stonebeard</a></td><td>The Great Forge, Ironforge</td><td class="n">51.2, 43.2</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 51.2 43.2 Rotgath Stonebeard">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="X" data-n="Bengus Deepforge"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Bengus+Deepforge" title="Map on Wowhead Classic">Bengus Deepforge</a></td><td>The Great Forge, Ironforge</td><td class="n">51.6, 42.4</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 51.6 42.4 Bengus Deepforge">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="A" data-n="Ug&#x27;thok"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Ug%27thok" title="Map on Wowhead Classic">Ug&#x27;thok</a></td><td>Valley of Honor, Orgrimmar</td><td class="n">80.6, 23.8</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 80.6 23.8 Ug&#x27;thok">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="A" data-n="Basil Frye"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Basil+Frye" title="Map on Wowhead Classic">Basil Frye</a></td><td>The War Quarter, Undercity</td><td class="n">61.0, 28.4</td><td><button class="copy sm" type="button" data-copy="/way Undercity 61.0 28.4 Basil Frye">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="A" data-n="Thrag Stonehoof"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Thrag+Stonehoof" title="Map on Wowhead Classic">Thrag Stonehoof</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">39.9, 56.5</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 39.9 56.5 Thrag Stonehoof">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="J" data-n="Snarl"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Snarl" title="Map on Wowhead Classic">Snarl</a></td><td>Valley of Honor, Orgrimmar</td><td class="n">79.8, 23.4</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 79.8 23.4 Snarl">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="J" data-n="James Van Brunt"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=James+Van+Brunt" title="Map on Wowhead Classic">James Van Brunt</a></td><td>The War Quarter, Undercity</td><td class="n">61.6, 30.2</td><td><button class="copy sm" type="button" data-copy="/way Undercity 61.6 30.2 James Van Brunt">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="J" data-n="Karn Stonehoof"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Karn+Stonehoof" title="Map on Wowhead Classic">Karn Stonehoof</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">39.7, 55.5</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 39.7 55.5 Karn Stonehoof">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="X" data-n="Saru Steelfury"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Saru+Steelfury" title="Map on Wowhead Classic">Saru Steelfury</a></td><td>Valley of Honor, Orgrimmar</td><td class="n">82.4, 23.5</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 82.4 23.5 Saru Steelfury">Copy /way</button></td></tr></tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot (Wowhead Classic: capital cities are unchanged in Forever). <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Coordinates from warcrafttavern.com.</p>
+</div></section>
+</div>
+<div class="panel" id="tailoring" role="tabpanel" aria-labelledby="t-tailoring" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Tailoring 1–150</h2><span>Main path · ~<span data-total="tailoring">14g 41s</span></span></div>
+  <div class="cols">
+    <div><h3>Buy from the auction house</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td><a class="live pricelink" data-slug="mageweave-cloth" href="https://wowfah.com/us/normal/alliance/item/mageweave-cloth" title="Live price on your auction house">Mageweave Cloth</a></td><td class="n">115</td><td class="n" data-item="Mageweave Cloth" data-qty="115">6g 84s</td></tr><tr><td><a class="live pricelink" data-slug="silk-cloth" href="https://wowfah.com/us/normal/alliance/item/silk-cloth" title="Live price on your auction house">Silk Cloth</a></td><td class="n">220</td><td class="n" data-item="Silk Cloth" data-qty="220">4g 40s</td></tr><tr><td><a class="live pricelink" data-slug="wool-cloth" href="https://wowfah.com/us/normal/alliance/item/wool-cloth" title="Live price on your auction house">Wool Cloth</a></td><td class="n">111</td><td class="n" data-item="Wool Cloth" data-qty="111">1g 44s</td></tr><tr><td><a class="live pricelink" data-slug="heavy-leather" href="https://wowfah.com/us/normal/alliance/item/heavy-leather" title="Live price on your auction house">Heavy Leather</a></td><td class="n">30</td><td class="n" data-item="Heavy Leather" data-qty="30">72s</td></tr><tr><td><a class="live pricelink" data-slug="linen-cloth" href="https://wowfah.com/us/normal/alliance/item/linen-cloth" title="Live price on your auction house">Linen Cloth</a></td><td class="n">60</td><td class="n" data-item="Linen Cloth" data-qty="60">11s</td></tr></tbody></table><p class="muted livehint">Tap an item for its live price.</p><p class="muted">The 23 Bolts of Mageweave you make at the end sell for about 21s each, roughly 5g back.</p></div>
+    <div><h3>Buy from a vendor</h3><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">About</th></tr></thead><tbody><tr><td>Fine Thread</td><td class="n">82</td><td class="n" data-item="Fine Thread" data-qty="82">82s</td></tr><tr><td>Coarse Thread</td><td class="n">28</td><td class="n" data-item="Coarse Thread" data-qty="28">3s</td></tr><tr><td>Blue Dye</td><td class="n">10</td><td class="n" data-item="Blue Dye" data-qty="10">5s</td></tr></tbody></table><p class="muted">Tailoring Supply vendor near your trainer. Vendors sell up to 20 at a time, so Shift-click to buy in bulk.</p></div>
+  </div>
+  
+  <h3>Steps</h3>
+  <table class="stack"><thead><tr><th>Skill</th><th>Recipe</th><th class="n">Crafts</th><th>Materials</th></tr></thead><tbody><tr><td>1–30</td><td>Bolt of Linen Cloth</td><td class="n">30</td><td>60 Linen Cloth</td></tr><tr><td>30–55</td><td>Linen Belt</td><td class="n">28</td><td>28 Bolt of Linen Cloth, 28 Coarse Thread</td></tr><tr><td>55–75</td><td>Bolt of Woolen Cloth</td><td class="n">~30</td><td>90 Wool Cloth</td></tr><tr class="train"><td>75</td><td colspan="3"><b>Train Journeyman Tailoring</b> (5s, level 10+) from <span class="trn" data-p="tailoring" data-r="J">Sellandus (Stormwind), Jormund Stonebrow (Ironforge) or Me'lynn (Darnassus)</span>. No skill above 75 until you do.</td></tr><tr><td>75–80</td><td>Bolt of Woolen Cloth</td><td class="n">~7</td><td>21 Wool Cloth</td></tr><tr><td>80–95</td><td>Woolen Cape</td><td class="n">22</td><td>22 Bolt of Woolen Cloth, 22 Fine Thread</td></tr><tr><td>95–100</td><td>Double-stitched Woolen Shoulders</td><td class="n">5</td><td>15 Bolt of Woolen Cloth, 10 Fine Thread</td></tr><tr><td>100–120</td><td>Bolt of Silk Cloth</td><td class="n">55</td><td>220 Silk Cloth</td></tr><tr><td>120–125</td><td>Azure Silk Hood</td><td class="n">5</td><td>10 Bolt of Silk Cloth, 10 Blue Dye, 5 Fine Thread</td></tr><tr><td>125–140</td><td>Small Silk Pack</td><td class="n">15</td><td>45 Bolt of Silk Cloth, 30 Heavy Leather, 45 Fine Thread</td></tr><tr class="train"><td>140</td><td colspan="3"><b>Train Expert Tailoring</b> (50s, level 20+) from <span class="trn" data-p="tailoring" data-r="X">Georgio Bolero (Stormwind) or Lawrence Schneider (Stormwind)</span>. Only Expert trainers teach Bolt of Mageweave.</td></tr><tr><td>140–150</td><td>Bolt of Mageweave</td><td class="n">23</td><td>115 Mageweave Cloth</td></tr></tbody></table>
+  <div class="tip"><b>Bolts carry forward:</b> keep every bolt you make. The Linen, Woolen and Silk bolts are the materials for the steps after them.</div>
+  <h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody><tr data-f="alliance" data-c="Ironforge" data-r="A" data-n="Uthrar Threx"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Uthrar+Threx" title="Map on Wowhead Classic">Uthrar Threx</a></td><td>The Great Forge, Ironforge</td><td class="n">43.9, 28.9</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 43.9 28.9 Uthrar Threx">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="J" data-n="Sellandus"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Sellandus" title="Map on Wowhead Classic">Sellandus</a></td><td>Mage Quarter, Stormwind City</td><td class="n">52.3, 83.4</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 52.3 83.4 Sellandus">Copy /way</button></td></tr><tr data-f="alliance" data-c="Ironforge" data-r="J" data-n="Jormund Stonebrow"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Jormund+Stonebrow" title="Map on Wowhead Classic">Jormund Stonebrow</a></td><td>The Great Forge, Ironforge</td><td class="n">44.0, 30.4</td><td><button class="copy sm" type="button" data-copy="/way Ironforge 44.0 30.4 Jormund Stonebrow">Copy /way</button></td></tr><tr data-f="alliance" data-c="Darnassus" data-r="J" data-n="Me&#x27;lynn"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Me%27lynn" title="Map on Wowhead Classic">Me&#x27;lynn</a></td><td>Craftsmen&#x27;s Terrace, Darnassus</td><td class="n">62.6, 22.6</td><td><button class="copy sm" type="button" data-copy="/way Darnassus 62.6 22.6 Me&#x27;lynn">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="X" data-n="Georgio Bolero"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Georgio+Bolero" title="Map on Wowhead Classic">Georgio Bolero</a></td><td>Mage Quarter, Stormwind City</td><td class="n">53.3, 81.7</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 53.3 81.7 Georgio Bolero">Copy /way</button></td></tr><tr data-f="alliance" data-c="Stormwind City" data-r="X" data-n="Lawrence Schneider"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Lawrence+Schneider" title="Map on Wowhead Classic">Lawrence Schneider</a></td><td>Mage Quarter, Stormwind City</td><td class="n">53.5, 81.8</td><td><button class="copy sm" type="button" data-copy="/way Stormwind City 53.5 81.8 Lawrence Schneider">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="A" data-n="Snang"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Snang" title="Map on Wowhead Classic">Snang</a></td><td>The Drag, Orgrimmar</td><td class="n">62.8, 49.5</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 62.8 49.5 Snang">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="A" data-n="Victor Ward"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Victor+Ward" title="Map on Wowhead Classic">Victor Ward</a></td><td>The Magic Quarter, Undercity</td><td class="n">70.7, 29.6</td><td><button class="copy sm" type="button" data-copy="/way Undercity 70.7 29.6 Victor Ward">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="A" data-n="Vhan"><td>Apprentice (1–75)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Vhan" title="Map on Wowhead Classic">Vhan</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">44.0, 44.6</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 44.0 44.6 Vhan">Copy /way</button></td></tr><tr data-f="horde" data-c="Orgrimmar" data-r="J" data-n="Magar"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Magar" title="Map on Wowhead Classic">Magar</a></td><td>The Drag, Orgrimmar</td><td class="n">63.7, 50.0</td><td><button class="copy sm" type="button" data-copy="/way Orgrimmar 63.7 50.0 Magar">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="J" data-n="Rhiannon Davis"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Rhiannon+Davis" title="Map on Wowhead Classic">Rhiannon Davis</a></td><td>The Magic Quarter, Undercity</td><td class="n">70.4, 29.6</td><td><button class="copy sm" type="button" data-copy="/way Undercity 70.4 29.6 Rhiannon Davis">Copy /way</button></td></tr><tr data-f="horde" data-c="Thunder Bluff" data-r="J" data-n="Tepa"><td>Journeyman (to 150)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Tepa" title="Map on Wowhead Classic">Tepa</a></td><td>Middle Rise, Thunder Bluff</td><td class="n">43.9, 44.8</td><td><button class="copy sm" type="button" data-copy="/way Thunder Bluff 43.9 44.8 Tepa">Copy /way</button></td></tr><tr data-f="horde" data-c="Undercity" data-r="X" data-n="Josef Gregorian"><td>Expert (to 225)</td><td><a class="live" href="https://www.wowhead.com/classic/search?q=Josef+Gregorian" title="Map on Wowhead Classic">Josef Gregorian</a></td><td>The Magic Quarter, Undercity</td><td class="n">70.8, 30.6</td><td><button class="copy sm" type="button" data-copy="/way Undercity 70.8 30.6 Josef Gregorian">Copy /way</button></td></tr></tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot (Wowhead Classic: capital cities are unchanged in Forever). <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Coordinates from warcrafttavern.com.</p>
+</div></section>
+</div>
+<section class="band" id="notes" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 style="font-size:28px">Notes</h2>
+  <p>Prices come from the US Normal (PvE) Alliance and Horde auction houses, last refreshed <span class="asof">December 3, 2026</span>, and updated every morning. Vendor prices don't change. Other factions and rulesets differ. Craft counts with a ~ are estimates where a guide step was split at a training stop. Material counts come from the <a href="https://www.wow-professions.com/forever" style="color:var(--green)">wow-professions.com Forever leveling guides</a>. The enchanting macro uses Forever's modern professions window. If a patch renames that window, the macro will stop working until it's updated.</p>
+</div></section>
+<script type="application/json" id="prices">{
+ "asOf": "2026-12-03",
+ "market": "US Normal (PvE). auction = Alliance auction house, auctionHorde = Horde auction house",
+ "note": "Copper per unit. Auction house items are refreshed daily; vendor items are fixed. hordeAsOf is null until Horde prices are first fetched.",
+ "auction": {
+  "Briarthorn": 175,
+  "Bronze Bar": 188,
+  "Coarse Stone": 100,
+  "Copper Bar": 110,
+  "Earthroot": 70,
+  "Firefin Snapper": 30,
+  "Heavy Hide": 1199,
+  "Heavy Leather": 240,
+  "Heavy Stone": 379,
+  "Iron Bar": 325,
+  "Lesser Magic Essence": 148,
+  "Light Hide": 100,
+  "Light Leather": 39,
+  "Linen Cloth": 19,
+  "Mageroyal": 44,
+  "Mageweave Cloth": 595,
+  "Medium Hide": 447,
+  "Medium Leather": 88,
+  "Moss Agate": 925,
+  "Peacebloom": 72,
+  "Rough Stone": 6,
+  "Ruined Leather Scraps": 16,
+  "Shadowgem": 673,
+  "Silk Cloth": 200,
+  "Silver Bar": 675,
+  "Silver Rod": 829,
+  "Silverleaf": 27,
+  "Strange Dust": 100,
+  "Stranglekelp": 175,
+  "Wool Cloth": 130
+ },
+ "auctionHorde": {
+  "Briarthorn": 175,
+  "Bronze Bar": 188,
+  "Coarse Stone": 100,
+  "Copper Bar": 110,
+  "Earthroot": 70,
+  "Firefin Snapper": 30,
+  "Heavy Hide": 1199,
+  "Heavy Leather": 240,
+  "Heavy Stone": 379,
+  "Iron Bar": 325,
+  "Lesser Magic Essence": 148,
+  "Light Hide": 100,
+  "Light Leather": 39,
+  "Linen Cloth": 19,
+  "Mageroyal": 44,
+  "Mageweave Cloth": 595,
+  "Medium Hide": 447,
+  "Medium Leather": 88,
+  "Moss Agate": 925,
+  "Peacebloom": 72,
+  "Rough Stone": 6,
+  "Ruined Leather Scraps": 16,
+  "Shadowgem": 673,
+  "Silk Cloth": 200,
+  "Silver Bar": 675,
+  "Silver Rod": 829,
+  "Silverleaf": 27,
+  "Strange Dust": 100,
+  "Stranglekelp": 175,
+  "Wool Cloth": 130
+ },
+ "hordeAsOf": null,
+ "vendor": {
+  "Blue Dye": 50,
+  "Coarse Thread": 10,
+  "Copper Rod": 124,
+  "Empty Vial": 4,
+  "Fine Thread": 100,
+  "Gray Dye": 35,
+  "Green Dye": 100,
+  "Mote of Magic": 10,
+  "Salt": 50,
+  "Weak Flux": 95
+ }
+}</script>
+<script>
+{
+  const ids=["costs", "alchemy", "enchanting", "engineering", "leatherworking", "blacksmithing", "tailoring"];
+  const O="stroke='#1b2333'";
+  const art={
+    costs:`<path d='M7 7C15 4 28 12 29 28C20 25 10 18 7 7Z' fill='#f4f1ea' ${O} stroke-width='1.5'/><path d='M8 8L25 24' ${O} stroke-width='1.2'/><path d='M2 2L8 8' ${O} stroke-width='3' stroke-linecap='round'/>`,
+    alchemy:`<path d='M3 3L12 12' ${O} stroke-width='7' stroke-linecap='round'/><path d='M3 3L12 12' stroke='#e9f4f2' stroke-width='4' stroke-linecap='round'/><circle cx='19' cy='19' r='10' fill='#e9f4f2' ${O} stroke-width='1.6'/><path d='M10.5 22A9 9 0 0 0 27.5 22Z' fill='#3fbf6a'/><circle cx='19' cy='19' r='10' fill='none' ${O} stroke-width='1.6'/><circle cx='15' cy='15' r='2' fill='#fff'/><circle cx='22' cy='24' r='1.2' fill='#c9f5d6'/>`,
+    enchanting:`<line x1='8' y1='8' x2='29' y2='29' ${O} stroke-width='6' stroke-linecap='round'/><line x1='8' y1='8' x2='29' y2='29' stroke='#e6ebf2' stroke-width='3.5' stroke-linecap='round'/><g fill='#2f6fe0'><circle cx='14' cy='14' r='1.2'/><circle cx='18' cy='18' r='1.2'/><circle cx='22' cy='22' r='1.2'/></g><circle cx='6' cy='6' r='5.5' fill='#1b2333'/><circle cx='6' cy='6' r='4.2' fill='#7fc4ff'/><circle cx='4.8' cy='4.8' r='1.6' fill='#fff'/>`,
+    engineering:`<line x1='11' y1='11' x2='27' y2='27' ${O} stroke-width='7' stroke-linecap='round'/><line x1='11' y1='11' x2='27' y2='27' stroke='#b7c0cc' stroke-width='4' stroke-linecap='round'/><path d='M2 6A7 7 0 0 0 13 15A2 2 0 0 0 15 13A7 7 0 0 0 6 2L9 7L7 9Z' fill='#b7c0cc' ${O} stroke-width='1.5' stroke-linejoin='round'/>`,
+    leatherworking:`<line x1='19' y1='19' x2='27' y2='27' ${O} stroke-width='7' stroke-linecap='round'/><line x1='19' y1='19' x2='27' y2='27' stroke='#8a5a32' stroke-width='4.5' stroke-linecap='round'/><path d='M2 2Q15 5 19.5 15.5L15.5 19.5Q7 13 2 2Z' fill='#dfe5ec' ${O} stroke-width='1.5' stroke-linejoin='round'/><line x1='14' y1='22' x2='22' y2='14' ${O} stroke-width='3' stroke-linecap='round'/>`,
+    blacksmithing:`<line x1='14' y1='14' x2='29' y2='29' ${O} stroke-width='6' stroke-linecap='round'/><line x1='14' y1='14' x2='29' y2='29' stroke='#8a5a32' stroke-width='3.5' stroke-linecap='round'/><rect x='1' y='7' width='18' height='8' rx='1.5' transform='rotate(-45 10 11)' fill='#9aa5b4' ${O} stroke-width='1.5'/>`,
+    tailoring:`<path d='M20 20C26 18 30 24 26 28C22 31 18 26 22 23' fill='none' stroke='#c0392b' stroke-width='1.8' stroke-linecap='round'/><line x1='2' y1='2' x2='21' y2='21' ${O} stroke-width='4.5' stroke-linecap='round'/><line x1='2.5' y1='2.5' x2='21' y2='21' stroke='#dfe5ec' stroke-width='2.2' stroke-linecap='round'/><ellipse cx='18.5' cy='18.5' rx='1.1' ry='2.2' transform='rotate(-45 18.5 18.5)' fill='#1b2333'/>`
+  };
+  const uri=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>${art[k]}</svg>`);
+  for(const t of ids){const a=document.getElementById('t-'+t);const im=document.createElement('img');im.src=uri(t);im.alt='';a.prepend(im)}
+  const tabsEl=document.querySelector('.tabs');
+  const show=id=>{
+    if(!ids.includes(id))id='costs';
+    const u=`url("${uri(id)}") 2 2`;
+    document.documentElement.style.setProperty('--cur',u+', auto');
+    document.documentElement.style.setProperty('--curp',u+', pointer');
+    for(const t of ids){
+      document.getElementById(t).hidden=t!==id;
+      const a=document.getElementById('t-'+t);a.setAttribute('aria-selected',t===id?'true':'false');
+      if(t===id){const st=a.parentElement;if(st.scrollWidth>st.clientWidth){const l=a.offsetLeft-st.offsetLeft,r=l+a.offsetWidth;if(l<st.scrollLeft)st.scrollLeft=l-24;else if(r>st.scrollLeft+st.clientWidth)st.scrollLeft=r-st.clientWidth+24}}
+    }
+  };
+  const go=id=>{show(id);try{history.replaceState(null,'','#'+id)}catch(err){location.hash=id}const top=tabsEl.offsetTop;if(scrollY>top)scrollTo(0,top)};
+  const route=()=>{const h=location.hash.slice(1);show(h==='ench-macros'?'enchanting':h);if(h==='ench-macros')document.getElementById('ench-macros').scrollIntoView()};
+  tabsEl.addEventListener('click',e=>{const a=e.target.closest('a[role=tab]');if(!a)return;e.preventDefault();go(a.getAttribute('aria-controls'))});
+  document.getElementById('costs').addEventListener('click',e=>{const a=e.target.closest('a.plink');if(!a)return;e.preventDefault();go(a.getAttribute('href').slice(1))});
+  tabsEl.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    const cur=ids.findIndex(t=>!document.getElementById(t).hidden);
+    const next=ids[(cur+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];
+    show(next);document.getElementById('t-'+next).focus();
+  });
+  addEventListener('hashchange',route);route();
+
+  const applyPrices=()=>{try{
+    const D=JSON.parse(document.getElementById('prices').textContent);
+    window.__D=D;
+    const P=Object.assign({},D.vendor,(window.__fac==='horde'&&D.hordeAsOf&&D.auctionHorde)?D.auctionHorde:D.auction);
+    const m=c=>{c=Math.round(c);const g=Math.floor(c/10000),r=c%10000;if(g)return g+'g '+String(Math.floor(r/100)).padStart(2,'0')+'s';if(r>=100)return Math.round(r/100)+'s';return r+'c'};
+    const mr=c=>{let g=Math.floor(c/10000),s=Math.round((c%10000)/100);if(s===100){g++;s=0}return g?g+'g '+String(s).padStart(2,'0')+'s':s+'s'};
+    const tot={};
+    for(const td of document.querySelectorAll('td[data-item]')){
+      const k=td.dataset.item,q=+td.dataset.qty;if(!(k in P))continue;
+      const c=P[k]*q;td.textContent=m(c);
+      const pid=td.closest('.panel').id;tot[pid]=(tot[pid]||0)+c;
+    }
+    for(const el of document.querySelectorAll('[data-total]'))if(tot[el.dataset.total]!=null)el.textContent=m(tot[el.dataset.total]);
+    const order=Object.keys(tot).sort((a,b)=>tot[a]-tot[b]);
+    const tb=document.querySelector('#costs tbody');
+    for(const id of order){const tr=tb.querySelector(`tr[data-prof="${id}"]`);if(!tr)continue;tb.appendChild(tr);tr.classList.toggle('hl',id===order[0]);const b=tr.querySelector('.badge');if(b&&id!==order[0])b.remove();if(id===order[0]&&!b){const s=document.createElement('span');s.className='badge';s.textContent='Cheapest';tr.cells[0].appendChild(s)}}
+    const nm=document.getElementById('t-'+order[0]).textContent.trim();
+    document.getElementById('f-cheap').textContent=mr(tot[order[0]]);
+    document.getElementById('f-cheapname').textContent=nm;
+    document.getElementById('f-all').textContent=mr(order.reduce((a,id)=>a+tot[id],0));
+    const d=new Date(D.asOf+'T12:00:00');
+    const ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    for(const el of document.querySelectorAll('.asof'))el.textContent=ds;
+  }catch(err){}};
+
+  const CITIES={alliance:['Stormwind City','Ironforge','Darnassus'],horde:['Orgrimmar','Undercity','Thunder Bluff']};
+  const short=c=>c.replace(' City','');
+  let st={fac:'alliance',city:'any'};
+  try{const v=JSON.parse(localStorage.getItem('craft150-pick')||'null');if(v&&CITIES[v.fac])st=v}catch(err){}
+  const cityBox=document.getElementById('cities');
+  const render=()=>{
+    window.__fac=st.fac;
+    for(const b of document.querySelectorAll('.opt[data-fac]'))b.setAttribute('aria-pressed',b.dataset.fac===st.fac?'true':'false');
+    cityBox.innerHTML=['any',...CITIES[st.fac]].map(c=>`<button class="opt" type="button" data-city="${c}" aria-pressed="${c===st.city}">${c==='any'?'Any city':short(c)}</button>`).join('');
+    const fname=st.fac==='horde'?'Horde':'Alliance';
+    for(const t of document.querySelectorAll('table.trainers')){
+      const rows=[...t.tBodies[0].rows];
+      const mine=rows.filter(r=>r.dataset.f===st.fac);
+      const shown=new Set();
+      for(const rk of ['A','J','X']){
+        const ofRank=mine.filter(r=>r.dataset.r===rk);
+        const inCity=st.city==='any'?ofRank:ofRank.filter(r=>r.dataset.c===st.city);
+        (inCity.length?inCity:ofRank).forEach(r=>shown.add(r));
+      }
+      rows.forEach(r=>r.hidden=!shown.has(r));
+      const note=t.parentElement.querySelector('.tnote');
+      if(note){
+        const miss=['J','X'].filter(rk=>st.city!=='any'&&!mine.some(r=>r.dataset.r===rk&&r.dataset.c===st.city));
+        const lbl={J:'Journeyman',X:'Expert'};
+        note.textContent=miss.length?`${short(st.city)} has no ${miss.map(k=>lbl[k]).join(' or ')} trainer for this profession, so the nearest ones are shown.`:'';
+      }
+      const pid=t.closest('.panel').id;
+      for(const sp of document.querySelectorAll(`.trn[data-p="${pid}"]`)){
+        const list=[...shown].filter(r=>r.dataset.r===sp.dataset.r).map(r=>`${r.dataset.n} (${short(r.dataset.c)})`);
+        sp.textContent=list.length>2?list.slice(0,-1).join(', ')+' or '+list.at(-1):list.join(' or ');
+      }
+    }
+    for(const a of document.querySelectorAll('a.pricelink'))a.href=`https://wowfah.com/us/normal/${st.fac}/item/${a.dataset.slug}`;
+    for(const el of document.querySelectorAll('.facname'))el.textContent=fname;
+    const D=window.__D;
+    const pn=document.getElementById('pnote');
+    pn.textContent=(st.fac==='horde'&&D&&!D.hordeAsOf)?'Horde auction prices arrive with the next morning refresh. Until then, totals use Alliance prices. Live-price links already point to the Horde auction house.':'Trainer lists, training stops and live-price links below follow your choice.';
+    applyPrices();
+    try{localStorage.setItem('craft150-pick',JSON.stringify(st))}catch(err){}
+  };
+  document.querySelector('.pick').addEventListener('click',e=>{
+    const f=e.target.closest('[data-fac]'),c=e.target.closest('[data-city]');
+    if(f&&f.dataset.fac!==st.fac){st={fac:f.dataset.fac,city:'any'};render()}
+    else if(c){st.city=c.dataset.city;render()}
+  });
+  try{window.__D=JSON.parse(document.getElementById('prices').textContent)}catch(err){}
+  render();
+
+  const slots=[
+    {name:'Chest',id:5,when:'21–85: Enchant Chest - Inferior Stamina'},
+    {name:'Bracers',id:9,when:'2–21 and 85–100: Enchant Bracer - Inferior / Minor Stamina'},
+    {name:'Cloak',id:15,when:'100–130: Enchant Cloak - Minor Protection'},
+    {name:'Boots',id:8,when:'130–150: Enchant Boots - Minor Stamina'}
+  ];
+  const mac=id=>`/run if StaticPopup1:IsShown() then StaticPopup1Button1:Click() else local r=ProfessionsFrame.CraftingPage.SchematicForm:GetRecipeInfo() C_TradeSkillUI.CraftEnchant(r.recipeID,1,nil,ItemLocation:CreateFromEquipmentSlot(${id})) end`;
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const box=document.getElementById('macros');
+  box.innerHTML=slots.map((s,i)=>`<details${i===0?' open':''}><summary><span>${s.name} macro (slot ${s.id})<small>${esc(s.when)}</small></span></summary><div class="mbody"><div class="mbar"><button class="copy" type="button" data-i="${i}">Copy macro</button></div><pre class="macro" id="m${i}">${esc(mac(s.id))}</pre></div></details>`).join('');
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-copy]');if(!b)return;
+    const t=b.dataset.copy,old=b.textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('done')}
+    catch(err){b.textContent='Copy failed';b.title=t}
+    setTimeout(()=>{b.textContent=old;b.classList.remove('done')},2000);
+  });
+  box.addEventListener('click',async e=>{
+    const b=e.target.closest('.copy');if(!b)return;
+    const pre=document.getElementById('m'+b.dataset.i);const txt=pre.textContent;
+    try{await navigator.clipboard.writeText(txt);b.textContent='Copied';b.classList.add('done')}
+    catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+    setTimeout(()=>{b.textContent='Copy macro';b.classList.remove('done')},2200);
+  });
+}
+</script>
+</body>
+</html>
