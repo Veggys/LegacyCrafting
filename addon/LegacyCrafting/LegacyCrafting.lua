@@ -960,15 +960,18 @@ local function whereOf(t)
   return (t.area ~= t.zone) and (t.area .. ", " .. t.zone:gsub(" City", "")) or t.zone
 end
 
+-- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row }
+
 Render = function()
-  if not frame:IsShown() then return end
+  if not ui.frame:IsShown() then return end
   local learned = readProfessions()
   if not selected or not BY_ID[selected] then selected = next(learned) or D.profs[1].id end
   local p = BY_ID[selected]
   local st = learned[p.id]
   local v, max = st and st.skill or 0, st and st.max or 0
 
-  for id, b in pairs(icons) do
+  for id, b in pairs(ui.icons) do
     local on = (id == selected)
     b.tex:SetDesaturated(not learned[id] and not on)
     b.tex:SetAlpha((learned[id] or on) and 1 or 0.45)
@@ -976,32 +979,32 @@ Render = function()
   end
 
   -- Header
-  nameFS:SetText(p.name)
+  ui.nameFS:SetText(p.name)
   if st then
-    skillFS:SetText(string.format("%d |cff9da1aa/ %d|r", v, max))
+    ui.skillFS:SetText(string.format("%d |cff9da1aa/ %d|r", v, max))
   else
-    skillFS:SetText("|cff9da1aanot learned|r")
+    ui.skillFS:SetText("|cff9da1aanot learned|r")
   end
-  barFill:SetWidth(math.max(1, BARW * math.min(v, 300) / 300))
+  ui.barFill:SetWidth(math.max(1, BARW * math.min(v, 300) / 300))
   for i, pt in ipairs(LEGACY) do
-    if v >= pt then marks[i]:SetVertexColor(1, 0.82, 0.3) else marks[i]:SetVertexColor(0.45, 0.48, 0.55) end
+    if v >= pt then ui.marks[i]:SetVertexColor(1, 0.82, 0.3) else ui.marks[i]:SetVertexColor(0.45, 0.48, 0.55) end
   end
   local pt = nextLegacy(v)
-  if not st then legacyFS:SetText("Showing the route from skill 1.")
-  elseif pt then legacyFS:SetText(string.format("Next Legacy point at %d · %d to go", pt, pt - v))
-  else legacyFS:SetText("All three Legacy points earned.") end
+  if not st then ui.legacyFS:SetText("Showing the route from skill 1.")
+  elseif pt then ui.legacyFS:SetText(string.format("Next Legacy point at %d · %d to go", pt, pt - v))
+  else ui.legacyFS:SetText("All three Legacy points earned.") end
 
-  -- Task card
-  for _, b in ipairs(cardBtns) do b:Hide() end
+  -- Task ui.card
+  for _, b in ipairs(ui.cardBtns) do b:Hide() end
   local tr, due = trainingFor(p, v, st and max or 0)
   local cur, after = currentStep(p, v)
   local bodyLines = {}
   local nBtn = 0
   if tr and st and due then
-    accent:SetVertexColor(unpack(C.train))
-    cardKicker:SetText("Next: go train")
+    ui.accent:SetVertexColor(unpack(C.train))
+    ui.cardKicker:SetText("Next: go train")
     local title, extra = splitHead(tr.head)
-    cardTitle:SetText(title)
+    ui.cardTitle:SetText(title)
     local cap = RANK_CAP[tr.rank]
     bodyLines[#bodyLines + 1] = "|cff9da1aa" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
     local trainers = trainersFor(p.id, tr.rank)
@@ -1012,20 +1015,20 @@ Render = function()
       bodyLines[#bodyLines + 1] = "|cff9da1aa" .. whereOf(t) .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
       if t.x then
         nBtn = nBtn + 1
-        cardBtns[nBtn]:SetLabel("Guide me to " .. t.name)
-        cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
+        ui.cardBtns[nBtn]:SetLabel("Guide me to " .. t.name)
+        ui.cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
       end
     end
     if tr.note ~= "" and not tr.note:find("^No skill above") then
       bodyLines[#bodyLines + 1] = " "
       bodyLines[#bodyLines + 1] = "|cff9da1aa" .. tr.note .. "|r"
     end
-    afterFS:SetText(cur and ("After training: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
+    ui.afterFS:SetText(cur and ("After training: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
   elseif cur then
-    accent:SetVertexColor(unpack(C.craft))
+    ui.accent:SetVertexColor(unpack(C.craft))
     local rem = remainingCrafts(cur, v)
-    cardKicker:SetText(string.format("Next: craft  ·  skill %d-%d", cur.s, cur.e))
-    cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", cur.r, rem))
+    ui.cardKicker:SetText(string.format("Next: craft  ·  skill %d-%d", cur.s, cur.e))
+    ui.cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", cur.r, rem))
     local mats = {}
     for k in pairs(cur.m) do mats[#mats + 1] = k end
     table.sort(mats)
@@ -1040,40 +1043,40 @@ Render = function()
     if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
     if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
     local nextTrain = (tr and st and not due) and (" · train at " .. tr.t) or ""
-    afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")
+    ui.afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")
   else
-    accent:SetVertexColor(1, 0.82, 0.3)
-    cardKicker:SetText("Done")
-    cardTitle:SetText("You've reached 300")
-    afterFS:SetText("")
+    ui.accent:SetVertexColor(1, 0.82, 0.3)
+    ui.cardKicker:SetText("Done")
+    ui.cardTitle:SetText("You've reached 300")
+    ui.afterFS:SetText("")
   end
-  cardBody:SetText(table.concat(bodyLines, "\n"))
-  cardBody:ClearAllPoints()
-  cardBody:SetPoint("TOPLEFT", cardTitle, "BOTTOMLEFT", 0, -6)
-  local ch = 26 + cardTitle:GetStringHeight() + 6 + cardBody:GetStringHeight() + 12
+  ui.cardBody:SetText(table.concat(bodyLines, "\n"))
+  ui.cardBody:ClearAllPoints()
+  ui.cardBody:SetPoint("TOPLEFT", ui.cardTitle, "BOTTOMLEFT", 0, -6)
+  local ch = 26 + ui.cardTitle:GetStringHeight() + 6 + ui.cardBody:GetStringHeight() + 12
   for i = 1, nBtn do
-    local b = cardBtns[i]
+    local b = ui.cardBtns[i]
     b:ClearAllPoints()
-    b:SetPoint("TOPLEFT", card, "TOPLEFT", 14, -ch)
+    b:SetPoint("TOPLEFT", ui.card, "TOPLEFT", 14, -ch)
     b:Show()
     ch = ch + 26
   end
-  card:SetHeight(ch + 8)
+  ui.card:SetHeight(ch + 8)
   local y = ch + 8 + 8
-  afterFS:ClearAllPoints()
-  afterFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
-  if afterFS:GetText() and afterFS:GetText() ~= "" then y = y + afterFS:GetStringHeight() + 14 else y = y + 6 end
+  ui.afterFS:ClearAllPoints()
+  ui.afterFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+  if ui.afterFS:GetText() and ui.afterFS:GetText() ~= "" then y = y + ui.afterFS:GetStringHeight() + 14 else y = y + 6 end
 
   -- Shopping list: auction house items, vendor items, and what you already have
-  for _, r in ipairs(rows) do r:Hide() end
-  for i = 1, 4 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
-  haveFS:SetText("")
-  grabBtn:Hide()
-  gGrabBtn:Hide()
-  sendBtn:Hide()
-  hintFS:SetText("")
-  shopTitle:SetText("")
-  shopTotal:SetText("")
+  for _, r in ipairs(ui.rows) do r:Hide() end
+  for i = 1, 4 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide() end
+  ui.haveFS:SetText("")
+  ui.grabBtn:Hide()
+  ui.gGrabBtn:Hide()
+  ui.sendBtn:Hide()
+  ui.hintFS:SetText("")
+  ui.shopTitle:SetText("")
+  ui.shopTotal:SetText("")
   local items = {}
   if cur then
     local list, b = shoppingList(p, v)
@@ -1090,9 +1093,9 @@ Render = function()
     for _, g in ipairs(groups) do table.sort(g, function(x, z) return x.name < z.name end) end
     table.sort(owned)
 
-    shopTitle:SetText("Shopping list  |cff9da1aa" .. BAND_NAME[b] .. "|r")
-    shopTitle:ClearAllPoints()
-    shopTitle:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
+    ui.shopTitle:SetText("Shopping list  |cff9da1aa" .. BAND_NAME[b] .. "|r")
+    ui.shopTitle:ClearAllPoints()
+    ui.shopTitle:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
     local titleY = y
     y = y + 24
     local grand, grandKnown, missing, n = 0, false, 0, 0
@@ -1100,26 +1103,26 @@ Render = function()
     for gi, g in ipairs(groups) do
       if #g > 0 then
         local sub, subKnown, subMissing = 0, false, 0
-        secBand[gi]:ClearAllPoints()
-        secBand[gi]:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
-        secBand[gi]:Show()
-        secRule[gi]:ClearAllPoints()
-        secRule[gi]:SetPoint("TOPLEFT", secBand[gi], "TOPLEFT")
-        secRule[gi]:Show()
-        secIcon[gi]:ClearAllPoints()
-        secIcon[gi]:SetPoint("LEFT", secBand[gi], "LEFT", 10, 0)
-        secIcon[gi]:Show()
-        secTitle[gi]:ClearAllPoints()
-        secTitle[gi]:SetPoint("LEFT", secIcon[gi], "RIGHT", 7, 0)
-        secTitle[gi]:SetText(LABEL[gi])
-        secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
+        ui.secBand[gi]:ClearAllPoints()
+        ui.secBand[gi]:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
+        ui.secBand[gi]:Show()
+        ui.secRule[gi]:ClearAllPoints()
+        ui.secRule[gi]:SetPoint("TOPLEFT", ui.secBand[gi], "TOPLEFT")
+        ui.secRule[gi]:Show()
+        ui.secIcon[gi]:ClearAllPoints()
+        ui.secIcon[gi]:SetPoint("LEFT", ui.secBand[gi], "LEFT", 10, 0)
+        ui.secIcon[gi]:Show()
+        ui.secTitle[gi]:ClearAllPoints()
+        ui.secTitle[gi]:SetPoint("LEFT", ui.secIcon[gi], "RIGHT", 7, 0)
+        ui.secTitle[gi]:SetText(LABEL[gi])
+        ui.secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
         local secY = y + 5
         y = y + 30
         for _, it in ipairs(g) do
           n = n + 1
-          local r = row(n)
+          local r = ui.row(n)
           r:ClearAllPoints()
-          r:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
+          r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
           r.name:SetText(it.name)
           r.name:SetTextColor(unpack(C.text))
           r.qty:SetText(tostring((gi == 3 and it.take) or (gi == 4 and it.gtake) or it.buy))
@@ -1139,80 +1142,80 @@ Render = function()
           r:Show()
           y = y + 18
         end
-        secTotal[gi]:ClearAllPoints()
-        secTotal[gi]:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 8, -secY)
-        secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
+        ui.secTotal[gi]:ClearAllPoints()
+        ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", CW - 8, -secY)
+        ui.secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
         if gi == 3 then
           if isBankOpen() then
-            secTotal[gi]:SetText("")
+            ui.secTotal[gi]:SetText("")
             local wants = {}
             for _, it in ipairs(g) do wants[it.name] = it.take end
-            grabBtn:ClearAllPoints()
-            grabBtn:SetPoint("RIGHT", secBand[gi], "RIGHT", -4, 0)
-            grabBtn:SetLabel(moving and "Moving..." or "Grab from bank")
-            grabBtn.tip = "Moves these items from your bank into your bags (whole stacks)."
-            grabBtn:SetScript("OnClick", function() grabFromBank(wants, Refresh) end)
-            grabBtn:Show()
+            ui.grabBtn:ClearAllPoints()
+            ui.grabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
+            ui.grabBtn:SetLabel(moving and "Moving..." or "Grab from bank")
+            ui.grabBtn.tip = "Moves these items from your bank into your bags (whole stacks)."
+            ui.grabBtn:SetScript("OnClick", function() grabFromBank(wants, Refresh) end)
+            ui.grabBtn:Show()
           else
-            secTotal[gi]:SetText("|cff9da1aaopen your bank|r")
+            ui.secTotal[gi]:SetText("|cff9da1aaopen your bank|r")
           end
         elseif gi == 4 then
           if isGuildBankOpen() then
-            secTotal[gi]:SetText("")
+            ui.secTotal[gi]:SetText("")
             local wants = {}
             for _, it in ipairs(g) do wants[it.name] = it.gtake end
-            gGrabBtn:ClearAllPoints()
-            gGrabBtn:SetPoint("RIGHT", secBand[gi], "RIGHT", -4, 0)
-            gGrabBtn:SetLabel(gbMoving and "Taking..." or "Grab from guild bank")
-            gGrabBtn.tip = "Takes these items from the guild bank into your bags (whole stacks, within your daily withdrawal limits)."
-            gGrabBtn:SetScript("OnClick", function() grabFromGuildBank(wants, Refresh) end)
-            gGrabBtn:Show()
+            ui.gGrabBtn:ClearAllPoints()
+            ui.gGrabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
+            ui.gGrabBtn:SetLabel(gbMoving and "Taking..." or "Grab from guild bank")
+            ui.gGrabBtn.tip = "Takes these items from the guild bank into your bags (whole stacks, within your daily withdrawal limits)."
+            ui.gGrabBtn:SetScript("OnClick", function() grabFromGuildBank(wants, Refresh) end)
+            ui.gGrabBtn:Show()
           else
             local age = DB.gbank and DB.gbank.time and (time() - DB.gbank.time) or nil
             local when = not age and "" or age < 3600 and string.format("seen %dm ago", math.floor(age / 60))
               or age < 86400 and string.format("seen %dh ago", math.floor(age / 3600)) or string.format("seen %dd ago", math.floor(age / 86400))
-            secTotal[gi]:SetText("|cff9da1aa" .. when .. "|r")
+            ui.secTotal[gi]:SetText("|cff9da1aa" .. when .. "|r")
           end
         end
         grand = grand + sub; grandKnown = grandKnown or subKnown; missing = missing + subMissing
         y = y + 10
       end
     end
-    shopTotal:ClearAllPoints()
-    shopTotal:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 2, -titleY - 2)
-    shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
+    ui.shopTotal:ClearAllPoints()
+    ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", CW - 2, -titleY - 2)
+    ui.shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
 
     if #owned > 0 then
-      haveFS:ClearAllPoints()
-      haveFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
-      haveFS:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t In your bags: " .. table.concat(owned, ", "))
-      y = y + haveFS:GetStringHeight() + 10
+      ui.haveFS:ClearAllPoints()
+      ui.haveFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+      ui.haveFS:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t In your bags: " .. table.concat(owned, ", "))
+      y = y + ui.haveFS:GetStringHeight() + 10
     end
     if #groups[1] == 0 and #groups[2] == 0 and #groups[3] == 0 then
-      hintFS:SetText("You have everything for this range.")
+      ui.hintFS:SetText("You have everything for this range.")
     end
     if hasAuctionator() then
       local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
-      sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
-      sendBtn.tip = "Makes an Auctionator shopping list of the auction house items, with exact names and amounts."
-      if #groups[1] > 0 then sendBtn:Show() end
+      ui.sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
+      ui.sendBtn.tip = "Makes an Auctionator shopping list of the auction house items, with exact names and amounts."
+      if #groups[1] > 0 then ui.sendBtn:Show() end
       if missing > 0 then
-        hintFS:SetText("? means Auctionator hasn't seen that item for sale yet. At the auction house, open the Auctionator tab and click Full Scan to fill them in.")
+        ui.hintFS:SetText("? means Auctionator hasn't seen that item for sale yet. At the auction house, open the Auctionator tab and click Full Scan to fill them in.")
       end
     else
-      hintFS:SetText("Install Auctionator to see prices here and send this list to the auction house.")
+      ui.hintFS:SetText("Install Auctionator to see prices here and send this list to the auction house.")
     end
   end
-  if hintFS:GetText() and hintFS:GetText() ~= "" then
-    hintFS:ClearAllPoints()
-    hintFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
-    y = y + hintFS:GetStringHeight() + 8
+  if ui.hintFS:GetText() and ui.hintFS:GetText() ~= "" then
+    ui.hintFS:ClearAllPoints()
+    ui.hintFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+    y = y + ui.hintFS:GetStringHeight() + 8
   end
-  body:SetHeight(y + 6)
+  ui.body:SetHeight(y + 6)
 
   -- Footer
-  cityBtn:SetLabel("City: " .. ((DB.city or "Any"):gsub(" City", "")))
-  autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
+  ui.cityBtn:SetLabel("City: " .. ((DB.city or "Any"):gsub(" City", "")))
+  ui.autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
 end
 
 local pending
