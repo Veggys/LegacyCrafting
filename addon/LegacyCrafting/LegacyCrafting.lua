@@ -125,15 +125,21 @@ local function scanBags()
   end
 end
 
--- Count in bags plus bank (the game remembers bank counts once you've opened it).
+-- Returns (in bags, in bank); the game remembers bank counts once you've opened it.
+-- Only bag items can be crafted with.
 local function have(name)
-  local n = bagCount[name] or 0
+  local bags = bagCount[name] or 0
+  local total = bags
   local getCount = (C_Item and C_Item.GetItemCount) or GetItemCount
   if getCount then
-    local ok, c = pcall(getCount, DB.ids[name] or name, true, false, true, true)
-    if ok and type(c) == "number" and c > n then n = c end
+    local id = (D.ids and D.ids[name]) or DB.ids[name] or name
+    local ok, c = pcall(getCount, id, false, false, true, false)
+    if ok and type(c) == "number" and c > bags then bags = c end
+    ok, c = pcall(getCount, id, true, false, true, true)
+    if ok and type(c) == "number" then total = c end
   end
-  return n
+  if total < bags then total = bags end
+  return bags, total - bags
 end
 
 ------------------------------------------------------------------------
@@ -205,8 +211,11 @@ local function shoppingList(p, v)
   for _, k in ipairs(order) do
     local total = math.max(0, need[k] - (made[k] or 0))
     if total > 0 then
-      local h = have(k)
-      list[#list + 1] = { name = k, need = total, have = h, buy = math.max(0, total - h), vendor = D.vendor[k] }
+      local bags, bank = have(k)
+      local short = math.max(0, total - bags)
+      local take = math.min(bank, short)
+      list[#list + 1] = { name = k, need = total, have = bags, bank = bank, take = take,
+                          buy = math.max(0, short - take), vendor = D.vendor[k] }
     end
   end
   return list, b
@@ -663,9 +672,9 @@ afterFS:SetWidth(CW)
 local shopTitle = text(body, "normal", C.text)
 local shopTotal = text(body, "small", C.dim, "RIGHT")
 local secTitle, secTotal, secBand, secIcon, secRule = {}, {}, {}, {}, {}
-local SEC_ICON = { "gavel", "twocoins" }
-local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 } }
-for i = 1, 2 do
+local SEC_ICON = { MEDIA .. "gavel", MEDIA .. "twocoins", "Interface\\Minimap\\Tracking\\Banker" }
+local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 }, { 0.79, 0.65, 0.95 } }
+for i = 1, 3 do
   secBand[i] = body:CreateTexture(nil, "BACKGROUND")
   secBand[i]:SetTexture(FLAT)
   secBand[i]:SetVertexColor(1, 1, 1, 0.06)
@@ -677,7 +686,8 @@ for i = 1, 2 do
   secRule[i]:SetSize(3, 24)
   secRule[i]:Hide()
   secIcon[i] = body:CreateTexture(nil, "ARTWORK")
-  secIcon[i]:SetTexture(MEDIA .. SEC_ICON[i])
+  secIcon[i]:SetTexture(SEC_ICON[i])
+  if i == 3 then secIcon[i]:SetDesaturated(true) end
   secIcon[i]:SetVertexColor(unpack(SEC_COLOR[i]))
   secIcon[i]:SetSize(16, 16)
   secIcon[i]:Hide()
@@ -831,9 +841,11 @@ Render = function()
     for k in pairs(cur.m) do mats[#mats + 1] = k end
     table.sort(mats)
     for _, k in ipairs(mats) do
-      local q, h = scaled(cur.m[k], rem, cur.n), have(k)
+      local q = scaled(cur.m[k], rem, cur.n)
+      local h, inBank = have(k)
       local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
-      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(have %d)|r", mark, q, k, h)
+      local bankTxt = (inBank > 0) and string.format(" · |cffc9a7f2%d in bank|r", inBank) or ""
+      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags%s|cff9da1aa)|r", mark, q, k, h, bankTxt)
     end
     if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
     if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
@@ -865,7 +877,7 @@ Render = function()
 
   -- Shopping list: auction house items, vendor items, and what you already have
   for _, r in ipairs(rows) do r:Hide() end
-  for i = 1, 2 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
+  for i = 1, 3 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
   haveFS:SetText("")
   sendBtn:Hide()
   hintFS:SetText("")
@@ -875,11 +887,11 @@ Render = function()
   if cur then
     local list, b = shoppingList(p, v)
     items = list
-    local groups, owned = { {}, {} }, {}
+    local groups, owned = { {}, {}, {} }, {}
     for _, it in ipairs(list) do
-      if it.buy <= 0 then owned[#owned + 1] = it.name
-      elseif it.vendor then table.insert(groups[2], it)
-      else table.insert(groups[1], it) end
+      if it.buy > 0 then table.insert(groups[it.vendor and 2 or 1], it) end
+      if it.take > 0 then table.insert(groups[3], it) end
+      if it.buy <= 0 and it.take <= 0 then owned[#owned + 1] = it.name end
     end
     for _, g in ipairs(groups) do table.sort(g, function(x, z) return x.name < z.name end) end
     table.sort(owned)
@@ -890,7 +902,7 @@ Render = function()
     local titleY = y
     y = y + 24
     local grand, grandKnown, missing, n = 0, false, 0, 0
-    local LABEL = { "Auction house", "Vendor" }
+    local LABEL = { "Auction house", "Vendor", "Get from your bank" }
     for gi, g in ipairs(groups) do
       if #g > 0 then
         local sub, subKnown, subMissing = 0, false, 0
@@ -916,10 +928,12 @@ Render = function()
           r:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
           r.name:SetText(it.name)
           r.name:SetTextColor(unpack(C.text))
-          r.qty:SetText(tostring(it.buy))
+          r.qty:SetText(tostring(gi == 3 and it.take or it.buy))
           r.qty:SetTextColor(unpack(C.text))
-          local each = price(it.name)
-          if each then
+          local each = (gi ~= 3) and price(it.name) or nil
+          if gi == 3 then
+            r.cost:SetText("|cff9da1aain bank|r")
+          elseif each then
             sub = sub + each * it.buy; subKnown = true
             r.cost:SetText(money(each * it.buy))
           else
@@ -943,10 +957,10 @@ Render = function()
     if #owned > 0 then
       haveFS:ClearAllPoints()
       haveFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
-      haveFS:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t Already have: " .. table.concat(owned, ", "))
+      haveFS:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t In your bags: " .. table.concat(owned, ", "))
       y = y + haveFS:GetStringHeight() + 10
     end
-    if #groups[1] == 0 and #groups[2] == 0 then
+    if #groups[1] == 0 and #groups[2] == 0 and #groups[3] == 0 then
       hintFS:SetText("You have everything for this range.")
     end
     if hasAuctionator() then
@@ -1068,7 +1082,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     if DB.autoShow == nil then DB.autoShow = true end
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
-                         "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED",
+                         "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED",
                          "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
                          "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED" }) do
       pcall(self.RegisterEvent, self, e)
