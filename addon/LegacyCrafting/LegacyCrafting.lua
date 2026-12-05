@@ -305,6 +305,7 @@ local function hasAuctionator()
 end
 
 local function itemID(name)
+  if D.ids and D.ids[name] then return D.ids[name] end
   if DB.ids[name] then return DB.ids[name] end
   local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
   if info then
@@ -415,7 +416,7 @@ end
 -- Window
 ------------------------------------------------------------------------
 
-local W, H = 340, 540
+local W, H = 340, 680
 local PAD = 14
 local frame = CreateFrame("Frame", "LegacyCraftingFrame", UIParent, "BackdropTemplate")
 frame:SetSize(W, H)
@@ -499,7 +500,7 @@ legacyFS:SetWidth(BARW)
 local ok, scroll = pcall(CreateFrame, "ScrollFrame", "LegacyCraftingScroll", frame, "ScrollFrameTemplate")
 if not ok or not scroll then scroll = CreateFrame("ScrollFrame", "LegacyCraftingScroll", frame, "UIPanelScrollFrameTemplate") end
 scroll:SetPoint("TOPLEFT", PAD, -114)
-scroll:SetPoint("BOTTOMRIGHT", -PAD - 12, 42)
+scroll:SetPoint("BOTTOMRIGHT", -PAD - 12, 76)
 if not scroll.ScrollBar and not _G["LegacyCraftingScrollScrollBar"] then
   scroll:EnableMouseWheel(true)
   scroll:SetScript("OnMouseWheel", function(self, d)
@@ -560,7 +561,8 @@ local function row(i)
   rows[i] = r
   return r
 end
-local sendBtn = flatButton(body, "Send list to Auctionator", CW, 24, true)
+local sendBtn = flatButton(frame, "Send list to Auctionator", W - PAD * 2, 26, true)
+sendBtn:SetPoint("BOTTOMLEFT", PAD, 40)
 local hintFS = text(body, "small", C.dim)
 hintFS:SetWidth(CW)
 
@@ -761,15 +763,14 @@ Render = function()
     shopTotal:SetText(known and ("about " .. money(total) .. (missing > 0 and " +" or "")) or "")
     y = y + 10
     if hasAuctionator() then
-      sendBtn:ClearAllPoints()
-      sendBtn:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
       local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
       sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
       sendBtn.tip = "Makes an Auctionator shopping list with exact names and amounts. Vendor items are left off."
-      sendBtn:Show()
-      y = y + 30
+      local anyToBuy = false
+      for _, it in ipairs(items) do if it.buy > 0 and not it.vendor then anyToBuy = true end end
+      if anyToBuy then sendBtn:Show() end
       if missing > 0 then
-        hintFS:SetText("? means Auctionator has no price yet. A scan at the auction house fills them in.")
+        hintFS:SetText("? means Auctionator hasn't seen that item for sale yet. At the auction house, open the Auctionator tab and click Full Scan to fill them in.")
       end
     else
       hintFS:SetText("Install Auctionator to see prices here and send this list to the auction house.")

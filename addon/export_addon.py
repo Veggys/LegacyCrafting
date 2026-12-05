@@ -66,6 +66,8 @@ for pid, ts in TR.items():
                       'fac': fac_of(t)} for t in ts]
 
 vendor = sorted(VENDOR_ITEMS)
+import json as _json
+ITEM_IDS = _json.load(open('/home/claude/build/item_ids.json'))  # from GearQuestForever + NeedRoll data on the Forever client
 ver = datetime.date.today().isoformat()
 lua = ['-- Generated from the Crafting to 300 Guide data. Do not edit by hand.',
        'local _, ns = ...',
@@ -75,6 +77,7 @@ lua = ['-- Generated from the Crafting to 300 Guide data. Do not edit by hand.',
        ' profs=' + L(out_profs) + ',',
        ' trainers=' + L(trainers) + ',',
        ' vendor=' + L({k: True for k in vendor}) + ',',
+       ' ids=' + L(ITEM_IDS) + ',',
        '}', '']
 dst = '/home/claude/addon/LegacyCrafting/Data.lua'
 os.makedirs(os.path.dirname(dst), exist_ok=True)
