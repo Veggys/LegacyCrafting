@@ -266,17 +266,14 @@ local active = nil
 local CROSS = 7 -- raid target icon 7 is the red X
 local MEDIA_PATH = "Interface\\AddOns\\LegacyCrafting\\Media\\"
 
+-- The game blocks addons from placing raid markers by themselves, so marking happens
+-- through the "Target & mark" button (a click runs /targetexact + /tm). This only notices it.
 local function markIfTarget(unit)
-  if not active or not unit or not UnitExists(unit) then return end
-  local ok, same = pcall(function() return UnitName(unit) == active.name end)
-  if not (ok and same) then return end
-  local okIdx, idx = pcall(GetRaidTargetIndex, unit)
-  if okIdx and idx == CROSS then return end
-  if pcall(SetRaidTarget, unit, CROSS) then
-    if not active.marked then
-      active.marked = true
-      msg("Found " .. active.name .. ". Marked with an X.")
-    end
+  if not active or unit ~= "target" or not UnitExists("target") then return end
+  local ok, same = pcall(function() return UnitName("target") == active.name end)
+  if ok and same and not active.marked then
+    active.marked = true
+    msg("Targeted " .. active.name .. ".")
   end
 end
 
@@ -358,6 +355,49 @@ local arrowDist = arrow:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 arrowDist:SetPoint("TOP", arrowName, "BOTTOM", 0, -2)
 arrowDist:SetFont("Fonts\\FRIZQT__.TTF", 12, "OUTLINE")
 
+-- "Target & mark" button: a secure macro button, so the click itself runs /targetexact and /tm 7.
+-- Parented to UIParent (not the arrow) so hiding the arrow never touches a protected frame in combat.
+local markBtn = CreateFrame("Button", "LegacyCraftingMarkButton", UIParent, "SecureActionButtonTemplate")
+markBtn:SetSize(150, 24)
+markBtn:SetPoint("TOP", arrow, "BOTTOM", 0, -18)
+markBtn:SetFrameStrata("HIGH")
+markBtn:RegisterForClicks("AnyUp", "AnyDown")
+markBtn:SetAttribute("type", "macro")
+local markBG = markBtn:CreateTexture(nil, "BACKGROUND")
+markBG:SetAllPoints()
+markBG:SetColorTexture(0.20, 0.45, 0.40, 0.95)
+local markHL = markBtn:CreateTexture(nil, "HIGHLIGHT")
+markHL:SetAllPoints()
+markHL:SetColorTexture(1, 1, 1, 0.12)
+local markIcon = markBtn:CreateTexture(nil, "ARTWORK")
+markIcon:SetSize(16, 16)
+markIcon:SetPoint("LEFT", 8, 0)
+markIcon:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_7")
+local markText = markBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+markText:SetPoint("LEFT", markIcon, "RIGHT", 6, 0)
+markText:SetText("Target & mark")
+markBtn:Hide()
+
+local markWanted, markShown = false, false
+local function applyMark()
+  if InCombatLockdown and InCombatLockdown() then return end
+  if markWanted ~= markShown then
+    if markWanted then markBtn:Show() else markBtn:Hide() end
+    markShown = markWanted
+  end
+end
+local function showMark(on)
+  markWanted = on and true or false
+  applyMark()
+end
+local function setMarkTarget(name)
+  if InCombatLockdown and InCombatLockdown() then return end
+  markBtn:SetAttribute("macrotext", "/targetexact " .. name .. "\n/tm 7")
+end
+local regen = CreateFrame("Frame")
+regen:RegisterEvent("PLAYER_REGEN_ENABLED")
+regen:SetScript("OnEvent", applyMark)
+
 arrow:SetScript("OnDragStart", function(self) self:StartMoving() end)
 arrow:SetScript("OnDragStop", function(self)
   self:StopMovingOrSizing()
@@ -365,7 +405,7 @@ arrow:SetScript("OnDragStop", function(self)
   DB.arrowPos = { point, rel, x, y }
 end)
 arrow:SetScript("OnMouseUp", function(self, button)
-  if button == "RightButton" then active = nil; self:Hide(); msg("Guide arrow cleared.") end
+  if button == "RightButton" then active = nil; self:Hide(); showMark(false); msg("Guide arrow cleared.") end
 end)
 arrow:SetScript("OnEnter", function(self)
   GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
@@ -380,9 +420,9 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
   tick = tick + elapsed
   if tick < 0.05 then return end
   tick = 0
-  if not active then self:Hide(); return end
+  if not active then self:Hide(); showMark(false); return end
   if arrivedAt then
-    if GetTime() - arrivedAt > 4 then active = nil; arrivedAt = nil; self:Hide() end
+    if GetTime() - arrivedAt > 30 or active.marked then active = nil; arrivedAt = nil; self:Hide(); showMark(false) end
     return
   end
   local dist, turn = heading()
@@ -392,11 +432,13 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     return
   end
   arrowTex:SetAlpha(1); arrowShadow:SetAlpha(1)
+  showMark(dist <= 40)
   if dist <= ARRIVE then
     arrivedAt = GetTime()
     arrowTex:SetRotation(0); arrowShadow:SetRotation(0)
     arrowTex:SetVertexColor(0.45, 0.85, 0.45)
     arrowDist:SetText("You're here")
+    showMark(true)
     if PlaySound and SOUNDKIT and SOUNDKIT.MAP_PING then pcall(PlaySound, SOUNDKIT.MAP_PING) end
     return
   end
@@ -437,8 +479,10 @@ local function waypoint(t)
   end
   placeArrow()
   arrowName:SetText(t.name)
+  setMarkTarget(t.name)
+  showMark(false)
   arrow:Show()
-  msg("Heading to " .. t.name .. " (" .. t.zone .. " " .. t.x .. ", " .. t.y .. "). Follow the arrow; they'll get an X when you're close.")
+  msg("Heading to " .. t.name .. " (" .. t.zone .. " " .. t.x .. ", " .. t.y .. "). Follow the arrow; when you're close, click Target & mark to put an X on them.")
 end
 ns.markIfTarget = markIfTarget
 
@@ -891,7 +935,7 @@ for i = 1, 4 do
     self:SetBackdropColor(unpack(ROW_HOVER))
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Guide me here", 1, 1, 1)
-    GameTooltip:AddLine("Shows an arrow with the distance, and marks them with an X when you're close.", 0.8, 0.8, 0.8, true)
+    GameTooltip:AddLine("Shows an arrow with the distance. When you're close, click Target & mark to put an X on them.", 0.8, 0.8, 0.8, true)
     GameTooltip:Show()
   end)
   b:SetScript("OnLeave", function(self) self:SetBackdropColor(unpack(ROW_BG)); GameTooltip:Hide() end)

@@ -4,7 +4,7 @@ In-game companion to the [Crafting to 300 Guide](https://veggys.github.io/Legacy
 
 - Reads your profession skill and shows the next recipe and how many more crafts it needs.
 - A shopping list for your current range (1-150, 150-225 or 225-300). Bags and bank are counted separately, and with your bank open, **Grab from bank** moves the materials you need into your bags. An **In guild bank** section shows what your guild vault has, and **Grab from guild bank** takes it (within your withdrawal limits).
-- Tells you when it's time to train and lists the trainers for your faction (and city). **Guide me to** shows its own arrow with the distance in yards, and puts an X on the trainer when you get close.
+- Tells you when it's time to train and lists the trainers for your faction (and city). **Guide me to** shows its own arrow with the distance in yards, and when you get close, a **Target & mark** button targets the trainer and puts an X on them.
 - Shows the next Legacy point at 150, 225 or 300.
 - With Auctionator installed: prices next to the shopping list, and one click sends the list to Auctionator's Shopping tab with exact names and amounts.
 
