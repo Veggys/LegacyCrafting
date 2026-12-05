@@ -539,6 +539,13 @@ afterFS:SetWidth(CW)
 -- Shopping list
 local shopTitle = text(body, "normal", C.text)
 local shopTotal = text(body, "small", C.dim, "RIGHT")
+local secTitle, secTotal = {}, {}
+for i = 1, 2 do
+  secTitle[i] = text(body, "small", C.dim)
+  secTotal[i] = text(body, "small", C.dim, "RIGHT")
+end
+local haveFS = text(body, "small", C.dim)
+haveFS:SetWidth(CW - 4)
 local rows = {}
 local function row(i)
   if rows[i] then return rows[i] end
@@ -716,59 +723,87 @@ Render = function()
   afterFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
   if afterFS:GetText() and afterFS:GetText() ~= "" then y = y + afterFS:GetStringHeight() + 14 else y = y + 6 end
 
-  -- Shopping list
+  -- Shopping list: auction house items, vendor items, and what you already have
   for _, r in ipairs(rows) do r:Hide() end
+  for i = 1, 2 do secTitle[i]:SetText(""); secTotal[i]:SetText("") end
+  haveFS:SetText("")
   sendBtn:Hide()
   hintFS:SetText("")
+  shopTitle:SetText("")
+  shopTotal:SetText("")
   local items = {}
   if cur then
     local list, b = shoppingList(p, v)
-    table.sort(list, function(a, c)
-      if (a.buy > 0) ~= (c.buy > 0) then return a.buy > 0 end
-      return a.name < c.name
-    end)
     items = list
+    local groups, owned = { {}, {} }, {}
+    for _, it in ipairs(list) do
+      if it.buy <= 0 then owned[#owned + 1] = it.name
+      elseif it.vendor then table.insert(groups[2], it)
+      else table.insert(groups[1], it) end
+    end
+    for _, g in ipairs(groups) do table.sort(g, function(x, z) return x.name < z.name end) end
+    table.sort(owned)
+
     shopTitle:SetText("Shopping list  |cff9da1aa" .. BAND_NAME[b] .. "|r")
     shopTitle:ClearAllPoints()
     shopTitle:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
-    local total, known, missing = 0, false, 0
     local titleY = y
-    y = y + 22
-    for i, it in ipairs(list) do
-      local r = row(i)
-      r:ClearAllPoints()
-      r:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
-      if it.buy > 0 then
-        r.name:SetText(it.name .. (it.vendor and "  |cff9da1aavendor|r" or ""))
-        r.name:SetTextColor(unpack(C.text))
-        r.qty:SetText(tostring(it.buy))
-        r.qty:SetTextColor(unpack(C.text))
-        local each = price(it.name)
-        if each then total = total + each * it.buy; known = true; r.cost:SetText(money(each * it.buy))
-        else r.cost:SetText(hasAuctionator() and "|cff6b6f78?|r" or ""); missing = missing + 1 end
-      else
-        r.name:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " .. it.name)
-        r.name:SetTextColor(unpack(C.dim))
-        r.qty:SetText("")
-        r.cost:SetText("")
+    y = y + 24
+    local grand, grandKnown, missing, n = 0, false, 0, 0
+    local LABEL = { "Auction house", "Vendor" }
+    for gi, g in ipairs(groups) do
+      if #g > 0 then
+        local sub, subKnown, subMissing = 0, false, 0
+        secTitle[gi]:ClearAllPoints()
+        secTitle[gi]:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
+        secTitle[gi]:SetText(LABEL[gi])
+        local secY = y
+        y = y + 18
+        for _, it in ipairs(g) do
+          n = n + 1
+          local r = row(n)
+          r:ClearAllPoints()
+          r:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
+          r.name:SetText(it.name)
+          r.name:SetTextColor(unpack(C.text))
+          r.qty:SetText(tostring(it.buy))
+          r.qty:SetTextColor(unpack(C.text))
+          local each = price(it.name)
+          if each then
+            sub = sub + each * it.buy; subKnown = true
+            r.cost:SetText(money(each * it.buy))
+          else
+            subMissing = subMissing + 1
+            r.cost:SetText(hasAuctionator() and "|cff6b6f78?|r" or "")
+          end
+          r:Show()
+          y = y + 18
+        end
+        secTotal[gi]:ClearAllPoints()
+        secTotal[gi]:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 2, -secY)
+        secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
+        grand = grand + sub; grandKnown = grandKnown or subKnown; missing = missing + subMissing
+        y = y + 10
       end
-      r:Show()
-      y = y + 18
-    end
-    if #list == 0 then
-      hintFS:SetText("You have everything for this range.")
     end
     shopTotal:ClearAllPoints()
     shopTotal:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 2, -titleY - 2)
-    shopTotal:SetText(known and ("about " .. money(total) .. (missing > 0 and " +" or "")) or "")
-    y = y + 10
+    shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
+
+    if #owned > 0 then
+      haveFS:ClearAllPoints()
+      haveFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
+      haveFS:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t Already have: " .. table.concat(owned, ", "))
+      y = y + haveFS:GetStringHeight() + 10
+    end
+    if #groups[1] == 0 and #groups[2] == 0 then
+      hintFS:SetText("You have everything for this range.")
+    end
     if hasAuctionator() then
       local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
       sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
-      sendBtn.tip = "Makes an Auctionator shopping list with exact names and amounts. Vendor items are left off."
-      local anyToBuy = false
-      for _, it in ipairs(items) do if it.buy > 0 and not it.vendor then anyToBuy = true end end
-      if anyToBuy then sendBtn:Show() end
+      sendBtn.tip = "Makes an Auctionator shopping list of the auction house items, with exact names and amounts."
+      if #groups[1] > 0 then sendBtn:Show() end
       if missing > 0 then
         hintFS:SetText("? means Auctionator hasn't seen that item for sale yet. At the auction house, open the Auctionator tab and click Full Scan to fill them in.")
       end
