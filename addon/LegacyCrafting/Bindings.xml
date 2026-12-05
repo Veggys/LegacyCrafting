@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="LEGACYCRAFTING_CRAFTNEXT" header="LEGACYCRAFTING" category="ADDONS">
+    LegacyCrafting_CraftNext()
+  </Binding>
+</Bindings>

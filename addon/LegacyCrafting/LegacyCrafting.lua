@@ -545,6 +545,90 @@ local function sendToAuctionator(listName, items)
 end
 
 ------------------------------------------------------------------------
+-- Craft / enchant the current step (one action per click or key press)
+------------------------------------------------------------------------
+
+local ENCHANT_SLOT = { -- "Enchant <Slot> - ..." -> equipment slot
+  ["Bracer"] = { 9, "bracers" }, ["Chest"] = { 5, "chest" }, ["Cloak"] = { 15, "cloak" },
+  ["Boots"] = { 8, "boots" }, ["Gloves"] = { 10, "gloves" }, ["Shield"] = { 17, "shield" },
+  ["2H Weapon"] = { 16, "two-handed weapon" }, ["Weapon"] = { 16, "weapon" },
+}
+local function enchantSlot(recipe)
+  local what = recipe:match("^Enchant (.-) %- ")
+  return what and ENCHANT_SLOT[what]
+end
+
+local function tradeWindowOpen()
+  if ProfessionsFrame and ProfessionsFrame:IsShown() then return true end
+  if TradeSkillFrame and TradeSkillFrame:IsShown() then return true end
+  return false
+end
+
+local recipeCache = {}
+local function recipeIDFor(name)
+  if recipeCache[name] then return recipeCache[name] end
+  if not (C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs and C_TradeSkillUI.GetRecipeInfo) then return end
+  local ok, ids = pcall(C_TradeSkillUI.GetAllRecipeIDs)
+  if not ok or type(ids) ~= "table" then return end
+  local found, learned
+  for _, id in ipairs(ids) do
+    local okI, info = pcall(C_TradeSkillUI.GetRecipeInfo, id)
+    if okI and info and info.name == name then
+      found = id; learned = info.learned
+      if learned then break end
+    end
+  end
+  if found and learned then recipeCache[name] = found end
+  return found, learned
+end
+
+local function confirmReplaceEnchant()
+  local dlg = StaticPopup_FindVisible and StaticPopup_FindVisible("REPLACE_ENCHANT")
+  if not dlg then return false end
+  if ReplaceEnchant and pcall(ReplaceEnchant) then
+    if StaticPopup_Hide then StaticPopup_Hide("REPLACE_ENCHANT") end
+    return true
+  end
+  local b = dlg.button1 or (dlg.GetButton1 and dlg:GetButton1()) or _G[(dlg:GetName() or "") .. "Button1"]
+  if b then b:Click(); return true end
+  return false
+end
+
+-- Works out the step for the profession window that's open, and does one action.
+function LegacyCrafting_CraftNext()
+  if confirmReplaceEnchant() then return end
+  if InCombatLockdown and InCombatLockdown() then msg("Can't craft during combat."); return end
+  local p = openProfession()
+  if not p or not tradeWindowOpen() then msg("Open your profession window first (the step's recipe must be learned)."); return end
+  local st = readProfessions()[p.id]
+  if not st then return end
+  local cur = currentStep(p, st.skill)
+  if not cur then msg("You've finished the route to 300!"); return end
+  local id, learned = recipeIDFor(cur.r)
+  if not id then msg("Couldn't find " .. cur.r .. " in your " .. p.name .. " window."); return end
+  if not learned then msg("You haven't learned " .. cur.r .. " yet." .. (cur.recipe and (" " .. cur.recipe) or "")); return end
+  local slot = enchantSlot(cur.r)
+  if slot then
+    if not (GetInventoryItemID and GetInventoryItemID("player", slot[1])) then
+      msg("Equip " .. slot[2] .. " first (a cheap one is fine) so there's something to enchant.")
+      return
+    end
+    if not (C_TradeSkillUI.CraftEnchant and ItemLocation and ItemLocation.CreateFromEquipmentSlot) then
+      msg("This game client doesn't allow enchanting from an addon. Use the macros on the website instead.")
+      return
+    end
+    local ok, err = pcall(C_TradeSkillUI.CraftEnchant, id, 1, nil, ItemLocation:CreateFromEquipmentSlot(slot[1]))
+    if not ok then msg("The game refused the enchant: " .. tostring(err)) end
+  else
+    local rem = remainingCrafts(cur, st.skill)
+    local ok, err = pcall(C_TradeSkillUI.CraftRecipe, id, math.max(1, rem))
+    if not ok then msg("The game refused the craft: " .. tostring(err)) end
+  end
+end
+BINDING_HEADER_LEGACYCRAFTING = "Legacy Crafting"
+BINDING_NAME_LEGACYCRAFTING_CRAFTNEXT = "Craft or enchant the next step"
+
+------------------------------------------------------------------------
 -- Bank: move needed materials into your bags (bank window must be open)
 ------------------------------------------------------------------------
 
@@ -947,6 +1031,9 @@ for i = 1, 4 do
   b:Hide()
   cardBtns[i] = b
 end
+local craftBtn = flatButton(card, "", CW - 28, 28, true)
+craftBtn:Hide()
+craftBtn:SetScript("OnClick", function() LegacyCrafting_CraftNext() end)
 local afterFS = text(body, "small", C.dim)
 afterFS:SetWidth(CW)
 
@@ -1092,6 +1179,7 @@ local function relayout()
   haveFS:SetWidth(cw - 4)
   hintFS:SetWidth(cw)
   for _, b in ipairs(cardBtns) do b:SetWidth(cw - 28); b.name:SetWidth(cw - 80); b.sub:SetWidth(cw - 80) end
+  craftBtn:SetWidth(cw - 28)
   for _, r in pairs(rows) do r:SetWidth(cw); r.name:SetWidth(cw - 120) end
   for i = 1, #secBand do secBand[i]:SetWidth(cw) end
   barBG:SetWidth(dim.barw)
@@ -1104,7 +1192,7 @@ end
 frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
 
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn }
 
 Render = function()
   ui.relayout()
@@ -1140,6 +1228,8 @@ Render = function()
 
   -- Task ui.card
   for _, b in ipairs(ui.cardBtns) do b:Hide() end
+  ui.craftBtn:Hide()
+  local showCraft = false
   local tr, due = trainingFor(p, v, st and max or 0)
   local cur, after = currentStep(p, v)
   local bodyLines = {}
@@ -1205,6 +1295,18 @@ Render = function()
     if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
     if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
     if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
+    if st then
+      local slot = enchantSlot(cur.r)
+      local open = tradeWindowOpen()
+      showCraft = true
+      if slot then
+        ui.craftBtn:SetLabel(open and ("Enchant your " .. slot[2]) or ("Enchant your " .. slot[2] .. "  (open Enchanting)"))
+        ui.craftBtn.tip = "Casts " .. cur.r .. " on your equipped " .. slot[2] .. ". Press twice per craft: once to enchant, once to confirm \"replace enchant?\". Bind it to a key in Options > Keybindings > AddOns > Legacy Crafting."
+      else
+        ui.craftBtn:SetLabel(open and string.format("Craft %d", rem) or string.format("Craft %d  (open %s)", rem, p.name))
+        ui.craftBtn.tip = "Crafts " .. rem .. " " .. cur.r .. " (the rest of this step). You can also bind it to a key in Options > Keybindings > AddOns > Legacy Crafting."
+      end
+    end
     local nextTrain = (tr and st and not due) and (" · train at " .. tr.t) or ""
     ui.afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")
   else
@@ -1223,6 +1325,12 @@ Render = function()
     b:SetPoint("TOPLEFT", ui.card, "TOPLEFT", 14, -ch)
     b:Show()
     ch = ch + 44
+  end
+  if showCraft then
+    ui.craftBtn:ClearAllPoints()
+    ui.craftBtn:SetPoint("TOPLEFT", ui.card, "TOPLEFT", 14, -ch)
+    ui.craftBtn:Show()
+    ch = ch + 34
   end
   ui.card:SetHeight(ch + 8)
   local y = ch + 8 + 8
@@ -1533,6 +1641,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     Refresh()
   elseif event == "TRADE_SKILL_CLOSE" then
     if frame.anchored then frame:Hide(); frame.anchored = nil end
+    Refresh()
   else
     Refresh()
   end
