@@ -12,7 +12,7 @@ It only reads and displays information. It never crafts, buys or clicks anything
 ## Install
 
 1. Unzip so you have a `LegacyCrafting` folder.
-2. Put it in `World of Warcraft\_forever_\Interface\AddOns\` (the folder for the WoW: Forever client).
+2. Put it in the `Interface\AddOns` folder of your WoW: Forever client (inside the World of Warcraft folder, in the subfolder for Forever, next to its other addons).
 3. Restart the game or type `/reload`.
 
 ## Use
