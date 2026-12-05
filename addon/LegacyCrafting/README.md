@@ -27,3 +27,9 @@ Replace the files in the `LegacyCrafting` folder, then type `/reload` in game. A
 - Prices and totals stay on the website: click **Guide link** in the window.
 
 Works with the English game client. Bank items are counted once you've opened your bank.
+
+## Credits
+
+- Parchment: made from ambientCG's Paper005 texture (CC0), ambientcg.com.
+- Icons (gavel, coins, wax seal, quill): game-icons.net by Lorc and Delapouite, CC BY 3.0.
+- Headings use the game's built-in Morpheus font.
