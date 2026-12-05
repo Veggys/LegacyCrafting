@@ -235,24 +235,56 @@ local function findMap(zone)
   return mapCache[zone]
 end
 
+-- The trainer we're guiding the player to (for the arrow and the X marker).
+local active = nil
+local tomtomUID = nil
+local CROSS = 7 -- raid target icon 7 is the red X
+
+local function markIfTarget(unit)
+  if not active or not unit or not UnitExists(unit) then return end
+  local ok, same = pcall(function() return UnitName(unit) == active.name end)
+  if not (ok and same) then return end
+  local okIdx, idx = pcall(GetRaidTargetIndex, unit)
+  if okIdx and idx == CROSS then return end
+  if pcall(SetRaidTarget, unit, CROSS) then
+    if not active.marked then
+      active.marked = true
+      msg("Found " .. active.name .. ". Marked with an X.")
+    end
+  end
+end
+
 local function waypoint(t)
   local way = string.format("/way %s %.1f %.1f %s", t.zone, t.x or 0, t.y or 0, t.name)
   if not t.x then
     msg(t.name .. " has no map coordinates (" .. t.area .. ", " .. t.zone .. ").")
     return
   end
+  active = { name = t.name }
   local mapID = findMap(t.zone)
+  local done = false
+  -- TomTom: arrow with distance, arrival ping, clears itself when you arrive
+  if mapID and TomTom and TomTom.AddWaypoint then
+    if tomtomUID and TomTom.RemoveWaypoint then pcall(TomTom.RemoveWaypoint, TomTom, tomtomUID) end
+    local ok, uid = pcall(TomTom.AddWaypoint, TomTom, mapID, t.x / 100, t.y / 100, {
+      title = t.name .. " (trainer)", persistent = false, crazy = true, silent = true, from = "Legacy Crafting",
+    })
+    if ok and uid then tomtomUID = uid; done = true end
+  end
+  -- The game's own map pin as well (shows on the map and at the screen edge)
   if mapID and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
     local ok = pcall(function()
       C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mapID, t.x / 100, t.y / 100))
-      if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+      if not done and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
         C_SuperTrack.SetSuperTrackedUserWaypoint(true)
       end
     end)
-    if ok then
-      msg("Map pin set for " .. t.name .. " (" .. t.zone .. " " .. t.x .. ", " .. t.y .. ").")
-      return
-    end
+    done = done or ok
+  end
+  if done then
+    msg("Heading to " .. t.name .. " (" .. t.zone .. " " .. t.x .. ", " .. t.y .. ")." ..
+      ((TomTom and tomtomUID) and " Follow the arrow." or "") .. " They'll get an X when you're close.")
+    return
   end
   if SlashCmdList and SlashCmdList.TOMTOM_WAY then
     SlashCmdList.TOMTOM_WAY(string.format("%s %.1f %.1f %s", t.zone, t.x, t.y, t.name))
@@ -260,6 +292,7 @@ local function waypoint(t)
   end
   msg("Couldn't set a map pin. With TomTom installed, type: " .. way)
 end
+ns.markIfTarget = markIfTarget
 
 ------------------------------------------------------------------------
 -- Prices and Auctionator
@@ -850,7 +883,8 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
                          "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED",
-                         "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED" }) do
+                         "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
+                         "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED" }) do
       pcall(self.RegisterEvent, self, e)
     end
     self:UnregisterEvent("ADDON_LOADED")
@@ -874,6 +908,12 @@ ev:SetScript("OnEvent", function(self, event, arg1)
       frame:Show()
     end
     Refresh()
+  elseif event == "NAME_PLATE_UNIT_ADDED" then
+    markIfTarget(arg1)
+  elseif event == "UPDATE_MOUSEOVER_UNIT" then
+    markIfTarget("mouseover")
+  elseif event == "PLAYER_TARGET_CHANGED" then
+    markIfTarget("target")
   elseif event == "TRADE_SKILL_CLOSE" then
     if frame.anchored then frame:Hide(); frame.anchored = nil end
   else
