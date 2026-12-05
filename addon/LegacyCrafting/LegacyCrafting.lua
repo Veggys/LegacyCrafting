@@ -7,7 +7,7 @@ local D = ns.DATA
 
 local DB -- saved variables, set on ADDON_LOADED
 
-local GOLD, GREEN, GRAY, RED, WHITE, BLUE = "|cffffd100", "|cff33ff99", "|cff9d9d9d", "|cffff6b6b", "|cffffffff", "|cff8c2410"
+local GOLD, GREEN, GRAY, RED, WHITE, BLUE = "|cffffd100", "|cff33ff99", "|cff9d9d9d", "|cffff6b6b", "|cffffffff", "|cff7fbfff"
 local R = "|r"
 
 local RANKS = { A = 1, J = 2, X = 3, R = 4 }
@@ -326,8 +326,8 @@ arrowTex:SetSize(52, 52)
 arrowTex:SetPoint("TOP", 0, -2)
 local arrowName = arrow:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 arrowName:SetPoint("TOP", arrow, "BOTTOM", 0, 18)
-arrowName:SetFont("Fonts\\MORPHEUS.TTF", 14, "OUTLINE")
-arrowName:SetTextColor(1, 0.86, 0.55)
+arrowName:SetFont("Fonts\\FRIZQT__.TTF", 13, "OUTLINE")
+arrowName:SetTextColor(1, 0.82, 0.3)
 local arrowDist = arrow:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 arrowDist:SetPoint("TOP", arrowName, "BOTTOM", 0, -2)
 arrowDist:SetFont("Fonts\\FRIZQT__.TTF", 12, "OUTLINE")
@@ -451,9 +451,9 @@ end
 local function money(c)
   if not c then return "" end
   local g, s, cp = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
-  if g > 0 then return string.format("%d|cff8a6510g|r %d|cff5f5f68s|r", g, s) end
-  if s > 0 then return string.format("%d|cff5f5f68s|r %d|cff8c4a1fc|r", s, cp) end
-  return string.format("%d|cff8c4a1fc|r", cp)
+  if g > 0 then return string.format("%d|cffffd100g|r %d|cffc7c7cfs|r", g, s) end
+  if s > 0 then return string.format("%d|cffc7c7cfs|r %d|cffeda55fc|r", s, cp) end
+  return string.format("%d|cffeda55fc|r", cp)
 end
 
 local function sendToAuctionator(listName, items)
@@ -479,21 +479,15 @@ end
 ------------------------------------------------------------------------
 
 local C = {
-  text = { 0.17, 0.10, 0.05 },      -- ink
-  dim = { 0.40, 0.29, 0.17 },       -- faded ink
-  rubric = { 0.55, 0.13, 0.07 },    -- red ink
-  card = { 0.42, 0.28, 0.12, 0.10 },
-  band = { 0.42, 0.28, 0.12, 0.16 },
-  rule = { 0.30, 0.19, 0.09, 0.22 },
-  train = { 0.58, 0.14, 0.08 },
-  craft = { 0.20, 0.40, 0.24 },
-  bar = { 0.55, 0.20, 0.09 },
-  wax = { 0.55, 0.11, 0.07, 1 },
-  waxHover = { 0.66, 0.15, 0.09, 1 },
-  cream = { 0.98, 0.93, 0.82 },
+  bg = { 0.067, 0.075, 0.094, 0.97 },
+  edge = { 0.20, 0.22, 0.27, 1 },
+  card = { 0.110, 0.125, 0.160, 1 },
+  text = { 0.92, 0.93, 0.95 },
+  dim = { 0.58, 0.61, 0.67 },
+  train = { 1.00, 0.55, 0.30 },
+  craft = { 0.30, 0.80, 0.65 },
+  bar = { 0.30, 0.80, 0.65 },
 }
-local MEDIA = "Interface\\AddOns\\LegacyCrafting\\Media\\"
-local HEAD_FONT = "Fonts\\MORPHEUS.TTF"
 
 local ICON = {
   alchemy = "Interface\\Icons\\Trade_Alchemy",
@@ -505,6 +499,7 @@ local ICON = {
 }
 
 local FLAT = "Interface\\Buttons\\WHITE8X8"
+local MEDIA = "Interface\\AddOns\\LegacyCrafting\\Media\\"
 
 local function backdrop(f, bg, edge)
   if not f.SetBackdrop then Mixin(f, BackdropTemplateMixin) end
@@ -513,33 +508,24 @@ local function backdrop(f, bg, edge)
   f:SetBackdropBorderColor(unpack(edge or bg))
 end
 
-local function text(parent, size, color, justify, headSize)
+local function text(parent, size, color, justify)
   local fs = parent:CreateFontString(nil, "OVERLAY", size == "big" and "GameFontNormalLarge" or size == "small" and "GameFontHighlightSmall" or "GameFontHighlight")
-  if headSize then fs:SetFont(HEAD_FONT, headSize, "") end
-  fs:SetShadowColor(0, 0, 0, 0)
   fs:SetTextColor(unpack(color or C.text))
   fs:SetJustifyH(justify or "LEFT")
   fs:SetWordWrap(true)
   return fs
 end
 
--- Buttons: wax-red primary with a seal, ink-outlined secondary.
+-- Flat button: solid fill, lighter on hover.
 local function flatButton(parent, label, w, h, primary)
   local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
   b:SetSize(w, h or 22)
-  local base = primary and C.wax or { 0.42, 0.28, 0.12, 0.06 }
-  local hover = primary and C.waxHover or { 0.42, 0.28, 0.12, 0.18 }
-  backdrop(b, base, primary and { 0.35, 0.06, 0.04, 1 } or { 0.30, 0.19, 0.09, 0.55 })
-  b.label = text(b, "small", primary and C.cream or C.text, "CENTER")
-  b.label:SetPoint("CENTER", primary and 8 or 0, 0)
+  local base = primary and { 0.20, 0.45, 0.40, 1 } or { 0.16, 0.18, 0.23, 1 }
+  local hover = primary and { 0.25, 0.55, 0.48, 1 } or { 0.22, 0.25, 0.31, 1 }
+  backdrop(b, base, primary and { 0.30, 0.65, 0.55, 1 } or C.edge)
+  b.label = text(b, "small", C.text, "CENTER")
+  b.label:SetPoint("CENTER")
   b.label:SetText(label)
-  if primary then
-    b.seal = b:CreateTexture(nil, "OVERLAY")
-    b.seal:SetTexture(MEDIA .. "waxseal")
-    b.seal:SetSize(h and h - 6 or 16, h and h - 6 or 16)
-    b.seal:SetVertexColor(unpack(C.cream))
-    b.seal:SetPoint("RIGHT", b.label, "LEFT", -6, 0)
-  end
   b:SetScript("OnEnter", function(self)
     self:SetBackdropColor(unpack(hover))
     if self.tip then GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(self.tip, 1, 1, 1, 1, true); GameTooltip:Show() end
@@ -564,11 +550,7 @@ frame:SetMovable(true)
 frame:EnableMouse(true)
 frame:RegisterForDrag("LeftButton")
 frame:Hide()
-backdrop(frame, { 0, 0, 0, 0 }, { 0.22, 0.13, 0.06, 1 })
-local page = frame:CreateTexture(nil, "BACKGROUND")
-page:SetTexture(MEDIA .. "parchment")
-page:SetPoint("TOPLEFT", 1, -1)
-page:SetPoint("BOTTOMRIGHT", -1, 1)
+backdrop(frame, C.bg, C.edge)
 tinsert(UISpecialFrames, "LegacyCraftingFrame")
 
 frame:SetScript("OnDragStart", function(self) self.anchored = nil; self:StartMoving() end)
@@ -581,10 +563,10 @@ end)
 local close = CreateFrame("Button", nil, frame)
 close:SetSize(20, 20)
 close:SetPoint("TOPRIGHT", -8, -8)
-close.x = text(close, "big", C.dim, "CENTER", 18)
+close.x = text(close, "big", C.dim, "CENTER")
 close.x:SetPoint("CENTER", 0, 1)
 close.x:SetText("x")
-close:SetScript("OnEnter", function(self) self.x:SetTextColor(unpack(C.rubric)) end)
+close:SetScript("OnEnter", function(self) self.x:SetTextColor(1, 1, 1) end)
 close:SetScript("OnLeave", function(self) self.x:SetTextColor(unpack(C.dim)) end)
 close:SetScript("OnClick", function() frame:Hide() end)
 
@@ -608,8 +590,8 @@ for i, p in ipairs(D.profs) do
   icons[p.id] = b
 end
 
-local nameFS = text(frame, "big", C.text, "LEFT", 24)
-nameFS:SetPoint("TOPLEFT", PAD, -48)
+local nameFS = text(frame, "big", C.text)
+nameFS:SetPoint("TOPLEFT", PAD, -52)
 local skillFS = text(frame, "normal", C.text, "RIGHT")
 skillFS:SetPoint("TOPRIGHT", -PAD, -54)
 
@@ -617,7 +599,7 @@ skillFS:SetPoint("TOPRIGHT", -PAD, -54)
 local BARW = W - PAD * 2
 local barBG = frame:CreateTexture(nil, "ARTWORK")
 barBG:SetTexture(FLAT)
-barBG:SetVertexColor(0.30, 0.19, 0.09, 0.25)
+barBG:SetVertexColor(0.16, 0.18, 0.23)
 barBG:SetSize(BARW, 6)
 barBG:SetPoint("TOPLEFT", PAD, -78)
 local barFill = frame:CreateTexture(nil, "OVERLAY")
@@ -628,8 +610,8 @@ barFill:SetPoint("TOPLEFT", barBG, "TOPLEFT")
 local marks = {}
 for i, pt in ipairs(LEGACY) do
   local m = frame:CreateTexture(nil, "OVERLAY", nil, 2)
-  m:SetTexture(MEDIA .. "waxseal")
-  m:SetSize(16, 16)
+  m:SetTexture(FLAT)
+  m:SetSize(2, 10)
   m:SetPoint("CENTER", barBG, "LEFT", BARW * pt / 300 - (pt == 300 and 1 or 0), 0)
   marks[i] = m
 end
@@ -656,7 +638,7 @@ scroll:SetScrollChild(body)
 
 -- Task card
 local card = CreateFrame("Frame", nil, body, "BackdropTemplate")
-backdrop(card, C.card, { 0.30, 0.19, 0.09, 0.25 })
+backdrop(card, C.card)
 card:SetPoint("TOPLEFT")
 card:SetWidth(CW)
 local accent = card:CreateTexture(nil, "OVERLAY")
@@ -664,9 +646,9 @@ accent:SetTexture(FLAT)
 accent:SetWidth(3)
 accent:SetPoint("TOPLEFT")
 accent:SetPoint("BOTTOMLEFT")
-local cardKicker = text(card, "small", C.rubric)
+local cardKicker = text(card, "small", C.dim)
 cardKicker:SetPoint("TOPLEFT", 14, -10)
-local cardTitle = text(card, "big", C.text, "LEFT", 19)
+local cardTitle = text(card, "big", C.text)
 cardTitle:SetPoint("TOPLEFT", 14, -26)
 cardTitle:SetWidth(CW - 28)
 local cardBody = text(card, "normal", C.text)
@@ -678,23 +660,29 @@ local afterFS = text(body, "small", C.dim)
 afterFS:SetWidth(CW)
 
 -- Shopping list
-local shopTitle = text(body, "normal", C.text, "LEFT", 17)
+local shopTitle = text(body, "normal", C.text)
 local shopTotal = text(body, "small", C.dim, "RIGHT")
-local secTitle, secTotal, secBand, secIcon = {}, {}, {}, {}
+local secTitle, secTotal, secBand, secIcon, secRule = {}, {}, {}, {}, {}
 local SEC_ICON = { "gavel", "twocoins" }
+local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 } }
 for i = 1, 2 do
   secBand[i] = body:CreateTexture(nil, "BACKGROUND")
   secBand[i]:SetTexture(FLAT)
-  secBand[i]:SetVertexColor(unpack(C.band))
-  secBand[i]:SetSize(CW, 22)
+  secBand[i]:SetVertexColor(1, 1, 1, 0.06)
+  secBand[i]:SetSize(CW, 24)
   secBand[i]:Hide()
+  secRule[i] = body:CreateTexture(nil, "ARTWORK")
+  secRule[i]:SetTexture(FLAT)
+  secRule[i]:SetVertexColor(SEC_COLOR[i][1], SEC_COLOR[i][2], SEC_COLOR[i][3], 1)
+  secRule[i]:SetSize(3, 24)
+  secRule[i]:Hide()
   secIcon[i] = body:CreateTexture(nil, "ARTWORK")
   secIcon[i]:SetTexture(MEDIA .. SEC_ICON[i])
-  secIcon[i]:SetVertexColor(unpack(C.rubric))
+  secIcon[i]:SetVertexColor(unpack(SEC_COLOR[i]))
   secIcon[i]:SetSize(16, 16)
   secIcon[i]:Hide()
-  secTitle[i] = text(body, "normal", C.text, "LEFT", 15)
-  secTotal[i] = text(body, "small", C.text, "RIGHT")
+  secTitle[i] = text(body, "normal", C.text)
+  secTotal[i] = text(body, "normal", C.text, "RIGHT")
 end
 local haveFS = text(body, "small", C.dim)
 haveFS:SetWidth(CW - 4)
@@ -713,7 +701,7 @@ local function row(i)
   r.cost:SetPoint("RIGHT", -2, 0)
   r.line = r:CreateTexture(nil, "BACKGROUND")
   r.line:SetTexture(FLAT)
-  r.line:SetVertexColor(unpack(C.rule))
+  r.line:SetVertexColor(1, 1, 1, 0.04)
   r.line:SetHeight(1)
   r.line:SetPoint("BOTTOMLEFT")
   r.line:SetPoint("BOTTOMRIGHT")
@@ -785,19 +773,19 @@ Render = function()
     local on = (id == selected)
     b.tex:SetDesaturated(not learned[id] and not on)
     b.tex:SetAlpha((learned[id] or on) and 1 or 0.45)
-    b:SetBackdropBorderColor(on and C.rubric[1] or 0, on and C.rubric[2] or 0, on and C.rubric[3] or 0, on and 1 or 0)
+    b:SetBackdropBorderColor(on and C.bar[1] or 0, on and C.bar[2] or 0, on and C.bar[3] or 0, on and 1 or 0)
   end
 
   -- Header
   nameFS:SetText(p.name)
   if st then
-    skillFS:SetText(string.format("%d |cff6b4a2a/ %d|r", v, max))
+    skillFS:SetText(string.format("%d |cff9da1aa/ %d|r", v, max))
   else
-    skillFS:SetText("|cff6b4a2anot learned|r")
+    skillFS:SetText("|cff9da1aanot learned|r")
   end
   barFill:SetWidth(math.max(1, BARW * math.min(v, 300) / 300))
   for i, pt in ipairs(LEGACY) do
-    if v >= pt then marks[i]:SetVertexColor(unpack(C.wax)) else marks[i]:SetVertexColor(0.45, 0.33, 0.20, 0.55) end
+    if v >= pt then marks[i]:SetVertexColor(1, 0.82, 0.3) else marks[i]:SetVertexColor(0.45, 0.48, 0.55) end
   end
   local pt = nextLegacy(v)
   if not st then legacyFS:SetText("Showing the route from skill 1.")
@@ -816,13 +804,13 @@ Render = function()
     local title, extra = splitHead(tr.head)
     cardTitle:SetText(title)
     local cap = RANK_CAP[tr.rank]
-    bodyLines[#bodyLines + 1] = "|cff6b4a2a" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
+    bodyLines[#bodyLines + 1] = "|cff9da1aa" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
     local trainers = trainersFor(p.id, tr.rank)
     for i, t in ipairs(trainers) do
       if i > 3 then break end
       bodyLines[#bodyLines + 1] = " "
       bodyLines[#bodyLines + 1] = t.name
-      bodyLines[#bodyLines + 1] = "|cff6b4a2a" .. whereOf(t) .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
+      bodyLines[#bodyLines + 1] = "|cff9da1aa" .. whereOf(t) .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
       if t.x then
         nBtn = nBtn + 1
         cardBtns[nBtn]:SetLabel("Guide me to " .. t.name)
@@ -831,25 +819,25 @@ Render = function()
     end
     if tr.note ~= "" and not tr.note:find("^No skill above") then
       bodyLines[#bodyLines + 1] = " "
-      bodyLines[#bodyLines + 1] = "|cff6b4a2a" .. tr.note .. "|r"
+      bodyLines[#bodyLines + 1] = "|cff9da1aa" .. tr.note .. "|r"
     end
     afterFS:SetText(cur and ("After training: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
   elseif cur then
     accent:SetVertexColor(unpack(C.craft))
     local rem = remainingCrafts(cur, v)
     cardKicker:SetText(string.format("Next: craft  ·  skill %d-%d", cur.s, cur.e))
-    cardTitle:SetText(string.format("%s  |cff6b4a2ax%d|r", cur.r, rem))
+    cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", cur.r, rem))
     local mats = {}
     for k in pairs(cur.m) do mats[#mats + 1] = k end
     table.sort(mats)
     for _, k in ipairs(mats) do
       local q, h = scaled(cur.m[k], rem, cur.n), have(k)
-      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff6b4a2a·|r "
-      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff6b4a2a(have %d)|r", mark, q, k, h)
+      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
+      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(have %d)|r", mark, q, k, h)
     end
-    if cur.anvil then bodyLines[#bodyLines + 1] = "|cff6b4a2aCraft next to an anvil.|r" end
-    if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff8c2410Recipe:|r " .. cur.recipe end
-    if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff8c2410Keep:|r " .. cur.keep end
+    if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
+    if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
+    if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
     local nextTrain = (tr and st and not due) and (" · train at " .. tr.t) or ""
     afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")
   else
@@ -877,7 +865,7 @@ Render = function()
 
   -- Shopping list: auction house items, vendor items, and what you already have
   for _, r in ipairs(rows) do r:Hide() end
-  for i = 1, 2 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide() end
+  for i = 1, 2 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
   haveFS:SetText("")
   sendBtn:Hide()
   hintFS:SetText("")
@@ -896,7 +884,7 @@ Render = function()
     for _, g in ipairs(groups) do table.sort(g, function(x, z) return x.name < z.name end) end
     table.sort(owned)
 
-    shopTitle:SetText("Shopping list  |cff6b4a2a" .. BAND_NAME[b] .. "|r")
+    shopTitle:SetText("Shopping list  |cff9da1aa" .. BAND_NAME[b] .. "|r")
     shopTitle:ClearAllPoints()
     shopTitle:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
     local titleY = y
@@ -909,14 +897,18 @@ Render = function()
         secBand[gi]:ClearAllPoints()
         secBand[gi]:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
         secBand[gi]:Show()
+        secRule[gi]:ClearAllPoints()
+        secRule[gi]:SetPoint("TOPLEFT", secBand[gi], "TOPLEFT")
+        secRule[gi]:Show()
         secIcon[gi]:ClearAllPoints()
-        secIcon[gi]:SetPoint("LEFT", secBand[gi], "LEFT", 6, 0)
+        secIcon[gi]:SetPoint("LEFT", secBand[gi], "LEFT", 10, 0)
         secIcon[gi]:Show()
         secTitle[gi]:ClearAllPoints()
-        secTitle[gi]:SetPoint("LEFT", secIcon[gi], "RIGHT", 6, 0)
+        secTitle[gi]:SetPoint("LEFT", secIcon[gi], "RIGHT", 7, 0)
         secTitle[gi]:SetText(LABEL[gi])
+        secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
         local secY = y + 5
-        y = y + 26
+        y = y + 30
         for _, it in ipairs(g) do
           n = n + 1
           local r = row(n)
@@ -932,13 +924,13 @@ Render = function()
             r.cost:SetText(money(each * it.buy))
           else
             subMissing = subMissing + 1
-            r.cost:SetText(hasAuctionator() and "|cff8a7560?|r" or "")
+            r.cost:SetText(hasAuctionator() and "|cff6b6f78?|r" or "")
           end
           r:Show()
           y = y + 18
         end
         secTotal[gi]:ClearAllPoints()
-        secTotal[gi]:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 6, -secY)
+        secTotal[gi]:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 8, -secY)
         secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
         grand = grand + sub; grandKnown = grandKnown or subKnown; missing = missing + subMissing
         y = y + 10
