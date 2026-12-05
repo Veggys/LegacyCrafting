@@ -190,6 +190,23 @@ local function trainersFor(pid, rank)
   return out
 end
 
+-- Lowest-rank trainer in a city (any trainer teaches the ranks below their own).
+local LEARN_ORDER = { "A", "J", "X" }
+local function learnTrainer(pid, city)
+  local fac = faction()
+  for _, rk in ipairs(LEARN_ORDER) do
+    for _, t in ipairs(D.trainers[pid] or {}) do
+      if t.rank == rk and t.zone == city and (t.fac == fac or t.fac == "both") then return t end
+    end
+  end
+end
+
+local function primaryCount()
+  if not GetProfessions then return 0 end
+  local p1, p2 = GetProfessions()
+  return (p1 and 1 or 0) + (p2 and 1 or 0)
+end
+
 -- Materials still needed for the rest of the current range.
 local function shoppingList(p, v)
   local b = band(v)
@@ -1000,7 +1017,31 @@ Render = function()
   local cur, after = currentStep(p, v)
   local bodyLines = {}
   local nBtn = 0
-  if tr and st and due then
+  if not st then
+    ui.accent:SetVertexColor(0.45, 0.70, 1.00)
+    ui.cardKicker:SetText("Not learned yet")
+    ui.cardTitle:SetText("Learn " .. p.name)
+    bodyLines[#bodyLines + 1] = "You have not learned this profession. Choose a city to learn and train it in."
+    if primaryCount() >= 2 then
+      bodyLines[#bodyLines + 1] = " "
+      bodyLines[#bodyLines + 1] = "|cffff9a6bYou already have two professions. You'd need to unlearn one first (in your Professions window).|r"
+    end
+    for _, city in ipairs(CITYLIST[faction()]) do
+      local t = learnTrainer(p.id, city)
+      if t then
+        local short = city:gsub(" City", "")
+        bodyLines[#bodyLines + 1] = " "
+        bodyLines[#bodyLines + 1] = "|cffffd100" .. short .. "|r"
+        bodyLines[#bodyLines + 1] = t.name .. "  |cff9da1aa" .. t.area .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
+        if t.x and nBtn < #ui.cardBtns then
+          nBtn = nBtn + 1
+          ui.cardBtns[nBtn]:SetLabel("Guide me to " .. t.name .. " (" .. short .. ")")
+          ui.cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
+        end
+      end
+    end
+    ui.afterFS:SetText(cur and ("First craft once learned: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
+  elseif tr and st and due then
     ui.accent:SetVertexColor(unpack(C.train))
     ui.cardKicker:SetText("Next: go train")
     local title, extra = splitHead(tr.head)
