@@ -865,8 +865,43 @@ cardTitle:SetWidth(CW - 28)
 local cardBody = text(card, "normal", C.text)
 cardBody:SetWidth(CW - 28)
 cardBody:SetSpacing(3)
+-- Clickable trainer rows: name on top, where underneath, arrow on the right. Click = guide me there.
 local cardBtns = {}
-for i = 1, 3 do cardBtns[i] = flatButton(card, "", CW - 28, 22, i == 1); cardBtns[i]:Hide() end
+local ROW_BG, ROW_HOVER = { 0.16, 0.18, 0.23, 1 }, { 0.20, 0.30, 0.30, 1 }
+for i = 1, 4 do
+  local b = CreateFrame("Button", nil, card, "BackdropTemplate")
+  b:SetSize(CW - 28, 40)
+  backdrop(b, ROW_BG, C.edge)
+  b.name = text(b, "normal", C.text)
+  b.name:SetPoint("TOPLEFT", 10, -6)
+  b.name:SetWidth(CW - 80)
+  b.name:SetWordWrap(false)
+  b.sub = text(b, "small", C.dim)
+  b.sub:SetPoint("TOPLEFT", 10, -23)
+  b.sub:SetWidth(CW - 80)
+  b.sub:SetWordWrap(false)
+  b.icon = b:CreateTexture(nil, "OVERLAY")
+  b.icon:SetTexture(MEDIA .. "arrow")
+  b.icon:SetSize(16, 16)
+  b.icon:SetPoint("RIGHT", -12, 0)
+  b.icon:SetRotation(-math.pi / 2)
+  b.icon:SetVertexColor(unpack(C.bar))
+  b:SetScript("OnEnter", function(self)
+    self:SetBackdropColor(unpack(ROW_HOVER))
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText("Guide me here", 1, 1, 1)
+    GameTooltip:AddLine("Shows an arrow with the distance, and marks them with an X when you're close.", 0.8, 0.8, 0.8, true)
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function(self) self:SetBackdropColor(unpack(ROW_BG)); GameTooltip:Hide() end)
+  function b:SetTrainer(t, where)
+    self.name:SetText(t.name)
+    self.sub:SetText(where)
+    self:SetScript("OnClick", function() waypoint(t) end)
+  end
+  b:Hide()
+  cardBtns[i] = b
+end
 local afterFS = text(body, "small", C.dim)
 afterFS:SetWidth(CW)
 
@@ -1030,13 +1065,9 @@ Render = function()
       local t = learnTrainer(p.id, city)
       if t then
         local short = city:gsub(" City", "")
-        bodyLines[#bodyLines + 1] = " "
-        bodyLines[#bodyLines + 1] = "|cffffd100" .. short .. "|r"
-        bodyLines[#bodyLines + 1] = t.name .. "  |cff9da1aa" .. t.area .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
         if t.x and nBtn < #ui.cardBtns then
           nBtn = nBtn + 1
-          ui.cardBtns[nBtn]:SetLabel("Guide me to " .. t.name .. " (" .. short .. ")")
-          ui.cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
+          ui.cardBtns[nBtn]:SetTrainer(t, "|cffffd100" .. short .. "|r  ·  " .. t.area .. string.format("  (%.1f, %.1f)", t.x, t.y))
         end
       end
     end
@@ -1049,15 +1080,14 @@ Render = function()
     local cap = RANK_CAP[tr.rank]
     bodyLines[#bodyLines + 1] = "|cff9da1aa" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
     local trainers = trainersFor(p.id, tr.rank)
-    for i, t in ipairs(trainers) do
-      if i > 3 then break end
-      bodyLines[#bodyLines + 1] = " "
-      bodyLines[#bodyLines + 1] = t.name
-      bodyLines[#bodyLines + 1] = "|cff9da1aa" .. whereOf(t) .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
+    for _, t in ipairs(trainers) do
+      if nBtn >= #ui.cardBtns then break end
       if t.x then
         nBtn = nBtn + 1
-        ui.cardBtns[nBtn]:SetLabel("Guide me to " .. t.name)
-        ui.cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
+        ui.cardBtns[nBtn]:SetTrainer(t, whereOf(t) .. string.format("  (%.1f, %.1f)", t.x, t.y))
+      else
+        bodyLines[#bodyLines + 1] = " "
+        bodyLines[#bodyLines + 1] = t.name .. "  |cff9da1aa" .. whereOf(t) .. "|r"
       end
     end
     if tr.note ~= "" and not tr.note:find("^No skill above") then
@@ -1100,7 +1130,7 @@ Render = function()
     b:ClearAllPoints()
     b:SetPoint("TOPLEFT", ui.card, "TOPLEFT", 14, -ch)
     b:Show()
-    ch = ch + 26
+    ch = ch + 44
   end
   ui.card:SetHeight(ch + 8)
   local y = ch + 8 + 8
