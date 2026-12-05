@@ -2,8 +2,9 @@
 ## Title: Legacy Crafting
 ## Notes: Leveling route for all six crafting professions to 300, with Legacy points at 150, 225 and 300. Companion to the Crafting to 300 Guide.
 ## Author: Veggys
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: LegacyCraftingDB
+## OptionalDeps: Auctionator
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## AddonCompartmentFunc: LegacyCrafting_OnCompartmentClick
 ## X-Website: https://veggys.github.io/LegacyCrafting/

@@ -262,11 +262,129 @@ local function waypoint(t)
 end
 
 ------------------------------------------------------------------------
+-- Prices and Auctionator
+------------------------------------------------------------------------
+
+local CALLER = "Legacy Crafting"
+
+local function hasAuctionator()
+  return Auctionator and Auctionator.API and Auctionator.API.v1 and true or false
+end
+
+local function itemID(name)
+  if DB.ids[name] then return DB.ids[name] end
+  local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+  if info then
+    local ok, id = pcall(info, name)
+    if ok and type(id) == "number" then DB.ids[name] = id; return id end
+  end
+end
+
+-- Copper per item, or nil if unknown.
+local function price(name)
+  if not hasAuctionator() then return end
+  local id = itemID(name)
+  if not id then return end
+  local api = Auctionator.API.v1
+  local fn = D.vendor[name] and api.GetVendorPriceByItemID or api.GetAuctionPriceByItemID
+  local ok, c = pcall(fn, CALLER, id)
+  if (not ok or not c) and D.vendor[name] then ok, c = pcall(api.GetAuctionPriceByItemID, CALLER, id) end
+  if ok and type(c) == "number" and c > 0 then return c end
+end
+
+local function money(c)
+  if not c then return "" end
+  local g, s, cp = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
+  if g > 0 then return string.format("%d|cffffd100g|r %d|cffc7c7cfs|r", g, s) end
+  if s > 0 then return string.format("%d|cffc7c7cfs|r %d|cffeda55fc|r", s, cp) end
+  return string.format("%d|cffeda55fc|r", cp)
+end
+
+local function sendToAuctionator(listName, items)
+  if not hasAuctionator() then return false end
+  local api, terms = Auctionator.API.v1, {}
+  for _, it in ipairs(items) do
+    if it.buy > 0 and not it.vendor then
+      local ok, s = pcall(api.ConvertToSearchString, CALLER, { searchString = it.name, isExact = true, quantity = it.buy })
+      terms[#terms + 1] = (ok and s) or ('"' .. it.name .. '"')
+    end
+  end
+  if #terms == 0 then msg("Nothing to buy at the auction house for this range."); return true end
+  local ok, err = pcall(api.CreateShoppingList, CALLER, listName, terms)
+  if not ok then msg("Auctionator didn't accept the list: " .. tostring(err)); return true end
+  local ahOpen = AuctionHouseFrame and AuctionHouseFrame:IsShown()
+  msg("Sent " .. #terms .. " items to Auctionator as \"" .. listName .. "\"." ..
+    (ahOpen and "" or " Open the auction house and pick it in Auctionator's Shopping tab."))
+  return true
+end
+
+------------------------------------------------------------------------
+-- Look
+------------------------------------------------------------------------
+
+local C = {
+  bg = { 0.067, 0.075, 0.094, 0.97 },
+  edge = { 0.20, 0.22, 0.27, 1 },
+  card = { 0.110, 0.125, 0.160, 1 },
+  text = { 0.92, 0.93, 0.95 },
+  dim = { 0.58, 0.61, 0.67 },
+  train = { 1.00, 0.55, 0.30 },
+  craft = { 0.30, 0.80, 0.65 },
+  bar = { 0.30, 0.80, 0.65 },
+}
+
+local ICON = {
+  alchemy = "Interface\\Icons\\Trade_Alchemy",
+  blacksmithing = "Interface\\Icons\\Trade_BlackSmithing",
+  enchanting = "Interface\\Icons\\Trade_Engraving",
+  engineering = "Interface\\Icons\\Trade_Engineering",
+  leatherworking = "Interface\\Icons\\INV_Misc_ArmorKit_17",
+  tailoring = "Interface\\Icons\\Trade_Tailoring",
+}
+
+local FLAT = "Interface\\Buttons\\WHITE8X8"
+
+local function backdrop(f, bg, edge)
+  if not f.SetBackdrop then Mixin(f, BackdropTemplateMixin) end
+  f:SetBackdrop({ bgFile = FLAT, edgeFile = FLAT, edgeSize = 1 })
+  f:SetBackdropColor(unpack(bg))
+  f:SetBackdropBorderColor(unpack(edge or bg))
+end
+
+local function text(parent, size, color, justify)
+  local fs = parent:CreateFontString(nil, "OVERLAY", size == "big" and "GameFontNormalLarge" or size == "small" and "GameFontHighlightSmall" or "GameFontHighlight")
+  fs:SetTextColor(unpack(color or C.text))
+  fs:SetJustifyH(justify or "LEFT")
+  fs:SetWordWrap(true)
+  return fs
+end
+
+-- Flat button: solid fill, lighter on hover.
+local function flatButton(parent, label, w, h, primary)
+  local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+  b:SetSize(w, h or 22)
+  local base = primary and { 0.20, 0.45, 0.40, 1 } or { 0.16, 0.18, 0.23, 1 }
+  local hover = primary and { 0.25, 0.55, 0.48, 1 } or { 0.22, 0.25, 0.31, 1 }
+  backdrop(b, base, primary and { 0.30, 0.65, 0.55, 1 } or C.edge)
+  b.label = text(b, "small", C.text, "CENTER")
+  b.label:SetPoint("CENTER")
+  b.label:SetText(label)
+  b:SetScript("OnEnter", function(self)
+    self:SetBackdropColor(unpack(hover))
+    if self.tip then GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(self.tip, 1, 1, 1, 1, true); GameTooltip:Show() end
+  end)
+  b:SetScript("OnLeave", function(self) self:SetBackdropColor(unpack(base)); GameTooltip:Hide() end)
+  function b:SetLabel(t) self.label:SetText(t) end
+  return b
+end
+
+------------------------------------------------------------------------
 -- Window
 ------------------------------------------------------------------------
 
-local W, H = 360, 520
-local frame = CreateFrame("Frame", "LegacyCraftingFrame", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+local W, H = 340, 540
+local PAD = 14
+local frame = CreateFrame("Frame", "LegacyCraftingFrame", UIParent, "BackdropTemplate")
 frame:SetSize(W, H)
 frame:SetPoint("CENTER")
 frame:SetFrameStrata("MEDIUM")
@@ -275,15 +393,8 @@ frame:SetMovable(true)
 frame:EnableMouse(true)
 frame:RegisterForDrag("LeftButton")
 frame:Hide()
-if frame.SetBackdrop then
-  frame:SetBackdrop({
-    bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-    tile = false, edgeSize = 14, insets = { left = 3, right = 3, top = 3, bottom = 3 },
-  })
-  frame:SetBackdropColor(0.04, 0.07, 0.17, 0.95)
-  frame:SetBackdropBorderColor(0.85, 0.65, 0.3, 1)
-end
-tinsert(UISpecialFrames, "LegacyCraftingFrame") -- Esc closes it
+backdrop(frame, C.bg, C.edge)
+tinsert(UISpecialFrames, "LegacyCraftingFrame")
 
 frame:SetScript("OnDragStart", function(self) self.anchored = nil; self:StartMoving() end)
 frame:SetScript("OnDragStop", function(self)
@@ -292,78 +403,145 @@ frame:SetScript("OnDragStop", function(self)
   DB.pos = { point, rel, x, y }
 end)
 
-local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-title:SetPoint("TOPLEFT", 14, -12)
-title:SetText("Legacy Crafting")
+local close = CreateFrame("Button", nil, frame)
+close:SetSize(20, 20)
+close:SetPoint("TOPRIGHT", -8, -8)
+close.x = text(close, "big", C.dim, "CENTER")
+close.x:SetPoint("CENTER", 0, 1)
+close.x:SetText("x")
+close:SetScript("OnEnter", function(self) self.x:SetTextColor(1, 1, 1) end)
+close:SetScript("OnLeave", function(self) self.x:SetTextColor(unpack(C.dim)) end)
+close:SetScript("OnClick", function() frame:Hide() end)
 
-local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-close:SetPoint("TOPRIGHT", -2, -2)
-
--- Profession picker: one button per crafting profession
-local tabs = {}
-local selected -- profession id being shown
-local Render -- forward
-
-local function makeButton(parent, w, h, text)
-  local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
-  b:SetSize(w, h)
-  b:SetText(text)
-  local fs = b:GetFontString()
-  if fs then fs:SetFontObject("GameFontHighlightSmall") end
-  return b
-end
-
+-- Profession icons
+local selected
+local Render
+local icons = {}
 for i, p in ipairs(D.profs) do
-  local b = makeButton(frame, 108, 20, p.name)
-  local col, row = (i - 1) % 3, math.floor((i - 1) / 3)
-  b:SetPoint("TOPLEFT", 12 + col * 112, -38 - row * 22)
+  local b = CreateFrame("Button", nil, frame, "BackdropTemplate")
+  b:SetSize(26, 26)
+  b:SetPoint("TOPLEFT", PAD + (i - 1) * 30, -PAD)
+  backdrop(b, { 0, 0, 0, 0 }, { 0, 0, 0, 0 })
+  b.tex = b:CreateTexture(nil, "ARTWORK")
+  b.tex:SetPoint("TOPLEFT", 2, -2)
+  b.tex:SetPoint("BOTTOMRIGHT", -2, 2)
+  b.tex:SetTexture(ICON[p.id])
+  b.tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
   b:SetScript("OnClick", function() selected = p.id; Render() end)
-  tabs[p.id] = b
+  b:SetScript("OnEnter", function(self) GameTooltip:SetOwner(self, "ANCHOR_BOTTOM"); GameTooltip:SetText(p.name); GameTooltip:Show() end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  icons[p.id] = b
 end
 
-local scroll = CreateFrame("ScrollFrame", "LegacyCraftingScroll", frame, "UIPanelScrollFrameTemplate")
-scroll:SetPoint("TOPLEFT", 12, -88)
-scroll:SetPoint("BOTTOMRIGHT", -32, 40)
-local child = CreateFrame("Frame", nil, scroll)
-child:SetSize(W - 50, 10)
-scroll:SetScrollChild(child)
+local nameFS = text(frame, "big", C.text)
+nameFS:SetPoint("TOPLEFT", PAD, -52)
+local skillFS = text(frame, "normal", C.text, "RIGHT")
+skillFS:SetPoint("TOPRIGHT", -PAD, -54)
 
-local fsTop = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-fsTop:SetPoint("TOPLEFT", 2, 0)
-fsTop:SetWidth(W - 54)
-fsTop:SetJustifyH("LEFT")
-fsTop:SetSpacing(2)
-
-local wayButtons = {}
-for i = 1, 4 do
-  local b = makeButton(child, W - 70, 20, "")
-  b:Hide()
-  wayButtons[i] = b
+-- Skill bar 0-300 with marks at the Legacy points
+local BARW = W - PAD * 2
+local barBG = frame:CreateTexture(nil, "ARTWORK")
+barBG:SetTexture(FLAT)
+barBG:SetVertexColor(0.16, 0.18, 0.23)
+barBG:SetSize(BARW, 6)
+barBG:SetPoint("TOPLEFT", PAD, -78)
+local barFill = frame:CreateTexture(nil, "OVERLAY")
+barFill:SetTexture(FLAT)
+barFill:SetVertexColor(unpack(C.bar))
+barFill:SetHeight(6)
+barFill:SetPoint("TOPLEFT", barBG, "TOPLEFT")
+local marks = {}
+for i, pt in ipairs(LEGACY) do
+  local m = frame:CreateTexture(nil, "OVERLAY", nil, 2)
+  m:SetTexture(FLAT)
+  m:SetSize(2, 10)
+  m:SetPoint("CENTER", barBG, "LEFT", BARW * pt / 300 - (pt == 300 and 1 or 0), 0)
+  marks[i] = m
 end
+local legacyFS = text(frame, "small", C.dim)
+legacyFS:SetPoint("TOPLEFT", PAD, -92)
+legacyFS:SetWidth(BARW)
 
-local fsBottom = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-fsBottom:SetWidth(W - 54)
-fsBottom:SetJustifyH("LEFT")
-fsBottom:SetSpacing(2)
+-- Scrolling body
+local ok, scroll = pcall(CreateFrame, "ScrollFrame", "LegacyCraftingScroll", frame, "ScrollFrameTemplate")
+if not ok or not scroll then scroll = CreateFrame("ScrollFrame", "LegacyCraftingScroll", frame, "UIPanelScrollFrameTemplate") end
+scroll:SetPoint("TOPLEFT", PAD, -114)
+scroll:SetPoint("BOTTOMRIGHT", -PAD - 12, 42)
+if not scroll.ScrollBar and not _G["LegacyCraftingScrollScrollBar"] then
+  scroll:EnableMouseWheel(true)
+  scroll:SetScript("OnMouseWheel", function(self, d)
+    local nv = math.max(0, math.min(self:GetVerticalScrollRange(), self:GetVerticalScroll() - d * 40))
+    self:SetVerticalScroll(nv)
+  end)
+end
+local CW = W - PAD * 2 - 14
+local body = CreateFrame("Frame", nil, scroll)
+body:SetSize(CW, 10)
+scroll:SetScrollChild(body)
+
+-- Task card
+local card = CreateFrame("Frame", nil, body, "BackdropTemplate")
+backdrop(card, C.card)
+card:SetPoint("TOPLEFT")
+card:SetWidth(CW)
+local accent = card:CreateTexture(nil, "OVERLAY")
+accent:SetTexture(FLAT)
+accent:SetWidth(3)
+accent:SetPoint("TOPLEFT")
+accent:SetPoint("BOTTOMLEFT")
+local cardKicker = text(card, "small", C.dim)
+cardKicker:SetPoint("TOPLEFT", 14, -10)
+local cardTitle = text(card, "big", C.text)
+cardTitle:SetPoint("TOPLEFT", 14, -26)
+cardTitle:SetWidth(CW - 28)
+local cardBody = text(card, "normal", C.text)
+cardBody:SetWidth(CW - 28)
+cardBody:SetSpacing(3)
+local cardBtns = {}
+for i = 1, 3 do cardBtns[i] = flatButton(card, "", CW - 28, 22, i == 1); cardBtns[i]:Hide() end
+local afterFS = text(body, "small", C.dim)
+afterFS:SetWidth(CW)
+
+-- Shopping list
+local shopTitle = text(body, "normal", C.text)
+local shopTotal = text(body, "small", C.dim, "RIGHT")
+local rows = {}
+local function row(i)
+  if rows[i] then return rows[i] end
+  local r = CreateFrame("Frame", nil, body)
+  r:SetSize(CW, 18)
+  r.name = text(r, "small", C.text)
+  r.name:SetPoint("LEFT", 2, 0)
+  r.name:SetWidth(CW - 120)
+  r.name:SetWordWrap(false)
+  r.qty = text(r, "small", C.text, "RIGHT")
+  r.qty:SetPoint("RIGHT", -70, 0)
+  r.cost = text(r, "small", C.dim, "RIGHT")
+  r.cost:SetPoint("RIGHT", -2, 0)
+  r.line = r:CreateTexture(nil, "BACKGROUND")
+  r.line:SetTexture(FLAT)
+  r.line:SetVertexColor(1, 1, 1, 0.04)
+  r.line:SetHeight(1)
+  r.line:SetPoint("BOTTOMLEFT")
+  r.line:SetPoint("BOTTOMRIGHT")
+  rows[i] = r
+  return r
+end
+local sendBtn = flatButton(body, "Send list to Auctionator", CW, 24, true)
+local hintFS = text(body, "small", C.dim)
+hintFS:SetWidth(CW)
 
 -- Footer
-local cityBtn = makeButton(frame, 120, 20, "City: Any")
-cityBtn:SetPoint("BOTTOMLEFT", 12, 12)
-local webBtn = makeButton(frame, 96, 20, "Guide link")
+local cityBtn = flatButton(frame, "City: Any", 110, 20)
+cityBtn:SetPoint("BOTTOMLEFT", PAD, 12)
+cityBtn.tip = "Which city's trainers to show"
+local webBtn = flatButton(frame, "Guide link", 84, 20)
 webBtn:SetPoint("LEFT", cityBtn, "RIGHT", 6, 0)
-local autoBtn = CreateFrame("CheckButton", nil, frame, "UICheckButtonTemplate")
-autoBtn:SetSize(22, 22)
-autoBtn:SetPoint("LEFT", webBtn, "RIGHT", 8, 0)
-local autoLbl = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-autoLbl:SetPoint("LEFT", autoBtn, "RIGHT", 0, 1)
-autoLbl:SetText("Auto")
-autoBtn:SetScript("OnEnter", function(self)
-  GameTooltip:SetOwner(self, "ANCHOR_TOP")
-  GameTooltip:SetText("Open with the profession window")
-  GameTooltip:Show()
-end)
-autoBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
-autoBtn:SetScript("OnClick", function(self) DB.autoShow = self:GetChecked() and true or false end)
+webBtn.tip = "Prices, totals and the full guide"
+local autoBtn = flatButton(frame, "Auto-open", 84, 20)
+autoBtn:SetPoint("BOTTOMRIGHT", -PAD, 12)
+autoBtn.tip = "Open beside the profession window"
+autoBtn:SetScript("OnClick", function() DB.autoShow = not DB.autoShow; Render() end)
 
 cityBtn:SetScript("OnClick", function()
   local list, nextCity = CITYLIST[faction()], nil
@@ -390,123 +568,190 @@ StaticPopupDialogs["LEGACYCRAFTING_URL"] = {
 }
 webBtn:SetScript("OnClick", function() StaticPopup_Show("LEGACYCRAFTING_URL") end)
 
-local function line(t, s) t[#t + 1] = s end
+local RANK_CAP = { J = 150, X = 225, R = 300 }
+
+local function splitHead(head)
+  local t, extra = head:match("^(.-)%s*%((.-)%)%s*$")
+  return t or head, extra
+end
+
+local function whereOf(t)
+  return (t.area ~= t.zone) and (t.area .. ", " .. t.zone:gsub(" City", "")) or t.zone
+end
 
 Render = function()
   if not frame:IsShown() then return end
   local learned = readProfessions()
-  if not selected or not BY_ID[selected] then
-    selected = next(learned) or D.profs[1].id
-  end
-  for id, b in pairs(tabs) do
-    local fs = b:GetFontString()
-    if fs then
-      if id == selected then fs:SetTextColor(1, 0.82, 0)
-      elseif learned[id] then fs:SetTextColor(1, 1, 1)
-      else fs:SetTextColor(0.55, 0.55, 0.55) end
-    end
-  end
-  cityBtn:SetText("City: " .. ((DB.city or "Any"):gsub(" City", "")))
-  autoBtn:SetChecked(DB.autoShow)
-
+  if not selected or not BY_ID[selected] then selected = next(learned) or D.profs[1].id end
   local p = BY_ID[selected]
   local st = learned[p.id]
   local v, max = st and st.skill or 0, st and st.max or 0
-  local top, bottom = {}, {}
 
-  line(top, GOLD .. p.name .. R)
+  for id, b in pairs(icons) do
+    local on = (id == selected)
+    b.tex:SetDesaturated(not learned[id] and not on)
+    b.tex:SetAlpha((learned[id] or on) and 1 or 0.45)
+    b:SetBackdropBorderColor(on and C.bar[1] or 0, on and C.bar[2] or 0, on and C.bar[3] or 0, on and 1 or 0)
+  end
+
+  -- Header
+  nameFS:SetText(p.name)
   if st then
-    local pt = nextLegacy(v)
-    line(top, string.format("Skill %s%d%s / %d", WHITE, v, R, max))
-    if pt then
-      line(top, string.format("Next Legacy point at %s%d%s (%d to go)", GREEN, pt, R, pt - v))
-    else
-      line(top, GREEN .. "All three Legacy points earned. Nice work!" .. R)
-    end
+    skillFS:SetText(string.format("%d |cff9da1aa/ %d|r", v, max))
   else
-    line(top, GRAY .. "You don't have " .. p.name .. ". Showing the route from skill 1." .. R)
+    skillFS:SetText("|cff9da1aanot learned|r")
   end
-  line(top, " ")
+  barFill:SetWidth(math.max(1, BARW * math.min(v, 300) / 300))
+  for i, pt in ipairs(LEGACY) do
+    if v >= pt then marks[i]:SetVertexColor(1, 0.82, 0.3) else marks[i]:SetVertexColor(0.45, 0.48, 0.55) end
+  end
+  local pt = nextLegacy(v)
+  if not st then legacyFS:SetText("Showing the route from skill 1.")
+  elseif pt then legacyFS:SetText(string.format("Next Legacy point at %d · %d to go", pt, pt - v))
+  else legacyFS:SetText("All three Legacy points earned.") end
 
-  -- Training
+  -- Task card
+  for _, b in ipairs(cardBtns) do b:Hide() end
   local tr, due = trainingFor(p, v, st and max or 0)
-  local trainers = {}
-  if tr and st and due then
-    line(top, RED .. "Train now: " .. R .. WHITE .. tr.head .. R)
-    if tr.note ~= "" then line(top, GRAY .. tr.note .. R) end
-    trainers = trainersFor(p.id, tr.rank)
-    for _, t in ipairs(trainers) do
-      local where = (t.area ~= t.zone) and (t.area .. ", " .. t.zone) or t.zone
-      line(top, string.format("  %s - %s%s", t.name, where, t.x and string.format(" (%.1f, %.1f)", t.x, t.y) or ""))
-    end
-    line(top, " ")
-  elseif tr and st then
-    line(top, GRAY .. "Next training at " .. tr.t .. ": " .. tr.head .. R)
-    line(top, " ")
-  end
-
-  -- Next step
   local cur, after = currentStep(p, v)
-  if cur then
-    local rem = remainingCrafts(cur, v)
-    line(top, GOLD .. "Next step" .. R .. GRAY .. "  (" .. cur.s .. "-" .. cur.e .. ")" .. R)
-    line(top, WHITE .. cur.r .. R .. (cur.anvil and GRAY .. "  [anvil]" .. R or ""))
-    line(top, string.format("Craft about %s%d%s more", GREEN, rem, R))
-    local mats = {}
-    for k, q in pairs(cur.m) do mats[#mats + 1] = k end
-    table.sort(mats)
-    for _, k in ipairs(mats) do
-      local q = scaled(cur.m[k], rem, cur.n)
-      local h = have(k)
-      local col = (h >= q) and GREEN or WHITE
-      line(top, string.format("  %s%d %s%s %s(have %d)%s", col, q, k, R, GRAY, h, R))
-    end
-    if cur.recipe then line(top, BLUE .. "Recipe: " .. R .. cur.recipe) end
-    if cur.keep then line(top, BLUE .. "Keep: " .. R .. cur.keep) end
-    if after then line(top, GRAY .. "Then: " .. after.r .. " (" .. after.s .. "-" .. after.e .. ")" .. R) end
-  else
-    line(top, GREEN .. "You've finished the route to 300!" .. R)
-  end
-
-  -- Shopping list
-  if cur then
-    local list, b = shoppingList(p, v)
-    line(bottom, " ")
-    line(bottom, GOLD .. "Still to get for " .. BAND_NAME[b] .. R)
-    if #list == 0 then
-      line(bottom, GREEN .. "You have everything for this range." .. R)
-    end
-    for _, it in ipairs(list) do
-      local tag = it.vendor and GRAY .. " (vendor)" .. R or ""
-      if it.buy == 0 then
-        line(bottom, string.format("  %s%s: have all %d%s%s", GREEN, it.name, it.need, R, tag))
-      else
-        line(bottom, string.format("  %s%d%s %s%s %s(have %d of %d)%s", WHITE, it.buy, R, it.name, tag, GRAY, it.have, it.need, R))
+  local bodyLines = {}
+  local nBtn = 0
+  if tr and st and due then
+    accent:SetVertexColor(unpack(C.train))
+    cardKicker:SetText("Next: go train")
+    local title, extra = splitHead(tr.head)
+    cardTitle:SetText(title)
+    local cap = RANK_CAP[tr.rank]
+    bodyLines[#bodyLines + 1] = "|cff9da1aa" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
+    local trainers = trainersFor(p.id, tr.rank)
+    for i, t in ipairs(trainers) do
+      if i > 3 then break end
+      bodyLines[#bodyLines + 1] = " "
+      bodyLines[#bodyLines + 1] = t.name
+      bodyLines[#bodyLines + 1] = "|cff9da1aa" .. whereOf(t) .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
+      if t.x then
+        nBtn = nBtn + 1
+        cardBtns[nBtn]:SetLabel("Map pin: " .. t.name)
+        cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
       end
     end
-    line(bottom, " ")
-    line(bottom, GRAY .. "Prices and totals are on the website (Guide link). Bank items count once you've opened your bank." .. R)
+    if tr.note ~= "" and not tr.note:find("^No skill above") then
+      bodyLines[#bodyLines + 1] = " "
+      bodyLines[#bodyLines + 1] = "|cff9da1aa" .. tr.note .. "|r"
+    end
+    afterFS:SetText(cur and ("After training: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
+  elseif cur then
+    accent:SetVertexColor(unpack(C.craft))
+    local rem = remainingCrafts(cur, v)
+    cardKicker:SetText(string.format("Next: craft  ·  skill %d-%d", cur.s, cur.e))
+    cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", cur.r, rem))
+    local mats = {}
+    for k in pairs(cur.m) do mats[#mats + 1] = k end
+    table.sort(mats)
+    for _, k in ipairs(mats) do
+      local q, h = scaled(cur.m[k], rem, cur.n), have(k)
+      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
+      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(have %d)|r", mark, q, k, h)
+    end
+    if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
+    if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
+    if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
+    local nextTrain = (tr and st and not due) and (" · train at " .. tr.t) or ""
+    afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")
+  else
+    accent:SetVertexColor(1, 0.82, 0.3)
+    cardKicker:SetText("Done")
+    cardTitle:SetText("You've reached 300")
+    afterFS:SetText("")
   end
+  cardBody:SetText(table.concat(bodyLines, "\n"))
+  cardBody:ClearAllPoints()
+  cardBody:SetPoint("TOPLEFT", cardTitle, "BOTTOMLEFT", 0, -6)
+  local ch = 26 + cardTitle:GetStringHeight() + 6 + cardBody:GetStringHeight() + 12
+  for i = 1, nBtn do
+    local b = cardBtns[i]
+    b:ClearAllPoints()
+    b:SetPoint("TOPLEFT", card, "TOPLEFT", 14, -ch)
+    b:Show()
+    ch = ch + 26
+  end
+  card:SetHeight(ch + 8)
+  local y = ch + 8 + 8
+  afterFS:ClearAllPoints()
+  afterFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
+  if afterFS:GetText() and afterFS:GetText() ~= "" then y = y + afterFS:GetStringHeight() + 14 else y = y + 6 end
 
-  fsTop:SetText(table.concat(top, "\n"))
-  local y = fsTop:GetStringHeight() + 6
-  for i, b in ipairs(wayButtons) do
-    local t = trainers[i]
-    if t and t.x then
-      b:SetText("Map pin: " .. t.name)
-      b:SetScript("OnClick", function() waypoint(t) end)
-      b:ClearAllPoints()
-      b:SetPoint("TOPLEFT", child, "TOPLEFT", 6, -y)
-      b:Show()
-      y = y + 23
+  -- Shopping list
+  for _, r in ipairs(rows) do r:Hide() end
+  sendBtn:Hide()
+  hintFS:SetText("")
+  local items = {}
+  if cur then
+    local list, b = shoppingList(p, v)
+    table.sort(list, function(a, c)
+      if (a.buy > 0) ~= (c.buy > 0) then return a.buy > 0 end
+      return a.name < c.name
+    end)
+    items = list
+    shopTitle:SetText("Shopping list  |cff9da1aa" .. BAND_NAME[b] .. "|r")
+    shopTitle:ClearAllPoints()
+    shopTitle:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
+    local total, known, missing = 0, false, 0
+    local titleY = y
+    y = y + 22
+    for i, it in ipairs(list) do
+      local r = row(i)
+      r:ClearAllPoints()
+      r:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
+      if it.buy > 0 then
+        r.name:SetText(it.name .. (it.vendor and "  |cff9da1aavendor|r" or ""))
+        r.name:SetTextColor(unpack(C.text))
+        r.qty:SetText(tostring(it.buy))
+        r.qty:SetTextColor(unpack(C.text))
+        local each = price(it.name)
+        if each then total = total + each * it.buy; known = true; r.cost:SetText(money(each * it.buy))
+        else r.cost:SetText(hasAuctionator() and "|cff6b6f78?|r" or ""); missing = missing + 1 end
+      else
+        r.name:SetText("|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " .. it.name)
+        r.name:SetTextColor(unpack(C.dim))
+        r.qty:SetText("")
+        r.cost:SetText("")
+      end
+      r:Show()
+      y = y + 18
+    end
+    if #list == 0 then
+      hintFS:SetText("You have everything for this range.")
+    end
+    shopTotal:ClearAllPoints()
+    shopTotal:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 2, -titleY - 2)
+    shopTotal:SetText(known and ("about " .. money(total) .. (missing > 0 and " +" or "")) or "")
+    y = y + 10
+    if hasAuctionator() then
+      sendBtn:ClearAllPoints()
+      sendBtn:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
+      local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
+      sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
+      sendBtn.tip = "Makes an Auctionator shopping list with exact names and amounts. Vendor items are left off."
+      sendBtn:Show()
+      y = y + 30
+      if missing > 0 then
+        hintFS:SetText("? means Auctionator has no price yet. A scan at the auction house fills them in.")
+      end
     else
-      b:Hide()
+      hintFS:SetText("Install Auctionator to see prices here and send this list to the auction house.")
     end
   end
-  fsBottom:ClearAllPoints()
-  fsBottom:SetPoint("TOPLEFT", child, "TOPLEFT", 2, -y)
-  fsBottom:SetText(table.concat(bottom, "\n"))
-  child:SetHeight(y + fsBottom:GetStringHeight() + 10)
+  if hintFS:GetText() and hintFS:GetText() ~= "" then
+    hintFS:ClearAllPoints()
+    hintFS:SetPoint("TOPLEFT", body, "TOPLEFT", 2, -y)
+    y = y + hintFS:GetStringHeight() + 8
+  end
+  body:SetHeight(y + 6)
+
+  -- Footer
+  cityBtn:SetLabel("City: " .. ((DB.city or "Any"):gsub(" City", "")))
+  autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
 end
 
 local pending
@@ -604,10 +849,16 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     if DB.autoShow == nil then DB.autoShow = true end
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
-                         "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED" }) do
+                         "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED",
+                         "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED" }) do
       pcall(self.RegisterEvent, self, e)
     end
     self:UnregisterEvent("ADDON_LOADED")
+  elseif event == "PLAYER_ENTERING_WORLD" then
+    if hasAuctionator() and not self.aucHooked and Auctionator.API.v1.RegisterForDBUpdate then
+      self.aucHooked = pcall(Auctionator.API.v1.RegisterForDBUpdate, CALLER, Refresh)
+    end
+    Refresh()
   elseif event == "TRADE_SKILL_SHOW" then
     local p = openProfession()
     if p then selected = p.id end

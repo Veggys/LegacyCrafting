@@ -6,6 +6,7 @@ In-game companion to the [Crafting to 300 Guide](https://veggys.github.io/Legacy
 - A shopping list for your current range (1-150, 150-225 or 225-300) that counts what's in your bags and bank.
 - Tells you when it's time to train, lists the trainers for your faction (and city), and can drop a map pin on them.
 - Shows the next Legacy point at 150, 225 or 300.
+- With Auctionator installed: prices next to the shopping list, and one click sends the list to Auctionator's Shopping tab with exact names and amounts.
 
 It only reads and displays information. It never crafts, buys or clicks anything for you.
 
@@ -14,6 +15,10 @@ It only reads and displays information. It never crafts, buys or clicks anything
 1. Unzip so you have a `LegacyCrafting` folder.
 2. Put it in the `Interface\AddOns` folder of your WoW: Forever client (inside the World of Warcraft folder, in the subfolder for Forever, next to its other addons).
 3. Restart the game or type `/reload`.
+
+## Updating
+
+Replace the files in the `LegacyCrafting` folder, then type `/reload` in game. A full restart is only needed if an update adds a new file or changes the `.toc`.
 
 ## Use
 
