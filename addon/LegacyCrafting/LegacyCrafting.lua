@@ -568,6 +568,106 @@ local function grabFromBank(wants, onDone)
 end
 
 ------------------------------------------------------------------------
+-- Guild bank: see what the guild has, and take it (vault must be open)
+------------------------------------------------------------------------
+
+local gbOpen = false
+local gbSlots = {}   -- [tab] = { [slot] = { name, count } }, refreshed while the vault is open
+local function isGuildBankOpen()
+  return gbOpen or (GuildBankFrame and GuildBankFrame:IsShown()) or false
+end
+
+local function gbTabs()
+  local n = (GetNumGuildBankTabs and GetNumGuildBankTabs()) or 0
+  local out = {}
+  for tab = 1, n do
+    local ok, name, _, viewable, _, _, remaining = pcall(GetGuildBankTabInfo, tab)
+    if ok and viewable then out[#out + 1] = { tab = tab, name = name, remaining = remaining } end
+  end
+  return out
+end
+
+-- Read the tabs the game has sent us into gbSlots, and save a snapshot of counts.
+local function gbRead()
+  if not (GetGuildBankItemInfo and GetGuildBankItemLink) then return end
+  local per = MAX_GUILDBANK_SLOTS_PER_TAB or 98
+  local counts = {}
+  for _, t in ipairs(gbTabs()) do
+    gbSlots[t.tab] = {}
+    for slot = 1, per do
+      local okL, link = pcall(GetGuildBankItemLink, t.tab, slot)
+      local name = okL and link and link:match("%[(.-)%]")
+      if name then
+        local _, count = GetGuildBankItemInfo(t.tab, slot)
+        gbSlots[t.tab][slot] = { name = name, count = count or 1 }
+        counts[name] = (counts[name] or 0) + (count or 1)
+      end
+    end
+  end
+  if next(counts) then DB.gbank = { counts = counts, time = time() } end
+end
+
+-- Ask the server for every tab we can see (it answers with GUILDBANKBAGSLOTS_CHANGED).
+local function gbQueryAll()
+  if not QueryGuildBankTab then return end
+  local tabs = gbTabs()
+  for i, t in ipairs(tabs) do
+    C_Timer.After(0.3 * (i - 1), function()
+      if isGuildBankOpen() then pcall(QueryGuildBankTab, t.tab) end
+    end)
+  end
+end
+
+local gbMoving = false
+-- wants = { [itemName] = amount }. Takes whole stacks, within your daily withdrawal limits.
+local function grabFromGuildBank(wants, onDone)
+  if gbMoving then return end
+  if not isGuildBankOpen() then msg("Open the guild vault first."); return end
+  if InCombatLockdown and InCombatLockdown() then msg("Can't move items during combat."); return end
+  if not AutoStoreGuildBankItem then msg("This game client doesn't allow taking guild bank items."); return end
+  gbRead()
+  local left, queue, limit = {}, {}, {}
+  for k, v in pairs(wants) do left[k] = v end
+  for _, t in ipairs(gbTabs()) do
+    limit[t.tab] = t.remaining -- -1 means unlimited
+    for slot, it in pairs(gbSlots[t.tab] or {}) do
+      if (left[it.name] or 0) > 0 then
+        queue[#queue + 1] = { tab = t.tab, slot = slot, name = it.name }
+        left[it.name] = left[it.name] - it.count
+      end
+    end
+  end
+  if #queue == 0 then msg("Couldn't find those items in the guild bank tabs you can see."); return end
+  gbMoving = true
+  local i, moved, blocked = 0, 0, false
+  local function finish(text)
+    gbMoving = false
+    msg(text or string.format("Took %d stack%s from the guild bank.", moved, moved == 1 and "" or "s"))
+    C_Timer.After(0.5, function() gbQueryAll() end)
+    if onDone then onDone() end
+  end
+  local function step()
+    i = i + 1
+    local q = queue[i]
+    if not q then
+      return finish(blocked and string.format("Took %d stack%s. You've hit today's withdrawal limit on some tabs.", moved, moved == 1 and "" or "s") or nil)
+    end
+    if not isGuildBankOpen() then return finish() end
+    if freeBagSlots() <= 0 then return finish("Your bags are full. Make some room and click Grab again.") end
+    if limit[q.tab] == 0 then blocked = true; return step() end
+    if SetCurrentGuildBankTab and GetCurrentGuildBankTab and GetCurrentGuildBankTab() ~= q.tab then
+      pcall(SetCurrentGuildBankTab, q.tab)
+    end
+    if pcall(AutoStoreGuildBankItem, q.tab, q.slot) then
+      moved = moved + 1
+      if limit[q.tab] and limit[q.tab] > 0 then limit[q.tab] = limit[q.tab] - 1 end
+    end
+    C_Timer.After(0.6, step)
+  end
+  step()
+end
+
+------------------------------------------------------------------------
 -- Look
 ------------------------------------------------------------------------
 
@@ -757,9 +857,9 @@ afterFS:SetWidth(CW)
 local shopTitle = text(body, "normal", C.text)
 local shopTotal = text(body, "small", C.dim, "RIGHT")
 local secTitle, secTotal, secBand, secIcon, secRule = {}, {}, {}, {}, {}
-local SEC_ICON = { MEDIA .. "gavel", MEDIA .. "twocoins", "Interface\\Minimap\\Tracking\\Banker" }
-local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 }, { 0.79, 0.65, 0.95 } }
-for i = 1, 3 do
+local SEC_ICON = { MEDIA .. "gavel", MEDIA .. "twocoins", "Interface\\Minimap\\Tracking\\Banker", "Interface\\GossipFrame\\TabardGossipIcon" }
+local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 }, { 0.79, 0.65, 0.95 }, { 0.50, 0.85, 0.55 } }
+for i = 1, 4 do
   secBand[i] = body:CreateTexture(nil, "BACKGROUND")
   secBand[i]:SetTexture(FLAT)
   secBand[i]:SetVertexColor(1, 1, 1, 0.06)
@@ -772,7 +872,7 @@ for i = 1, 3 do
   secRule[i]:Hide()
   secIcon[i] = body:CreateTexture(nil, "ARTWORK")
   secIcon[i]:SetTexture(SEC_ICON[i])
-  if i == 3 then secIcon[i]:SetDesaturated(true) end
+  if i >= 3 then secIcon[i]:SetDesaturated(true) end
   secIcon[i]:SetVertexColor(unpack(SEC_COLOR[i]))
   secIcon[i]:SetSize(16, 16)
   secIcon[i]:Hide()
@@ -781,6 +881,8 @@ for i = 1, 3 do
 end
 local grabBtn = flatButton(body, "Grab from bank", 112, 18, true)
 grabBtn:Hide()
+local gGrabBtn = flatButton(body, "Grab from guild bank", 140, 18, true)
+gGrabBtn:Hide()
 local haveFS = text(body, "small", C.dim)
 haveFS:SetWidth(CW - 4)
 local rows = {}
@@ -964,9 +1066,10 @@ Render = function()
 
   -- Shopping list: auction house items, vendor items, and what you already have
   for _, r in ipairs(rows) do r:Hide() end
-  for i = 1, 3 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
+  for i = 1, 4 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
   haveFS:SetText("")
   grabBtn:Hide()
+  gGrabBtn:Hide()
   sendBtn:Hide()
   hintFS:SetText("")
   shopTitle:SetText("")
@@ -975,9 +1078,12 @@ Render = function()
   if cur then
     local list, b = shoppingList(p, v)
     items = list
-    local groups, owned = { {}, {}, {} }, {}
+    local groups, owned = { {}, {}, {}, {} }, {}
+    local gb = (DB.gbank and DB.gbank.counts) or {}
     for _, it in ipairs(list) do
       if it.buy > 0 then table.insert(groups[it.vendor and 2 or 1], it) end
+      it.gtake = math.min(it.buy, gb[it.name] or 0)
+      if it.gtake > 0 then table.insert(groups[4], it) end
       if it.take > 0 then table.insert(groups[3], it) end
       if it.buy <= 0 and it.take <= 0 then owned[#owned + 1] = it.name end
     end
@@ -990,7 +1096,7 @@ Render = function()
     local titleY = y
     y = y + 24
     local grand, grandKnown, missing, n = 0, false, 0, 0
-    local LABEL = { "Auction house", "Vendor", "Get from your bank" }
+    local LABEL = { "Auction house", "Vendor", "Get from your bank", "In guild bank" }
     for gi, g in ipairs(groups) do
       if #g > 0 then
         local sub, subKnown, subMissing = 0, false, 0
@@ -1016,11 +1122,13 @@ Render = function()
           r:SetPoint("TOPLEFT", body, "TOPLEFT", 0, -y)
           r.name:SetText(it.name)
           r.name:SetTextColor(unpack(C.text))
-          r.qty:SetText(tostring(gi == 3 and it.take or it.buy))
+          r.qty:SetText(tostring((gi == 3 and it.take) or (gi == 4 and it.gtake) or it.buy))
           r.qty:SetTextColor(unpack(C.text))
-          local each = (gi ~= 3) and price(it.name) or nil
+          local each = (gi <= 2) and price(it.name) or nil
           if gi == 3 then
             r.cost:SetText("|cff9da1aain bank|r")
+          elseif gi == 4 then
+            r.cost:SetText("|cff9da1aaguild bank|r")
           elseif each then
             sub = sub + each * it.buy; subKnown = true
             r.cost:SetText(money(each * it.buy))
@@ -1047,6 +1155,23 @@ Render = function()
             grabBtn:Show()
           else
             secTotal[gi]:SetText("|cff9da1aaopen your bank|r")
+          end
+        elseif gi == 4 then
+          if isGuildBankOpen() then
+            secTotal[gi]:SetText("")
+            local wants = {}
+            for _, it in ipairs(g) do wants[it.name] = it.gtake end
+            gGrabBtn:ClearAllPoints()
+            gGrabBtn:SetPoint("RIGHT", secBand[gi], "RIGHT", -4, 0)
+            gGrabBtn:SetLabel(gbMoving and "Taking..." or "Grab from guild bank")
+            gGrabBtn.tip = "Takes these items from the guild bank into your bags (whole stacks, within your daily withdrawal limits)."
+            gGrabBtn:SetScript("OnClick", function() grabFromGuildBank(wants, Refresh) end)
+            gGrabBtn:Show()
+          else
+            local age = DB.gbank and DB.gbank.time and (time() - DB.gbank.time) or nil
+            local when = not age and "" or age < 3600 and string.format("seen %dm ago", math.floor(age / 60))
+              or age < 86400 and string.format("seen %dh ago", math.floor(age / 3600)) or string.format("seen %dd ago", math.floor(age / 86400))
+            secTotal[gi]:SetText("|cff9da1aa" .. when .. "|r")
           end
         end
         grand = grand + sub; grandKnown = grandKnown or subKnown; missing = missing + subMissing
@@ -1186,6 +1311,8 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
                          "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED",
+                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED",
+                         "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "PLAYER_INTERACTION_MANAGER_FRAME_HIDE",
                          "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
                          "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED" }) do
       pcall(self.RegisterEvent, self, e)
@@ -1217,6 +1344,23 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     markIfTarget("mouseover")
   elseif event == "PLAYER_TARGET_CHANGED" then
     markIfTarget("target")
+  elseif event == "PLAYER_INTERACTION_MANAGER_FRAME_SHOW" or event == "PLAYER_INTERACTION_MANAGER_FRAME_HIDE" then
+    local T = Enum and Enum.PlayerInteractionType
+    local shown = (event == "PLAYER_INTERACTION_MANAGER_FRAME_SHOW")
+    if T and arg1 == T.GuildBanker then
+      gbOpen = shown
+      if shown then gbQueryAll() end
+    elseif T and arg1 == T.Banker then
+      bankOpen = shown
+    end
+    Refresh()
+  elseif event == "GUILDBANKFRAME_OPENED" or event == "GUILDBANKFRAME_CLOSED" then
+    gbOpen = (event == "GUILDBANKFRAME_OPENED")
+    if gbOpen then gbQueryAll() end
+    Refresh()
+  elseif event == "GUILDBANKBAGSLOTS_CHANGED" then
+    gbRead()
+    Refresh()
   elseif event == "BANKFRAME_OPENED" or event == "BANKFRAME_CLOSED" then
     bankOpen = (event == "BANKFRAME_OPENED")
     Refresh()
