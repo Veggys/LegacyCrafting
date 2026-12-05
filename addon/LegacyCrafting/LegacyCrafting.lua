@@ -843,6 +843,7 @@ if not scroll.ScrollBar and not _G["LegacyCraftingScrollScrollBar"] then
   end)
 end
 local CW = W - PAD * 2 - 14
+local dim = { cw = CW, barw = BARW } -- current widths; updated when the window is resized
 local body = CreateFrame("Frame", nil, scroll)
 body:SetSize(CW, 10)
 scroll:SetScrollChild(body)
@@ -941,10 +942,10 @@ local rows = {}
 local function row(i)
   if rows[i] then return rows[i] end
   local r = CreateFrame("Frame", nil, body)
-  r:SetSize(CW, 18)
+  r:SetSize(dim.cw, 18)
   r.name = text(r, "small", C.text)
   r.name:SetPoint("LEFT", 2, 0)
-  r.name:SetWidth(CW - 120)
+  r.name:SetWidth(dim.cw - 120)
   r.name:SetWordWrap(false)
   r.qty = text(r, "small", C.text, "RIGHT")
   r.qty:SetPoint("RIGHT", -70, 0)
@@ -961,6 +962,7 @@ local function row(i)
 end
 local sendBtn = flatButton(frame, "Send list to Auctionator", W - PAD * 2, 26, true)
 sendBtn:SetPoint("BOTTOMLEFT", PAD, 40)
+sendBtn:SetPoint("BOTTOMRIGHT", -PAD, 40)
 local hintFS = text(body, "small", C.dim)
 hintFS:SetWidth(CW)
 
@@ -972,7 +974,7 @@ local webBtn = flatButton(frame, "Guide link", 84, 20)
 webBtn:SetPoint("LEFT", cityBtn, "RIGHT", 6, 0)
 webBtn.tip = "Prices, totals and the full guide"
 local autoBtn = flatButton(frame, "Auto-open", 84, 20)
-autoBtn:SetPoint("BOTTOMRIGHT", -PAD, 12)
+autoBtn:SetPoint("BOTTOMRIGHT", -PAD - 8, 12)
 autoBtn.tip = "Open beside the profession window"
 autoBtn:SetScript("OnClick", function() DB.autoShow = not DB.autoShow; Render() end)
 
@@ -1012,10 +1014,56 @@ local function whereOf(t)
   return (t.area ~= t.zone) and (t.area .. ", " .. t.zone:gsub(" City", "")) or t.zone
 end
 
+-- Resizing: a grip in the bottom-right corner; widths follow the window.
+frame:SetResizable(true)
+if frame.SetResizeBounds then frame:SetResizeBounds(300, 420, 680, 1200)
+elseif frame.SetMinResize then frame:SetMinResize(300, 420); frame:SetMaxResize(680, 1200) end
+local grip = CreateFrame("Button", nil, frame)
+grip:SetSize(16, 16)
+grip:SetPoint("BOTTOMRIGHT", -2, 2)
+grip:SetFrameLevel(frame:GetFrameLevel() + 10)
+grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+grip:SetScript("OnMouseDown", function() frame.anchored = nil; frame:StartSizing("BOTTOMRIGHT") end)
+grip:SetScript("OnMouseUp", function()
+  frame:StopMovingOrSizing()
+  DB.size = { math.floor(frame:GetWidth() + 0.5), math.floor(frame:GetHeight() + 0.5) }
+  local point, _, rel, x, y = frame:GetPoint()
+  DB.pos = { point, rel, x, y }
+end)
+grip:SetScript("OnEnter", function(self) GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:SetText("Drag to resize"); GameTooltip:Show() end)
+grip:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+local function relayout()
+  local w = frame:GetWidth()
+  if dim.w == w then return end
+  local cw = w - PAD * 2 - 14
+  dim.w, dim.cw, dim.barw = w, cw, w - PAD * 2
+  body:SetWidth(cw)
+  card:SetWidth(cw)
+  cardTitle:SetWidth(cw - 28)
+  cardBody:SetWidth(cw - 28)
+  afterFS:SetWidth(cw)
+  haveFS:SetWidth(cw - 4)
+  hintFS:SetWidth(cw)
+  for _, b in ipairs(cardBtns) do b:SetWidth(cw - 28); b.name:SetWidth(cw - 80); b.sub:SetWidth(cw - 80) end
+  for _, r in pairs(rows) do r:SetWidth(cw); r.name:SetWidth(cw - 120) end
+  for i = 1, #secBand do secBand[i]:SetWidth(cw) end
+  barBG:SetWidth(dim.barw)
+  legacyFS:SetWidth(dim.barw)
+  for i, pt in ipairs(LEGACY) do
+    marks[i]:ClearAllPoints()
+    marks[i]:SetPoint("CENTER", barBG, "LEFT", dim.barw * pt / 300 - (pt == 300 and 1 or 0), 0)
+  end
+end
+frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
+
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout }
 
 Render = function()
+  ui.relayout()
   if not ui.frame:IsShown() then return end
   local learned = readProfessions()
   if not selected or not BY_ID[selected] then selected = next(learned) or D.profs[1].id end
@@ -1037,7 +1085,7 @@ Render = function()
   else
     ui.skillFS:SetText("|cff9da1aanot learned|r")
   end
-  ui.barFill:SetWidth(math.max(1, BARW * math.min(v, 300) / 300))
+  ui.barFill:SetWidth(math.max(1, ui.dim.barw * math.min(v, 300) / 300))
   for i, pt in ipairs(LEGACY) do
     if v >= pt then ui.marks[i]:SetVertexColor(1, 0.82, 0.3) else ui.marks[i]:SetVertexColor(0.45, 0.48, 0.55) end
   end
@@ -1214,7 +1262,7 @@ Render = function()
           y = y + 18
         end
         ui.secTotal[gi]:ClearAllPoints()
-        ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", CW - 8, -secY)
+        ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 8, -secY)
         ui.secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
         if gi == 3 then
           if isBankOpen() then
@@ -1253,7 +1301,7 @@ Render = function()
       end
     end
     ui.shopTotal:ClearAllPoints()
-    ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", CW - 2, -titleY - 2)
+    ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 2, -titleY - 2)
     ui.shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
 
     if #owned > 0 then
@@ -1303,6 +1351,7 @@ end
 frame:SetScript("OnShow", function() scanBags(); Render() end)
 
 local function placeFrame()
+  if DB.size then frame:SetSize(DB.size[1], DB.size[2]) end
   frame:ClearAllPoints()
   if DB.pos then
     local point, rel, x, y = unpack(DB.pos)
@@ -1455,8 +1504,10 @@ SlashCmdList.LEGACYCRAFTING = function(input)
     msg(DB.minimap.hide and "Minimap button hidden. Type /lc minimap to bring it back." or "Minimap button shown.")
   elseif cmd == "reset" then
     DB.pos = nil
+    DB.size = nil
+    frame:SetSize(W, H)
     placeFrame()
-    msg("Window position reset.")
+    msg("Window size and position reset.")
   elseif cmd == "arrow" then
     if LegacyCraftingArrow:IsShown() then LegacyCraftingArrow:Hide(); msg("Guide arrow hidden.") else msg("Click a 'Guide me to' button to start the arrow.") end
   elseif cmd == "help" then

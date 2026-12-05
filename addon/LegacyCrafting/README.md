@@ -23,7 +23,7 @@ Replace the files in the `LegacyCrafting` folder, then type `/reload` in game. A
 ## Use
 
 - `/lc` or the minimap button opens the window. It also opens beside your profession window (untick **Auto** to stop that).
-- `/lc minimap` hides or shows the minimap button. `/lc reset` moves the window back to the middle.
+- Drag the grip in the bottom-right corner to resize the window. `/lc minimap` hides or shows the minimap button. `/lc reset` puts the window back to its normal size and position.
 - Prices and totals stay on the website: click **Guide link** in the window.
 
 No other addons needed. Auctionator is optional: if you have it, prices and a Send to Auctionator button appear.
