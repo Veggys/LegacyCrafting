@@ -237,8 +237,8 @@ end
 
 -- The trainer we're guiding the player to (for the arrow and the X marker).
 local active = nil
-local tomtomUID = nil
 local CROSS = 7 -- raid target icon 7 is the red X
+local MEDIA_PATH = "Interface\\AddOns\\LegacyCrafting\\Media\\"
 
 local function markIfTarget(unit)
   if not active or not unit or not UnitExists(unit) then return end
@@ -254,43 +254,165 @@ local function markIfTarget(unit)
   end
 end
 
+------------------------------------------------------------------------
+-- Guide arrow (our own, no other addons needed)
+------------------------------------------------------------------------
+
+-- Map position -> world position (continent, x, y in yards)
+local function worldPos(mapID, x, y)
+  if not (C_Map.GetWorldPosFromMapPos and CreateVector2D) then return end
+  local ok, cont, v = pcall(C_Map.GetWorldPosFromMapPos, mapID, CreateVector2D(x, y))
+  if ok and cont and v then
+    local wx, wy = v:GetXY()
+    return cont, wx, wy
+  end
+end
+
+local function playerPos()
+  local map = C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+  if not map then return end
+  local ok, pos = pcall(C_Map.GetPlayerMapPosition, map, "player")
+  if not ok or not pos then return end
+  local okXY, x, y = pcall(pos.GetXY, pos)
+  if not okXY or type(x) ~= "number" or (x == 0 and y == 0) then return end
+  return map, x, y
+end
+
+-- Returns distance in yards and the angle to turn (radians, + = left), or nil.
+local function heading()
+  if not active or not active.map then return end
+  local pmap, px, py = playerPos()
+  if not pmap then return end
+  local c1, ax, ay = worldPos(pmap, px, py)
+  local c2, bx, by = worldPos(active.map, active.x, active.y)
+  if not c1 or c1 ~= c2 then return end
+  -- Work out which way is east and south on the player's map, in world units.
+  local _, ox, oy = worldPos(pmap, 0, 0)
+  local _, ex, ey = worldPos(pmap, 1, 0)
+  local _, sx, sy = worldPos(pmap, 0, 1)
+  if not (ox and ex and sx) then return end
+  local Ex, Ey = ex - ox, ey - oy
+  local Sx, Sy = sx - ox, sy - oy
+  local El, Sl = math.sqrt(Ex * Ex + Ey * Ey), math.sqrt(Sx * Sx + Sy * Sy)
+  if El == 0 or Sl == 0 then return end
+  local dx, dy = bx - ax, by - ay
+  local east = (dx * Ex + dy * Ey) / El
+  local south = (dx * Sx + dy * Sy) / Sl
+  local dist = math.sqrt(dx * dx + dy * dy)
+  local okF, facing = pcall(GetPlayerFacing)
+  if not okF or type(facing) ~= "number" then return dist end
+  local atan2 = math.atan2 or math.atan
+  local bearing = atan2(-east, -south) -- counter-clockwise from north, like GetPlayerFacing
+  return dist, bearing - facing
+end
+
+local ARRIVE = 8 -- yards
+local arrow = CreateFrame("Frame", "LegacyCraftingArrow", UIParent)
+arrow:SetSize(64, 84)
+arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
+arrow:SetMovable(true)
+arrow:EnableMouse(true)
+arrow:RegisterForDrag("LeftButton")
+arrow:SetClampedToScreen(true)
+arrow:Hide()
+local arrowShadow = arrow:CreateTexture(nil, "ARTWORK")
+arrowShadow:SetTexture(MEDIA_PATH .. "arrow")
+arrowShadow:SetSize(52, 52)
+arrowShadow:SetPoint("TOP", 1, -3)
+arrowShadow:SetVertexColor(0, 0, 0, 0.6)
+local arrowTex = arrow:CreateTexture(nil, "OVERLAY")
+arrowTex:SetTexture(MEDIA_PATH .. "arrow")
+arrowTex:SetSize(52, 52)
+arrowTex:SetPoint("TOP", 0, -2)
+local arrowName = arrow:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+arrowName:SetPoint("TOP", arrow, "BOTTOM", 0, 18)
+arrowName:SetFont("Fonts\\MORPHEUS.TTF", 14, "OUTLINE")
+arrowName:SetTextColor(1, 0.86, 0.55)
+local arrowDist = arrow:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+arrowDist:SetPoint("TOP", arrowName, "BOTTOM", 0, -2)
+arrowDist:SetFont("Fonts\\FRIZQT__.TTF", 12, "OUTLINE")
+
+arrow:SetScript("OnDragStart", function(self) self:StartMoving() end)
+arrow:SetScript("OnDragStop", function(self)
+  self:StopMovingOrSizing()
+  local point, _, rel, x, y = self:GetPoint()
+  DB.arrowPos = { point, rel, x, y }
+end)
+arrow:SetScript("OnMouseUp", function(self, button)
+  if button == "RightButton" then active = nil; self:Hide(); msg("Guide arrow cleared.") end
+end)
+arrow:SetScript("OnEnter", function(self)
+  GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+  GameTooltip:SetText("Legacy Crafting guide")
+  GameTooltip:AddLine("Drag to move. Right-click to clear.", 1, 1, 1)
+  GameTooltip:Show()
+end)
+arrow:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+local tick, arrivedAt = 0, nil
+arrow:SetScript("OnUpdate", function(self, elapsed)
+  tick = tick + elapsed
+  if tick < 0.05 then return end
+  tick = 0
+  if not active then self:Hide(); return end
+  if arrivedAt then
+    if GetTime() - arrivedAt > 4 then active = nil; arrivedAt = nil; self:Hide() end
+    return
+  end
+  local dist, turn = heading()
+  if not dist then
+    arrowTex:SetAlpha(0.25); arrowShadow:SetAlpha(0.15)
+    arrowDist:SetText("|cffbbbbbbno position here|r")
+    return
+  end
+  arrowTex:SetAlpha(1); arrowShadow:SetAlpha(1)
+  if dist <= ARRIVE then
+    arrivedAt = GetTime()
+    arrowTex:SetRotation(0); arrowShadow:SetRotation(0)
+    arrowTex:SetVertexColor(0.45, 0.85, 0.45)
+    arrowDist:SetText("You're here")
+    if PlaySound and SOUNDKIT and SOUNDKIT.MAP_PING then pcall(PlaySound, SOUNDKIT.MAP_PING) end
+    return
+  end
+  arrowDist:SetText(string.format("%d yards", math.floor(dist + 0.5)))
+  if turn then
+    arrowTex:SetRotation(turn); arrowShadow:SetRotation(turn)
+    -- green when you're facing it, wax red when it's behind you
+    local off = math.abs(((turn + math.pi) % (2 * math.pi)) - math.pi) / math.pi
+    arrowTex:SetVertexColor(0.45 + 0.5 * off, 0.85 - 0.7 * off, 0.45 - 0.35 * off)
+  end
+end)
+
+local function placeArrow()
+  arrow:ClearAllPoints()
+  if DB.arrowPos then
+    local point, rel, x, y = unpack(DB.arrowPos)
+    arrow:SetPoint(point, UIParent, rel, x, y)
+  else
+    arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
+  end
+end
+
 local function waypoint(t)
-  local way = string.format("/way %s %.1f %.1f %s", t.zone, t.x or 0, t.y or 0, t.name)
   if not t.x then
     msg(t.name .. " has no map coordinates (" .. t.area .. ", " .. t.zone .. ").")
     return
   end
-  active = { name = t.name }
   local mapID = findMap(t.zone)
-  local done = false
-  -- TomTom: arrow with distance, arrival ping, clears itself when you arrive
-  if mapID and TomTom and TomTom.AddWaypoint then
-    if tomtomUID and TomTom.RemoveWaypoint then pcall(TomTom.RemoveWaypoint, TomTom, tomtomUID) end
-    local ok, uid = pcall(TomTom.AddWaypoint, TomTom, mapID, t.x / 100, t.y / 100, {
-      title = t.name .. " (trainer)", persistent = false, crazy = true, silent = true, from = "Legacy Crafting",
-    })
-    if ok and uid then tomtomUID = uid; done = true end
-  end
-  -- The game's own map pin as well (shows on the map and at the screen edge)
-  if mapID and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
-    local ok = pcall(function()
-      C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mapID, t.x / 100, t.y / 100))
-      if not done and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-        C_SuperTrack.SetSuperTrackedUserWaypoint(true)
-      end
-    end)
-    done = done or ok
-  end
-  if done then
-    msg("Heading to " .. t.name .. " (" .. t.zone .. " " .. t.x .. ", " .. t.y .. ")." ..
-      ((TomTom and tomtomUID) and " Follow the arrow." or "") .. " They'll get an X when you're close.")
+  if not mapID then
+    msg("Couldn't find " .. t.zone .. " on the map. " .. t.name .. " is at " .. t.x .. ", " .. t.y .. ".")
     return
   end
-  if SlashCmdList and SlashCmdList.TOMTOM_WAY then
-    SlashCmdList.TOMTOM_WAY(string.format("%s %.1f %.1f %s", t.zone, t.x, t.y, t.name))
-    return
+  active = { name = t.name, map = mapID, x = t.x / 100, y = t.y / 100 }
+  arrivedAt = nil
+  -- The game's own map pin too, so it shows on the world map
+  if C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
+    pcall(C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates(mapID, active.x, active.y))
   end
-  msg("Couldn't set a map pin. With TomTom installed, type: " .. way)
+  placeArrow()
+  arrowName:SetText(t.name)
+  arrow:Show()
+  msg("Heading to " .. t.name .. " (" .. t.zone .. " " .. t.x .. ", " .. t.y .. "). Follow the arrow; they'll get an X when you're close.")
 end
 ns.markIfTarget = markIfTarget
 
@@ -703,7 +825,7 @@ Render = function()
       bodyLines[#bodyLines + 1] = "|cff6b4a2a" .. whereOf(t) .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or "") .. "|r"
       if t.x then
         nBtn = nBtn + 1
-        cardBtns[nBtn]:SetLabel("Map pin: " .. t.name)
+        cardBtns[nBtn]:SetLabel("Guide me to " .. t.name)
         cardBtns[nBtn]:SetScript("OnClick", function() waypoint(t) end)
       end
     end
@@ -1005,8 +1127,10 @@ SlashCmdList.LEGACYCRAFTING = function(input)
     DB.pos = nil
     placeFrame()
     msg("Window position reset.")
+  elseif cmd == "arrow" then
+    if LegacyCraftingArrow:IsShown() then LegacyCraftingArrow:Hide(); msg("Guide arrow hidden.") else msg("Click a 'Guide me to' button to start the arrow.") end
   elseif cmd == "help" then
-    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle.")
+    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow.")
   else
     Toggle()
   end
