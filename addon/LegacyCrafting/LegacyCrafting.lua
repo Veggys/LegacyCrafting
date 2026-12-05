@@ -484,6 +484,90 @@ local function sendToAuctionator(listName, items)
 end
 
 ------------------------------------------------------------------------
+-- Bank: move needed materials into your bags (bank window must be open)
+------------------------------------------------------------------------
+
+local bankOpen = false
+local function isBankOpen()
+  return bankOpen or (BankFrame and BankFrame:IsShown()) or (BankPanel and BankPanel:IsShown()) or false
+end
+
+local function bankBags()
+  local ids, seen = {}, {}
+  local function add(b) if type(b) == "number" and not seen[b] then seen[b] = true; ids[#ids + 1] = b end end
+  if Enum and Enum.BagIndex then
+    for k, v in pairs(Enum.BagIndex) do
+      if type(k) == "string" and k:find("Bank") then add(v) end
+    end
+  end
+  add(BANK_CONTAINER or -1)
+  local first = (NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4) + 1
+  for b = first, first + (NUM_BANKBAGSLOTS or 7) - 1 do add(b) end
+  if REAGENTBANK_CONTAINER then add(REAGENTBANK_CONTAINER) end
+  return ids
+end
+
+local function freeBagSlots()
+  local free = 0
+  local fn = C_Container and C_Container.GetContainerNumFreeSlots
+  if not fn then return 99 end
+  for bag = 0, (NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4) do
+    local ok, n = pcall(fn, bag)
+    if ok and type(n) == "number" then free = free + n end
+  end
+  return free
+end
+
+local moving = false
+-- wants = { [itemName] = amount }. Moves whole stacks until each amount is covered.
+local function grabFromBank(wants, onDone)
+  if moving then return end
+  if not isBankOpen() then msg("Open your bank first."); return end
+  if InCombatLockdown and InCombatLockdown() then msg("Can't move items during combat."); return end
+  local getSlots = C_Container and C_Container.GetContainerNumSlots
+  local getInfo = C_Container and C_Container.GetContainerItemInfo
+  local use = C_Container and C_Container.UseContainerItem
+  if not (getSlots and getInfo and use) then msg("This game client doesn't allow moving bank items."); return end
+  local left, queue = {}, {}
+  for k, v in pairs(wants) do left[k] = v end
+  for _, bag in ipairs(bankBags()) do
+    local ok, n = pcall(getSlots, bag)
+    for slot = 1, (ok and n or 0) do
+      local okI, info = pcall(getInfo, bag, slot)
+      local name = okI and info and info.hyperlink and info.hyperlink:match("%[(.-)%]")
+      if name and (left[name] or 0) > 0 then
+        queue[#queue + 1] = { bag = bag, slot = slot, name = name, count = info.stackCount or 1 }
+        left[name] = left[name] - (info.stackCount or 1)
+      end
+    end
+  end
+  if #queue == 0 then msg("Couldn't find those items in the open bank."); return end
+  moving = true
+  local i, moved = 0, 0
+  local function step()
+    i = i + 1
+    local q = queue[i]
+    if not q or not isBankOpen() then
+      moving = false
+      msg(string.format("Moved %d stack%s from your bank to your bags.", moved, moved == 1 and "" or "s"))
+      if onDone then onDone() end
+      return
+    end
+    if freeBagSlots() <= 0 then
+      moving = false
+      msg("Your bags are full. Make some room and click Grab again.")
+      if onDone then onDone() end
+      return
+    end
+    local okI, info = pcall(getInfo, q.bag, q.slot)
+    if okI and info and info.isLocked then i = i - 1; C_Timer.After(0.2, step); return end
+    if pcall(use, q.bag, q.slot) then moved = moved + 1 end
+    C_Timer.After(0.25, step)
+  end
+  step()
+end
+
+------------------------------------------------------------------------
 -- Look
 ------------------------------------------------------------------------
 
@@ -582,6 +666,7 @@ close:SetScript("OnClick", function() frame:Hide() end)
 -- Profession icons
 local selected
 local Render
+local Refresh -- defined below Render; declared here so buttons can call it
 local icons = {}
 for i, p in ipairs(D.profs) do
   local b = CreateFrame("Button", nil, frame, "BackdropTemplate")
@@ -694,6 +779,8 @@ for i = 1, 3 do
   secTitle[i] = text(body, "normal", C.text)
   secTotal[i] = text(body, "normal", C.text, "RIGHT")
 end
+local grabBtn = flatButton(body, "Grab from bank", 112, 18, true)
+grabBtn:Hide()
 local haveFS = text(body, "small", C.dim)
 haveFS:SetWidth(CW - 4)
 local rows = {}
@@ -879,6 +966,7 @@ Render = function()
   for _, r in ipairs(rows) do r:Hide() end
   for i = 1, 3 do secTitle[i]:SetText(""); secTotal[i]:SetText(""); secBand[i]:Hide(); secIcon[i]:Hide(); secRule[i]:Hide() end
   haveFS:SetText("")
+  grabBtn:Hide()
   sendBtn:Hide()
   hintFS:SetText("")
   shopTitle:SetText("")
@@ -946,6 +1034,21 @@ Render = function()
         secTotal[gi]:ClearAllPoints()
         secTotal[gi]:SetPoint("TOPRIGHT", body, "TOPLEFT", CW - 8, -secY)
         secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
+        if gi == 3 then
+          if isBankOpen() then
+            secTotal[gi]:SetText("")
+            local wants = {}
+            for _, it in ipairs(g) do wants[it.name] = it.take end
+            grabBtn:ClearAllPoints()
+            grabBtn:SetPoint("RIGHT", secBand[gi], "RIGHT", -4, 0)
+            grabBtn:SetLabel(moving and "Moving..." or "Grab from bank")
+            grabBtn.tip = "Moves these items from your bank into your bags (whole stacks)."
+            grabBtn:SetScript("OnClick", function() grabFromBank(wants, Refresh) end)
+            grabBtn:Show()
+          else
+            secTotal[gi]:SetText("|cff9da1aaopen your bank|r")
+          end
+        end
         grand = grand + sub; grandKnown = grandKnown or subKnown; missing = missing + subMissing
         y = y + 10
       end
@@ -988,7 +1091,7 @@ Render = function()
 end
 
 local pending
-local function Refresh()
+Refresh = function()
   if pending then return end
   pending = true
   C_Timer.After(0.3, function()
@@ -1114,6 +1217,9 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     markIfTarget("mouseover")
   elseif event == "PLAYER_TARGET_CHANGED" then
     markIfTarget("target")
+  elseif event == "BANKFRAME_OPENED" or event == "BANKFRAME_CLOSED" then
+    bankOpen = (event == "BANKFRAME_OPENED")
+    Refresh()
   elseif event == "TRADE_SKILL_CLOSE" then
     if frame.anchored then frame:Hide(); frame.anchored = nil end
   else
