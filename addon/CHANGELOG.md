@@ -2,6 +2,15 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.14.0
+
+- **No early Artisan training:** the recipes the guide uses from 200 to 225 don't need Artisan rank or level 35, only the skill. Artisan training now comes at 225, where your skill stops.
+  - Tailoring: Black Mageweave Shoulders, Bolt of Runecloth and Red Mageweave Bag, from Timothy Worthington (Theramore) or Daryl Stack (Tarren Mill).
+  - Engineering: Unstable Trigger and Mithril Casing, from Springspindle Fizzlegear (Ironforge), Roxxik (Orgrimmar) or Buzzek Bracketswing (Gadgetzan).
+  - Leatherworking: Nightscape Pants, from Drakk Stonehand (Aerie Peak) or Hahrana Ironhide (Camp Mojache).
+  - Blacksmithing: Heavy Mithril Axe, from Bengus Deepforge, Saru Steelfury or Brikk Keencraft; Mithril Coif, from Brikk Keencraft in Booty Bay.
+- Each of these steps now says which trainer teaches the recipe, and the "Learn the recipe" card points there.
+
 ## 2.13.5
 
 - **Tailoring and Blacksmithing 140–150 no longer wait for Expert:** Bolt of Mageweave and Green Iron Bracers are taught by Expert trainers, but from skill 140 at any character level. The guide now has you learn the recipe at 140 (the card names the trainers) and train Expert at 150, where your skill is capped anyway.

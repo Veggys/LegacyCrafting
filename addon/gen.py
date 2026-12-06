@@ -185,9 +185,9 @@ profs.append(dict(
   ('193–194','Gyromatic Micro-Adjustor','1','4 Steel Bar'),
   ('194–195','Iron Grenade','3','3 Iron Bar, 3 Heavy Blasting Powder (from 3 Heavy Stone), 3 Silk Cloth',{'Iron Bar':3,'Heavy Stone':3,'Silk Cloth':3}),
   ('195–200','Mithril Tube','6','18 Mithril Bar'),
-  ('T','200',''),
   ('200–215','Unstable Trigger','21','21 Mithril Bar, 21 Mageweave Cloth, 21 Solid Blasting Powder'),
   ('215–225','Mithril Casing','~17','51 Mithril Bar'),
+  ('T','225',''),
   ('225–238','Mithril Casing','~23','69 Mithril Bar'),
   ('238–250','Hi-Explosive Bomb','20','40 Mithril Casing, 20 Unstable Trigger, 40 Solid Blasting Powder'),
   ('250–260','Dense Blasting Powder','44','88 Dense Stone'),
@@ -222,8 +222,8 @@ profs.append(dict(
   ('165–175','Guardian Gloves','10','40 Heavy Leather, 10 Cured Heavy Hide, 10 Silken Thread'),
   ('175–185','Barbaric Harness','10','140 Heavy Leather, 20 Fine Thread, 10 Iron Buckle'),
   ('185–205','Nightscape Headband','22','110 Thick Leather, 44 Silken Thread'),
-  ('T','205',''),
   ('205–225','Nightscape Pants','~24','336 Thick Leather, 96 Silken Thread'),
+  ('T','225',''),
   ('225–235','Nightscape Pants','~12','168 Thick Leather, 48 Silken Thread'),
   ('235–265','Wicked Leather Gauntlets','36','288 Rugged Leather, 36 Black Dye, 36 Rune Thread'),
   ('265–300','Runic Leather Headband','49','686 Rugged Leather, 490 Runecloth, 49 Rune Thread'),
@@ -256,7 +256,6 @@ profs.append(dict(
   ('180–185','Solid Sharpening Stone','28','28 Solid Stone'),
   ('185–195','Golden Scale Bracers','15','75 Steel Bar, 30 Heavy Grinding Stone'),
   ('195–210','Mithril Plate Pants','17','204 Mithril Bar'),
-  ('T','210',''),
   ('210–215','Heavy Mithril Axe','6','72 Mithril Bar, 12 Citrine, 6 Solid Grinding Stone, 24 Heavy Leather'),
   ('215–225','Mithril Coif','10','100 Mithril Bar, 60 Mageweave Cloth'),
   ('T','225',''),
@@ -294,10 +293,10 @@ profs.append(dict(
   ('150–171','Crimson Silk Vest','21','84 Bolt of Silk Cloth (from 336 Silk Cloth), 42 Fine Thread, 42 Red Dye',{'Silk Cloth':336,'Fine Thread':42,'Red Dye':42}),
   ('171–185','Crimson Silk Pantaloons','16','64 Bolt of Silk Cloth (from 256 Silk Cloth), 32 Silken Thread, 32 Red Dye',{'Silk Cloth':256,'Silken Thread':32,'Red Dye':32}),
   ('185–200','Black Mageweave Leggings','22','44 Bolt of Mageweave (23 from 140–150, make 21 from 105 Mageweave Cloth), 66 Silken Thread',{'Mageweave Cloth':105,'Silken Thread':66}),
-  ('T','200',''),
   ('200–205','Black Mageweave Shoulders','5','15 Bolt of Mageweave (from 75 Mageweave Cloth), 10 Heavy Silken Thread',{'Mageweave Cloth':75,'Heavy Silken Thread':10}),
   ('205–215','Bolt of Runecloth','23','115 Runecloth'),
   ('215–225','Red Mageweave Bag','17','85 Bolt of Mageweave (from 425 Mageweave Cloth), 34 Heavy Silken Thread, 34 Red Dye',{'Mageweave Cloth':425,'Heavy Silken Thread':34,'Red Dye':34}),
+  ('T','225',''),
   ('225–240','Runecloth Belt','24','72 Bolt of Runecloth (23 from 205–215, make 49 from 245 Runecloth), 24 Rune Thread',{'Runecloth':245,'Rune Thread':24}),
   ('240–250','Runecloth Gloves','11','44 Bolt of Runecloth (from 220 Runecloth), 11 Rune Thread, 44 Rugged Leather',{'Runecloth':220,'Rune Thread':11,'Rugged Leather':44}),
   ('250–280','Runecloth Cuffs','39','195 Bolt of Runecloth (from 975 Runecloth), 39 Rune Thread, 39 Ironweb Spider Silk',{'Runecloth':975,'Rune Thread':39,'Ironweb Spider Silk':39}),
@@ -525,6 +524,15 @@ RECIPE={
 # Taught only by Expert trainers, but they teach it from skill 140 at any level: you don't need Expert yet.
 RECIPE['tailoring']['Bolt of Mageweave'] = "Taught only by Expert trainers: Georgio Bolero (Stormwind) or Josef Gregorian (Undercity). You don't need Expert Tailoring for it: they teach it from skill 140 at any character level"
 RECIPE['blacksmithing']['Green Iron Bracers'] = "Taught only by Expert trainers: Bengus Deepforge (Ironforge) or Saru Steelfury (Orgrimmar). You don't need Expert Blacksmithing for it: they teach it from skill 140 at any character level"
+# Recipes past 200 taught by Expert or Artisan trainers by skill alone: no Artisan rank (or level 35) needed.
+_NOART = " You don't need Artisan {p} for it: the trainer teaches it from your skill alone, at any character level"
+for _r in ('Black Mageweave Shoulders','Bolt of Runecloth','Red Mageweave Bag'):
+    RECIPE['tailoring'][_r] = "Taught by the Artisan tailoring trainers: Timothy Worthington (Theramore Isle, Dustwallow Marsh) for Alliance or Daryl Stack (Tarren Mill, Hillsbrad Foothills) for Horde." + _NOART.format(p='Tailoring')
+for _r in ('Unstable Trigger','Mithril Casing'):
+    RECIPE['engineering'][_r] = "Taught by the Expert engineering trainers: Springspindle Fizzlegear (Ironforge) or Roxxik (Orgrimmar), or Buzzek Bracketswing in Gadgetzan." + _NOART.format(p='Engineering')
+RECIPE['leatherworking']['Nightscape Pants'] = "Taught by the Artisan leatherworking trainers: Drakk Stonehand (Aerie Peak, The Hinterlands) for Alliance or Hahrana Ironhide (Camp Mojache, Feralas) for Horde." + _NOART.format(p='Leatherworking')
+RECIPE['blacksmithing']['Heavy Mithril Axe'] = "Taught by the Expert blacksmithing trainers: Bengus Deepforge (Ironforge) or Saru Steelfury (Orgrimmar), or Brikk Keencraft in Booty Bay." + _NOART.format(p='Blacksmithing')
+RECIPE['blacksmithing']['Mithril Coif'] = "Taught only by Brikk Keencraft in Booty Bay (Stranglethorn Vale)." + _NOART.format(p='Blacksmithing')
 RECIPE['firstaid']={'Heavy Silk Bandage':"Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands) for Alliance or Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh) for Horde, the same vendors as the Expert book",
  'Mageweave Bandage':"Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands) for Alliance or Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh) for Horde"}
 RECIPE['cooking']={'Brilliant Smallfish':'Recipe from Tharynn Bouden (Goldshire, Elwynn Forest) for Alliance or Sewa Mistrunner (Thunder Bluff) for Horde, 40c',
