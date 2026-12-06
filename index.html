@@ -113,7 +113,7 @@ tr.train b{color:var(--ink)}
 <style>
 .mktline{color:var(--muted);margin-top:10px}.mktline b{color:var(--ink,inherit)}
 .mktchip{font-size:12px;color:var(--muted)}
-.netline{font-size:13px}.netline:empty+br{display:none}.profit{color:var(--green);font-weight:600}
+.netline{font-size:13px}.netline:empty+br{display:none}.sellwhere{font-size:12.5px;color:var(--muted);display:inline-block;max-width:46ch;line-height:1.45}.sellwhere:empty+br{display:none}.sellwhere b{color:var(--text);font-weight:600}.addon-upd{margin-top:-6px}.profit{color:var(--green);font-weight:600}
 .mtip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 14px}
 .herocta{display:inline-block;margin-top:22px;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:600;text-decoration:none;backdrop-filter:blur(4px)}
 .herocta:hover{background:rgba(255,255,255,.2)}
@@ -301,7 +301,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </style>
 <div class="panel" id="alchemy" role="tabpanel" aria-labelledby="t-alchemy" hidden>
 <section class="phead th-alchemy"><span class="wm" aria-hidden="true"><svg class="wmsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-alchemy"/></svg></span><div class="wrap">
-  <div class="sec-head"><h2>Alchemy</h2><span><span class="brname">1–150</span> · ~<span data-total="alchemy">2g 68s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="feeline" data-fees='{"1": [3610, 3], "2": [15000, 0], "3": [98000, 0]}'></span></span></div>
+  <div class="sec-head"><h2>Alchemy</h2><span><span class="brname">1–150</span> · ~<span data-total="alchemy">2g 68s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{"1": [3610, 3], "2": [15000, 0], "3": [98000, 0]}'></span></span></div>
   
   <div class="brk" role="group" aria-label="Skill range" data-p="alchemy"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-alchemy">Your current Alchemy skill</label><input id="sk-alchemy" class="skill" data-p="alchemy" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="alchemy">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -330,7 +330,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </div>
 <div class="panel" id="enchanting" role="tabpanel" aria-labelledby="t-enchanting" hidden>
 <section class="phead th-enchanting"><span class="wm" aria-hidden="true"><svg class="wmsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-enchanting"/></svg></span><div class="wrap">
-  <div class="sec-head"><h2>Enchanting</h2><span><span class="brname">1–150</span> · ~<span data-total="enchanting">3g 76s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="feeline" data-fees='{"1": [1810, 4], "2": [18500, 2], "3": [54400, 4]}'></span></span></div>
+  <div class="sec-head"><h2>Enchanting</h2><span><span class="brname">1–150</span> · ~<span data-total="enchanting">3g 76s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{"1": [1810, 4], "2": [18500, 2], "3": [54400, 4]}'></span></span></div>
   <a class="mbanner" href="#ench-macros"><span class="mb-ic" aria-hidden="true"><svg class="mbsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-enchanting"/></svg></span><span class="mb-tx"><b>One-key enchanting macros</b><span>Keep pressing one key to enchant your gear over and over. There’s a macro for each slot, ready to copy.</span></span><span class="mb-go">Jump to macros <span aria-hidden="true">↓</span></span></a>
   <div class="brk" role="group" aria-label="Skill range" data-p="enchanting"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-enchanting">Your current Enchanting skill</label><input id="sk-enchanting" class="skill" data-p="enchanting" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="enchanting">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -371,7 +371,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </div>
 <div class="panel" id="engineering" role="tabpanel" aria-labelledby="t-engineering" hidden>
 <section class="phead th-engineering"><span class="wm" aria-hidden="true"><svg class="wmsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-engineering"/></svg></span><div class="wrap">
-  <div class="sec-head"><h2>Engineering</h2><span><span class="brname">1–150</span> · ~<span data-total="engineering">4g 76s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="feeline" data-fees='{"1": [3130, 1], "2": [64450, 0], "3": [34400, 0]}'></span></span></div>
+  <div class="sec-head"><h2>Engineering</h2><span><span class="brname">1–150</span> · ~<span data-total="engineering">4g 76s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{"1": [3130, 1], "2": [64450, 0], "3": [34400, 0]}'></span></span></div>
   
   <div class="brk" role="group" aria-label="Skill range" data-p="engineering"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-engineering">Your current Engineering skill</label><input id="sk-engineering" class="skill" data-p="engineering" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="engineering">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -400,7 +400,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </div>
 <div class="panel" id="leatherworking" role="tabpanel" aria-labelledby="t-leatherworking" hidden>
 <section class="phead th-leatherworking"><span class="wm" aria-hidden="true"><svg class="wmsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-leatherworking"/></svg></span><div class="wrap">
-  <div class="sec-head"><h2>Leatherworking</h2><span><span class="brname">1–150</span> · ~<span data-total="leatherworking">8g 58s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="feeline" data-fees='{"1": [3810, 1], "2": [67400, 0], "3": [34000, 0]}'></span></span></div>
+  <div class="sec-head"><h2>Leatherworking</h2><span><span class="brname">1–150</span> · ~<span data-total="leatherworking">8g 58s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{"1": [3810, 1], "2": [67400, 0], "3": [34000, 0]}'></span></span></div>
   
   <div class="brk" role="group" aria-label="Skill range" data-p="leatherworking"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-leatherworking">Your current Leatherworking skill</label><input id="sk-leatherworking" class="skill" data-p="leatherworking" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="leatherworking">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -429,7 +429,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </div>
 <div class="panel" id="blacksmithing" role="tabpanel" aria-labelledby="t-blacksmithing" hidden>
 <section class="phead th-blacksmithing"><span class="wm" aria-hidden="true"><svg class="wmsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-blacksmithing"/></svg></span><div class="wrap">
-  <div class="sec-head"><h2>Blacksmithing</h2><span><span class="brname">1–150</span> · ~<span data-total="blacksmithing">11g 58s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="feeline" data-fees='{"1": [10160, 1], "2": [86000, 0], "3": [75000, 0]}'></span></span></div>
+  <div class="sec-head"><h2>Blacksmithing</h2><span><span class="brname">1–150</span> · ~<span data-total="blacksmithing">11g 58s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{"1": [10160, 1], "2": [86000, 0], "3": [75000, 0]}'></span></span></div>
   
   <div class="brk" role="group" aria-label="Skill range" data-p="blacksmithing"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-blacksmithing">Your current Blacksmithing skill</label><input id="sk-blacksmithing" class="skill" data-p="blacksmithing" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="blacksmithing">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -458,7 +458,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </div>
 <div class="panel" id="tailoring" role="tabpanel" aria-labelledby="t-tailoring" hidden>
 <section class="phead th-tailoring"><span class="wm" aria-hidden="true"><svg class="wmsvg" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-tailoring"/></svg></span><div class="wrap">
-  <div class="sec-head"><h2>Tailoring</h2><span><span class="brname">1–150</span> · ~<span data-total="tailoring">14g 76s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="feeline" data-fees='{"1": [9310, 1], "2": [81750, 0], "3": [126000, 1]}'></span></span></div>
+  <div class="sec-head"><h2>Tailoring</h2><span><span class="brname">1–150</span> · ~<span data-total="tailoring">14g 76s</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{"1": [9310, 1], "2": [81750, 0], "3": [126000, 1]}'></span></span></div>
   
   <div class="brk" role="group" aria-label="Skill range" data-p="tailoring"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">Each range ends in a Legacy point. The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-tailoring">Your current Tailoring skill</label><input id="sk-tailoring" class="skill" data-p="tailoring" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="tailoring">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -496,10 +496,11 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
         <li><b>A guide arrow.</b> Points to the trainer with the distance in yards, and a Target &amp; mark button puts an X on them when you arrive.</li>
         <li><b>A shopping list that knows your bags.</b> Split into auction house, vendor, bank and guild bank, with buttons to grab from the bank and guild bank.</li>
         <li><b>Your own realm's prices.</b> At the auction house, Scan prices looks up today's prices for your list. With Auctionator installed, its prices are used and one click sends the list to it.</li>
-        <li><b>Sell what you make.</b> Shows what your leftover crafts are worth and your net cost or profit for the range.</li>
+        <li><b>Sell what you make.</b> Lists your leftover crafts under "Sell on the auction house" or "Sell to a vendor", whichever pays better, with your net cost or profit for the range.</li>
         <li><b>Not learned yet?</b> It shows the trainer in each city so you can pick one and go.</li>
       </ul>
-      <p><a class="dl" href="https://veggys.github.io/LegacyCrafting/downloads/LegacyCrafting.zip" target="_blank" rel="noopener">Download the addon <span>v2.0.0 · zip</span></a></p>
+      <p><a class="dl" href="https://veggys.github.io/LegacyCrafting/downloads/LegacyCrafting.zip" target="_blank" rel="noopener">Download the addon <span>v2.1.0 · zip</span></a></p>
+      <p class="muted addon-upd">Last updated December 6, 2026</p>
       <p class="muted">For WoW: Forever. No other addons needed; Auctionator is optional. English game client.</p>
       <h3>Install</h3>
       <ol class="addon-steps">
@@ -1198,6 +1199,16 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
       const full=S.reduce((a,b)=>a+bt[pid][b],0);
       if(!known){el.textContent='';continue}
       const net=full-back;el.innerHTML='Sell what you make: about '+m(back)+' back, '+(net>=0?'net ~'+m(net):'<span class="profit">profit ~'+m(-net)+'</span>')}
+    // Where to sell each leftover: the auction house only when it pays at least 25% more than a vendor
+    // after the 5% cut and at least 10s more for the batch (listing costs a deposit and takes time).
+    const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    for(const pid in bt){const el=document.querySelector(`#${pid} .sellwhere`);if(!el)continue;
+      const S=BR[pid]==='all'?['1','2','3']:[BR[pid]||'1'];const qty={};
+      for(const b of S)for(const[k,q]of Object.entries((SELL[pid]||{})[b]||{}))qty[k]=(qty[k]||0)+q;
+      const ah=[],vd=[];
+      for(const[k,q]of Object.entries(qty).sort()){const a=(k in P)?Math.floor(P[k]*0.95):0,v=PV[k]||0;
+        if(a&&(!v||(a>=v*1.25&&(a-v)*q>=1000)))ah.push(q+' '+esc(k));else if(v)vd.push(q+' '+esc(k))}
+      el.innerHTML=(ah.length?'<b>Auction house:</b> '+ah.join(', '):'')+(ah.length&&vd.length?'<br>':'')+(vd.length?'<b>Vendor:</b> '+vd.join(', '):'')}
     renderTrends(D);renderDeals(D,P,m);
     const o1=Object.keys(bt).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
