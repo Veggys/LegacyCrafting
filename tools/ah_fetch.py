@@ -5,8 +5,12 @@ Reads every listing on the Alliance and Horde auction houses for each US/EU rule
 works out a price per item, and rewrites only the prices JSON block in index.html.
 Standard library only. Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
 
-House groups (each ruleset has its own Alliance / Horde / Blackwater houses; the API
-doesn't label them, so this was matched against wow.gg prices on 2026-12-06):
+House groups. The API names the rulesets (/data/wow/ruleset/{id}: 1 PvP, 2 Normal,
+3 Roleplay, 15 Roleplay PvP), but every ruleset lists all 15 houses and a house's "ruleset"
+link only echoes the URL used, so the house -> ruleset mapping isn't in the API. It follows
+the ID layout (110-118 = Alliance/Horde/Blackwater for three slots, then 119-121 and
+123-125), and was confirmed against wow.gg's per-ruleset prices on 2026-12-06 in US and EU.
+Houses 112/115/118 are an empty, unused slot.
 """
 import base64, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
