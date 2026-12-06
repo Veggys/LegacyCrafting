@@ -173,6 +173,38 @@ local function tooltipFor(e)
   return t
 end
 
+local FRESH = 3600 -- a scan younger than this counts as fresh for "Scan all"
+
+-- Auction items a recipe needs priced: what it makes, and materials not bought from a vendor.
+local function scanItemsFor(entries)
+  local items, seen = {}, {}
+  local D = ns.DATA
+  local function add(name, id, want)
+    if name and id and not seen[id] then
+      seen[id] = true
+      items[#items + 1] = { name = name, id = id, want = want }
+    end
+  end
+  for _, e in ipairs(entries) do
+    add(e.r.outName, e.r.out, 3)
+    for _, mt in ipairs(e.r.mats) do
+      if mt.name and not (D.vendor and D.vendor[mt.name]) then add(mt.name, mt.id, mt.q * 5) end
+    end
+  end
+  return items
+end
+
+-- Age in seconds of the oldest scanned price a recipe uses (nil if any is missing or not from a scan).
+local function priceAge(e)
+  local P, oldest = PR(), nil
+  for _, it in ipairs(scanItemsFor({ e })) do
+    local _, t = P.scanPrice(it.name)
+    if not t then return nil end
+    oldest = math.min(oldest or t, t)
+  end
+  return oldest and (time() - oldest) or nil
+end
+
 -- One card per recipe, built on demand and reused.
 local cards = {}
 local function card(i, parent)
@@ -265,6 +297,15 @@ function TC.render(ui, y, p, Refresh)
   ui.secTotal[gi]:ClearAllPoints()
   ui.secTotal[gi]:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -8, 0)
   ui.secTotal[gi]:SetText(DIM .. "Per craft|r")
+  -- The explanation lives in the header's tooltip instead of a paragraph under the list
+  local hit = ui.secHit[gi]
+  hit.icon:SetTexture("Interface\\FriendsFrame\\InformationIcon")
+  hit.icon:ClearAllPoints()
+  hit.icon:SetPoint("LEFT", ui.secTitle[gi], "RIGHT", 6, 0)
+  local age = time() - (snap.t or time())
+  hit.tip = "Profit is what one craft sells for (the better of the auction price after the 5% cut, or a vendor) minus its materials at current prices.\n\nRecipes and cooldowns are read from your " .. p.name .. " window" .. (age > 120 and (", last opened " .. left(age) .. " ago") or "") .. ". Open it again to refresh them."
+  hit:SetScript("OnClick", nil)
+  hit:Show()
   y = y + 32
 
   -- Cooldown summary first, so it isn't buried under a long list (transmutes share one)
@@ -339,6 +380,8 @@ function TC.render(ui, y, p, Refresh)
     bits[#bits + 1] = "Materials " .. (e.known and money(e.cost) or (DIM .. "?|r"))
     local listed = r.outName and P.scanListed(r.outName)
     if listed and listed <= 2 then bits[#bits + 1] = ORANGE .. listed .. " listed|r" end
+    local age = e.known and priceAge(e)
+    if age then bits[#bits + 1] = (age > FRESH and ORANGE or DIM) .. "Prices " .. (age < 120 and "just now" or (left(age) .. " old")) .. "|r" end
     c.line:SetWidth(cw - 22)
     c.line:ClearAllPoints()
     c.line:SetPoint("TOPLEFT", c.title, "BOTTOMLEFT", 0, -3)
@@ -382,29 +425,35 @@ function TC.render(ui, y, p, Refresh)
     y = y + ui.sellFS:GetStringHeight() + 10
   end
 
-  -- Scan every output and every auction-bought material
-  local items, seen = {}, {}
-  local function add(name, id, want)
-    if name and id and not seen[id] then
-      seen[id] = true
-      items[#items + 1] = { name = name, id = id, want = want }
-    end
+  -- Two scans: just the recipes on screen, or everything (skipping prices scanned in the last hour,
+  -- so a repeat "Scan all" is quick and recipes that start making money still get found).
+  local shownItems = scanItemsFor(list)
+  local allItems = scanItemsFor(all)
+  local stale = {}
+  for _, it in ipairs(allItems) do
+    local _, t = P.scanPrice(it.name)
+    if not t or time() - t > FRESH then stale[#stale + 1] = it end
   end
-  local D = ns.DATA
-  for _, e in ipairs(all) do
-    add(e.r.outName, e.r.out, 3)
-    for _, mt in ipairs(e.r.mats) do
-      if mt.name and not (D.vendor and D.vendor[mt.name]) then add(mt.name, mt.id, mt.q * 5) end
-    end
-  end
+  local allQueue = #stale > 0 and stale or allItems
   local S = P.SCAN
-  ui.scanBtn:SetLabel(S.running and string.format("Scanning %d of %d...", math.min(S.i, #S.queue), #S.queue)
-    or string.format("Scan prices (%d items)", #items))
-  ui.scanBtn.tip = "Looks up today's prices for everything your recipes make and use, on your own auction house. About a second per item."
-  ui.scanBtn:SetScript("OnClick", function() P.scanStart(items, Refresh, Refresh) end)
-  ui.layoutPinned(P.ahOpen() and #items > 0, false)
-  local age = time() - (snap.t or time())
-  ui.hintFS:SetText("Profit is what one craft sells for (the better of auction after the 5% cut, or a vendor) minus materials. Recipes and cooldowns as of when you last opened " .. p.name .. (age > 120 and (" (" .. left(age) .. " ago)") or "") .. "." .. (unpriced > 0 and string.format(" %d still need prices%s.", unpriced, P.ahOpen() and "" or ": click Scan prices at the auction house") or ""))
+  local both = #shownItems < #allItems
+  if S.running then
+    ui.scanBtn:SetLabel(string.format("Scanning %d of %d...", math.min(S.i, #S.queue), #S.queue))
+  else
+    ui.scanBtn:SetLabel(#stale > 0 and string.format("Scan all (%d)", #stale) or string.format("Rescan all (%d)", #allItems))
+  end
+  ui.scanBtn.tip = #stale > 0 and string.format("Scans every recipe's prices: %d items with no price or one older than an hour. About a second per item.", #stale)
+    or "Every price is under an hour old. This rescans all of them anyway. About a second per item."
+  ui.scanBtn:SetScript("OnClick", function() P.scanStart(allQueue, Refresh, Refresh) end)
+  ui.sendBtn:SetLabel(string.format("Scan shown (%d)", #shownItems))
+  ui.sendBtn.tip = "Scans only the recipes shown above (after the slider). Quick way to refresh the ones you care about."
+  ui.sendBtn:SetScript("OnClick", function() P.scanStart(shownItems, Refresh, Refresh) end)
+  local atAH = P.ahOpen() and #allItems > 0
+  ui.layoutPinned(atAH, atAH and both and not S.running and #shownItems > 0)
+
+  if unpriced > 0 then
+    ui.hintFS:SetText(string.format("%d recipes still need prices%s.", unpriced, P.ahOpen() and ". Scan all finds them" or ". Scan at the auction house to rank them"))
+  end
   return y
 end
 

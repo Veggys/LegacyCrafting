@@ -1329,6 +1329,28 @@ local grabBtn = flatButton(body, "Grab from bank", 112, 18, true)
 grabBtn:Hide()
 local gGrabBtn = flatButton(body, "Grab from guild bank", 140, 18, true)
 gGrabBtn:Hide()
+
+-- Clickable section headers: fold a section away (remembered), or show a help tooltip.
+local secHit = {}
+for i = 1, 6 do
+  local h = CreateFrame("Button", nil, body)
+  h:SetAllPoints(secBand[i])
+  h:SetFrameLevel(body:GetFrameLevel() + 1)
+  h.icon = h:CreateTexture(nil, "OVERLAY")
+  h.icon:SetSize(12, 12)
+  h.icon:SetAlpha(0.7)
+  h:SetScript("OnEnter", function(self)
+    if not self.tip then return end
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText(self.tip, 1, 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  h:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  h:Hide()
+  secHit[i] = h
+end
+grabBtn:SetFrameLevel(body:GetFrameLevel() + 6)
+gGrabBtn:SetFrameLevel(body:GetFrameLevel() + 6)
 local haveFS = text(body, "small", C.dim)
 haveFS:SetWidth(CW - 4)
 local rows = {}
@@ -1491,13 +1513,27 @@ end
 frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
 
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs, secHit = secHit }
+
+-- Makes section gi's header fold its rows away on click. Returns true if it's folded.
+function ui.foldHeader(gi)
+  local h = ui.secHit[gi]
+  DB.fold = DB.fold or {}
+  local folded = DB.fold[gi] and true or false
+  h.icon:SetTexture(folded and "Interface\\Buttons\\UI-PlusButton-Up" or "Interface\\Buttons\\UI-MinusButton-Up")
+  h.icon:ClearAllPoints()
+  h.icon:SetPoint("LEFT", ui.secTitle[gi], "RIGHT", 6, 0)
+  h.tip = folded and "Click to show this section" or "Click to hide this section"
+  h:SetScript("OnClick", function() DB.fold[gi] = not DB.fold[gi]; Render() end)
+  h:Show()
+  return folded
+end
 
 -- Clears the list area (rows, sections, buttons, notes) before drawing it again.
 function ui.resetList()
   for _, r in ipairs(ui.rows) do r:Hide() end
   if PR.topHide then PR.topHide() end
-  for i = 1, 6 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide() end
+  for i = 1, 6 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide(); ui.secHit[i]:Hide() end
   ui.haveFS:SetText("")
   ui.grabBtn:Hide()
   ui.gGrabBtn:Hide()
@@ -1734,6 +1770,8 @@ Render = function()
         ui.secTitle[gi]:SetText(LABEL[gi])
         ui.secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
         local secY = y + 5
+        local folded = ui.foldHeader(gi)
+        local nStart = n
         y = y + 30
         for _, it in ipairs(g) do
           n = n + 1
@@ -1759,6 +1797,11 @@ Render = function()
           end
           r:Show()
           y = y + 18
+        end
+        if folded then
+          for k = nStart + 1, n do ui.row(k):Hide() end
+          y = secY - 5 + 30
+          ui.secTitle[gi]:SetText(LABEL[gi] .. string.format("  |cff9da1aa(%d)|r", #g))
         end
         ui.secTotal[gi]:ClearAllPoints()
         ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 8, -secY)
@@ -1821,6 +1864,10 @@ Render = function()
       ui.secTitle[gi]:SetPoint("LEFT", ui.secIcon[gi], "RIGHT", 7, 0)
       ui.secTitle[gi]:SetText("Sell what you make")
       ui.secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
+      local sellY = y
+      local sellFolded = ui.foldHeader(gi)
+      ui.secHit[gi].tip = ui.secHit[gi].tip .. "\n\nAuction prices are after the 5% cut. Listing costs a deposit you lose if it doesn't sell."
+      local sellStart = n
       y = y + 30
       n = n + 1
       local h = ui.row(n)
@@ -1862,6 +1909,11 @@ Render = function()
         y = y + 18
       end
       y = y + 6
+      if sellFolded then
+        for k = sellStart + 1, n do ui.row(k):Hide() end
+        y = sellY + 30
+        ui.secTitle[gi]:SetText(string.format("Sell what you make  |cff9da1aa(%d)|r", #sells))
+      end
       local txt
       if back > 0 then
         local net = grand - back
@@ -1869,7 +1921,7 @@ Render = function()
         if grandKnown then
           txt = txt .. "  ·  " .. (net > 0 and ("net cost " .. money(net)) or (GREEN .. "profit " .. money(-net) .. "|r"))
         end
-        txt = txt .. "\n|cff9da1aaAuction prices are after the 5% cut. Listing costs a deposit you lose if it doesn't sell.|r"
+
         if not anyAH then txt = txt .. "\n|cff9da1aaScan prices at the auction house to compare.|r" end
       else
         txt = "|cff9da1aaScan prices at the auction house to see what your crafts are worth.|r"
@@ -1889,6 +1941,7 @@ Render = function()
       ui.hintFS:SetText("You have everything for this range.")
     end
     local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
+    ui.sendBtn:SetLabel("Send list to Auctionator")
     ui.sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
     ui.sendBtn.tip = "Makes an Auctionator shopping list of the auction house items, with exact names and amounts."
     local scanItems = {}
@@ -1901,8 +1954,8 @@ Render = function()
     ui.scanBtn:SetScript("OnClick", function() PR.scanStart(scanItems, Refresh, Refresh) end)
     ui.layoutPinned(PR.ahOpen() and #scanItems > 0, hasAuctionator() and #groups[1] > 0)
     if missing > 0 then
-      ui.hintFS:SetText(PR.ahOpen() and "? means there's no price yet. Click Scan prices to look them up."
-        or "? means there's no price yet. At the auction house, click Scan prices" .. (hasAuctionator() and " (or run an Auctionator Full Scan)." or "."))
+      ui.hintFS:SetText(PR.ahOpen() and "? = no price yet. Click Scan prices."
+        or "? = no price yet. Scan prices at the auction house" .. (hasAuctionator() and " (or run an Auctionator Full Scan)." or "."))
     end
   end
   if ui.hintFS:GetText() and ui.hintFS:GetText() ~= "" then
