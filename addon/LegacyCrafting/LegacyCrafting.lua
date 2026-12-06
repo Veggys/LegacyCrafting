@@ -179,12 +179,31 @@ local function trainingFor(p, v, max)
   end
 end
 
+-- Which city's trainers to show. DB.city nil = automatic: the capital you're standing in,
+-- else the last one of your faction you visited (nil = all cities). Returns city, isAuto.
+ns.cityNow = function()
+  if DB.city then return DB.city, false end
+  local fac = faction()
+  local z = (GetRealZoneText and GetRealZoneText()) or (GetZoneText and GetZoneText())
+  DB.lastCity = DB.lastCity or {}
+  for _, c in ipairs(CITYLIST[fac] or {}) do
+    if c == z then DB.lastCity[fac] = c; return c, true end
+  end
+  return DB.lastCity[fac], true
+end
+ns.cityLabel = function()
+  local c, auto = ns.cityNow()
+  local short = c and c:gsub(" City", "") or "Any"
+  return (auto and "Auto: " or "City: ") .. short
+end
+
 local function trainersFor(pid, rank)
   local fac, out, inCity = faction(), {}, {}
+  local city = ns.cityNow()
   for _, t in ipairs(D.trainers[pid] or {}) do
     if t.rank == rank and (t.fac == fac or t.fac == "both") then
       out[#out + 1] = t
-      if DB.city and t.zone == DB.city then inCity[#inCity + 1] = t end
+      if city and t.zone == city then inCity[#inCity + 1] = t end
     end
   end
   if #inCity > 0 and rank ~= "R" then return inCity end
@@ -1551,9 +1570,9 @@ local hintFS = text(body, "small", C.dim)
 hintFS:SetWidth(CW)
 
 -- Footer
-local cityBtn = flatButton(frame, "City: Any", 110, 20)
+local cityBtn = flatButton(frame, "City: Any", 124, 20)
 cityBtn:SetPoint("BOTTOMLEFT", PAD, 12)
-cityBtn.tip = "Which city's trainers to show"
+cityBtn.tip = "Which city's trainers to show. Auto uses the capital you're in (or the last one you visited). Click to pick a city; cycle past the last one to go back to Auto."
 local webBtn = flatButton(frame, "Guide link", 84, 20)
 webBtn:SetPoint("LEFT", cityBtn, "RIGHT", 6, 0)
 webBtn.tip = "Prices, totals and the full guide"
@@ -1781,7 +1800,7 @@ Render = function()
       y = y + ui.hintFS:GetStringHeight() + 8
     end
     ui.body:SetHeight(y + 6)
-    ui.cityBtn:SetLabel("City: " .. ((DB.city or "Any"):gsub(" City", "")))
+    ui.cityBtn:SetLabel(ns.cityLabel())
     ui.autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
     return
   end
@@ -2197,7 +2216,7 @@ Render = function()
   ui.body:SetHeight(y + 6)
 
   -- Footer
-  ui.cityBtn:SetLabel("City: " .. ((DB.city or "Any"):gsub(" City", "")))
+  ui.cityBtn:SetLabel(ns.cityLabel())
   ui.autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
 end
 
@@ -2361,12 +2380,13 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     DB.ids = DB.ids or {}
     DB.minimap = DB.minimap or { angle = 200 }
     if DB.autoShow == nil then DB.autoShow = true end
+    if not DB.cityAuto then DB.city = nil; DB.cityAuto = true end  -- 2.11: switch everyone to automatic city once
     DB.gbank = nil  -- old account-wide guild bank snapshot; now kept per guild in DB.gbanks
     ui.applyRoutes()
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
                          "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED",
-                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED", "PLAYER_GUILD_UPDATE",
+                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED", "PLAYER_GUILD_UPDATE", "ZONE_CHANGED_NEW_AREA",
                          "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "PLAYER_INTERACTION_MANAGER_FRAME_HIDE",
                          "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
                          "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED",
@@ -2414,7 +2434,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     gbOpen = (event == "GUILDBANKFRAME_OPENED")
     if gbOpen then gbQueryAll() end
     Refresh()
-  elseif event == "PLAYER_GUILD_UPDATE" then
+  elseif event == "PLAYER_GUILD_UPDATE" or event == "ZONE_CHANGED_NEW_AREA" then
     Refresh()
   elseif event == "GUILDBANKBAGSLOTS_CHANGED" then
     gbRead()

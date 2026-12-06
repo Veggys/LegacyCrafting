@@ -2,6 +2,12 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.11.0
+
+- **City picks itself:** the city button now starts on **Auto**, which shows trainers in the capital you're standing in, or the last one you visited. Your faction's cities only.
+- Click the button to choose a city yourself; click past the last city to go back to Auto.
+- Everyone is switched to Auto once with this update.
+
 ## 2.10.0
 
 - **Learn the recipe first:** when the next step's recipe isn't learned yet, the step card now says **Learn <recipe>** instead of asking you to craft it.
