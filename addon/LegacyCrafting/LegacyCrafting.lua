@@ -871,7 +871,9 @@ local function cheapestAverage(getNum, getInfo, want)
     local ok, r = pcall(getInfo, i)
     if ok and r then
       local qty = r.quantity or 1
-      local unit = r.unitPrice or (r.buyoutAmount and qty > 0 and r.buyoutAmount / qty)
+      -- Commodities give unitPrice; item results give buyoutAmount, which is already per item
+      -- (their quantity is how many are listed at that price, not a stack to divide by).
+      local unit = r.unitPrice or r.buyoutAmount
       if unit and unit > 0 then
         if got >= want then break end
         local take = math.min(qty, want - got)
@@ -953,6 +955,19 @@ local function scanTick()
   if not ok then scanFinish("Price scan stopped by an error: " .. tostring(err)) end
 end
 
+-- /lc scandebug: print what the auction house actually returns for each item
+local function scanDump(q, kind, n, getInfo)
+  if not SCAN.debug then return end
+  msg(string.format("[debug] %s (%d): %s search, %d results", q.name, q.id, kind, n))
+  for i = 1, math.min(n, 3) do
+    local ok, r = pcall(getInfo, i)
+    if ok and type(r) == "table" then
+      msg(string.format("  #%d qty=%s unitPrice=%s buyout=%s bid=%s minBid=%s", i, tostring(r.quantity), tostring(r.unitPrice),
+        tostring(r.buyoutAmount), tostring(r.bidAmount), tostring(r.minBid)))
+    end
+  end
+end
+
 scanFrame:SetScript("OnEvent", function(_, event, arg)
   local q = SCAN.pending
   if not q or not q.sent then return end
@@ -963,15 +978,17 @@ scanFrame:SetScript("OnEvent", function(_, event, arg)
       local full = not C_AuctionHouse.HasFullCommoditySearchResults or C_AuctionHouse.HasFullCommoditySearchResults(q.id)
       local n = C_AuctionHouse.GetNumCommoditySearchResults(q.id) or 0
       if (not has) or (not full and n == 0) then q.sent = 0; return end -- ask again on the next tick
-      scanRecord(q.name, cheapestAverage(function() return n end,
-        function(i) return C_AuctionHouse.GetCommoditySearchResultInfo(q.id, i) end, q.want))
+      local gi = function(i) return C_AuctionHouse.GetCommoditySearchResultInfo(q.id, i) end
+      scanDump(q, "commodity", n, gi)
+      scanRecord(q.name, cheapestAverage(function() return n end, gi, q.want))
     elseif event == "ITEM_SEARCH_RESULTS_UPDATED" and type(arg) == "table" and arg.itemID == q.id then
       local has = not C_AuctionHouse.HasSearchResults or C_AuctionHouse.HasSearchResults(arg)
       local full = not C_AuctionHouse.HasFullItemSearchResults or C_AuctionHouse.HasFullItemSearchResults(arg)
       local n = C_AuctionHouse.GetNumItemSearchResults(arg) or 0
       if (not has) or (not full and n == 0) then q.sent = 0; return end
-      scanRecord(q.name, cheapestAverage(function() return n end,
-        function(i) return C_AuctionHouse.GetItemSearchResultInfo(arg, i) end, q.want))
+      local gi = function(i) return C_AuctionHouse.GetItemSearchResultInfo(arg, i) end
+      scanDump(q, "item", n, gi)
+      scanRecord(q.name, cheapestAverage(function() return n end, gi, q.want))
     end
   end)
   if not ok then scanFinish("Price scan stopped by an error: " .. tostring(err)) end
@@ -2007,6 +2024,9 @@ SlashCmdList.LEGACYCRAFTING = function(input)
     msg("Window size and position reset.")
   elseif cmd == "arrow" then
     if LegacyCraftingArrow:IsShown() then LegacyCraftingArrow:Hide(); msg("Guide arrow hidden.") else msg("Click a 'Guide me to' button to start the arrow.") end
+  elseif cmd == "scandebug" then
+    PR.SCAN.debug = not PR.SCAN.debug
+    msg(PR.SCAN.debug and "Scan debug on: the next price scan prints what the auction house returns." or "Scan debug off.")
   elseif cmd == "help" then
     msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow.")
   else
