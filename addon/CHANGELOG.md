@@ -1,6 +1,6 @@
 # Legacy Crafting Companion changelog
 
-Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
+Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
 ## 2.12.2
 

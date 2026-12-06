@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths: ['addon/LegacyCrafting/**', 'addon/CHANGELOG.md']
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Release the current version even if it's only a patch"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -16,7 +21,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # needs the tags to know what's already released
-      - name: Upload new version to CurseForge
+      - name: Upload to CurseForge (new minor/major versions, or forced)
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_FORCE: ${{ inputs.force }}
         run: python3 tools/cf_upload.py

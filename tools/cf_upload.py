@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Upload the addon to CurseForge when its version changes.
+"""Upload the addon to CurseForge for significant version changes only.
 
-Reads the version from addon/LegacyCrafting/LegacyCrafting.toc. If the git tag v<version>
-already exists, there's nothing to do. Otherwise it zips addon/LegacyCrafting, uploads it to
-the CurseForge project for the WoW: Forever game version, with the top section of
-addon/CHANGELOG.md as the changelog, then tags the commit. Needs CF_API_KEY.
+Reads the version from addon/LegacyCrafting/LegacyCrafting.toc. Staged releases:
+  - A new major or minor version (2.13.0, 3.0.0) is uploaded automatically on push.
+  - Patch versions (2.12.3) are not: they reach the AddOns folder and GitHub, and their notes
+    are folded into the next release's changelog.
+  - Running the workflow by hand with "force" uploads the current version whatever it is
+    (for an urgent fix).
+The changelog is every addon/CHANGELOG.md section newer than the last released version.
+Released versions are recorded in addon/released.txt and tagged v<version>. Needs CF_API_KEY.
 Standard library only.
 """
 import io, json, os, re, subprocess, sys, urllib.error, urllib.request, uuid, zipfile
@@ -34,10 +38,20 @@ def forever_versions(token):
     print(f"Game version: {best.get('name')} (id {best['id']})")
     return [best["id"]]
 
-def changelog(version):
+def vtuple(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v)[:3]) + (0,) * (3 - len(re.findall(r"\d+", v)[:3]))
+
+def changelog(version, last):
+    """Every changelog section newer than the last release, up to this version."""
     text = open(os.path.join(ROOT, "addon", "CHANGELOG.md"), encoding="utf-8").read()
-    m = re.search(r"^## " + re.escape(version) + r"\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
-    body = m.group(1).strip() if m else "See the project page for details."
+    parts = []
+    for m in re.finditer(r"^## (\S+)\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M):
+        v, body = m.group(1), m.group(2).strip()
+        if not re.match(r"\d", v):
+            continue
+        if vtuple(v) <= vtuple(version) and (not last or vtuple(v) > vtuple(last)):
+            parts.append(f"### {v}\n\n{body}")
+    body = "\n\n".join(parts) or "See the project page for details."
     return f"## Legacy Crafting Companion {version}\n\n{body}\n"
 
 def build_zip():
@@ -51,8 +65,8 @@ def build_zip():
                 z.write(full, os.path.relpath(full, os.path.dirname(ADDON)))
     return buf.getvalue()
 
-def upload(token, version, game_versions, data):
-    meta = {"changelog": changelog(version), "changelogType": "markdown",
+def upload(token, version, last, game_versions, data):
+    meta = {"changelog": changelog(version, last), "changelogType": "markdown",
             "displayName": f"Legacy Crafting Companion {version}",
             "gameVersions": game_versions, "releaseType": "release"}
     b = uuid.uuid4().hex
@@ -81,7 +95,15 @@ def main():
         forever_versions(token)  # still confirms the token works and the Forever version is found
         print(f"Token OK. {version} is already released; nothing to upload.")
         return
-    upload(token, version, forever_versions(token), build_zip())
+    last = max(done, key=vtuple) if done else None
+    force = os.environ.get("CF_FORCE", "").lower() in ("1", "true", "yes")
+    significant = not last or vtuple(version)[:2] != vtuple(last)[:2]
+    if not (significant or force):
+        forever_versions(token)
+        print(f"Token OK. {version} is a patch of {last}; staged until the next minor or major version "
+              "(run the workflow by hand with 'force' to release it now).")
+        return
+    upload(token, version, last, forever_versions(token), build_zip())
     # Record it, so a later push of the same version doesn't upload it twice
     with open(released, "a") as f:
         f.write(version + "\n")
