@@ -1,0 +1,22 @@
+name: CurseForge release
+on:
+  push:
+    branches: [main]
+    paths: ['addon/LegacyCrafting/**', 'addon/CHANGELOG.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: curseforge
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # needs the tags to know what's already released
+      - name: Upload new version to CurseForge
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+        run: python3 tools/cf_upload.py

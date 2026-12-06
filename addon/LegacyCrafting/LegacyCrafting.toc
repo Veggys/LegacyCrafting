@@ -7,6 +7,7 @@
 ## OptionalDeps: Auctionator
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## AddonCompartmentFunc: LegacyCrafting_OnCompartmentClick
+## X-Curse-Project-ID: 1856904
 ## X-Website: https://veggys.github.io/LegacyCrafting/
 
 Data.lua
