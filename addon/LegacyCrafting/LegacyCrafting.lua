@@ -520,6 +520,12 @@ local function scanPrice(name)
   return e and e.p, e and e.t
 end
 
+-- How many were listed when we last scanned it (nil if unknown).
+local function scanListed(name)
+  local e = scanStore()[name]
+  return e and e.n
+end
+
 -- Copper per item, or nil if unknown. Vendor items have fixed prices.
 local function price(name)
   local v = D.vendor[name]
@@ -866,7 +872,7 @@ end
 -- Average unit price of the cheapest listings that would cover `want` units.
 local function cheapestAverage(getNum, getInfo, want)
   local n = getNum() or 0
-  local got, cost = 0, 0
+  local got, cost, listed = 0, 0, 0
   for i = 1, n do
     local ok, r = pcall(getInfo, i)
     if ok and r then
@@ -875,14 +881,16 @@ local function cheapestAverage(getNum, getInfo, want)
       -- (their quantity is how many are listed at that price, not a stack to divide by).
       local unit = r.unitPrice or r.buyoutAmount
       if unit and unit > 0 then
-        if got >= want then break end
-        local take = math.min(qty, want - got)
-        got = got + take
-        cost = cost + take * unit
+        listed = listed + qty
+        if got < want then
+          local take = math.min(qty, want - got)
+          got = got + take
+          cost = cost + take * unit
+        end
       end
     end
   end
-  if got > 0 then return math.floor(cost / got + 0.5) end
+  if got > 0 then return math.floor(cost / got + 0.5), listed end
 end
 
 local function scanFinish(text)
@@ -894,9 +902,9 @@ local function scanFinish(text)
   if SCAN.onDone then SCAN.onDone() end
 end
 
-local function scanRecord(name, p)
+local function scanRecord(name, p, listed)
   if p then
-    scanStore()[name] = { p = p, t = time() }
+    scanStore()[name] = { p = p, t = time(), n = listed }
     SCAN.found = (SCAN.found or 0) + 1
   end
   SCAN.pending = nil
@@ -1003,7 +1011,7 @@ local function scanStart(items, onStep, onDone)
   end
   SCAN.queue, SCAN.i, SCAN.found, SCAN.pending, SCAN.warnedThrottle = {}, 0, 0, nil, nil
   for _, it in ipairs(items) do
-    local id = itemID(it.name)
+    local id = it.id or itemID(it.name)
     if id then SCAN.queue[#SCAN.queue + 1] = { name = it.name, id = id, want = math.max(1, it.want or 1) } end
   end
   if #SCAN.queue == 0 then msg("Nothing to scan."); return end
@@ -1034,7 +1042,7 @@ end
 
 -- Everything pricing-related the window needs, in one table (keeps Render under Lua's upvalue limit).
 local PR
-PR = { price = price, sellUnit = sellUnit, sellPrices = sellPrices, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
+PR = { price = price, sellUnit = sellUnit, sellPrices = sellPrices, scanListed = scanListed, itemID = itemID, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
 ns.PR, ns.scanFrame = PR, scanFrame -- for testing
 
 ------------------------------------------------------------------------
@@ -1587,6 +1595,9 @@ Render = function()
     ui.accent:SetVertexColor(1, 0.82, 0.3)
     ui.cardKicker:SetText("Done")
     ui.cardTitle:SetText("You've reached 300")
+    if st and PR.top then
+      bodyLines[#bodyLines + 1] = "Your most profitable crafts are below, from the recipes you know. Scan the auction house for today's prices."
+    end
     ui.afterFS:SetText("")
   end
   ui.cardBody:SetText(table.concat(bodyLines, "\n"))
@@ -1837,6 +1848,7 @@ Render = function()
         or "? means there's no price yet. At the auction house, click Scan prices" .. (hasAuctionator() and " (or run an Auctionator Full Scan)." or "."))
     end
   end
+  if not cur and st and PR.top then y = PR.top(ui, y, p, Refresh) end
   if ui.hintFS:GetText() and ui.hintFS:GetText() ~= "" then
     ui.hintFS:ClearAllPoints()
     ui.hintFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
@@ -1861,6 +1873,10 @@ Refresh = function()
 end
 
 frame:SetScript("OnShow", function() scanBags(); Render() end)
+
+-- Helpers for TopCrafts.lua
+ns.H = { money = money, msg = msg, C = C, openProfession = openProfession, getDB = function() return DB end,
+         Refresh = function() Refresh() end }
 
 local function placeFrame()
   if DB.size then frame:SetSize(DB.size[1], DB.size[2]) end
