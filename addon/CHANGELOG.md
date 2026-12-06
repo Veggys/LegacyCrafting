@@ -2,6 +2,11 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.9.0
+
+- **Sell notes on item tooltips:** hover any item the guide has you craft to see **Sell on Auction House** or **Sell to Vendor**, whichever pays more, with both prices underneath (auction price after the 5% cut). You still decide where it goes.
+- Type `/lc tooltip` to turn the notes off or back on.
+
 ## 2.8.3
 
 - **No more overlap with the profession tabs:** the window now sits a little further from the profession frame, so the profession buttons on its right edge stay visible.

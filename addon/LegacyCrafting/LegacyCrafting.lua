@@ -2326,6 +2326,56 @@ ev:SetScript("OnEvent", function(self, event, arg1)
   end
 end)
 
+------------------------------------------------------------------------
+-- Item tooltips: for crafts the guide has you make, say where they sell for more.
+-- Shows both prices; the player still decides.
+------------------------------------------------------------------------
+;(function() -- own function scope: the main chunk is at Lua's 200-local limit
+local SELLABLE = {}
+for _, p in ipairs(D.profs) do
+  local lists = { p.steps }
+  if p.routes then for _, r in ipairs(p.routes) do lists[#lists + 1] = r.steps end end
+  for _, steps in ipairs(lists) do
+    for _, st in ipairs(steps or {}) do
+      if st.sell then for nm in pairs(st.sell) do SELLABLE[nm] = true end end
+    end
+  end
+end
+
+local function addSellLines(tt)
+  if not DB or DB.sellTips == false or not tt or not tt.GetItem then return end
+  local okI, name = pcall(tt.GetItem, tt)
+  if not (okI and name and SELLABLE[name]) then return end
+  local a, vd = sellPrices(name)
+  if not a and not vd then return end
+  tt:AddLine(" ")
+  if a and vd and a ~= vd then
+    if a > vd then
+      tt:AddLine("Sell on Auction House", 0.30, 0.80, 0.65)
+    else
+      tt:AddLine("Sell to Vendor", 0.30, 0.80, 0.65)
+    end
+  else
+    tt:AddLine("Legacy Crafting", 0.30, 0.80, 0.65)
+  end
+  tt:AddDoubleLine("Auction (after 5% cut)", a and money(a) or "|cff9da1aanot scanned yet|r", 0.85, 0.85, 0.85, 1, 1, 1)
+  tt:AddDoubleLine("Vendor", vd and money(vd) or "|cff9da1aaunknown|r", 0.85, 0.85, 0.85, 1, 1, 1)
+  local listed = PR.scanListed(name)
+  if a and listed then tt:AddDoubleLine("Listed at last scan", tostring(listed), 0.62, 0.63, 0.67, 0.62, 0.63, 0.67) end
+  tt:Show()
+end
+
+if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
+  TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tt)
+    if tt == GameTooltip or tt == ItemRefTooltip then pcall(addSellLines, tt) end
+  end)
+else
+  for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
+    if tt and tt.HookScript then pcall(tt.HookScript, tt, "OnTooltipSetItem", function(self) pcall(addSellLines, self) end) end
+  end
+end
+end)()
+
 SLASH_LEGACYCRAFTING1 = "/lc"
 SLASH_LEGACYCRAFTING2 = "/legacycrafting"
 SlashCmdList.LEGACYCRAFTING = function(input)
@@ -2345,8 +2395,11 @@ SlashCmdList.LEGACYCRAFTING = function(input)
   elseif cmd == "scandebug" then
     PR.SCAN.debug = not PR.SCAN.debug
     msg(PR.SCAN.debug and "Scan debug on: the next price scan prints what the auction house returns." or "Scan debug off.")
+  elseif cmd == "tooltip" or cmd == "tooltips" then
+    DB.sellTips = (DB.sellTips == false)
+    msg(DB.sellTips and "Sell notes on item tooltips are on." or "Sell notes on item tooltips are off. Type /lc tooltip to turn them back on.")
   elseif cmd == "help" then
-    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow.")
+    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow. /lc tooltip turns the sell notes on item tooltips on or off.")
   else
     Toggle()
   end
