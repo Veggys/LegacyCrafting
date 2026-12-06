@@ -1,0 +1,125 @@
+{
+ "tailoring": {
+  "A": [
+   "Snang",
+   "Vhan",
+   "Victor Ward",
+   "Trianna",
+   "Uthrar Threx",
+   "Lawrence Schneider"
+  ],
+  "J": [
+   "Magar",
+   "Tepa",
+   "Rhiannon Davis",
+   "Me'lynn",
+   "Jormund Stonebrow",
+   "Sellandus"
+  ],
+  "X": [
+   "Josef Gregorian",
+   "Georgio Bolero"
+  ]
+ },
+ "alchemy": {
+  "A": [
+   "Whuut",
+   "Kray",
+   "Doctor Martin Felben",
+   "Milla Fairancora",
+   "Vosur Brakthel",
+   "Tel'Athir"
+  ],
+  "J": [
+   "Yelmak",
+   "Bena Winterhoof",
+   "Doctor Marsh",
+   "Sylvanna Forestmoon",
+   "Tally Berryfizz",
+   "Lilyssia Nightbreeze"
+  ],
+  "X": [
+   "Doctor Herbert Halsey",
+   "Ainethil"
+  ]
+ },
+ "blacksmithing": {
+  "A": [
+   "Ug'thok",
+   "Thrag Stonehoof",
+   "Basil Frye",
+   "Groum Stonebeard",
+   "Dane Lindgren"
+  ],
+  "J": [
+   "Snarl",
+   "Karn Stonehoof",
+   "James Van Brunt",
+   "Rotgath Stonebeard",
+   "Therum Deepforge"
+  ],
+  "X": [
+   "Saru Steelfury",
+   "Bengus Deepforge"
+  ]
+ },
+ "enchanting": {
+  "A": [
+   "Jhag",
+   "Mot Dawnstrider",
+   "Malcomb Wynn",
+   "Lalina Summermoon",
+   "Thonys Pillarstone",
+   "Betty Quin"
+  ],
+  "J": [
+   "Godan",
+   "Teg Dawnstrider",
+   "Lavinia Crowe",
+   "Taladan",
+   "Gimble Thistlefuzz",
+   "Lucan Cordell"
+  ],
+  "X": []
+ },
+ "engineering": {
+  "A": [
+   "Thund",
+   "Graham Van Talen",
+   "Jemma Quikswitch",
+   "Sprite Jumpsprocket"
+  ],
+  "J": [
+   "Nogg",
+   "Franklin Lloyd",
+   "Trixie Quikswitch",
+   "Lilliam Sparkspindle"
+  ],
+  "X": [
+   "Roxxik",
+   "Springspindle Fizzlegear"
+  ]
+ },
+ "leatherworking": {
+  "A": [
+   "Kamari",
+   "Mak",
+   "Dan Golthas",
+   "Darianna",
+   "Gretta Finespindle",
+   "Randal Worth"
+  ],
+  "J": [
+   "Karolek",
+   "Tarn",
+   "Arthur Moore",
+   "Faldron",
+   "Fimble Finespindle",
+   "Simon Tanner"
+  ],
+  "X": [
+   "Una",
+   "Telonis"
+  ]
+ }
+}

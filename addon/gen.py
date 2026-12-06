@@ -639,13 +639,18 @@ TR = {
             (J,'Magar',OG,'The Drag','63.7','50.0'),(J,'Rhiannon Davis',UC,'The Magic Quarter','70.4','29.6'),(J,'Tepa',TB,'Middle Rise','43.9','44.8'),
             (X,'Josef Gregorian',UC,'The Magic Quarter','70.8','30.6')],
 }
-# City trainers: rebuilt from the WoW: Forever client data (via NeedRoll's trainer lists and Wowhead map spots).
-# Excluded: trainers confirmed in game not to teach that profession.
-NOT_TRAINERS = {('tailoring','Sellandus')}
+# City trainers by rank, from wow-professions.com's WoW: Forever trainer pages (trainers_wp.json).
+# A trainer's rank matters: e.g. Stormwind Tailoring is Lawrence Schneider (Apprentice), Sellandus
+# (Journeyman, needs skill 50) and Georgio Bolero (Expert, needs skill 125). Coordinates come from
+# the Forever client data (via NeedRoll, trainers_forever.json).
 _NAMEFIX = {'?3009':'Bena Winterhoof'}
-_TRF = _jj_tr = __import__('json').load(open('/home/claude/build/trainers_forever.json'))
+_TRF = __import__('json').load(open('/home/claude/build/trainers_forever.json'))
+_TWP = __import__('json').load(open('/home/claude/build/trainers_wp.json'))
 _CITIES = {SW,IF,DN,OG,UC,TB}
-for _pid, _ranks in _TRF.items():
+for _pid, _ranks in _TWP.items():
+    _spot = {}
+    for _lst in _TRF.get(_pid, {}).values():
+        for nm, city, x, y in _lst: _spot[_NAMEFIX.get(nm, nm)] = (city, x, y)
     _oldtr = TR.get(_pid, [])
     area_of = {}
     for t in _oldtr:
@@ -653,9 +658,8 @@ for _pid, _ranks in _TRF.items():
     keep_other = [t for t in _oldtr if t[2] not in _CITIES]   # e.g. Kitta Firewind in Elwynn, Hgarth in Stonetalon
     new = []
     for rk, lab in (('A',A),('J',J),('X',X)):
-        for nm, city, x, y in _ranks.get(rk, []):
-            nm = _NAMEFIX.get(nm, nm)
-            if (_pid, nm) in NOT_TRAINERS: continue
+        for nm in _ranks.get(rk, []):
+            city, x, y = _spot[nm]
             new.append((lab, nm, city, area_of.get(city, city), f'{x:.1f}', f'{y:.1f}'))
     TR[_pid] = new + keep_other
 RK = {A:'A',J:'J',X:'X',R:'R'}
@@ -695,7 +699,7 @@ def trainer_table(pid):
         where = f'{E(area)}, {E(zone)}' if area!=zone else E(zone)
         rows.append(f'<tr data-f="{fac_of(t)}" data-c="{E(zone)}" data-r="{RK[rank]}" data-n="{E(name)}"><td>{E(rank)}</td><td><a class="live" href="{wh}" title="Map on Wowhead (WoW Forever)">{E(name)}</a></td><td>{where}</td><td class="n">{x+", "+y if x else "—"}</td><td>{btn}</td></tr>')
     return ('<h3>Trainer locations</h3><table class="stack trainers"><thead><tr><th>You learn</th><th>Trainer</th><th>Where</th><th class="n">Coords</th><th>Waypoint</th></tr></thead><tbody>'
-            + ''.join(rows) + '</tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot. <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Trainer lists and coordinates from the WoW: Forever client data and Wowhead\'s Forever maps.</p>')
+            + ''.join(rows) + '</tbody></table><p class="muted tnote"></p><p class="muted">Tap a trainer for their Wowhead page with the map dot. <b>Copy /way</b> gives a waypoint command for a map addon such as TomTom. Trainer ranks from wow-professions.com\'s WoW: Forever trainer pages; coordinates from the WoW: Forever client data.</p>')
 
 def trn(pid, r, default):
     return f'<span class="trn" data-p="{pid}" data-r="{r}">{default}</span>'

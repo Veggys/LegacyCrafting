@@ -2,6 +2,15 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.12.1
+
+- **Trainers by rank, corrected:** city trainers for all six crafting professions now follow the rank each one actually trains in WoW: Forever. Journeyman and Expert trainers won't talk to you until you have the skill for their rank.
+- **Stormwind Tailoring:**
+  - Lawrence Schneider teaches Apprentice (1–75).
+  - **Sellandus** teaches Journeyman (75–150).
+  - Georgio Bolero teaches Expert (150–225).
+- The same kind of fix applies elsewhere, e.g. Lilyssia Nightbreeze is Stormwind's Journeyman Alchemy trainer and Tel'Athir is the Apprentice one.
+
 ## 2.12.0
 
 - **Full bags warning:** when there's no room for what the next step makes, the step card says **Your bags are full** in red and the Craft button turns grey and reads **Bags full**.
