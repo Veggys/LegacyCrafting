@@ -78,7 +78,8 @@ def main():
     released = os.path.join(ROOT, "addon", "released.txt")
     done = open(released).read().split() if os.path.exists(released) else []
     if version in done or sh("git", "rev-parse", "-q", "--verify", "refs/tags/" + tag).returncode == 0:
-        print(f"{version} is already released; nothing to upload.")
+        forever_versions(token)  # still confirms the token works and the Forever version is found
+        print(f"Token OK. {version} is already released; nothing to upload.")
         return
     upload(token, version, forever_versions(token), build_zip())
     # Record it, so a later push of the same version doesn't upload it twice
