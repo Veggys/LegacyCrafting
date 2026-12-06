@@ -5,7 +5,6 @@ local _, ns = ...
 local TC = {}
 ns.TC = TC
 
-local TOP_N = 5
 local GREEN, ORANGE, DIM = "|cff4dcca6", "|cffff9a6b", "|cff9da1aa"
 -- Recipes known to have a cooldown, in case the game only reports one while it's running.
 local CD_PATTERNS = { "^Transmute", "^Mooncloth$" }
@@ -17,7 +16,10 @@ local function charKey()
   return (UnitName and UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "?")
 end
 
-local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+local function getInfo(id)
+  local f = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+  return f(id)
+end
 
 local function itemName(id)
   if not id then return nil end
@@ -171,8 +173,41 @@ local function tooltipFor(e)
   return t
 end
 
--- Draws the list into the window's body starting at y; returns the new y.
+-- One card per recipe, built on demand and reused.
+local cards = {}
+local function card(i, parent)
+  if cards[i] then return cards[i] end
+  local h = H()
+  local c = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+  h.backdrop(c, { 0.110, 0.125, 0.160, 1 }, { 0.20, 0.22, 0.27, 1 })
+  c.rule = c:CreateTexture(nil, "ARTWORK")
+  c.rule:SetTexture("Interface\\Buttons\\WHITE8X8")
+  c.rule:SetPoint("TOPLEFT"); c.rule:SetPoint("BOTTOMLEFT"); c.rule:SetWidth(3)
+  c.title = h.text(c, "normal")
+  c.title:SetPoint("TOPLEFT", 12, -8)
+  c.profit = h.text(c, "normal", nil, "RIGHT")
+  c.profit:SetPoint("TOPRIGHT", -10, -8)
+  c.line = h.text(c, "small", h.C.text)
+  c.mats = h.text(c, "small", h.C.dim)
+  c:EnableMouse(true)
+  c:SetScript("OnEnter", function(self)
+    if not self.tip then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    for li, l in ipairs(self.tip) do if li == 1 then GameTooltip:SetText(l) else GameTooltip:AddLine(l, 1, 1, 1) end end
+    GameTooltip:Show()
+  end)
+  c:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  cards[i] = c
+  return c
+end
+
+function TC.hide()
+  for _, c in ipairs(cards) do c:Hide() end
+end
+
+-- Draws every sellable recipe as its own card, most profitable first; returns the new y.
 function TC.render(ui, y, p, Refresh)
+  TC.hide()
   local h, P = H(), PR()
   local money = h.money
   local snap = snapshotFor(p)
@@ -181,6 +216,7 @@ function TC.render(ui, y, p, Refresh)
     return y
   end
   local all, unpriced = evaluate(snap)
+  local cw = ui.dim.cw
 
   -- Section header
   local gi = 6
@@ -195,49 +231,14 @@ function TC.render(ui, y, p, Refresh)
   ui.secIcon[gi]:Show()
   ui.secTitle[gi]:ClearAllPoints()
   ui.secTitle[gi]:SetPoint("LEFT", ui.secIcon[gi], "RIGHT", 7, 0)
-  ui.secTitle[gi]:SetText("Top crafts")
+  ui.secTitle[gi]:SetText("Your crafts by profit")
   ui.secTitle[gi]:SetTextColor(0.30, 0.80, 0.65)
-  y = y + 30
+  ui.secTotal[gi]:ClearAllPoints()
+  ui.secTotal[gi]:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -8, 0)
+  ui.secTotal[gi]:SetText(DIM .. "per craft|r")
+  y = y + 32
 
-  local n = 0
-  local shown = 0
-  for _, e in ipairs(all) do
-    if shown >= TOP_N or not e.known or e.profit <= 0 then break end
-    if shown == 0 then
-      n = n + 1
-      local hd = ui.row(n)
-      hd.setTwo(true)
-      hd:EnableMouse(false)
-      hd:ClearAllPoints()
-      hd:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
-      hd.name:SetText(""); hd.qty:SetText("")
-      hd.cost:SetText(DIM .. "Profit|r"); hd.cost2:SetText(DIM .. "Sells for|r")
-      hd:Show()
-      y = y + 18
-    end
-    shown = shown + 1
-    n = n + 1
-    local r = ui.row(n)
-    r.setTwo(true)
-    r:ClearAllPoints()
-    r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
-    local cd = cdText(e.r)
-    r.name:SetText(e.r.name .. (cd and ("  " .. cd) or ""))
-    r.name:SetTextColor(unpack(h.C.text))
-    r.qty:SetText("")
-    r.cost:SetText(GREEN .. money(e.profit) .. "|r")
-    r.cost2:SetText(money(e.each * e.r.n))
-    r.tip = tooltipFor(e)
-    r:Show()
-    y = y + 18
-  end
-  if shown == 0 then
-    ui.sellFS:SetText(DIM .. (#all == 0 and "None of your recipes make something you can sell."
-      or (unpriced == #all and "No prices yet. Scan prices at the auction house to rank your recipes."
-      or "None of your priced recipes make a profit right now.")) .. "|r")
-  end
-
-  -- Cooldowns (transmutes share one)
+  -- Cooldown summary first, so it isn't buried under a long list (transmutes share one)
   local cds, trans = {}, nil
   for _, r in ipairs(snap.list) do
     if r.hasCD then
@@ -249,20 +250,68 @@ function TC.render(ui, y, p, Refresh)
     end
   end
   if trans then table.insert(cds, 1, trans) end
-  local lines = {}
-  if ui.sellFS:GetText() and ui.sellFS:GetText() ~= "" then lines[1] = ui.sellFS:GetText() end
   if #cds > 0 then
     local parts = {}
     for _, r in ipairs(cds) do parts[#parts + 1] = r.name .. " " .. cdText(r) end
-    lines[#lines + 1] = DIM .. "Cooldowns:|r " .. table.concat(parts, DIM .. "  ·  |r")
+    ui.haveFS:ClearAllPoints()
+    ui.haveFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+    ui.haveFS:SetText(DIM .. "Cooldowns:|r " .. table.concat(parts, DIM .. "  ·  |r"))
+    y = y + ui.haveFS:GetStringHeight() + 8
   end
-  local age = time() - (snap.t or time())
-  lines[#lines + 1] = DIM .. "Profit is one craft's sale value (the better of auction after the 5% cut, or a vendor) minus materials. Recipes and cooldowns as of when you last opened " .. p.name .. (age > 120 and (" (" .. left(age) .. " ago)") or "") .. "." .. (unpriced > 0 and string.format(" %d recipes still need prices.", unpriced) or "") .. "|r"
-  y = y + 4
-  ui.sellFS:ClearAllPoints()
-  ui.sellFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
-  ui.sellFS:SetText(table.concat(lines, "\n"))
-  y = y + ui.sellFS:GetStringHeight() + 10
+
+  for i, e in ipairs(all) do
+    local c = card(i, ui.body)
+    local r = e.r
+    c:SetWidth(cw)
+    c.title:SetWidth(cw - 110)
+    c.title:SetText(r.name)
+    local color
+    if not e.known then
+      color = { 0.45, 0.47, 0.52 }
+      c.profit:SetText(DIM .. "no price|r")
+    elseif e.profit > 0 then
+      color = { 0.30, 0.80, 0.65 }
+      c.profit:SetText(GREEN .. "+" .. money(e.profit) .. "|r")
+    else
+      color = { 0.85, 0.40, 0.35 }
+      c.profit:SetText("|cffd9665a-" .. money(-e.profit) .. "|r")
+    end
+    c.rule:SetVertexColor(color[1], color[2], color[3], 1)
+    local bits = {}
+    if e.each then bits[#bits + 1] = "Sells " .. money(e.each * r.n) .. ((e.ahNet and e.vend and e.vend > e.ahNet) and DIM .. " (vendor)|r" or "") end
+    bits[#bits + 1] = "Materials " .. (e.known and money(e.cost) or (DIM .. "?|r"))
+    local cd = cdText(r)
+    if cd then bits[#bits + 1] = "Cooldown " .. cd end
+    local listed = r.outName and P.scanListed(r.outName)
+    if listed and listed <= 2 then bits[#bits + 1] = ORANGE .. listed .. " listed|r" end
+    c.line:SetWidth(cw - 22)
+    c.line:ClearAllPoints()
+    c.line:SetPoint("TOPLEFT", c.title, "BOTTOMLEFT", 0, -3)
+    c.line:SetText(table.concat(bits, DIM .. "  ·  |r"))
+    local m = {}
+    for _, mt in ipairs(r.mats) do
+      local priced = mt.name and P.price(mt.name)
+      m[#m + 1] = mt.q .. " " .. (mt.name or "?") .. (priced and "" or " (?)")
+    end
+    local made = (r.n ~= 1) and (string.format("Makes %s. ", (r.n % 1 == 0) and tostring(r.n) or string.format("~%.1f", r.n))) or ""
+    c.mats:SetWidth(cw - 22)
+    c.mats:ClearAllPoints()
+    c.mats:SetPoint("TOPLEFT", c.line, "BOTTOMLEFT", 0, -2)
+    c.mats:SetText(made .. table.concat(m, ", "))
+    local ch = 8 + c.title:GetStringHeight() + 3 + c.line:GetStringHeight() + 2 + c.mats:GetStringHeight() + 9
+    c:SetHeight(ch)
+    c:ClearAllPoints()
+    c:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
+    c.tip = tooltipFor(e)
+    c:Show()
+    y = y + ch + 6
+  end
+  if #all == 0 then
+    ui.sellFS:ClearAllPoints()
+    ui.sellFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+    ui.sellFS:SetText(DIM .. "None of your recipes make something you can sell.|r")
+    y = y + ui.sellFS:GetStringHeight() + 10
+  end
 
   -- Scan every output and every auction-bought material
   local items, seen = {}, {}
@@ -275,8 +324,8 @@ function TC.render(ui, y, p, Refresh)
   local D = ns.DATA
   for _, e in ipairs(all) do
     add(e.r.outName, e.r.out, 3)
-    for _, m in ipairs(e.r.mats) do
-      if m.name and not (D.vendor and D.vendor[m.name]) then add(m.name, m.id, m.q * 5) end
+    for _, mt in ipairs(e.r.mats) do
+      if mt.name and not (D.vendor and D.vendor[mt.name]) then add(mt.name, mt.id, mt.q * 5) end
     end
   end
   local S = P.SCAN
@@ -285,9 +334,8 @@ function TC.render(ui, y, p, Refresh)
   ui.scanBtn.tip = "Looks up today's prices for everything your recipes make and use, on your own auction house. About a second per item."
   ui.scanBtn:SetScript("OnClick", function() P.scanStart(items, Refresh, Refresh) end)
   ui.layoutPinned(P.ahOpen() and #items > 0, false)
-  if not P.ahOpen() and unpriced > 0 then
-    ui.hintFS:SetText("At the auction house, click Scan prices to price all your recipes.")
-  end
+  local age = time() - (snap.t or time())
+  ui.hintFS:SetText("Profit is what one craft sells for (the better of auction after the 5% cut, or a vendor) minus materials. Recipes and cooldowns as of when you last opened " .. p.name .. (age > 120 and (" (" .. left(age) .. " ago)") or "") .. "." .. (unpriced > 0 and string.format(" %d still need prices%s.", unpriced, P.ahOpen() and "" or ": click Scan prices at the auction house") or ""))
   return y
 end
 
@@ -308,3 +356,4 @@ ev:SetScript("OnEvent", function()
 end)
 
 ns.PR.top = TC.render
+ns.PR.topHide = TC.hide

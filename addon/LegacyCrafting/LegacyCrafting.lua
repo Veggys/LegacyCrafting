@@ -1625,6 +1625,7 @@ Render = function()
 
   -- Shopping list: auction house items, vendor items, and what you already have
   for _, r in ipairs(ui.rows) do r:Hide() end
+  if PR.topHide then PR.topHide() end
   for i = 1, 6 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide() end
   ui.haveFS:SetText("")
   ui.grabBtn:Hide()
@@ -1876,6 +1877,7 @@ frame:SetScript("OnShow", function() scanBags(); Render() end)
 
 -- Helpers for TopCrafts.lua
 ns.H = { money = money, msg = msg, C = C, openProfession = openProfession, getDB = function() return DB end,
+         text = text, backdrop = backdrop,
          Refresh = function() Refresh() end }
 
 local function placeFrame()
