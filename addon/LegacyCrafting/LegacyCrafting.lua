@@ -681,6 +681,15 @@ function LegacyCrafting_CraftNext()
   local id, learned = recipeIDFor(cur.r)
   if not id then msg("Couldn't find " .. cur.r .. " in your " .. p.name .. " window."); return end
   if not learned then msg("You haven't learned " .. cur.r .. " yet." .. (cur.recipe and (" " .. cur.recipe) or "")); return end
+  local mp = ns.PR and ns.PR.matsPlan and ns.PR.matsPlan(p, cur, st.skill)
+  if mp then
+    local mid, mlearned = recipeIDFor(mp.r)
+    if not (mid and mlearned) then msg("You need " .. mp.n .. " more " .. mp.name .. " but can't find " .. mp.r .. " in your " .. p.name .. " window."); return end
+    if ns.PR.bagsFull(mp.src) then msg("Your bags are full. Free a bag slot so there's room for what you craft."); return end
+    local ok, err = pcall(C_TradeSkillUI.CraftRecipe, mid, mp.n)
+    if not ok then msg("The game refused the craft: " .. tostring(err)) end
+    return
+  end
   if ns.PR and ns.PR.bagsFull(cur) then
     msg("Your bags are full. Free a bag slot so there's room for what you craft.")
     if UIErrorsFrame then UIErrorsFrame:AddMessage("Legacy Crafting: your bags are full", 1, 0.42, 0.42) end
@@ -1092,6 +1101,58 @@ end
 local PR
 PR = { price = price, sellUnit = sellUnit, sellPrices = sellPrices, scanListed = scanListed, itemID = itemID, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
 ns.PR, ns.scanFrame = PR, scanFrame -- for testing
+
+-- Materials you make yourself (bolts, blasting powder, cured hides...). Skill-ups can come faster
+-- than the guide's averages, so the step that makes them can end before you've made enough.
+-- Where the route's next steps need more than you have, the guide asks you to make the rest first.
+;(function() -- own function scope: the main chunk is at Lua's 200-local limit
+  local function producer(p, name)
+    for _, st in ipairs(p.steps) do
+      if not st.t and (st.r == name or (st.prod and st.prod[name])) then return st end
+    end
+  end
+  -- How many of an intermediate the route still needs from skill v, until a step makes it again.
+  -- Steps whose own materials already include the raw goods (e.g. Crimson Silk Vest lists the Silk
+  -- Cloth for its bolts) make their own, so they're not counted here.
+  PR.futureNeed = function(p, name, v)
+    local need, users, started = 0, {}, false
+    local src = producer(p, name)
+    local raw = src and src.m or {}
+    for _, st in ipairs(p.steps) do
+      if not st.t and st.e > v then
+        if started and st.r == name then break end
+        started = true
+        local per = st.i and st.i[name]
+        local own = false
+        for k in pairs(raw) do if st.m and st.m[k] then own = true end end
+        if per and not own then
+          need = need + per * remainingCrafts(st, v)
+          users[#users + 1] = st.r
+        end
+      end
+    end
+    return need, users
+  end
+  -- nil, or what to make first so the current step can go ahead:
+  -- { r = recipe, n = crafts, need = n, have = n, src = step, forR = current recipe }
+  PR.matsPlan = function(p, cur, v)
+    if not (cur and cur.i) then return nil end
+    local rem = remainingCrafts(cur, v)
+    for name, per in pairs(cur.i) do
+      local h = have(name)
+      if h < per * rem then
+        local src = producer(p, name)
+        if src then
+          local need = PR.futureNeed(p, name, v)
+          if need < per * rem then need = per * rem end
+          local yield = (src.prod and src.prod[name] and src.n > 0) and (src.prod[name] / src.n) or 1
+          local n = math.ceil((need - h) / yield)
+          return { r = src.r, n = n, need = need, have = h, src = src, forR = cur.r, name = name }
+        end
+      end
+    end
+  end
+end)()
 
 -- True when crafting this step would fail for lack of bag space: no free slot in a normal bag
 -- and no part-full stack of what it makes to add to. Enchants make nothing, so never full.
@@ -1926,6 +1987,35 @@ Render = function()
       end
     end
     ui.afterFS:SetText(string.format("Then craft: %s x%d  (%d-%d)", cur.r, rem, cur.s, cur.e))
+  elseif cur and st and PR.matsPlan(p, cur, v) then
+    -- Short on something you make yourself (e.g. bolts for the next crafts): make it first.
+    local mp = PR.matsPlan(p, cur, v)
+    local src = mp.src
+    ui.accent:SetVertexColor(unpack(C.craft))
+    ui.cardKicker:SetText("Next: make materials  ·  for " .. cur.r)
+    ui.cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", mp.r, mp.n))
+    bodyLines[#bodyLines + 1] = string.format("|cff9da1aaThe coming steps need %d %s. You have %d in your bags.|r", mp.need, mp.name, mp.have)
+    local mats = {}
+    for k in pairs(src.m) do mats[#mats + 1] = k end
+    table.sort(mats)
+    for _, k in ipairs(mats) do
+      local q = scaled(src.m[k], mp.n, src.n)
+      local h, inBank = have(k)
+      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
+      local bankTxt = (inBank > 0) and string.format(" · |cffc9a7f2%d in bank|r", inBank) or ""
+      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags%s|cff9da1aa)|r", mark, q, k, h, bankTxt)
+    end
+    local open = tradeWindowOpen()
+    showCraft = true
+    ui.craftBtn:SetLabel(open and string.format("Craft %d", mp.n) or string.format("Craft %d  (open %s)", mp.n, p.name))
+    ui.craftBtn.tip = "Crafts " .. mp.n .. " " .. mp.r .. " for the next steps. These may not give skill any more; that's expected."
+    local full = PR.bagsFull(src)
+    if full then
+      table.insert(bodyLines, 1, "|cffff6b6bYour bags are full. Free a bag slot to keep crafting.|r")
+      ui.craftBtn:SetLabel("Bags full")
+    end
+    if ui.craftBtn.SetUsable then ui.craftBtn:SetUsable(not full) end
+    ui.afterFS:SetText(string.format("Then: %s x%d  (%d-%d)", cur.r, remainingCrafts(cur, v), cur.s, cur.e))
   elseif cur then
     ui.accent:SetVertexColor(unpack(C.craft))
     local rem = remainingCrafts(cur, v)
@@ -2296,6 +2386,19 @@ do
           for _, s2 in ipairs(p.steps) do
             if not s2.t and s2.r == name and prev < s2.e and v >= s2.e then
               local nxt = currentStep(p, v)
+              -- Something later steps use (e.g. bolts)? Then don't say stop: say how many more to make.
+              local need, users = PR.futureNeed(p, name, v)
+              if need > 0 then
+                local hb, hk = have(name)
+                local total = hb + hk
+                if total < need then
+                  local yield = (s2.prod and s2.prod[name] and s2.n > 0) and (s2.prod[name] / s2.n) or 1
+                  announce(string.format("%s: skill step done at %d, but keep crafting. %s need %d and you have %d. Make %d more.",
+                    name, v, table.concat(users, " and "), need, total, math.ceil((need - total) / yield)))
+                  if Refresh then Refresh() end
+                  return
+                end
+              end
               announce(string.format("%s step done at %d.%s", name, v,
                 nxt and (" Next: " .. nxt.r .. ".") or " That's the end of the route."))
               if Refresh then Refresh() end

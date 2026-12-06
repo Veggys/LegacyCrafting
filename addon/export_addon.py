@@ -45,6 +45,8 @@ PRODUCTS = sellplan.PRODUCTS
 def sellable_plan(p):
     return {i: q for i, (n, q) in sellplan.plan(p, step_mats, KEEP).items()}
 
+INTER = __import__("json").load(open("/home/claude/build/reagents_inter.json"))
+
 def export_steps(p, step_list):
     pid = p['id']
     steps = []
@@ -72,6 +74,17 @@ def export_steps(p, step_list):
         if plan.get(si):
             d['sell'] = { PRODUCTS[st[1]]['name']: plan[si] }
         steps.append(d)
+    # Intermediates: what each craft uses that an earlier/later step of this route makes
+    # (e.g. Small Silk Pack uses 3 Bolt of Silk Cloth each). Lets the addon say "make more bolts first".
+    made = set()
+    for d in steps:
+        if 't' in d: continue
+        made.add(d['r'])
+        made.update((d.get('prod') or {}).keys())
+    for d in steps:
+        if 't' in d: continue
+        inter = {k: v for k, v in INTER.get(d['r'], {}).items() if k in made and k != d['r'] and k not in d['m']}  # bought ones are in m
+        if inter: d['i'] = inter
     return steps
 
 out_profs = []
