@@ -143,7 +143,7 @@ def main():
         for old in sorted(H[fac])[:-30]:
             del H[fac][old]
     D["listed"] = listed_out
-    blk = json.dumps(D, indent=1, ensure_ascii=False).replace("<", "\\u003c")
+    blk = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
     page = page[:m.start(2)] + blk + page[m.end(2):]
     open(PAGE, "w", encoding="utf-8").write(page)
     print("\n".join(report))
