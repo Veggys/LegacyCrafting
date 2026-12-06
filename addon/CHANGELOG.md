@@ -2,7 +2,7 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
-## 2.12.4
+## 2.13.0
 
 - **Make the materials you need first:** when a step uses something you craft yourself (bolts of cloth, blasting powder, cured hides…) and you don't have enough, the step card now says **Next: make materials** with how many to make and what they take. The Craft button makes them, then the card goes back to the step.
 - **Step alerts no longer say "stop" too early:** if you reach the end of a step that makes materials for later steps (like Bolt of Silk Cloth at 120) without enough of them, the alert says how many more to make instead.
