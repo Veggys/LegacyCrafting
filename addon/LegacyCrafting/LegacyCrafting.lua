@@ -1191,10 +1191,28 @@ local legacyFS = text(frame, "small", C.dim)
 legacyFS:SetPoint("TOPLEFT", PAD, -92)
 legacyFS:SetWidth(BARW)
 
+-- View tabs: leveling route or profit
+local TAB_ON, TAB_OFF, TAB_HOVER = { 0.20, 0.45, 0.40, 1 }, { 0.13, 0.15, 0.19, 1 }, { 0.22, 0.25, 0.31, 1 }
+local tabs = {}
+for i, def in ipairs({ { "level", "Level up" }, { "profit", "Profit" } }) do
+  local b = flatButton(frame, def[2], 80, 20, false)
+  b.view = def[1]
+  b:SetPoint("TOPLEFT", PAD + (i - 1) * 84, -112)
+  b:SetScript("OnEnter", function(self) if not self.on then self:SetBackdropColor(unpack(TAB_HOVER)) end end)
+  b:SetScript("OnLeave", function(self) self:SetBackdropColor(unpack(self.on and TAB_ON or TAB_OFF)) end)
+  b:SetScript("OnClick", function(self) DB.view = self.view; if Render then Render() end end)
+  function b:SetOn(on)
+    self.on = on
+    self:SetBackdropColor(unpack(on and TAB_ON or TAB_OFF))
+    self.label:SetTextColor(unpack(on and C.text or C.dim))
+  end
+  tabs[i] = b
+end
+
 -- Scrolling body
 local ok, scroll = pcall(CreateFrame, "ScrollFrame", "LegacyCraftingScroll", frame, "ScrollFrameTemplate")
 if not ok or not scroll then scroll = CreateFrame("ScrollFrame", "LegacyCraftingScroll", frame, "UIPanelScrollFrameTemplate") end
-scroll:SetPoint("TOPLEFT", PAD, -114)
+scroll:SetPoint("TOPLEFT", PAD, -140)
 scroll:SetPoint("BOTTOMRIGHT", -PAD - 12, 76)
 if not scroll.ScrollBar and not _G["LegacyCraftingScrollScrollBar"] then
   scroll:EnableMouseWheel(true)
@@ -1464,7 +1482,23 @@ end
 frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
 
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs }
+
+-- Clears the list area (rows, sections, buttons, notes) before drawing it again.
+function ui.resetList()
+  for _, r in ipairs(ui.rows) do r:Hide() end
+  if PR.topHide then PR.topHide() end
+  for i = 1, 6 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide() end
+  ui.haveFS:SetText("")
+  ui.grabBtn:Hide()
+  ui.gGrabBtn:Hide()
+  ui.sendBtn:Hide()
+  ui.scanBtn:Hide()
+  ui.sellFS:SetText("")
+  ui.hintFS:SetText("")
+  ui.shopTitle:SetText("")
+  ui.shopTotal:SetText("")
+end
 
 Render = function()
   ui.relayout()
@@ -1497,6 +1531,32 @@ Render = function()
   if not st then ui.legacyFS:SetText("Showing the route from skill 1.")
   elseif pt then ui.legacyFS:SetText(string.format("Next Legacy point at %d · %d to go", pt, pt - v))
   else ui.legacyFS:SetText("All three Legacy points earned.") end
+
+  -- Which view: the leveling route, or profit from known recipes. A finished profession opens on profit.
+  local done = st and not currentStep(p, v)
+  local view = DB.view or (done and "profit" or "level")
+  ui.tabs[1]:SetOn(view == "level"); ui.tabs[2]:SetOn(view == "profit")
+  if view == "profit" then
+    ui.card:Hide(); ui.craftBtn:Hide(); ui.afterFS:SetText("")
+    ui.resetList()
+    ui.layoutPinned(false, false)
+    local y = 2
+    if st and PR.top then
+      y = PR.top(ui, y, p, Refresh)
+    else
+      ui.hintFS:SetText("You haven't learned " .. p.name .. ". Once you do, open its window and your recipes' profits show up here.")
+    end
+    if ui.hintFS:GetText() and ui.hintFS:GetText() ~= "" then
+      ui.hintFS:ClearAllPoints()
+      ui.hintFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+      y = y + ui.hintFS:GetStringHeight() + 8
+    end
+    ui.body:SetHeight(y + 6)
+    ui.cityBtn:SetLabel("City: " .. ((DB.city or "Any"):gsub(" City", "")))
+    ui.autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
+    return
+  end
+  ui.card:Show()
 
   -- Task ui.card
   for _, b in ipairs(ui.cardBtns) do b:Hide() end
@@ -1595,8 +1655,8 @@ Render = function()
     ui.accent:SetVertexColor(1, 0.82, 0.3)
     ui.cardKicker:SetText("Done")
     ui.cardTitle:SetText("You've reached 300")
-    if st and PR.top then
-      bodyLines[#bodyLines + 1] = "Your most profitable crafts are below, from the recipes you know. Scan the auction house for today's prices."
+    if st then
+      bodyLines[#bodyLines + 1] = "Open the Profit tab to see your most profitable crafts."
     end
     ui.afterFS:SetText("")
   end
@@ -1624,18 +1684,7 @@ Render = function()
   if ui.afterFS:GetText() and ui.afterFS:GetText() ~= "" then y = y + ui.afterFS:GetStringHeight() + 14 else y = y + 6 end
 
   -- Shopping list: auction house items, vendor items, and what you already have
-  for _, r in ipairs(ui.rows) do r:Hide() end
-  if PR.topHide then PR.topHide() end
-  for i = 1, 6 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide() end
-  ui.haveFS:SetText("")
-  ui.grabBtn:Hide()
-  ui.gGrabBtn:Hide()
-  ui.sendBtn:Hide()
-  ui.scanBtn:Hide()
-  ui.sellFS:SetText("")
-  ui.hintFS:SetText("")
-  ui.shopTitle:SetText("")
-  ui.shopTotal:SetText("")
+  ui.resetList()
   local items = {}
   if cur then
     local list, b = shoppingList(p, v)
@@ -1849,7 +1898,6 @@ Render = function()
         or "? means there's no price yet. At the auction house, click Scan prices" .. (hasAuctionator() and " (or run an Auctionator Full Scan)." or "."))
     end
   end
-  if not cur and st and PR.top then y = PR.top(ui, y, p, Refresh) end
   if ui.hintFS:GetText() and ui.hintFS:GetText() ~= "" then
     ui.hintFS:ClearAllPoints()
     ui.hintFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)

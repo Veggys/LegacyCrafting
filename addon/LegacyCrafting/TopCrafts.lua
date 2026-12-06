@@ -201,8 +201,36 @@ local function card(i, parent)
   return c
 end
 
+local STEP = 2500 -- 25 silver
+local slider, sliderLabel, sliderBusy
+local function buildSlider(parent)
+  if slider then return end
+  local h = H()
+  sliderLabel = h.text(parent, "small", h.C.text)
+  slider = CreateFrame("Slider", nil, parent, "BackdropTemplate")
+  slider:SetOrientation("HORIZONTAL")
+  slider:SetHeight(14)
+  h.backdrop(slider, { 0.13, 0.15, 0.19, 1 }, { 0.20, 0.22, 0.27, 1 })
+  local thumb = slider:CreateTexture(nil, "OVERLAY")
+  thumb:SetTexture("Interface\\Buttons\\WHITE8X8")
+  thumb:SetVertexColor(0.30, 0.80, 0.65, 1)
+  thumb:SetSize(10, 16)
+  slider:SetThumbTexture(thumb)
+  slider:SetValueStep(1)
+  if slider.SetObeyStepOnDrag then slider:SetObeyStepOnDrag(true) end
+  slider:EnableMouseWheel(true)
+  slider:SetScript("OnMouseWheel", function(self, d) self:SetValue(self:GetValue() + (d > 0 and 1 or -1)) end)
+  slider:SetScript("OnValueChanged", function(self, val)
+    if sliderBusy then return end
+    local DB = H().getDB()
+    DB.minProfit = math.floor(val + 0.5) * STEP
+    H().Refresh()
+  end)
+end
+
 function TC.hide()
   for _, c in ipairs(cards) do c:Hide() end
+  if slider then slider:Hide(); sliderLabel:Hide() end
 end
 
 -- Draws every sellable recipe as its own card, most profitable first; returns the new y.
@@ -259,7 +287,35 @@ function TC.render(ui, y, p, Refresh)
     y = y + ui.haveFS:GetStringHeight() + 8
   end
 
-  for i, e in ipairs(all) do
+  -- Minimum profit slider, in 25s steps, up to the best recipe's profit (max 50g)
+  local DB = h.getDB()
+  local best = 0
+  for _, e in ipairs(all) do if e.known and e.profit > best then best = e.profit end end
+  local steps = math.max(4, math.min(200, math.ceil(best / STEP)))
+  local minP = math.min(DB.minProfit or 0, steps * STEP)
+  buildSlider(ui.body)
+  sliderLabel:ClearAllPoints()
+  sliderLabel:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+  sliderLabel:SetWidth(cw - 4)
+  sliderBusy = true
+  slider:SetMinMaxValues(0, steps)
+  slider:SetValue(minP / STEP)
+  sliderBusy = false
+  local list = {}
+  for _, e in ipairs(all) do
+    if minP <= 0 or (e.known and e.profit >= minP) then list[#list + 1] = e end
+  end
+  sliderLabel:SetText((minP > 0 and ("Only profit of at least " .. money(minP)) or "Showing every recipe (drag to hide low profits)")
+    .. DIM .. string.format("   %d of %d|r", #list, #all))
+  sliderLabel:Show()
+  y = y + sliderLabel:GetStringHeight() + 6
+  slider:ClearAllPoints()
+  slider:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 6, -y)
+  slider:SetWidth(cw - 12)
+  slider:Show()
+  y = y + 24
+
+  for i, e in ipairs(list) do
     local c = card(i, ui.body)
     local r = e.r
     c:SetWidth(cw)
@@ -306,10 +362,10 @@ function TC.render(ui, y, p, Refresh)
     c:Show()
     y = y + ch + 6
   end
-  if #all == 0 then
+  if #list == 0 then
     ui.sellFS:ClearAllPoints()
     ui.sellFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
-    ui.sellFS:SetText(DIM .. "None of your recipes make something you can sell.|r")
+    ui.sellFS:SetText(DIM .. (#all == 0 and "None of your recipes make something you can sell." or "Nothing makes that much right now. Drag the slider left.") .. "|r")
     y = y + ui.sellFS:GetStringHeight() + 10
   end
 
