@@ -352,7 +352,7 @@ profs.append(dict(
  tips=[],
 ))
 CK_BOOK = ("<b>Read The Expert Cookbook</b> (1g). Alliance buy it from Shandrina (Mystral Lake, Ashenvale), Horde from Wulan "
-           "(Shadowprey Village, Desolace). You can read it from skill 125, and you stay at 150 until you do.")
+           "(Shadowprey Village, Desolace). You can read it from skill 125 and character level 20, and you stay at 150 until you do.")
 CK_QUEST = ("<b>Complete the quest Clamlette Surprise</b> (level 35+) from Dirge Quikcleave in the Gadgetzan inn (Tanaris). "
             "Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss (an innkeeper or cheese vendor sells the cheese). It raises your cap to 300.")
 profs.append(dict(
@@ -366,7 +366,7 @@ profs.append(dict(
   ('T','75',''),
   ('75–100','Longjaw Mud Snapper','~26','26 Raw Longjaw Mud Snapper'),
   ('100–150','Bristle Whisker Catfish','~55','55 Raw Bristle Whisker Catfish'),
-  ('T','150',CK_BOOK,{'head':'Read The Expert Cookbook','note':'1g book from the vendors below. Readable from skill 125.','kicker':'Next: buy the Expert book'}),
+  ('T','150',CK_BOOK,{'head':'Read The Expert Cookbook','note':'1g book from the vendors below. Readable from skill 125 and character level 20.','kicker':'Next: buy the Expert book'}),
   ('150–175','Bristle Whisker Catfish','~65','65 Raw Bristle Whisker Catfish'),
   ('175–225','Mithril Headed Trout','51','51 Raw Mithril Head Trout'),
   ('T','225',CK_QUEST,{'head':'Complete the quest Clamlette Surprise','note':'Level 35+. Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss. Raises your cap to 300.','kicker':'Next: Artisan quest'}),
@@ -381,7 +381,7 @@ profs.append(dict(
    ('75–110','Coyote Steak','~40','40 Coyote Meat'),
    ('110–135','Crab Cake','35','35 Crawler Meat, 35 Mild Spices'),
    ('135–150','Big Bear Steak','~17','17 Big Bear Meat, 17 Hot Spices'),
-   ('T','150',CK_BOOK,{'head':'Read The Expert Cookbook','note':'1g book from the vendors below. Readable from skill 125.','kicker':'Next: buy the Expert book'}),
+   ('T','150',CK_BOOK,{'head':'Read The Expert Cookbook','note':'1g book from the vendors below. Readable from skill 125 and character level 20.','kicker':'Next: buy the Expert book'}),
    ('150–165','Big Bear Steak','~20','20 Big Bear Meat, 20 Hot Spices'),
    ('165–185','Goblin Deviled Clams','30','30 Tangy Clam Meat, 30 Hot Spices'),
    ('185–215','Roast Raptor','30','30 Raptor Flesh, 30 Hot Spices'),
