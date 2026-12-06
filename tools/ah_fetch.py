@@ -1,94 +1,149 @@
 #!/usr/bin/env python3
-"""Fetch WoW Forever auction house data from Blizzard's Game Data API.
+"""Refresh the guide's auction house prices from Blizzard's Game Data API (WoW: Forever).
 
-Probe mode (default for now): records which auction house belongs to which ruleset
-and faction, with a few sample prices, in data/probe.json. Uses only the standard library.
-Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET in the environment.
+Reads every listing on the Alliance and Horde auction houses for each US/EU ruleset,
+works out a price per item, and rewrites only the prices JSON block in index.html.
+Standard library only. Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
+
+House groups (each ruleset has its own Alliance / Horde / Blackwater houses; the API
+doesn't label them, so this was matched against wow.gg prices on 2026-12-06):
 """
-import base64, json, os, sys, time, urllib.parse, urllib.request
+import base64, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
-SAMPLE = {"Copper Bar": 2840, "Linen Cloth": 2589, "Thorium Bar": 12359, "Runecloth": 14047,
-          "Mithril Bar": 3860, "Iron Ore": 2772, "Light Leather": 2318}
+HOUSES = {  # ruleset key -> (Alliance house id, Horde house id)
+    "PvP": (110, 113),
+    "PvE": (111, 114),     # shown as "Normal" on the site
+    "RP": (119, 120),
+    "RPPvP": (123, 124),
+}
+RULESET_ID = 2             # any valid ruleset id serves every house
+COMMODITY_WANT = 50        # price = average of the cheapest listings covering this many units
+ITEM_WANT = 3              # same, for non-stacking items (most crafted gear)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = os.path.join(ROOT, "index.html")
+ITEMS = json.load(open(os.path.join(ROOT, "data", "items.json")))
+BLOCK = re.compile(r'(<script type="application/json" id="prices">)(.*?)(</script>)', re.S)
 
-def http(url, data=None, headers=None, tries=3):
+def http(url, data=None, headers=None, tries=4):
+    last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=headers or {})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return r.status, json.loads(r.read().decode())
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
-            if e.code in (404, 403, 401):
-                return e.code, None
-            time.sleep(2 + i * 3)
-        except Exception:
-            time.sleep(2 + i * 3)
-    return 0, None
+            last = f"HTTP {e.code}"
+            if e.code in (400, 401, 403, 404):
+                break
+        except Exception as e:
+            last = repr(e)
+        time.sleep(3 + i * 5)
+    print(f"  failed: {url.split('?')[0]} ({last})", file=sys.stderr)
+    return None
 
 def token():
     cid, sec = os.environ["BLIZZARD_CLIENT_ID"], os.environ["BLIZZARD_CLIENT_SECRET"]
     auth = base64.b64encode(f"{cid}:{sec}".encode()).decode()
-    st, js = http("https://oauth.battle.net/token", data=b"grant_type=client_credentials",
-                  headers={"Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded"})
+    js = http("https://oauth.battle.net/token", data=b"grant_type=client_credentials",
+              headers={"Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded"})
     if not js:
-        sys.exit(f"token request failed: {st}")
+        sys.exit("Could not get a Blizzard API token. Check the BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET secrets.")
     return js["access_token"]
 
-def api(tok, region, path):
-    q = urllib.parse.urlencode({"namespace": f"dynamic-forever-{region}", "locale": "en_US"})
+def api(tok, region, path, ns="dynamic-forever"):
+    q = urllib.parse.urlencode({"namespace": f"{ns}-{region}", "locale": "en_US"})
     return http(f"https://{region}.api.blizzard.com{path}?{q}", headers={"Authorization": "Bearer " + tok})
 
-def cheapest(entries, item_id):
-    best = None
-    qty = 0
-    for e in entries or []:
-        if (e.get("item") or {}).get("id") != item_id:
-            continue
-        unit = e.get("unit_price") or (e.get("buyout") and e["buyout"] // max(1, e.get("quantity", 1)))
-        if unit:
-            qty += e.get("quantity", 1)
-            best = unit if best is None else min(best, unit)
-    return best, qty
+def listings(tok, region, house):
+    """item id -> list of (unit price, quantity), from commodities and regular auctions."""
+    out = {}
+    base = f"/data/wow/ruleset/{RULESET_ID}/auctions/{house}"
+    for path in (base + "/commodities", base):
+        js = api(tok, region, path) or {}
+        for e in js.get("auctions") or js.get("commodities") or []:
+            iid = (e.get("item") or {}).get("id")
+            q = max(1, e.get("quantity") or 1)
+            unit = e.get("unit_price") or (e.get("buyout") and e["buyout"] / q)
+            if iid and unit:
+                out.setdefault(iid, []).append((unit, q))
+    return out
 
-def probe():
+def price_of(entries, want):
+    if not entries:
+        return None, 0
+    entries.sort()
+    listed = sum(q for _, q in entries)
+    want = min(want, listed)
+    got = cost = 0
+    for unit, q in entries:
+        take = min(q, want - got)
+        got += take
+        cost += take * unit
+        if got >= want:
+            break
+    return int(round(cost / got)), listed
+
+def main():
     tok = token()
-    out = {"when": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "regions": {}}
+    page = open(PAGE, encoding="utf-8").read()
+    m = BLOCK.search(page)
+    D = json.loads(m.group(2))
+    names = dict(ITEMS["materials"]); names.update(ITEMS["products"])
+    commodity_like = set(ITEMS["materials"].values())
+    markets = D.setdefault("markets", {})
+    listed_out = {}
+    report = []
     for region in ("us", "eu"):
-        R = out["regions"][region] = {}
-        st, idx = api(tok, region, "/data/wow/ruleset/index")
-        R["ruleset_index_status"] = st
-        R["rulesets"] = [{"id": r.get("id"), "name": r.get("name")} for r in (idx or {}).get("rulesets", [])] if idx else idx
-        houses_seen = {}
-        for rs in R["rulesets"] or []:
-            st, h = api(tok, region, f"/data/wow/ruleset/{rs['id']}/auctions/")
-            rs["houses_status"] = st
-            rs["houses"] = [{"id": x.get("id"), "name": x.get("name")} for x in (h or {}).get("auctions", (h or {}).get("houses", []))] if h else None
-            rs["raw_keys"] = list(h.keys()) if isinstance(h, dict) else None
-            for x in rs["houses"] or []:
-                houses_seen.setdefault(x["id"], (rs["id"], x["name"]))
-        R["houses"] = {}
-        for hid, (rsid, name) in sorted(houses_seen.items()):
-            info = {"name": name, "via_ruleset": rsid}
-            st, a = api(tok, region, f"/data/wow/ruleset/{rsid}/auctions/{hid}")
-            info["auctions_status"] = st
-            if a:
-                info["keys"] = [k for k in a.keys() if k != "auctions"]
-                info["ruleset_field"] = a.get("ruleset")
-                info["n_auctions"] = len(a.get("auctions") or [])
-            st, c = api(tok, region, f"/data/wow/ruleset/{rsid}/auctions/{hid}/commodities")
-            info["commodities_status"] = st
-            ents = (c or {}).get("auctions") or (c or {}).get("commodities") or []
-            info["n_commodities"] = len(ents)
-            info["commodity_keys"] = list(c.keys()) if isinstance(c, dict) else None
-            info["sample"] = {}
-            for nm, iid in SAMPLE.items():
-                p, q = cheapest(ents, iid)
-                if p is None and a:
-                    p, q = cheapest(a.get("auctions"), iid)
-                info["sample"][nm] = [p, q]
-            R["houses"][hid] = info
-    os.makedirs("data", exist_ok=True)
-    json.dump(out, open("data/probe.json", "w"), indent=1)
-    print(json.dumps(out, indent=1)[:4000])
+        for rule, (ha, hh) in HOUSES.items():
+            key = f"{region.upper()}-{rule}"
+            for fac, house in (("alliance", ha), ("horde", hh)):
+                L = listings(tok, region, house)
+                if not L:
+                    report.append(f"{key} {fac}: no data, kept previous prices")
+                    continue
+                got = {}
+                for nm, iid in names.items():
+                    p, q = price_of(L.get(iid), COMMODITY_WANT if iid in commodity_like else ITEM_WANT)
+                    if p:
+                        got[nm] = p
+                        listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
+                mats = {k: v for k, v in got.items() if k in ITEMS["materials"]}
+                prods = {k: v for k, v in got.items() if k in ITEMS["products"]}
+                if key == "US-PvE":
+                    base = D["auction"] if fac == "alliance" else D["auctionHorde"]
+                    base.update(mats)  # items with no listing keep their last price
+                    markets.setdefault(key, {})[fac] = prods  # crafted items: only what's listed now
+                else:
+                    markets.setdefault(key, {})[fac] = got
+                report.append(f"{key} {fac}: {len(mats)}/{len(ITEMS['materials'])} materials, {len(prods)}/{len(ITEMS['products'])} crafted items")
+    # Vendor sell prices for crafted items (fixed per item; only fetch the missing ones)
+    pv = D.setdefault("productVendor", {})
+    for nm, iid in ITEMS["products"].items():
+        if nm in pv:
+            continue
+        js = api(tok, "us", f"/data/wow/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/item/{iid}", ns="static")
+        sp = (js or {}).get("sell_price")
+        if isinstance(sp, int) and sp > 0:
+            pv[nm] = sp
+    # Dates, estimates, history (US Normal)
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-8))).date().isoformat()
+    D["asOf"] = today
+    D["hordeAsOf"] = today
+    D["source"] = "Blizzard Game Data API (WoW: Forever)"
+    D["estimates"] = [x for x in D.get("estimates", []) if x not in D["auction"]]
+    D["hordePending"] = [x for x in D.get("hordePending", []) if x not in D["auctionHorde"]]
+    H = D.setdefault("history", {"alliance": {}, "horde": {}})
+    H.setdefault("alliance", {})[today] = {k: v for k, v in D["auction"].items() if k not in D["estimates"]}
+    H.setdefault("horde", {})[today] = {k: v for k, v in D["auctionHorde"].items() if k not in D["hordePending"]}
+    for fac in ("alliance", "horde"):
+        for old in sorted(H[fac])[:-30]:
+            del H[fac][old]
+    D["listed"] = listed_out
+    blk = json.dumps(D, indent=1, ensure_ascii=False).replace("<", "\\u003c")
+    page = page[:m.start(2)] + blk + page[m.end(2):]
+    open(PAGE, "w", encoding="utf-8").write(page)
+    print("\n".join(report))
+    print(f"vendor sell prices known: {len(pv)}/{len(ITEMS['products'])}")
 
 if __name__ == "__main__":
-    probe()
+    main()
