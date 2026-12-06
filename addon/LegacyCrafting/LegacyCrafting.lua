@@ -1995,24 +1995,40 @@ Render = function()
     ui.accent:SetVertexColor(unpack(C.train))
     ui.cardKicker:SetText(string.format("Next: reach level %d", lb.req))
     ui.cardTitle:SetText(string.format("Level %d needed", lb.req))
-    bodyLines[#bodyLines + 1] = string.format("|cff9da1aa%s needs character level %d. You're level %d.|r", what, lb.req, lb.lvl)
+    local nxt = currentStep(p, v)
     local fb = lb.fallback
+    if fb and nxt and nxt.r ~= fb.r then
+      bodyLines[#bodyLines + 1] = string.format("|cff9da1aa%s needs character level %d, and so does %s, the recipe for %d-%d. You're level %d.|r",
+        what, lb.req, nxt.r, nxt.s, nxt.e, lb.lvl)
+    else
+      bodyLines[#bodyLines + 1] = string.format("|cff9da1aa%s needs character level %d. You're level %d.|r", what, lb.req, lb.lvl)
+    end
     if fb then
       bodyLines[#bodyLines + 1] = " "
-      bodyLines[#bodyLines + 1] = string.format("Until then, keep crafting |cffffffff%s|r. It should still give skill up to %d unless it turns grey, so it may take more than %d.", fb.r, fb.e, fb.n)
+      bodyLines[#bodyLines + 1] = "Two ways from here:"
+      bodyLines[#bodyLines + 1] = string.format("|cffffffffWait for level %d|r: train %s, then follow the guide%s.", lb.req, what,
+        (nxt and nxt.r ~= fb.r) and (" (" .. nxt.r .. ")") or "")
+      bodyLines[#bodyLines + 1] = string.format("|cffffffffReach %d now|r: keep crafting %s. It still gives skill, but less often near %d, so expect more than %d. Extra materials:", fb.e, fb.r, fb.e, fb.n)
       local mats = {}
       for k, per in pairs(fb.i or {}) do fb.m[k] = per * fb.n end  -- bolts etc. you make yourself
       for k in pairs(fb.m) do mats[#mats + 1] = k end
       table.sort(mats)
+      local cost, known = 0, true
       for _, k in ipairs(mats) do
         local h = have(k)
         local mark = (h >= fb.m[k]) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
         bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags)|r", mark, fb.m[k], k, h)
+        local short = math.max(0, fb.m[k] - h)
+        if short > 0 then
+          local each = PR.price(k)
+          if each then cost = cost + each * short else known = false end
+        end
       end
+      if cost > 0 then bodyLines[#bodyLines + 1] = "|cff9da1aaTo buy what you're missing: about " .. money(cost) .. (known and "" or " +") .. "|r" end
       local open = tradeWindowOpen()
       showCraft = true
-      ui.craftBtn:SetLabel(open and string.format("Craft %d", fb.n) or string.format("Craft %d  (open %s)", fb.n, p.name))
-      ui.craftBtn.tip = "Crafts " .. fb.n .. " " .. fb.r .. ". Press again if your skill hasn't reached " .. fb.e .. " yet."
+      ui.craftBtn:SetLabel(open and string.format("Reach %d now: craft %d %s", fb.e, fb.n, fb.r) or string.format("Craft %d %s  (open %s)", fb.n, fb.r, p.name))
+      ui.craftBtn.tip = "Crafts " .. fb.r .. " (making any missing materials first). Press again if your skill hasn't reached " .. fb.e .. " yet. Or skip it and wait for level " .. lb.req .. "."
       local full = PR.bagsFull(fb)
       if full then table.insert(bodyLines, 1, "|cffff6b6bYour bags are full. Free a bag slot to keep crafting.|r"); ui.craftBtn:SetLabel("Bags full") end
       if ui.craftBtn.SetUsable then ui.craftBtn:SetUsable(not full) end

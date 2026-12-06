@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.13.3
+
+- **Level-gated training is now a choice, not a detour:** when the next training (and the recipe after it) needs a higher character level, the card explains that and offers two ways: **wait for the level** and follow the guide, or **reach your cap now** by repeating the previous recipe, with the extra materials and rough cost listed. The Craft button is clearly labelled for the second option and makes any missing materials (like bolts) first.
+
 ## 2.13.2
 
 - **Character level for training:** when the next training needs a higher character level than you have (Journeyman 10, Expert 20, Artisan 35), the step card says so instead of sending you to the trainer.
