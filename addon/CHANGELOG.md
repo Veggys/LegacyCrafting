@@ -2,6 +2,10 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.12.2
+
+- **Fixed:** the Craft button (and keybind) only worked the first time per recipe each session. After that it said "You haven't learned …" even for recipes you know.
+
 ## 2.12.1
 
 - **Trainers by rank, corrected:** city trainers for all six crafting professions now follow the rank each one actually trains in WoW: Forever. Journeyman and Expert trainers won't talk to you until you have the skill for their rank.

@@ -640,7 +640,7 @@ end
 
 local recipeCache = {}
 local function recipeIDFor(name)
-  if recipeCache[name] then return recipeCache[name] end
+  if recipeCache[name] then return recipeCache[name], true end  -- only learned recipes are cached
   if not (C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs and C_TradeSkillUI.GetRecipeInfo) then return end
   local ok, ids = pcall(C_TradeSkillUI.GetAllRecipeIDs)
   if not ok or type(ids) ~= "table" then return end
