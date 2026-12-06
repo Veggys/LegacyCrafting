@@ -1180,6 +1180,88 @@ close:SetScript("OnClick", function() frame:Hide() end)
 local selected
 local Render
 local Refresh -- defined below Render; declared here so buttons can call it
+
+-- Which route recipes this character knows, and what trainers charge for them.
+-- Known recipes are saved per character each time a profession window opens, so the guide can say
+-- "learn it first" even with the window closed. Never seen = unknown, and the guide doesn't nag.
+;(function() -- own function scope: the main chunk is at Lua's 200-local limit
+  local function charKey()
+    return (UnitName and UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "")
+  end
+  local function store()
+    DB.known = DB.known or {}
+    local k = charKey()
+    DB.known[k] = DB.known[k] or {}
+    return DB.known[k]
+  end
+  local function snapshot()
+    if not (C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs and C_TradeSkillUI.GetRecipeInfo) then return end
+    local p = openProfession()
+    if not p then return end
+    local ok, ids = pcall(C_TradeSkillUI.GetAllRecipeIDs)
+    if not ok or type(ids) ~= "table" or #ids == 0 then return end
+    local set, n = {}, 0
+    for _, id in ipairs(ids) do
+      local okI, info = pcall(C_TradeSkillUI.GetRecipeInfo, id)
+      if okI and info and info.learned and info.name then set[info.name] = true; n = n + 1 end
+    end
+    if n > 0 then store()[p.id] = set end
+  end
+  local function learnedSpell(id)
+    local getName = (C_Spell and C_Spell.GetSpellName) or GetSpellInfo
+    local ok, name = pcall(getName, id)
+    if not (ok and name) then return end
+    for pid, set in pairs(store()) do
+      local prof = BY_ID[pid]
+      if prof then
+        for _, stp in ipairs(prof.steps or {}) do
+          if stp.r == name then set[name] = true end
+        end
+      end
+    end
+  end
+  local function trainerCosts()
+    if not (GetNumTrainerServices and GetTrainerServiceInfo and GetTrainerServiceCost) then return end
+    DB.trainCost = DB.trainCost or {}
+    local okN, n = pcall(GetNumTrainerServices)
+    for i = 1, (okN and n or 0) do
+      local okI, name, kind = pcall(GetTrainerServiceInfo, i)
+      if okI and name and kind ~= "header" then
+        local okC, cost = pcall(GetTrainerServiceCost, i)
+        if okC and type(cost) == "number" then DB.trainCost[name] = cost end
+      end
+    end
+  end
+  -- true / false, or nil when this character hasn't opened that profession with the addon yet
+  PR.isKnown = function(prof, name)
+    local set = DB and DB.known and DB.known[charKey()] and DB.known[charKey()][prof.id]
+    if not set then return nil end
+    return set[name] == true
+  end
+  PR.trainCost = function(name) return DB and DB.trainCost and DB.trainCost[name] end
+  local ev = CreateFrame("Frame")
+  for _, e in ipairs({ "TRADE_SKILL_SHOW", "TRADE_SKILL_LIST_UPDATE", "NEW_RECIPE_LEARNED", "TRAINER_SHOW", "TRAINER_UPDATE" }) do
+    pcall(ev.RegisterEvent, ev, e)
+  end
+  local pending = false
+  ev:SetScript("OnEvent", function(_, e, arg)
+    if not DB then return end
+    if e == "NEW_RECIPE_LEARNED" then
+      pcall(learnedSpell, arg)
+      if Refresh then Refresh() end
+    elseif e == "TRAINER_SHOW" or e == "TRAINER_UPDATE" then
+      pcall(trainerCosts)
+      if Refresh then Refresh() end
+    elseif not pending then
+      pending = true
+      C_Timer.After(0.3, function()
+        pending = false
+        pcall(snapshot)
+        if Refresh then Refresh() end
+      end)
+    end
+  end)
+end)()
 local icons = {}
 for i, p in ipairs(D.profs) do
   local b = CreateFrame("Button", nil, frame, "BackdropTemplate")
@@ -1778,6 +1860,28 @@ Render = function()
       bodyLines[#bodyLines + 1] = "|cff9da1aa" .. tr.note .. "|r"
     end
     ui.afterFS:SetText(cur and ("After training: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
+  elseif cur and st and PR.isKnown(p, cur.r) == false then
+    -- The step's recipe isn't learned yet: say where to get it before asking for crafts.
+    ui.accent:SetVertexColor(unpack(C.train))
+    local rem = remainingCrafts(cur, v)
+    ui.cardKicker:SetText(string.format("Next: learn the recipe  ·  skill %d-%d", cur.s, cur.e))
+    ui.cardTitle:SetText("Learn " .. cur.r)
+    if cur.recipe then
+      bodyLines[#bodyLines + 1] = "|cff7fbfffWhere:|r " .. cur.recipe
+    else
+      local cost = PR.trainCost(cur.r)
+      bodyLines[#bodyLines + 1] = "Your " .. p.name .. " trainer teaches it" .. (cost and (" for " .. money(cost)) or "") .. "."
+      if not cost then bodyLines[#bodyLines + 1] = "|cff9da1aaThe price shows in the trainer's list.|r" end
+      local rank = (max <= 75 and "A") or (max <= 150 and "J") or (max <= 225 and "X") or "R"
+      for _, t in ipairs(trainersFor(p.id, rank)) do
+        if nBtn >= #ui.cardBtns then break end
+        if t.x then
+          nBtn = nBtn + 1
+          ui.cardBtns[nBtn]:SetTrainer(t, whereOf(t) .. string.format("  (%.1f, %.1f)", t.x, t.y))
+        end
+      end
+    end
+    ui.afterFS:SetText(string.format("Then craft: %s x%d  (%d-%d)", cur.r, rem, cur.s, cur.e))
   elseif cur then
     ui.accent:SetVertexColor(unpack(C.craft))
     local rem = remainingCrafts(cur, v)

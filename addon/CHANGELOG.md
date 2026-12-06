@@ -2,6 +2,14 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.10.0
+
+- **Learn the recipe first:** when the next step's recipe isn't learned yet, the step card now says **Learn <recipe>** instead of asking you to craft it.
+  - Trainer recipes show your profession's trainers, with **Guide me to** buttons and the price once you've opened any trainer's list.
+  - Patterns from vendors or drops show where to get them and what they cost.
+  - Once you learn it, the card switches to the craft step on its own.
+- The addon reads which recipes you know each time you open a profession window, so open each profession once after updating.
+
 ## 2.9.0
 
 - **Sell notes on item tooltips:** hover any item the guide has you craft to see **Sell on Auction House** or **Sell to Vendor**, whichever pays more, with both prices underneath (auction price after the 5% cut). You still decide where it goes.
