@@ -129,6 +129,15 @@ def main():
         sp = (js or {}).get("sell_price")
         if isinstance(sp, int) and sp > 0:
             pv[nm] = sp
+    # What vendors charge for vendor-bought materials (fixed per item), from Blizzard's item data
+    vb = D.setdefault("vendorBuy", {})
+    for nm, iid in ITEMS.get("vendor", {}).items():
+        if nm in vb:
+            continue
+        js = api(tok, "us", f"/data/wow/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/item/{iid}", ns="static")
+        pp, pq = (js or {}).get("purchase_price"), (js or {}).get("purchase_quantity") or 1
+        if isinstance(pp, int) and pp > 0:
+            vb[nm] = max(1, round(pp / max(1, pq)))
     # Dates, estimates, history (US Normal)
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-8))).date().isoformat()
     D["asOf"] = today
@@ -148,6 +157,7 @@ def main():
     open(PAGE, "w", encoding="utf-8").write(page)
     print("\n".join(report))
     print(f"vendor sell prices known: {len(pv)}/{len(ITEMS['products'])}")
+    print(f"vendor buy prices known: {len(vb)}/{len(ITEMS.get('vendor', {}))}")
 
 if __name__ == "__main__":
     main()
