@@ -249,8 +249,8 @@ profs.append(dict(
   ('115–126','Patterned Bronze Bracers','11','55 Bronze Bar, 22 Coarse Grinding Stone'),
   ('126–136','Silvered Bronze Boots','10','60 Bronze Bar, 10 Silver Bar, 20 Coarse Grinding Stone'),
   ('136–140','Silvered Bronze Gauntlets','4','32 Bronze Bar, 4 Silver Bar, 8 Coarse Grinding Stone'),
-  ('T','140','<b>Train Expert Blacksmithing</b> (50s, level 20+) from Bengus Deepforge (Ironforge). Only Expert trainers teach Green Iron Bracers.'),
   ('140–150','Green Iron Bracers','~10','60 Iron Bar, 10 Green Dye'),
+  ('T','150',''),
   ('150–175','Green Iron Bracers','~30','180 Iron Bar, 30 Green Dye'),
   ('175–180','Solid Grinding Stone','8','32 Solid Stone'),
   ('180–185','Solid Sharpening Stone','28','28 Solid Stone'),
@@ -289,8 +289,8 @@ profs.append(dict(
   ('100–120','Bolt of Silk Cloth','55','220 Silk Cloth'),
   ('120–125','Azure Silk Hood','5','10 Bolt of Silk Cloth, 10 Blue Dye, 5 Fine Thread'),
   ('125–140','Small Silk Pack','15','45 Bolt of Silk Cloth, 30 Heavy Leather, 45 Fine Thread'),
-  ('T','140','<b>Train Expert Tailoring</b> (50s, level 20+) from Georgio Bolero or Lawrence Schneider (Stormwind). Only Expert trainers teach Bolt of Mageweave.'),
   ('140–150','Bolt of Mageweave','23','115 Mageweave Cloth'),
+  ('T','150',''),
   ('150–171','Crimson Silk Vest','21','84 Bolt of Silk Cloth (from 336 Silk Cloth), 42 Fine Thread, 42 Red Dye',{'Silk Cloth':336,'Fine Thread':42,'Red Dye':42}),
   ('171–185','Crimson Silk Pantaloons','16','64 Bolt of Silk Cloth (from 256 Silk Cloth), 32 Silken Thread, 32 Red Dye',{'Silk Cloth':256,'Silken Thread':32,'Red Dye':32}),
   ('185–200','Black Mageweave Leggings','22','44 Bolt of Mageweave (23 from 140–150, make 21 from 105 Mageweave Cloth), 66 Silken Thread',{'Mageweave Cloth':105,'Silken Thread':66}),
@@ -522,6 +522,9 @@ RECIPE={
  'tailoring':{'Runecloth Gloves':'Pattern from Qia in Everlook (Winterspring), 1g 60s. Limited stock','Runecloth Cuffs':'Pattern from Pexmit (Mount Hyjal), 10g',
               'Runecloth Shoulders':'Pattern from the auction house or a world drop, about 1g 23s on the auction house recently. Not in the training total because auction prices move'},
 }
+# Taught only by Expert trainers, but they teach it from skill 140 at any level: you don't need Expert yet.
+RECIPE['tailoring']['Bolt of Mageweave'] = "Taught only by Expert trainers: Georgio Bolero (Stormwind) or Josef Gregorian (Undercity). You don't need Expert Tailoring for it: they teach it from skill 140 at any character level"
+RECIPE['blacksmithing']['Green Iron Bracers'] = "Taught only by Expert trainers: Bengus Deepforge (Ironforge) or Saru Steelfury (Orgrimmar). You don't need Expert Blacksmithing for it: they teach it from skill 140 at any character level"
 RECIPE['firstaid']={'Heavy Silk Bandage':"Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands) for Alliance or Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh) for Horde, the same vendors as the Expert book",
  'Mageweave Bandage':"Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands) for Alliance or Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh) for Horde"}
 RECIPE['cooking']={'Brilliant Smallfish':'Recipe from Tharynn Bouden (Goldshire, Elwynn Forest) for Alliance or Sewa Mistrunner (Thunder Bluff) for Horde, 40c',
@@ -719,8 +722,6 @@ def _train_rows(p, steps):
             pid=p['id']; nm=p['name']
             if st[1]=='75':
                 txt=f'<b>Train Journeyman {nm}</b> (5s, level 10+) from {trn(pid,"J",names(pid,"J"))}. No skill above 75 until you do.'
-            elif st[1] in ('140','150') and pid in REQ:
-                txt=f'<b>Train Expert {nm}</b> (50s, level 20+) from {trn(pid,"X",names(pid,"X"))}. Only Expert trainers teach {REQ[pid]}.'
             elif st[1]=='150':
                 txt=f'<b>Train Expert {nm}</b> (50s, level 20+) from {trn(pid,"X",names(pid,"X"))}. No skill above 150 until you do.'
             else:

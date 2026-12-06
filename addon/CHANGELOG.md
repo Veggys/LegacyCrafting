@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.13.5
+
+- **Tailoring and Blacksmithing 140–150 no longer wait for Expert:** Bolt of Mageweave and Green Iron Bracers are taught by Expert trainers, but from skill 140 at any character level. The guide now has you learn the recipe at 140 (the card names the trainers) and train Expert at 150, where your skill is capped anyway.
+
 ## 2.13.4
 
 - **Cooking:** the Expert Cookbook step now notes it needs character level 20, so the level check covers it too.
