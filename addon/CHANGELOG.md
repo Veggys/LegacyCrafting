@@ -2,6 +2,11 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.8.2
+
+- **Correct trainers:** city trainer lists for all six crafting professions are rebuilt from WoW: Forever's own data, with new coordinates. Sellandus (Stormwind) is removed from Tailoring, since he doesn't train it.
+- **"Learn it here" only suggests Apprentice trainers**, preferring one who also teaches Journeyman, so one visit covers 1–150. Stormwind Tailoring now points to Georgio Bolero.
+
 ## 2.8.1
 
 - **Tidier profession row:** professions you've learned show first. The rest fold behind a **+** at the end of the row; click it to show or hide them (remembered). A profession you're looking at always stays visible.

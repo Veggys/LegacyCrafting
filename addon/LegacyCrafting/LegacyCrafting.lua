@@ -193,13 +193,21 @@ end
 
 -- Lowest-rank trainer in a city (any trainer teaches the ranks below their own).
 local LEARN_ORDER = { "A", "J", "X" }
+-- Where to learn a profession in a city: only Apprentice trainers can teach it from scratch.
+-- Prefer one who also teaches Journeyman, so the same trainer covers 1-150.
 local function learnTrainer(pid, city)
   local fac = faction()
-  for _, rk in ipairs(LEARN_ORDER) do
-    for _, t in ipairs(D.trainers[pid] or {}) do
-      if t.rank == rk and t.zone == city and (t.fac == fac or t.fac == "both") then return t end
+  local list = D.trainers[pid] or {}
+  local journey = {}
+  for _, t in ipairs(list) do if t.rank == "J" and t.zone == city then journey[t.name] = true end end
+  local first
+  for _, t in ipairs(list) do
+    if t.rank == "A" and t.zone == city and (t.fac == fac or t.fac == "both") then
+      if journey[t.name] then return t end
+      first = first or t
     end
   end
+  return first
 end
 
 local function primaryCount()
