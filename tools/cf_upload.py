@@ -75,13 +75,25 @@ def main():
     toc = open(os.path.join(ADDON, "LegacyCrafting.toc"), encoding="utf-8").read()
     version = re.search(r"## Version: (\S+)", toc).group(1)
     tag = "v" + version
-    if sh("git", "rev-parse", "-q", "--verify", "refs/tags/" + tag).returncode == 0:
-        print(f"{tag} is already released; nothing to upload.")
+    released = os.path.join(ROOT, "addon", "released.txt")
+    done = open(released).read().split() if os.path.exists(released) else []
+    if version in done or sh("git", "rev-parse", "-q", "--verify", "refs/tags/" + tag).returncode == 0:
+        print(f"{version} is already released; nothing to upload.")
         return
     upload(token, version, forever_versions(token), build_zip())
-    sh("git", "tag", tag)
-    r = sh("git", "push", "origin", tag)
-    print(r.stdout, r.stderr)
+    # Record it, so a later push of the same version doesn't upload it twice
+    with open(released, "a") as f:
+        f.write(version + "\n")
+    for cmd in (("git", "config", "user.name", "github-actions[bot]"),
+                ("git", "config", "user.email", "41898299+github-actions[bot]@users.noreply.github.com"),
+                ("git", "add", "addon/released.txt"),
+                ("git", "commit", "-m", f"Released {version} on CurseForge"),
+                ("git", "tag", tag)):
+        sh(*cmd)
+    for _ in range(3):
+        if sh("git", "pull", "--rebase", "origin", "main").returncode == 0 and sh("git", "push", "origin", "main", tag).returncode == 0:
+            break
+    print(f"Released {version} and tagged {tag}.")
 
 if __name__ == "__main__":
     main()
