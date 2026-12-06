@@ -956,6 +956,7 @@ local function cheapestAverage(getNum, getInfo, want)
 end
 
 local function scanFinish(text)
+  if ns.refreshBagTags then ns.refreshBagTags() end
   SCAN.running = false
   SCAN.pending = nil
   scanFrame:SetScript("OnUpdate", nil)
@@ -2742,6 +2743,80 @@ else
     if tt and tt.HookScript then pcall(tt.HookScript, tt, "OnTooltipSetItem", function(self) pcall(addSellLines, self) end) end
   end
 end
+
+-- Bag tags: a small "AH" or "V" in the corner of crafted items in the default bags, whichever pays
+-- more (same rule as the tooltip). Bottom-right, or top-right when the stack count is there.
+-- Nothing is shown until both prices are known.
+local TAG_AH, TAG_V = { 0.30, 0.80, 0.65 }, { 0.85, 0.75, 0.45 }
+local function tagFor(itemID, link)
+  local name = itemID and BY_ID_SELL[itemID]
+  if not name and link then
+    local n = link:match("%[(.-)%]")
+    name = n and (SELLABLE[n] and n or BY_LOWER[n:lower()])
+  end
+  if not name then return nil end
+  local a, vd = sellPrices(name)
+  if not (a and vd) or a == vd then return nil end
+  return a > vd and "AH" or "V"
+end
+local function tagButton(btn)
+  if not btn or not btn.GetID then return end
+  local bag = (btn.GetBagID and btn:GetBagID()) or (btn.GetParent and btn:GetParent() and btn:GetParent().GetID and btn:GetParent():GetID())
+  local slot = btn:GetID()
+  local info = bag and slot and C_Container and C_Container.GetContainerItemInfo and C_Container.GetContainerItemInfo(bag, slot)
+  local tag = (DB and DB.bagTags ~= false and info) and tagFor(info.itemID, info.hyperlink) or nil
+  if not tag then
+    if btn.lcTag then btn.lcTag:Hide() end
+    return
+  end
+  if not btn.lcTag then
+    btn.lcTag = btn:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
+  end
+  local fs = btn.lcTag
+  fs:ClearAllPoints()
+  if (info.stackCount or 1) > 1 then fs:SetPoint("TOPRIGHT", -2, -2) else fs:SetPoint("BOTTOMRIGHT", -2, 2) end
+  fs:SetText(tag)
+  fs:SetTextColor(unpack(tag == "AH" and TAG_AH or TAG_V))
+  fs:Show()
+end
+local function eachBagButton(fn)
+  if ContainerFrameUtil_EnumerateContainerFrames then
+    for _, f in ContainerFrameUtil_EnumerateContainerFrames() do
+      if f and f.IsShown and f:IsShown() and f.EnumerateValidItems then
+        for _, btn in f:EnumerateValidItems() do fn(btn) end
+      end
+    end
+    return
+  end
+  for i = 1, (NUM_CONTAINER_FRAMES or 13) do
+    local f = _G["ContainerFrame" .. i]
+    if f and f:IsShown() then
+      for j = 1, 36 do local b = _G["ContainerFrame" .. i .. "Item" .. j]; if b then fn(b) end end
+    end
+  end
+end
+local pendingTags = false
+local function refreshTags()
+  if pendingTags then return end
+  pendingTags = true
+  C_Timer.After(0.1, function()
+    pendingTags = false
+    eachBagButton(function(b) pcall(tagButton, b) end)
+  end)
+end
+ns.refreshBagTags = refreshTags
+local tagEv = CreateFrame("Frame")
+for _, e in ipairs({ "BAG_UPDATE_DELAYED", "PLAYER_ENTERING_WORLD", "GET_ITEM_INFO_RECEIVED", "AUCTION_HOUSE_CLOSED" }) do pcall(tagEv.RegisterEvent, tagEv, e) end
+tagEv:SetScript("OnEvent", refreshTags)
+-- Repaint whenever a bag window opens or redraws
+local function hookFrame(f)
+  if not f or f.lcTagHooked then return end
+  f.lcTagHooked = true
+  if f.HookScript then f:HookScript("OnShow", refreshTags) end
+  if f.UpdateItems and hooksecurefunc then pcall(hooksecurefunc, f, "UpdateItems", refreshTags) end
+end
+hookFrame(ContainerFrameCombinedBags)
+for i = 1, (NUM_CONTAINER_FRAMES or 13) do hookFrame(_G["ContainerFrame" .. i]) end
 end)()
 
 SLASH_LEGACYCRAFTING1 = "/lc"
@@ -2765,11 +2840,15 @@ SlashCmdList.LEGACYCRAFTING = function(input)
     msg(PR.SCAN.debug and "Scan debug on: the next price scan prints what the auction house returns." or "Scan debug off.")
   elseif cmd == "version" then
     msg("Legacy Crafting Companion v" .. (ns.version or "?"))
+  elseif cmd == "bagtags" or cmd == "tags" then
+    DB.bagTags = (DB.bagTags == false)
+    if ns.refreshBagTags then ns.refreshBagTags() end
+    msg(DB.bagTags and "AH / V tags on bag items are on." or "AH / V tags on bag items are off. Type /lc bagtags to turn them back on.")
   elseif cmd == "tooltip" or cmd == "tooltips" then
     DB.sellTips = (DB.sellTips == false)
     msg(DB.sellTips and "Sell notes on item tooltips are on." or "Sell notes on item tooltips are off. Type /lc tooltip to turn them back on.")
   elseif cmd == "help" then
-    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow. /lc tooltip turns the sell notes on item tooltips on or off.")
+    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow. /lc tooltip turns the sell notes on item tooltips on or off. /lc bagtags turns the AH / V tags on bag items on or off.")
   else
     Toggle()
   end
