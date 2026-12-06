@@ -37,11 +37,40 @@ def rank_for(level, pid):
     if level in ('140', '150'): return 'X'
     return 'R'
 
+PRODUCTS = _json_p = __import__('json').load(open('/home/claude/build/products_raw.json'))
+
+INTER = __import__('json').load(open('/home/claude/build/reagents_inter.json'))
+
+def sellable_plan(p):
+    """Walk the route in order; later steps consume earlier products first. Returns {step_index: qty sellable}."""
+    pid = p['id']
+    keep_tools = {k for k, v in KEEP.get(pid, {}).items() if 'tool' in strip(v).lower()}
+    pool = []   # [step_index, product_name, qty_left]
+    made = {}
+    for i, st in enumerate(p['steps']):
+        if st[0] == 'T': continue
+        mats = dict(step_mats(p, st))
+        crafts = int(re.sub(r'[^0-9]', '', st[2]) or 0)
+        for k, per in INTER.get(st[1], {}).items():
+            mats[k] = max(mats.get(k, 0), per * crafts)
+        for k, q in mats.items():
+            need = q
+            for e in pool:
+                if need <= 0: break
+                if e[1] == k and e[2] > 0:
+                    take = min(e[2], need); e[2] -= take; need -= take
+        prod = PRODUCTS.get(st[1])
+        if prod and not st[1].startswith('Enchant ') and st[1] not in keep_tools:
+            n = int(re.sub(r'[^0-9]', '', st[2]) or 0) * prod['n']
+            e = [i, prod['name'], n]; pool.append(e); made[i] = e
+    return {i: e[2] for i, e in made.items() if e[2] > 0}
+
 out_profs = []
 for p in profs:
     pid = p['id']
     steps = []
-    for st in p['steps']:
+    plan = sellable_plan(p)
+    for si, st in enumerate(p['steps']):
         if st[0] == 'T':
             raw = st[2]
             head = strip(raw.split(' from ')[0])
@@ -56,6 +85,8 @@ for p in profs:
         if st[1] in KEEP.get(pid, {}): d['keep'] = KEEP[pid][st[1]]
         if st[1] in RECIPE.get(pid, {}): d['recipe'] = RECIPE[pid][st[1]]
         if st[1] in ANVIL.get(pid, set()): d['anvil'] = True
+        if plan.get(si):
+            d['sell'] = { PRODUCTS[st[1]]['name']: plan[si] }
         steps.append(d)
     out_profs.append({'id': pid, 'name': p['name'], 'skillLine': SKILL_LINE[pid], 'steps': steps})
 
@@ -76,8 +107,9 @@ lua = ['-- Generated from the Crafting to 300 Guide data. Do not edit by hand.',
        ' url="https://veggys.github.io/LegacyCrafting/",',
        ' profs=' + L(out_profs) + ',',
        ' trainers=' + L(trainers) + ',',
-       ' vendor=' + L({k: True for k in vendor}) + ',',
+       ' vendor=' + L({k: int(G['P'].get(k) or 1) for k in vendor}) + ',',
        ' ids=' + L(ITEM_IDS) + ',',
+       ' pids=' + L({v['name']: v['id'] for k, v in PRODUCTS.items() if not k.startswith('Enchant ')}) + ',',
        '}', '']
 dst = '/home/claude/addon/LegacyCrafting/Data.lua'
 os.makedirs(os.path.dirname(dst), exist_ok=True)

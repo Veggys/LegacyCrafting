@@ -7,7 +7,8 @@ In-game companion to the [Crafting to 300 Guide](https://veggys.github.io/Legacy
 - Tells you when it's time to train and lists the trainers for your faction (and city). **Guide me to** shows its own arrow with the distance in yards, and when you get close, a **Target & mark** button targets the trainer and puts an X on them.
 - Shows the next Legacy point at 150, 225 or 300.
 - An **Enchant** button (press twice per craft: enchant, then confirm) that picks the right recipe and gear slot for you, and a **Craft** button for regular recipes. Bind it to a key under Keybindings > AddOns > Legacy Crafting.
-- With Auctionator installed: prices next to the shopping list, and one click sends the list to Auctionator's Shopping tab with exact names and amounts.
+- Prices from your own realm: at the auction house, **Scan prices** looks up today's prices for your shopping list and the crafts you'll sell. With Auctionator installed, its prices are used automatically and one click sends the list to Auctionator's Shopping tab.
+- **Sell what you make:** shows what the crafts left over in your current range are worth (auction price after the 5% cut, or the vendor price) and your net cost or profit.
 
 It only reads and displays information. It never crafts, buys or clicks anything for you.
 
@@ -27,7 +28,7 @@ Replace the files in the `LegacyCrafting` folder, then type `/reload` in game. A
 - Drag the grip in the bottom-right corner to resize the window. `/lc minimap` hides or shows the minimap button. `/lc reset` puts the window back to its normal size and position.
 - Prices and totals stay on the website: click **Guide link** in the window.
 
-No other addons needed. Auctionator is optional: if you have it, prices and a Send to Auctionator button appear.
+No other addons needed. Auctionator is optional: if you have it, its prices are used and a Send to Auctionator button appears.
 
 Works with the English game client. Bank items are counted once you've opened your bank.
 

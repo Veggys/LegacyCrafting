@@ -498,6 +498,7 @@ end
 
 local function itemID(name)
   if D.ids and D.ids[name] then return D.ids[name] end
+  if D.pids and D.pids[name] then return D.pids[name] end
   if DB.ids[name] then return DB.ids[name] end
   local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
   if info then
@@ -506,16 +507,48 @@ local function itemID(name)
   end
 end
 
--- Copper per item, or nil if unknown.
+-- Our own auction house scan results, per realm and faction.
+local function scanStore()
+  local key = (GetRealmName and GetRealmName() or "?") .. "-" .. (UnitFactionGroup and UnitFactionGroup("player") or "?")
+  DB.scan = DB.scan or {}
+  DB.scan[key] = DB.scan[key] or {}
+  return DB.scan[key]
+end
+
+local function scanPrice(name)
+  local e = scanStore()[name]
+  return e and e.p, e and e.t
+end
+
+-- Copper per item, or nil if unknown. Vendor items have fixed prices.
 local function price(name)
-  if not hasAuctionator() then return end
+  local v = D.vendor[name]
+  if type(v) == "number" then return v end
+  if hasAuctionator() then
+    local id = itemID(name)
+    if id then
+      local ok, c = pcall(Auctionator.API.v1.GetAuctionPriceByItemID, CALLER, id)
+      if ok and type(c) == "number" and c > 0 then return c end
+    end
+  end
+  return (scanPrice(name))
+end
+
+-- What one unit of a crafted item is worth if you sell it: the auction price after
+-- the 5% cut, or the vendor sell price, whichever is higher. nil if neither is known yet.
+local function sellUnit(name)
+  local ah = price(name)
+  local vend
   local id = itemID(name)
-  if not id then return end
-  local api = Auctionator.API.v1
-  local fn = D.vendor[name] and api.GetVendorPriceByItemID or api.GetAuctionPriceByItemID
-  local ok, c = pcall(fn, CALLER, id)
-  if (not ok or not c) and D.vendor[name] then ok, c = pcall(api.GetAuctionPriceByItemID, CALLER, id) end
-  if ok and type(c) == "number" and c > 0 then return c end
+  if id then
+    local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    local ok, _, _, _, _, _, _, _, _, _, _, sp = pcall(getInfo, id)
+    if ok and type(sp) == "number" then vend = sp
+    elseif C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
+  end
+  local a = ah and math.floor(ah * 0.95) or nil
+  if a and vend then return math.max(a, vend) end
+  return a or vend
 end
 
 local function money(c)
@@ -813,6 +846,143 @@ local function grabFromGuildBank(wants, onDone)
 end
 
 ------------------------------------------------------------------------
+-- Our own price scan (works without Auctionator; auction house must be open)
+------------------------------------------------------------------------
+
+local SCAN = { queue = {}, i = 0, running = false }
+local scanFrame = CreateFrame("Frame")
+
+local function ahOpen()
+  return (AuctionHouseFrame and AuctionHouseFrame:IsShown()) or false
+end
+
+-- Average unit price of the cheapest listings that would cover `want` units.
+local function cheapestAverage(getNum, getInfo, want)
+  local n = getNum() or 0
+  local got, cost = 0, 0
+  for i = 1, n do
+    local ok, r = pcall(getInfo, i)
+    if ok and r then
+      local qty = r.quantity or 1
+      local unit = r.unitPrice or (r.buyoutAmount and qty > 0 and r.buyoutAmount / qty)
+      if unit and unit > 0 then
+        if got >= want then break end
+        local take = math.min(qty, want - got)
+        got = got + take
+        cost = cost + take * unit
+      end
+    end
+  end
+  if got > 0 then return math.floor(cost / got + 0.5) end
+end
+
+local function scanFinish(text)
+  SCAN.running = false
+  SCAN.pending = nil
+  scanFrame:SetScript("OnUpdate", nil)
+  scanFrame:UnregisterAllEvents()
+  msg(text or string.format("Price scan done: %d of %d items priced.", SCAN.found or 0, #SCAN.queue))
+  if SCAN.onDone then SCAN.onDone() end
+end
+
+local function scanRecord(name, p)
+  if p then
+    scanStore()[name] = { p = p, t = time() }
+    SCAN.found = (SCAN.found or 0) + 1
+  end
+  SCAN.pending = nil
+  if SCAN.onStep then SCAN.onStep() end
+end
+
+local function scanNext()
+  if not ahOpen() then return scanFinish("Price scan stopped: the auction house closed.") end
+  local now = GetTime()
+  local q = SCAN.pending
+  if q then
+    if now - q.sent > 6 then -- no answer: try once more, then give up on this item
+      if not q.retried then q.retried = true; q.sent = nil; q.ready = nil else scanRecord(q.name, nil) end
+    end
+    if q.sent then return end
+  else
+    SCAN.i = SCAN.i + 1
+    q = SCAN.queue[SCAN.i]
+    if not q then return scanFinish() end
+    q.since = now
+    SCAN.pending = q
+  end
+  local key = C_AuctionHouse.MakeItemKey(q.id)
+  if not q.ready then
+    local okK, info = pcall(C_AuctionHouse.GetItemKeyInfo, key)
+    if not (okK and info) then
+      if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, q.id) end
+      if now - q.since > 4 then scanRecord(q.name, nil) end
+      return
+    end
+    q.ready = true
+  end
+  if C_AuctionHouse.IsThrottledMessageSystemReady and not C_AuctionHouse.IsThrottledMessageSystemReady() then return end
+  local sorts = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } }
+  if pcall(C_AuctionHouse.SendSearchQuery, key, sorts, false) then q.sent = now else scanRecord(q.name, nil) end
+end
+
+scanFrame:SetScript("OnEvent", function(_, event, arg)
+  local q = SCAN.pending
+  if not q or not q.sent then return end
+  if event == "COMMODITY_SEARCH_RESULTS_UPDATED" and arg == q.id then
+    local p = cheapestAverage(function() return C_AuctionHouse.GetNumCommoditySearchResults(q.id) end,
+      function(i) return C_AuctionHouse.GetCommoditySearchResultInfo(q.id, i) end, q.want)
+    scanRecord(q.name, p)
+  elseif event == "ITEM_SEARCH_RESULTS_UPDATED" and type(arg) == "table" and arg.itemID == q.id then
+    local p = cheapestAverage(function() return C_AuctionHouse.GetNumItemSearchResults(arg) end,
+      function(i) return C_AuctionHouse.GetItemSearchResultInfo(arg, i) end, q.want)
+    scanRecord(q.name, p)
+  end
+end)
+
+-- items = { { name = "Mithril Bar", want = 90 }, ... }
+local function scanStart(items, onStep, onDone)
+  if SCAN.running then return end
+  if not ahOpen() then msg("Open the auction house first, then click Scan prices."); return end
+  if not (C_AuctionHouse and C_AuctionHouse.SendSearchQuery and C_AuctionHouse.MakeItemKey) then
+    msg("This game client doesn't allow auction house searches from addons."); return
+  end
+  SCAN.queue, SCAN.i, SCAN.found, SCAN.pending = {}, 0, 0, nil
+  for _, it in ipairs(items) do
+    local id = itemID(it.name)
+    if id then SCAN.queue[#SCAN.queue + 1] = { name = it.name, id = id, want = math.max(1, it.want or 1) } end
+  end
+  if #SCAN.queue == 0 then msg("Nothing to scan."); return end
+  SCAN.running, SCAN.onStep, SCAN.onDone = true, onStep, onDone
+  for _, e in ipairs({ "COMMODITY_SEARCH_RESULTS_UPDATED", "ITEM_SEARCH_RESULTS_UPDATED" }) do pcall(scanFrame.RegisterEvent, scanFrame, e) end
+  local acc = 0
+  scanFrame:SetScript("OnUpdate", function(_, el) acc = acc + el; if acc >= 0.2 then acc = 0; scanNext() end end)
+  msg(string.format("Scanning %d prices. Keep the auction house open; it takes a few seconds per item.", #SCAN.queue))
+end
+
+-- Crafted items left over to sell in the current range (after later steps use what they need).
+local function sellList(p, v)
+  local b, out, idx = band(v), {}, {}
+  for _, st in ipairs(p.steps) do
+    if not st.t and st.sell and band(st.s) == b then
+      local rem = remainingCrafts(st, v)
+      if rem > 0 then
+        for nm, q in pairs(st.sell) do
+          local n = scaled(q, rem, st.n)
+          if not idx[nm] then idx[nm] = { name = nm, qty = 0 }; out[#out + 1] = idx[nm] end
+          idx[nm].qty = idx[nm].qty + n
+        end
+      end
+    end
+  end
+  return out
+end
+
+-- Everything pricing-related the window needs, in one table (keeps Render under Lua's upvalue limit).
+local PR
+PR = { price = price, sellUnit = sellUnit, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
+ns.PR, ns.scanFrame = PR, scanFrame -- for testing
+
+------------------------------------------------------------------------
 -- Look
 ------------------------------------------------------------------------
 
@@ -1040,6 +1210,8 @@ afterFS:SetWidth(CW)
 -- Shopping list
 local shopTitle = text(body, "normal", C.text)
 local shopTotal = text(body, "small", C.dim, "RIGHT")
+local sellFS = text(body, "small", C.text)
+sellFS:SetWidth(CW - 4)
 local secTitle, secTotal, secBand, secIcon, secRule = {}, {}, {}, {}, {}
 local SEC_ICON = { MEDIA .. "gavel", MEDIA .. "twocoins", "Interface\\Minimap\\Tracking\\Banker", "Interface\\GossipFrame\\TabardGossipIcon" }
 local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 }, { 0.79, 0.65, 0.95 }, { 0.50, 0.85, 0.55 } }
@@ -1092,8 +1264,21 @@ local function row(i)
   return r
 end
 local sendBtn = flatButton(frame, "Send list to Auctionator", W - PAD * 2, 26, true)
-sendBtn:SetPoint("BOTTOMLEFT", PAD, 40)
-sendBtn:SetPoint("BOTTOMRIGHT", -PAD, 40)
+local scanBtn = flatButton(frame, "Scan prices", W - PAD * 2, 26, false)
+scanBtn:Hide()
+-- Pinned buttons: Scan prices and/or Send list to Auctionator, side by side when both show.
+local function layoutPinned(showScan, showSend)
+  scanBtn:ClearAllPoints(); sendBtn:ClearAllPoints()
+  if showScan and showSend then
+    scanBtn:SetPoint("BOTTOMLEFT", PAD, 40); scanBtn:SetPoint("BOTTOMRIGHT", frame, "BOTTOM", -3, 40)
+    sendBtn:SetPoint("BOTTOMLEFT", frame, "BOTTOM", 3, 40); sendBtn:SetPoint("BOTTOMRIGHT", -PAD, 40)
+  else
+    scanBtn:SetPoint("BOTTOMLEFT", PAD, 40); scanBtn:SetPoint("BOTTOMRIGHT", -PAD, 40)
+    sendBtn:SetPoint("BOTTOMLEFT", PAD, 40); sendBtn:SetPoint("BOTTOMRIGHT", -PAD, 40)
+  end
+  if showScan then scanBtn:Show() else scanBtn:Hide() end
+  if showSend then sendBtn:Show() else sendBtn:Hide() end
+end
 local hintFS = text(body, "small", C.dim)
 hintFS:SetWidth(CW)
 
@@ -1177,6 +1362,7 @@ local function relayout()
   cardBody:SetWidth(cw - 28)
   afterFS:SetWidth(cw)
   haveFS:SetWidth(cw - 4)
+  sellFS:SetWidth(cw - 4)
   hintFS:SetWidth(cw)
   for _, b in ipairs(cardBtns) do b:SetWidth(cw - 28); b.name:SetWidth(cw - 80); b.sub:SetWidth(cw - 80) end
   craftBtn:SetWidth(cw - 28)
@@ -1192,7 +1378,7 @@ end
 frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
 
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned }
 
 Render = function()
   ui.relayout()
@@ -1293,6 +1479,11 @@ Render = function()
       bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags%s|cff9da1aa)|r", mark, q, k, h, bankTxt)
     end
     if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
+    if cur.sell then
+      local nm = next(cur.sell)
+      local u = nm and PR.sellUnit(nm)
+      if u then bodyLines[#bodyLines + 1] = "|cff9da1aaEach " .. nm .. " sells for about|r " .. money(u) end
+    end
     if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
     if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
     if st then
@@ -1345,6 +1536,8 @@ Render = function()
   ui.grabBtn:Hide()
   ui.gGrabBtn:Hide()
   ui.sendBtn:Hide()
+  ui.scanBtn:Hide()
+  ui.sellFS:SetText("")
   ui.hintFS:SetText("")
   ui.shopTitle:SetText("")
   ui.shopTotal:SetText("")
@@ -1408,7 +1601,7 @@ Render = function()
             r.cost:SetText(money(each * it.buy))
           else
             subMissing = subMissing + 1
-            r.cost:SetText(hasAuctionator() and "|cff6b6f78?|r" or "")
+            r.cost:SetText("|cff6b6f78?|r")
           end
           r:Show()
           y = y + 18
@@ -1456,6 +1649,29 @@ Render = function()
     ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 2, -titleY - 2)
     ui.shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
 
+    -- What you get back by selling the crafts left over in this range
+    local sells = PR.sellList(p, v)
+    if #sells > 0 then
+      local back, unknown = 0, 0
+      for _, it in ipairs(sells) do
+        local u = PR.sellUnit(it.name)
+        if u then back = back + u * it.qty else unknown = unknown + 1 end
+      end
+      local txt
+      if back > 0 then
+        local net = grand - back
+        txt = "|cff9da1aaSell what you make:|r about " .. money(back) .. " back" .. (unknown > 0 and " +" or "")
+        if grandKnown then
+          txt = txt .. "  ·  " .. (net > 0 and ("net cost " .. money(net)) or ("|cff4dcca6profit " .. money(-net) .. "|r"))
+        end
+      else
+        txt = "|cff9da1aaSell what you make:|r scan prices to see what your crafts are worth."
+      end
+      ui.sellFS:ClearAllPoints()
+      ui.sellFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+      ui.sellFS:SetText(txt)
+      y = y + ui.sellFS:GetStringHeight() + 10
+    end
     if #owned > 0 then
       ui.haveFS:ClearAllPoints()
       ui.haveFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
@@ -1465,16 +1681,21 @@ Render = function()
     if #groups[1] == 0 and #groups[2] == 0 and #groups[3] == 0 then
       ui.hintFS:SetText("You have everything for this range.")
     end
-    if hasAuctionator() then
-      local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
-      ui.sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
-      ui.sendBtn.tip = "Makes an Auctionator shopping list of the auction house items, with exact names and amounts."
-      if #groups[1] > 0 then ui.sendBtn:Show() end
-      if missing > 0 then
-        ui.hintFS:SetText("? means Auctionator hasn't seen that item for sale yet. At the auction house, open the Auctionator tab and click Full Scan to fill them in.")
-      end
-    else
-      ui.hintFS:SetText("Install Auctionator to see prices here and send this list to the auction house.")
+    local listName = "Legacy Crafting: " .. p.name .. " " .. BAND_NAME[b]
+    ui.sendBtn:SetScript("OnClick", function() sendToAuctionator(listName, items) end)
+    ui.sendBtn.tip = "Makes an Auctionator shopping list of the auction house items, with exact names and amounts."
+    local scanItems = {}
+    for _, it in ipairs(groups[1]) do scanItems[#scanItems + 1] = { name = it.name, want = it.buy } end
+    for _, it in ipairs(sells) do scanItems[#scanItems + 1] = { name = it.name, want = it.qty } end
+    local scanning = PR.SCAN.running
+    ui.scanBtn:SetLabel(scanning and string.format("Scanning %d of %d...", math.min(PR.SCAN.i, #PR.SCAN.queue), #PR.SCAN.queue)
+      or string.format("Scan prices (%d items)", #scanItems))
+    ui.scanBtn.tip = "Looks up today's prices for this list and the crafts you'll sell, on your own realm's auction house. Takes a few seconds per item."
+    ui.scanBtn:SetScript("OnClick", function() PR.scanStart(scanItems, Refresh, Refresh) end)
+    ui.layoutPinned(PR.ahOpen() and #scanItems > 0, hasAuctionator() and #groups[1] > 0)
+    if missing > 0 then
+      ui.hintFS:SetText(PR.ahOpen() and "? means there's no price yet. Click Scan prices to look them up."
+        or "? means there's no price yet. At the auction house, click Scan prices" .. (hasAuctionator() and " (or run an Auctionator Full Scan)." or "."))
     end
   end
   if ui.hintFS:GetText() and ui.hintFS:GetText() ~= "" then
@@ -1491,7 +1712,7 @@ end
 
 local pending
 Refresh = function()
-  if pending then return end
+  if pending or not frame:IsShown() then return end
   pending = true
   C_Timer.After(0.3, function()
     pending = false
@@ -1589,7 +1810,8 @@ ev:SetScript("OnEvent", function(self, event, arg1)
                          "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED",
                          "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "PLAYER_INTERACTION_MANAGER_FRAME_HIDE",
                          "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
-                         "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED" }) do
+                         "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED",
+                         "GET_ITEM_INFO_RECEIVED" }) do
       pcall(self.RegisterEvent, self, e)
     end
     self:UnregisterEvent("ADDON_LOADED")
