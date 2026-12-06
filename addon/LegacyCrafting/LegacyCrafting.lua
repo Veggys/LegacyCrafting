@@ -1,4 +1,5 @@
--- Legacy Crafting: in-game companion to the Crafting to 300 Guide.
+-- Legacy Crafting Companion: profits, cooldowns, prices and bank pulls for your professions,
+-- plus an optional leveling route (companion to the Crafting to 300 Guide).
 -- Reads your profession skill and bags, shows the next step, a shopping list
 -- and training reminders. It only reads and displays; it never crafts or buys.
 
@@ -1585,9 +1586,9 @@ Render = function()
   elseif pt then ui.legacyFS:SetText(string.format("Next Legacy point at %d · %d to go", pt, pt - v))
   else ui.legacyFS:SetText("All three Legacy points earned.") end
 
-  -- Which view: the leveling route, or profit from known recipes. A finished profession opens on profit.
-  local done = st and not currentStep(p, v)
-  local view = DB.view or (done and "profit" or "level")
+  -- Which view: profit from known recipes (the default once you know the profession), or the
+  -- leveling route. A profession you haven't learned opens on the route, which shows where to learn it.
+  local view = DB.view or (st and "profit" or "level")
   ui.tabs[1]:SetOn(view == "level"); ui.tabs[2]:SetOn(view == "profit")
   if view == "profit" then
     ui.card:Hide(); ui.craftBtn:Hide(); ui.afterFS:SetText("")
@@ -2115,7 +2116,7 @@ mm:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
 mm:SetScript("OnClick", function() Toggle() end)
 mm:SetScript("OnEnter", function(self)
   GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-  GameTooltip:SetText("Legacy Crafting")
+  GameTooltip:SetText("Legacy Crafting Companion")
   GameTooltip:AddLine("Click to open. Drag to move.", 1, 1, 1)
   GameTooltip:AddLine("/lc minimap hides this button.", 0.6, 0.6, 0.6)
   GameTooltip:Show()

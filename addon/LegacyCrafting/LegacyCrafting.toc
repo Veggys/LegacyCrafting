@@ -1,8 +1,8 @@
 ## Interface: 16001
-## Title: Legacy Crafting
-## Notes: Leveling route for all six crafting professions to 300, with Legacy points at 150, 225 and 300. Companion to the Crafting to 300 Guide.
+## Title: Legacy Crafting Companion
+## Notes: Crafting companion for WoW: Forever. Profit for every recipe you know, cooldowns, your own auction prices, bank and guild bank pulls, and an optional leveling route to 300.
 ## Author: Veggys
-## Version: 2.6.0
+## Version: 2.7.0
 ## SavedVariables: LegacyCraftingDB
 ## OptionalDeps: Auctionator
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
