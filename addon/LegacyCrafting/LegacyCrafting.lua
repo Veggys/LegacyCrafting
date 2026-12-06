@@ -677,6 +677,11 @@ function LegacyCrafting_CraftNext()
   local st = readProfessions()[p.id]
   if not st then return end
   local cur = currentStep(p, st.skill)
+  local lb = ns.PR and ns.PR.levelBlock and ns.PR.levelBlock(p, st.skill, st.max)
+  if lb then
+    if not lb.fallback then msg(string.format("You need character level %d for the next training (you're %d). Your skill is capped until then.", lb.req, lb.lvl)); return end
+    cur = lb.fallback
+  end
   if not cur then msg("You've finished the route to 300!"); return end
   local id, learned = recipeIDFor(cur.r)
   if not id then msg("Couldn't find " .. cur.r .. " in your " .. p.name .. " window."); return end
@@ -1151,6 +1156,38 @@ ns.PR, ns.scanFrame = PR, scanFrame -- for testing
         end
       end
     end
+  end
+end)()
+
+-- Character-level gates on training (Journeyman 10, Expert 20, Artisan 35; read from the step text).
+-- When the next training is due but you're too low, say so, and where the step before it can still
+-- give skill up to your cap (e.g. Small Silk Pack 140-150 while waiting for level 20), keep crafting it.
+;(function() -- own function scope: the main chunk is at Lua's 200-local limit
+  local function levelNeeded(tr)
+    local txt = ((tr.head or "") .. " " .. (tr.note or "")):lower()
+    return tonumber(txt:match("level (%d+)"))
+  end
+  PR.levelBlock = function(p, v, max)
+    local tr, due = trainingFor(p, v, max)
+    if not (tr and due) then return nil end
+    local req = levelNeeded(tr)
+    local lvl = UnitLevel and UnitLevel("player") or 0
+    if not req or lvl >= req then return nil end
+    local out = { tr = tr, req = req, lvl = lvl }
+    if max > v then
+      local prev
+      for _, st in ipairs(p.steps) do
+        if st == tr then break end
+        if not st.t then prev = st end
+      end
+      if prev then
+        local n = max - v
+        local m = {}
+        for k, q in pairs(prev.m or {}) do m[k] = math.ceil(q / math.max(1, prev.n) * n) end
+        out.fallback = { r = prev.r, s = v, e = max, n = n, m = m, i = prev.i, prod = prev.prod, anvil = prev.anvil }
+      end
+    end
+    return out
   end
 end)()
 
@@ -1951,6 +1988,39 @@ Render = function()
       end
     end
     ui.afterFS:SetText(cur and ("First craft once learned: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
+  elseif tr and st and due and PR.levelBlock(p, v, max) then
+    -- Training is due but the character is too low for it.
+    local lb = PR.levelBlock(p, v, max)
+    local what = splitHead(tr.head):gsub("^Train ", "")
+    ui.accent:SetVertexColor(unpack(C.train))
+    ui.cardKicker:SetText(string.format("Next: reach level %d", lb.req))
+    ui.cardTitle:SetText(string.format("Level %d needed", lb.req))
+    bodyLines[#bodyLines + 1] = string.format("|cff9da1aa%s needs character level %d. You're level %d.|r", what, lb.req, lb.lvl)
+    local fb = lb.fallback
+    if fb then
+      bodyLines[#bodyLines + 1] = " "
+      bodyLines[#bodyLines + 1] = string.format("Until then, keep crafting |cffffffff%s|r. It should still give skill up to %d unless it turns grey, so it may take more than %d.", fb.r, fb.e, fb.n)
+      local mats = {}
+      for k, per in pairs(fb.i or {}) do fb.m[k] = per * fb.n end  -- bolts etc. you make yourself
+      for k in pairs(fb.m) do mats[#mats + 1] = k end
+      table.sort(mats)
+      for _, k in ipairs(mats) do
+        local h = have(k)
+        local mark = (h >= fb.m[k]) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
+        bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags)|r", mark, fb.m[k], k, h)
+      end
+      local open = tradeWindowOpen()
+      showCraft = true
+      ui.craftBtn:SetLabel(open and string.format("Craft %d", fb.n) or string.format("Craft %d  (open %s)", fb.n, p.name))
+      ui.craftBtn.tip = "Crafts " .. fb.n .. " " .. fb.r .. ". Press again if your skill hasn't reached " .. fb.e .. " yet."
+      local full = PR.bagsFull(fb)
+      if full then table.insert(bodyLines, 1, "|cffff6b6bYour bags are full. Free a bag slot to keep crafting.|r"); ui.craftBtn:SetLabel("Bags full") end
+      if ui.craftBtn.SetUsable then ui.craftBtn:SetUsable(not full) end
+    else
+      bodyLines[#bodyLines + 1] = " "
+      bodyLines[#bodyLines + 1] = string.format("Your skill stays at %d until then. Level up and come back; nothing here is wasted.", v)
+    end
+    ui.afterFS:SetText(string.format("At level %d: train %s", lb.req, what))
   elseif tr and st and due then
     ui.accent:SetVertexColor(unpack(C.train))
     ui.cardKicker:SetText(tr.kicker or "Next: go train")
@@ -2530,7 +2600,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
                          "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED",
-                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED", "PLAYER_GUILD_UPDATE", "ZONE_CHANGED_NEW_AREA",
+                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED", "PLAYER_GUILD_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_LEVEL_UP",
                          "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "PLAYER_INTERACTION_MANAGER_FRAME_HIDE",
                          "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
                          "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED",
@@ -2578,7 +2648,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     gbOpen = (event == "GUILDBANKFRAME_OPENED")
     if gbOpen then gbQueryAll() end
     Refresh()
-  elseif event == "PLAYER_GUILD_UPDATE" or event == "ZONE_CHANGED_NEW_AREA" then
+  elseif event == "PLAYER_GUILD_UPDATE" or event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_LEVEL_UP" then
     Refresh()
   elseif event == "GUILDBANKBAGSLOTS_CHANGED" then
     gbRead()

@@ -2,6 +2,13 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.13.2
+
+- **Character level for training:** when the next training needs a higher character level than you have (Journeyman 10, Expert 20, Artisan 35), the step card says so instead of sending you to the trainer.
+  - If you're below your skill cap, it keeps you crafting the step before (e.g. Small Silk Pack to 150 while you wait for level 20 and Expert Tailoring), with a Craft button.
+  - If you're at your cap, it tells you your skill stays put until you level.
+- The card updates when you level up.
+
 ## 2.13.1
 
 - The addon's version now shows in the top-right corner of the window, beside the close button. `/lc version` prints it too.
