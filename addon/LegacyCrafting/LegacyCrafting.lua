@@ -906,9 +906,14 @@ local function scanNext()
   local now = GetTime()
   local q = SCAN.pending
   if q then
-    if now - q.sent > 6 then -- no answer: try once more, then give up on this item
-      if not q.retried then q.retried = true; q.sent = nil; q.ready = nil else scanRecord(q.name, nil) end
+    -- A search was sent and no usable answer came back: send it again a few times, then skip the item.
+    if q.sent and now - q.sent > 5 then
+      q.tries = (q.tries or 0) + 1
+      if q.tries >= 3 then return scanRecord(q.name, nil) end
+      q.sent = nil
     end
+    -- Hard limit per item, whatever it's waiting on (item data, the throttle, results).
+    if now - q.since > 20 then return scanRecord(q.name, nil) end
     if q.sent then return end
   else
     SCAN.i = SCAN.i + 1
@@ -916,34 +921,60 @@ local function scanNext()
     if not q then return scanFinish() end
     q.since = now
     SCAN.pending = q
+    if SCAN.onStep then SCAN.onStep() end
   end
   local key = C_AuctionHouse.MakeItemKey(q.id)
   if not q.ready then
     local okK, info = pcall(C_AuctionHouse.GetItemKeyInfo, key)
     if not (okK and info) then
       if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, q.id) end
-      if now - q.since > 4 then scanRecord(q.name, nil) end
+      if now - q.since > 6 then q.ready = true end -- try the search anyway
       return
     end
     q.ready = true
   end
-  if C_AuctionHouse.IsThrottledMessageSystemReady and not C_AuctionHouse.IsThrottledMessageSystemReady() then return end
-  local sorts = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } }
+  -- Wait for the auction house to accept searches, but not forever.
+  if C_AuctionHouse.IsThrottledMessageSystemReady and not C_AuctionHouse.IsThrottledMessageSystemReady() then
+    q.waitStart = q.waitStart or now
+    if now - q.waitStart < 4 then return end
+    if not SCAN.warnedThrottle then
+      SCAN.warnedThrottle = true
+      msg("The auction house is slow to accept searches; trying anyway.")
+    end
+  end
+  q.waitStart = nil
+  local order = Enum and Enum.AuctionHouseSortOrder and Enum.AuctionHouseSortOrder.Price or 0
+  local sorts = { { sortOrder = order, reverseSort = false } }
   if pcall(C_AuctionHouse.SendSearchQuery, key, sorts, false) then q.sent = now else scanRecord(q.name, nil) end
+end
+
+local function scanTick()
+  local ok, err = pcall(scanNext)
+  if not ok then scanFinish("Price scan stopped by an error: " .. tostring(err)) end
 end
 
 scanFrame:SetScript("OnEvent", function(_, event, arg)
   local q = SCAN.pending
   if not q or not q.sent then return end
-  if event == "COMMODITY_SEARCH_RESULTS_UPDATED" and arg == q.id then
-    local p = cheapestAverage(function() return C_AuctionHouse.GetNumCommoditySearchResults(q.id) end,
-      function(i) return C_AuctionHouse.GetCommoditySearchResultInfo(q.id, i) end, q.want)
-    scanRecord(q.name, p)
-  elseif event == "ITEM_SEARCH_RESULTS_UPDATED" and type(arg) == "table" and arg.itemID == q.id then
-    local p = cheapestAverage(function() return C_AuctionHouse.GetNumItemSearchResults(arg) end,
-      function(i) return C_AuctionHouse.GetItemSearchResultInfo(arg, i) end, q.want)
-    scanRecord(q.name, p)
-  end
+  local ok, err = pcall(function()
+    if event == "COMMODITY_SEARCH_RESULTS_UPDATED" and arg == q.id then
+      local key = C_AuctionHouse.MakeItemKey(q.id)
+      local has = not C_AuctionHouse.HasSearchResults or C_AuctionHouse.HasSearchResults(key)
+      local full = not C_AuctionHouse.HasFullCommoditySearchResults or C_AuctionHouse.HasFullCommoditySearchResults(q.id)
+      local n = C_AuctionHouse.GetNumCommoditySearchResults(q.id) or 0
+      if (not has) or (not full and n == 0) then q.sent = 0; return end -- ask again on the next tick
+      scanRecord(q.name, cheapestAverage(function() return n end,
+        function(i) return C_AuctionHouse.GetCommoditySearchResultInfo(q.id, i) end, q.want))
+    elseif event == "ITEM_SEARCH_RESULTS_UPDATED" and type(arg) == "table" and arg.itemID == q.id then
+      local has = not C_AuctionHouse.HasSearchResults or C_AuctionHouse.HasSearchResults(arg)
+      local full = not C_AuctionHouse.HasFullItemSearchResults or C_AuctionHouse.HasFullItemSearchResults(arg)
+      local n = C_AuctionHouse.GetNumItemSearchResults(arg) or 0
+      if (not has) or (not full and n == 0) then q.sent = 0; return end
+      scanRecord(q.name, cheapestAverage(function() return n end,
+        function(i) return C_AuctionHouse.GetItemSearchResultInfo(arg, i) end, q.want))
+    end
+  end)
+  if not ok then scanFinish("Price scan stopped by an error: " .. tostring(err)) end
 end)
 
 -- items = { { name = "Mithril Bar", want = 90 }, ... }
@@ -953,7 +984,7 @@ local function scanStart(items, onStep, onDone)
   if not (C_AuctionHouse and C_AuctionHouse.SendSearchQuery and C_AuctionHouse.MakeItemKey) then
     msg("This game client doesn't allow auction house searches from addons."); return
   end
-  SCAN.queue, SCAN.i, SCAN.found, SCAN.pending = {}, 0, 0, nil
+  SCAN.queue, SCAN.i, SCAN.found, SCAN.pending, SCAN.warnedThrottle = {}, 0, 0, nil, nil
   for _, it in ipairs(items) do
     local id = itemID(it.name)
     if id then SCAN.queue[#SCAN.queue + 1] = { name = it.name, id = id, want = math.max(1, it.want or 1) } end
@@ -962,7 +993,7 @@ local function scanStart(items, onStep, onDone)
   SCAN.running, SCAN.onStep, SCAN.onDone = true, onStep, onDone
   for _, e in ipairs({ "COMMODITY_SEARCH_RESULTS_UPDATED", "ITEM_SEARCH_RESULTS_UPDATED" }) do pcall(scanFrame.RegisterEvent, scanFrame, e) end
   local acc = 0
-  scanFrame:SetScript("OnUpdate", function(_, el) acc = acc + el; if acc >= 0.2 then acc = 0; scanNext() end end)
+  scanFrame:SetScript("OnUpdate", function(_, el) acc = acc + el; if acc >= 0.2 then acc = 0; scanTick() end end)
   msg(string.format("Scanning %d prices. Keep the auction house open; it takes a few seconds per item.", #SCAN.queue))
 end
 
