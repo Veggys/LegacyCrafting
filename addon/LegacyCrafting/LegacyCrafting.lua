@@ -57,12 +57,12 @@ end
 -- Reading the game
 ------------------------------------------------------------------------
 
--- Returns { [profId] = { skill = n, max = n } } for learned crafting professions.
+-- Returns { [profId] = { skill = n, max = n } } for learned professions (crafting, Cooking, First Aid).
 local function readProfessions()
   local found = {}
   if GetProfessions and GetProfessionInfo then
-    local p1, p2 = GetProfessions()
-    for _, idx in ipairs({ p1 or false, p2 or false }) do
+    local p1, p2, _, _, cook, aid = GetProfessions()
+    for _, idx in ipairs({ p1 or false, p2 or false, cook or false, aid or false }) do
       if idx then
         local ok, name, _, rank, maxRank, _, _, skillLine = pcall(GetProfessionInfo, idx)
         if ok then
@@ -1068,6 +1068,8 @@ local ICON = {
   engineering = "Interface\\Icons\\Trade_Engineering",
   leatherworking = "Interface\\Icons\\INV_Misc_ArmorKit_17",
   tailoring = "Interface\\Icons\\Trade_Tailoring",
+  cooking = "Interface\\Icons\\INV_Misc_Food_15",
+  firstaid = "Interface\\Icons\\Spell_Holy_SealOfSacrifice",
 }
 
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -1359,6 +1361,9 @@ for i = 1, 6 do
   secHit[i] = h
 end
 grabBtn:SetFrameLevel(body:GetFrameLevel() + 6)
+-- Route switch, for professions with two leveling routes (Cooking, First Aid)
+local routeBtn = flatButton(body, "Route", CW, 20, false)
+routeBtn:Hide()
 gGrabBtn:SetFrameLevel(body:GetFrameLevel() + 6)
 local haveFS = text(body, "small", C.dim)
 haveFS:SetWidth(CW - 4)
@@ -1510,6 +1515,7 @@ local function relayout()
   hintFS:SetWidth(cw)
   for _, b in ipairs(cardBtns) do b:SetWidth(cw - 28); b.name:SetWidth(cw - 80); b.sub:SetWidth(cw - 80) end
   craftBtn:SetWidth(cw - 28)
+  routeBtn:SetWidth(cw)
   for _, r in pairs(rows) do r:SetWidth(cw); r.name:SetWidth(cw - 120) end
   for i = 1, #secBand do secBand[i]:SetWidth(cw) end
   barBG:SetWidth(dim.barw)
@@ -1522,7 +1528,18 @@ end
 frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
 
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs, secHit = secHit }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs, secHit = secHit, routeBtn = routeBtn }
+
+-- Points each two-route profession's steps at the route the player picked (the first one by default).
+function ui.applyRoutes()
+  for _, p in ipairs(D.profs) do
+    if p.routes then
+      local i = (DB and DB.route and DB.route[p.id]) or 1
+      if not p.routes[i] then i = 1 end
+      p.steps, p.routeIdx = p.routes[i].steps, i
+    end
+  end
+end
 
 -- Makes section gi's header fold its rows away on click. Returns true if it's folded.
 function ui.foldHeader(gi)
@@ -1583,6 +1600,7 @@ Render = function()
   end
   local pt = nextLegacy(v)
   if not st then ui.legacyFS:SetText("Showing the route from skill 1.")
+  elseif p.secondary then ui.legacyFS:SetText(v >= 300 and "Maxed out. " .. p.name .. " doesn't give Legacy points." or (p.name .. " doesn't give Legacy points."))
   elseif pt then ui.legacyFS:SetText(string.format("Next Legacy point at %d · %d to go", pt, pt - v))
   else ui.legacyFS:SetText("All three Legacy points earned.") end
 
@@ -1591,7 +1609,7 @@ Render = function()
   local view = DB.view or (st and "profit" or "level")
   ui.tabs[1]:SetOn(view == "level"); ui.tabs[2]:SetOn(view == "profit")
   if view == "profit" then
-    ui.card:Hide(); ui.craftBtn:Hide(); ui.afterFS:SetText("")
+    ui.card:Hide(); ui.craftBtn:Hide(); ui.afterFS:SetText(""); ui.routeBtn:Hide()
     ui.resetList()
     ui.layoutPinned(false, false)
     local y = 2
@@ -1611,6 +1629,28 @@ Render = function()
     return
   end
   ui.card:Show()
+  -- Two-route professions: a switch above the card
+  local top = 0
+  if p.routes then
+    local i = p.routeIdx or 1
+    local nxt = i % #p.routes + 1
+    ui.routeBtn:SetLabel("Route: " .. p.routes[i].name .. "  |cff9da1aa·  switch to " .. p.routes[nxt].name .. "|r")
+    ui.routeBtn.tip = p.name .. " has two leveling routes. The steps and shopping list follow the one shown here."
+    ui.routeBtn:SetScript("OnClick", function()
+      DB.route = DB.route or {}
+      DB.route[p.id] = nxt
+      ui.applyRoutes()
+      Render()
+    end)
+    ui.routeBtn:ClearAllPoints()
+    ui.routeBtn:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, 0)
+    ui.routeBtn:Show()
+    top = 26
+  else
+    ui.routeBtn:Hide()
+  end
+  ui.card:ClearAllPoints()
+  ui.card:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -top)
 
   -- Task ui.card
   for _, b in ipairs(ui.cardBtns) do b:Hide() end
@@ -1625,7 +1665,7 @@ Render = function()
     ui.cardKicker:SetText("Not learned yet")
     ui.cardTitle:SetText("Learn " .. p.name)
     bodyLines[#bodyLines + 1] = "You have not learned this profession. Choose a city to learn and train it in."
-    if primaryCount() >= 2 then
+    if not p.secondary and primaryCount() >= 2 then
       bodyLines[#bodyLines + 1] = " "
       bodyLines[#bodyLines + 1] = "|cffff9a6bYou already have two professions. You'd need to unlearn one first (in your Professions window).|r"
     end
@@ -1642,7 +1682,7 @@ Render = function()
     ui.afterFS:SetText(cur and ("First craft once learned: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
   elseif tr and st and due then
     ui.accent:SetVertexColor(unpack(C.train))
-    ui.cardKicker:SetText("Next: go train")
+    ui.cardKicker:SetText(tr.kicker or "Next: go train")
     local title, extra = splitHead(tr.head)
     ui.cardTitle:SetText(title)
     local cap = RANK_CAP[tr.rank]
@@ -1732,7 +1772,7 @@ Render = function()
     ch = ch + 34
   end
   ui.card:SetHeight(ch + 8)
-  local y = ch + 8 + 8
+  local y = top + ch + 8 + 8
   ui.afterFS:ClearAllPoints()
   ui.afterFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
   if ui.afterFS:GetText() and ui.afterFS:GetText() ~= "" then y = y + ui.afterFS:GetStringHeight() + 14 else y = y + 6 end
@@ -2139,6 +2179,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     DB.ids = DB.ids or {}
     DB.minimap = DB.minimap or { angle = 200 }
     if DB.autoShow == nil then DB.autoShow = true end
+    ui.applyRoutes()
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
                          "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED",

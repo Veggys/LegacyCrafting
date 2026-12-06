@@ -2,6 +2,13 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.8.0
+
+- **Cooking and First Aid:** both secondary professions now have a full 1–300 leveling route, with two routes each. First Aid: the Bandage route (cloth) or the Potion route (herbs to 150). Cooking: the Fish route (fish from the auction house) or the Meat route (beast meat and trainer recipes, fish at the end). A switch on the Level up tab picks your route.
+- **Expert book and Artisan quest steps:** the addon points you to the book vendor or quest giver, with the guide arrow, instead of a trainer.
+- **Profit tab** works for Cooking and First Aid too.
+- **More accurate vendor prices:** vendor items now use Blizzard's own prices (for example, Rune Thread is 50s each).
+
 ## 2.7.0
 
 First CurseForge release.

@@ -9,7 +9,8 @@ KEEP, RECIPE, ANVIL, TR, RK, fac_of = G['KEEP'], G['RECIPE'], G['ANVIL'], G['TR'
 VENDOR_ITEMS = G['VENDOR_ITEMS']
 
 SKILL_LINE = {'alchemy': 171, 'blacksmithing': 164, 'enchanting': 333,
-              'engineering': 202, 'leatherworking': 165, 'tailoring': 197}
+              'engineering': 202, 'leatherworking': 165, 'tailoring': 197,
+              'cooking': 185, 'firstaid': 129}
 
 def strip(h):
     h = re.sub(r'<[^>]+>', '', h)
@@ -37,40 +38,23 @@ def rank_for(level, pid):
     if level in ('140', '150'): return 'X'
     return 'R'
 
-PRODUCTS = _json_p = __import__('json').load(open('/home/claude/build/products_raw.json'))
-
-INTER = __import__('json').load(open('/home/claude/build/reagents_inter.json'))
+import sys; sys.path.insert(0, '/home/claude/build')
+import sellplan
+PRODUCTS = sellplan.PRODUCTS
 
 def sellable_plan(p):
-    """Walk the route in order; later steps consume earlier products first. Returns {step_index: qty sellable}."""
-    pid = p['id']
-    keep_tools = {k for k, v in KEEP.get(pid, {}).items() if 'tool' in strip(v).lower()}
-    pool = []   # [step_index, product_name, qty_left]
-    made = {}
-    for i, st in enumerate(p['steps']):
-        if st[0] == 'T': continue
-        mats = dict(step_mats(p, st))
-        crafts = int(re.sub(r'[^0-9]', '', st[2]) or 0)
-        for k, per in INTER.get(st[1], {}).items():
-            mats[k] = max(mats.get(k, 0), per * crafts)
-        for k, q in mats.items():
-            need = q
-            for e in pool:
-                if need <= 0: break
-                if e[1] == k and e[2] > 0:
-                    take = min(e[2], need); e[2] -= take; need -= take
-        prod = PRODUCTS.get(st[1])
-        if prod and not st[1].startswith('Enchant ') and st[1] not in keep_tools:
-            n = int(re.sub(r'[^0-9]', '', st[2]) or 0) * prod['n']
-            e = [i, prod['name'], n]; pool.append(e); made[i] = e
-    return {i: e[2] for i, e in made.items() if e[2] > 0}
+    return {i: q for i, (n, q) in sellplan.plan(p, step_mats, KEEP).items()}
 
-out_profs = []
-for p in profs:
+def export_steps(p, step_list):
     pid = p['id']
     steps = []
-    plan = sellable_plan(p)
-    for si, st in enumerate(p['steps']):
+    plan = sellable_plan(dict(p, steps=step_list))
+    for si, st in enumerate(step_list):
+        if st[0] == 'T' and len(st) > 3 and isinstance(st[3], dict):
+            d = {'t': int(st[1]), 'rank': rank_for(st[1], pid), 'head': st[3]['head'], 'note': st[3].get('note', '')}
+            if st[3].get('kicker'): d['kicker'] = st[3]['kicker']
+            steps.append(d)
+            continue
         if st[0] == 'T':
             raw = st[2]
             head = strip(raw.split(' from ')[0])
@@ -88,7 +72,17 @@ for p in profs:
         if plan.get(si):
             d['sell'] = { PRODUCTS[st[1]]['name']: plan[si] }
         steps.append(d)
-    out_profs.append({'id': pid, 'name': p['name'], 'skillLine': SKILL_LINE[pid], 'steps': steps})
+    return steps
+
+out_profs = []
+for p in profs:
+    pid = p['id']
+    entry = {'id': pid, 'name': p['name'], 'skillLine': SKILL_LINE[pid], 'steps': export_steps(p, p['steps'])}
+    if p.get('secondary'): entry['secondary'] = True
+    if p.get('alt'):
+        entry['routes'] = [{'name': p['route'], 'steps': entry['steps']},
+                           {'name': p['alt']['name'], 'steps': export_steps(p, p['alt']['steps'])}]
+    out_profs.append(entry)
 
 trainers = {}
 for pid, ts in TR.items():
