@@ -1218,6 +1218,14 @@ for i, def in ipairs({ { "level", "Level up" }, { "profit", "Profit" } }) do
   tabs[i] = b
 end
 
+-- Step alerts toggle, at the right end of the tab row
+local alertBtn = flatButton(frame, "Step alerts: on", 108, 20, false)
+alertBtn:SetPoint("TOPRIGHT", -PAD, -112)
+alertBtn.tip = "When you're following the route and your skill reaches the end of a step, you get one alert telling you to switch recipes. It only fires for the route's own recipe, once per step, and never for anything else you craft."
+local function alertLabel() alertBtn:SetLabel((DB and DB.stepAlerts == false) and "Step alerts: off" or "Step alerts: on") end
+alertBtn:SetScript("OnClick", function() DB.stepAlerts = (DB.stepAlerts == false); alertLabel() end)
+alertBtn:SetScript("OnShow", alertLabel)
+
 -- Scrolling body
 local ok, scroll = pcall(CreateFrame, "ScrollFrame", "LegacyCraftingScroll", frame, "ScrollFrameTemplate")
 if not ok or not scroll then scroll = CreateFrame("ScrollFrame", "LegacyCraftingScroll", frame, "UIPanelScrollFrameTemplate") end
@@ -1982,6 +1990,67 @@ Refresh = function()
 end
 
 frame:SetScript("OnShow", function() scanBags(); Render() end)
+
+-- Step alerts: when you craft the route's current recipe and that craft takes your skill to the end
+-- of its step, say so once and name the next recipe. Crafting anything else never triggers this.
+do
+  local lastSkill = {}
+  local function spellName(id)
+    if C_Spell and C_Spell.GetSpellName then local ok2, n = pcall(C_Spell.GetSpellName, id); if ok2 and n then return n end end
+    if GetSpellInfo then local ok2, n = pcall(GetSpellInfo, id); if ok2 then return n end end
+  end
+  local function announce(text)
+    msg(text)
+    local shown = false
+    if RaidNotice_AddMessage and RaidWarningFrame then
+      shown = pcall(RaidNotice_AddMessage, RaidWarningFrame, text, (ChatTypeInfo and ChatTypeInfo["RAID_WARNING"]) or { r = 1, g = 0.82, b = 0 })
+    end
+    if not shown and UIErrorsFrame then pcall(UIErrorsFrame.AddMessage, UIErrorsFrame, text, 1, 0.82, 0) end
+    if PlaySound and SOUNDKIT then pcall(PlaySound, SOUNDKIT.RAID_WARNING or SOUNDKIT.MAP_PING) end
+  end
+  local function check(name)
+    if not DB or DB.stepAlerts == false then return end
+    for _, p in ipairs(D.profs) do
+      for _, st in ipairs(p.steps) do
+        if not st.t and st.r == name then
+          local learned = readProfessions()
+          local v = learned[p.id] and learned[p.id].skill
+          if not v then return end
+          local prev = lastSkill[p.id]
+          lastSkill[p.id] = v
+          if not prev or v <= prev or v >= 300 then return end
+          for _, s2 in ipairs(p.steps) do
+            if not s2.t and s2.r == name and prev < s2.e and v >= s2.e then
+              local nxt = currentStep(p, v)
+              announce(string.format("%s step done at %d.%s", name, v,
+                nxt and (" Next: " .. nxt.r .. ".") or " That's the end of the route."))
+              if Refresh then Refresh() end
+              return
+            end
+          end
+          return
+        end
+      end
+    end
+  end
+  local function seed()
+    for id, stt in pairs(readProfessions()) do lastSkill[id] = stt.skill end
+  end
+  local f = CreateFrame("Frame")
+  f:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
+  f:RegisterEvent("TRADE_SKILL_SHOW")
+  f:RegisterEvent("PLAYER_ENTERING_WORLD")
+  f:SetScript("OnEvent", function(_, event, unit, _, spellID)
+    pcall(function()
+      if event ~= "UNIT_SPELLCAST_SUCCEEDED" then return seed() end
+      if unit ~= "player" or not spellID then return end
+      local name = spellName(spellID)
+      if not name then return end
+      -- the skill-up lands just after the cast; check once it has
+      C_Timer.After(0.8, function() pcall(check, name) end)
+    end)
+  end)
+end
 
 -- Helpers for TopCrafts.lua
 ns.H = { money = money, msg = msg, C = C, openProfession = openProfession, getDB = function() return DB end,
