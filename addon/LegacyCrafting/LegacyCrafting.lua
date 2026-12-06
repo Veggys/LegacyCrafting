@@ -428,7 +428,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
   local dist, turn = heading()
   if not dist then
     arrowTex:SetAlpha(0.25); arrowShadow:SetAlpha(0.15)
-    arrowDist:SetText("|cffbbbbbbno position here|r")
+    arrowDist:SetText("|cffbbbbbbNo position here|r")
     return
   end
   arrowTex:SetAlpha(1); arrowShadow:SetAlpha(1)
@@ -567,9 +567,9 @@ end
 local function money(c)
   if not c then return "" end
   local g, s, cp = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
-  if g > 0 then return string.format("%d|cffffd100g|r %d|cffc7c7cfs|r", g, s) end
-  if s > 0 then return string.format("%d|cffc7c7cfs|r %d|cffeda55fc|r", s, cp) end
-  return string.format("%d|cffeda55fc|r", cp)
+  if g > 0 then return string.format("|cffffd100%dg|r |cffc7c7cf%ds|r", g, s) end
+  if s > 0 then return string.format("|cffc7c7cf%ds|r |cffeda55f%dc|r", s, cp) end
+  return string.format("|cffeda55f%dc|r", cp)
 end
 
 local function sendToAuctionator(listName, items)
@@ -1097,12 +1097,21 @@ local function flatButton(parent, label, w, h, primary)
   b.label = text(b, "small", C.text, "CENTER")
   b.label:SetPoint("CENTER")
   b.label:SetText(label)
+  local off = { 0.13, 0.14, 0.17, 1 }
   b:SetScript("OnEnter", function(self)
-    self:SetBackdropColor(unpack(hover))
+    if self.usable ~= false then self:SetBackdropColor(unpack(hover)) end
     if self.tip then GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(self.tip, 1, 1, 1, 1, true); GameTooltip:Show() end
   end)
-  b:SetScript("OnLeave", function(self) self:SetBackdropColor(unpack(base)); GameTooltip:Hide() end)
+  b:SetScript("OnLeave", function(self) self:SetBackdropColor(unpack(self.usable == false and off or base)); GameTooltip:Hide() end)
   function b:SetLabel(t) self.label:SetText(t) end
+  -- Shown but greyed out (still shows its tooltip) when it can't be used right now.
+  function b:SetUsable(on)
+    self.usable = on and true or false
+    if on then self:Enable() else self:Disable() end
+    self:SetBackdropColor(unpack(on and base or off))
+    self:SetBackdropBorderColor(unpack(on and (primary and { 0.30, 0.65, 0.55, 1 } or C.edge) or C.edge))
+    self.label:SetTextColor(unpack(on and C.text or { 0.45, 0.47, 0.52 }))
+  end
   return b
 end
 
@@ -1521,7 +1530,7 @@ Render = function()
   if st then
     ui.skillFS:SetText(string.format("%d |cff9da1aa/ %d|r", v, max))
   else
-    ui.skillFS:SetText("|cff9da1aanot learned|r")
+    ui.skillFS:SetText("|cff9da1aaNot learned|r")
   end
   ui.barFill:SetWidth(math.max(1, ui.dim.barw * math.min(v, 300) / 300))
   for i, pt in ipairs(LEGACY) do
@@ -1738,9 +1747,9 @@ Render = function()
           r.qty:SetTextColor(unpack(C.text))
           local each = (gi <= 2) and price(it.name) or nil
           if gi == 3 then
-            r.cost:SetText("|cff9da1aain bank|r")
+            r.cost:SetText("|cff9da1aaIn bank|r")
           elseif gi == 4 then
-            r.cost:SetText("|cff9da1aaguild bank|r")
+            r.cost:SetText("|cff9da1aaGuild bank|r")
           elseif each then
             sub = sub + each * it.buy; subKnown = true
             r.cost:SetText(money(each * it.buy))
@@ -1755,36 +1764,34 @@ Render = function()
         ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 8, -secY)
         ui.secTotal[gi]:SetText(subKnown and (money(sub) .. (subMissing > 0 and " +" or "")) or "")
         if gi == 3 then
-          if isBankOpen() then
-            ui.secTotal[gi]:SetText("")
-            local wants = {}
-            for _, it in ipairs(g) do wants[it.name] = it.take end
-            ui.grabBtn:ClearAllPoints()
-            ui.grabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
-            ui.grabBtn:SetLabel(moving and "Moving..." or "Grab from bank")
-            ui.grabBtn.tip = "Moves these items from your bank into your bags (whole stacks)."
-            ui.grabBtn:SetScript("OnClick", function() grabFromBank(wants, Refresh) end)
-            ui.grabBtn:Show()
-          else
-            ui.secTotal[gi]:SetText("|cff9da1aaopen your bank|r")
-          end
+          ui.secTotal[gi]:SetText("")
+          local wants = {}
+          for _, it in ipairs(g) do wants[it.name] = it.take end
+          local open = isBankOpen()
+          ui.grabBtn:ClearAllPoints()
+          ui.grabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
+          ui.grabBtn:SetLabel(moving and "Moving..." or "Grab from bank")
+          ui.grabBtn.tip = open and "Moves these items from your bank into your bags (whole stacks)."
+            or "Visit a banker, then click this to move these items into your bags."
+          ui.grabBtn:SetScript("OnClick", function() grabFromBank(wants, Refresh) end)
+          ui.grabBtn:SetUsable(open)
+          ui.grabBtn:Show()
         elseif gi == 4 then
-          if isGuildBankOpen() then
-            ui.secTotal[gi]:SetText("")
-            local wants = {}
-            for _, it in ipairs(g) do wants[it.name] = it.gtake end
-            ui.gGrabBtn:ClearAllPoints()
-            ui.gGrabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
-            ui.gGrabBtn:SetLabel(gbMoving and "Taking..." or "Grab from guild bank")
-            ui.gGrabBtn.tip = "Takes these items from the guild bank into your bags (whole stacks, within your daily withdrawal limits)."
-            ui.gGrabBtn:SetScript("OnClick", function() grabFromGuildBank(wants, Refresh) end)
-            ui.gGrabBtn:Show()
-          else
-            local age = DB.gbank and DB.gbank.time and (time() - DB.gbank.time) or nil
-            local when = not age and "" or age < 3600 and string.format("seen %dm ago", math.floor(age / 60))
-              or age < 86400 and string.format("seen %dh ago", math.floor(age / 3600)) or string.format("seen %dd ago", math.floor(age / 86400))
-            ui.secTotal[gi]:SetText("|cff9da1aa" .. when .. "|r")
-          end
+          local wants = {}
+          for _, it in ipairs(g) do wants[it.name] = it.gtake end
+          local open = isGuildBankOpen()
+          local age = DB.gbank and DB.gbank.time and (time() - DB.gbank.time) or nil
+          local when = not age and "" or age < 3600 and string.format("seen %dm ago", math.floor(age / 60))
+            or age < 86400 and string.format("seen %dh ago", math.floor(age / 3600)) or string.format("seen %dd ago", math.floor(age / 86400))
+          ui.gGrabBtn:ClearAllPoints()
+          ui.gGrabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
+          ui.gGrabBtn:SetLabel(gbMoving and "Taking..." or "Grab from guild bank")
+          ui.gGrabBtn.tip = open and "Takes these items from the guild bank into your bags (whole stacks, within your daily withdrawal limits)."
+            or ("Open the guild bank, then click this to take these items." .. (when ~= "" and (" Counts " .. when .. ".") or ""))
+          ui.gGrabBtn:SetScript("OnClick", function() grabFromGuildBank(wants, Refresh) end)
+          ui.gGrabBtn:SetUsable(open)
+          ui.gGrabBtn:Show()
+          ui.secTotal[gi]:SetText("")
         end
         grand = grand + sub; grandKnown = grandKnown or subKnown; missing = missing + subMissing
         y = y + 10
@@ -1792,7 +1799,7 @@ Render = function()
     end
     ui.shopTotal:ClearAllPoints()
     ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 2, -titleY - 2)
-    ui.shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
+    ui.shopTotal:SetText(grandKnown and ("About " .. money(grand) .. (missing > 0 and " +" or "")) or "")
 
     -- The crafts left over in this range, with what each would bring at the auction house and
     -- at a vendor. The better price is highlighted; the player decides where to sell.

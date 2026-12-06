@@ -5,7 +5,7 @@ local _, ns = ...
 local TC = {}
 ns.TC = TC
 
-local GREEN, ORANGE, DIM = "|cff4dcca6", "|cffff9a6b", "|cff9da1aa"
+local GREEN, ORANGE, DIM, RED = "|cff4dcca6", "|cffff9a6b", "|cff9da1aa", "|cffff5a4d"
 -- Recipes known to have a cooldown, in case the game only reports one while it's running.
 local CD_PATTERNS = { "^Transmute", "^Mooncloth$" }
 
@@ -119,8 +119,8 @@ end
 
 local function cdText(r)
   if not r.hasCD then return nil end
-  if r.cdEnd and r.cdEnd > time() then return ORANGE .. left(r.cdEnd - time()) .. "|r" end
-  return GREEN .. "ready|r"
+  if r.cdEnd and r.cdEnd > time() then return RED .. left(r.cdEnd - time()) .. "|r" end
+  return GREEN .. "Ready|r"
 end
 
 -- Profit per craft for every sellable recipe.
@@ -188,6 +188,7 @@ local function card(i, parent)
   c.profit = h.text(c, "normal", nil, "RIGHT")
   c.profit:SetPoint("TOPRIGHT", -10, -8)
   c.line = h.text(c, "small", h.C.text)
+  c.cd = h.text(c, "normal", h.C.text)
   c.mats = h.text(c, "small", h.C.dim)
   c:EnableMouse(true)
   c:SetScript("OnEnter", function(self)
@@ -263,7 +264,7 @@ function TC.render(ui, y, p, Refresh)
   ui.secTitle[gi]:SetTextColor(0.30, 0.80, 0.65)
   ui.secTotal[gi]:ClearAllPoints()
   ui.secTotal[gi]:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -8, 0)
-  ui.secTotal[gi]:SetText(DIM .. "per craft|r")
+  ui.secTotal[gi]:SetText(DIM .. "Per craft|r")
   y = y + 32
 
   -- Cooldown summary first, so it isn't buried under a long list (transmutes share one)
@@ -336,8 +337,6 @@ function TC.render(ui, y, p, Refresh)
     local bits = {}
     if e.each then bits[#bits + 1] = "Sells " .. money(e.each * r.n) .. ((e.ahNet and e.vend and e.vend > e.ahNet) and DIM .. " (vendor)|r" or "") end
     bits[#bits + 1] = "Materials " .. (e.known and money(e.cost) or (DIM .. "?|r"))
-    local cd = cdText(r)
-    if cd then bits[#bits + 1] = "Cooldown " .. cd end
     local listed = r.outName and P.scanListed(r.outName)
     if listed and listed <= 2 then bits[#bits + 1] = ORANGE .. listed .. " listed|r" end
     c.line:SetWidth(cw - 22)
@@ -350,11 +349,25 @@ function TC.render(ui, y, p, Refresh)
       m[#m + 1] = mt.q .. " " .. (mt.name or "?") .. (priced and "" or " (?)")
     end
     local made = (r.n ~= 1) and (string.format("Makes %s. ", (r.n % 1 == 0) and tostring(r.n) or string.format("~%.1f", r.n))) or ""
+    local cd = cdText(r)
+    local cdH = 0
+    c.cd:SetWidth(cw - 22)
+    c.cd:ClearAllPoints()
+    c.cd:SetPoint("TOPLEFT", c.line, "BOTTOMLEFT", 0, -3)
+    if cd then
+      local onCD = r.cdEnd and r.cdEnd > time()
+      c.cd:SetText(onCD and (RED .. "On cooldown: " .. left(r.cdEnd - time()) .. "|r") or (GREEN .. "Cooldown ready|r"))
+      c.cd:Show()
+      cdH = c.cd:GetStringHeight() + 3
+    else
+      c.cd:SetText("")
+      c.cd:Hide()
+    end
     c.mats:SetWidth(cw - 22)
     c.mats:ClearAllPoints()
-    c.mats:SetPoint("TOPLEFT", c.line, "BOTTOMLEFT", 0, -2)
+    c.mats:SetPoint("TOPLEFT", c.line, "BOTTOMLEFT", 0, -2 - cdH)
     c.mats:SetText(made .. table.concat(m, ", "))
-    local ch = 8 + c.title:GetStringHeight() + 3 + c.line:GetStringHeight() + 2 + c.mats:GetStringHeight() + 9
+    local ch = 8 + c.title:GetStringHeight() + 3 + c.line:GetStringHeight() + cdH + 2 + c.mats:GetStringHeight() + 9
     c:SetHeight(ch)
     c:ClearAllPoints()
     c:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
