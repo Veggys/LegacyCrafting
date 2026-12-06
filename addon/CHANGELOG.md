@@ -2,6 +2,11 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.8.3
+
+- **No more overlap with the profession tabs:** the window now sits a little further from the profession frame, so the profession buttons on its right edge stay visible.
+- **Guild bank counts are kept per guild.** A character not in a guild no longer sees another character's guild bank items; the guild bank section says **Not in a guild** instead. Open your guild vault once on a guild character to record its counts again.
+
 ## 2.8.2
 
 - **Correct trainers:** city trainer lists for all six crafting professions are rebuilt from WoW: Forever's own data, with new coordinates. Sellandus (Stormwind) is removed from Tailoring, since he doesn't train it.

@@ -773,6 +773,17 @@ end
 
 local gbOpen = false
 local gbSlots = {}   -- [tab] = { [slot] = { name, count } }, refreshed while the vault is open
+-- Guild bank counts are kept per guild (saved data is shared by every character on the account).
+local function gbKey()
+  if not (IsInGuild and IsInGuild()) then return nil end
+  local name, _, _, realm = GetGuildInfo("player")
+  if not name then return nil end
+  return name .. "-" .. (realm or (GetRealmName and GetRealmName()) or "")
+end
+local function gbData()
+  local k = gbKey()
+  return k and DB.gbanks and DB.gbanks[k] or nil
+end
 local function isGuildBankOpen()
   return gbOpen or (GuildBankFrame and GuildBankFrame:IsShown()) or false
 end
@@ -804,7 +815,11 @@ local function gbRead()
       end
     end
   end
-  if next(counts) then DB.gbank = { counts = counts, time = time() } end
+  local k = gbKey()
+  if k and next(counts) then
+    DB.gbanks = DB.gbanks or {}
+    DB.gbanks[k] = { counts = counts, time = time() }
+  end
 end
 
 -- Ask the server for every tab we can see (it answers with GUILDBANKBAGSLOTS_CHANGED).
@@ -1844,7 +1859,9 @@ Render = function()
     local list, b = shoppingList(p, v)
     items = list
     local groups, owned = { {}, {}, {}, {} }, {}
-    local gb = (DB.gbank and DB.gbank.counts) or {}
+    local gbd = ns.H.gbData()
+    local gb = (gbd and gbd.counts) or {}
+    local noGuild = not (IsInGuild and IsInGuild())
     for _, it in ipairs(list) do
       if it.buy > 0 then table.insert(groups[it.vendor and 2 or 1], it) end
       it.gtake = math.min(it.buy, gb[it.name] or 0)
@@ -1863,7 +1880,7 @@ Render = function()
     local grand, grandKnown, missing, n = 0, false, 0, 0
     local LABEL = { "Auction house", "Vendor", "Get from your bank", "In guild bank" }
     for gi, g in ipairs(groups) do
-      if #g > 0 then
+      if #g > 0 or (gi == 4 and noGuild and (#groups[1] + #groups[2]) > 0) then
         local sub, subKnown, subMissing = 0, false, 0
         ui.secBand[gi]:ClearAllPoints()
         ui.secBand[gi]:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
@@ -1932,16 +1949,17 @@ Render = function()
           local wants = {}
           for _, it in ipairs(g) do wants[it.name] = it.gtake end
           local open = isGuildBankOpen()
-          local age = DB.gbank and DB.gbank.time and (time() - DB.gbank.time) or nil
+          local age = gbd and gbd.time and (time() - gbd.time) or nil
           local when = not age and "" or age < 3600 and string.format("seen %dm ago", math.floor(age / 60))
             or age < 86400 and string.format("seen %dh ago", math.floor(age / 3600)) or string.format("seen %dd ago", math.floor(age / 86400))
           ui.gGrabBtn:ClearAllPoints()
           ui.gGrabBtn:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -4, 0)
-          ui.gGrabBtn:SetLabel(gbMoving and "Taking..." or "Grab from guild bank")
+          ui.gGrabBtn:SetLabel(noGuild and "Not in a guild" or gbMoving and "Taking..." or "Grab from guild bank")
           ui.gGrabBtn.tip = open and "Takes these items from the guild bank into your bags (whole stacks, within your daily withdrawal limits)."
             or ("Open the guild bank, then click this to take these items." .. (when ~= "" and (" Counts " .. when .. ".") or ""))
           ui.gGrabBtn:SetScript("OnClick", function() grabFromGuildBank(wants, Refresh) end)
-          ui.gGrabBtn:SetUsable(open)
+          ui.gGrabBtn:SetUsable(open and not noGuild)
+          if noGuild then ui.gGrabBtn.tip = "This character isn't in a guild." end
           ui.gGrabBtn:Show()
           ui.secTotal[gi]:SetText("")
         end
@@ -2154,7 +2172,7 @@ do
 end
 
 -- Helpers for TopCrafts.lua
-ns.H = { money = money, msg = msg, C = C, openProfession = openProfession, getDB = function() return DB end,
+ns.H = { gbData = gbData, money = money, msg = msg, C = C, openProfession = openProfession, getDB = function() return DB end,
          text = text, backdrop = backdrop,
          Refresh = function() Refresh() end }
 
@@ -2239,11 +2257,12 @@ ev:SetScript("OnEvent", function(self, event, arg1)
     DB.ids = DB.ids or {}
     DB.minimap = DB.minimap or { angle = 200 }
     if DB.autoShow == nil then DB.autoShow = true end
+    DB.gbank = nil  -- old account-wide guild bank snapshot; now kept per guild in DB.gbanks
     ui.applyRoutes()
     placeMinimap()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "CHAT_MSG_SKILL",
                          "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED",
-                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED",
+                         "GUILDBANKFRAME_OPENED", "GUILDBANKFRAME_CLOSED", "GUILDBANKBAGSLOTS_CHANGED", "PLAYER_GUILD_UPDATE",
                          "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "PLAYER_INTERACTION_MANAGER_FRAME_HIDE",
                          "AUCTION_HOUSE_SHOW", "AUCTION_HOUSE_CLOSED",
                          "NAME_PLATE_UNIT_ADDED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED",
@@ -2263,7 +2282,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
       local host = ProfessionsFrame or TradeSkillFrame
       if host and host:IsShown() then
         frame:ClearAllPoints()
-        frame:SetPoint("TOPLEFT", host, "TOPRIGHT", 6, 0)
+        frame:SetPoint("TOPLEFT", host, "TOPRIGHT", 42, 0)  -- room for the profession tabs on the frame's right edge
         frame.anchored = true
       else
         placeFrame()
@@ -2290,6 +2309,8 @@ ev:SetScript("OnEvent", function(self, event, arg1)
   elseif event == "GUILDBANKFRAME_OPENED" or event == "GUILDBANKFRAME_CLOSED" then
     gbOpen = (event == "GUILDBANKFRAME_OPENED")
     if gbOpen then gbQueryAll() end
+    Refresh()
+  elseif event == "PLAYER_GUILD_UPDATE" then
     Refresh()
   elseif event == "GUILDBANKBAGSLOTS_CHANGED" then
     gbRead()
