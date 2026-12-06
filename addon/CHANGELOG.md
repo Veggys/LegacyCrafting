@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.12.3
+
+- **Fixed:** some crafted items were missing the sell note on their tooltip because the game spells them differently (e.g. "Double-Stitched Woolen Shoulders"). Tooltips now match items by ID, and by name regardless of capitalization.
+
 ## 2.12.2
 
 - **Fixed:** the Craft button (and keybind) only worked the first time per recipe each session. After that it said "You haven't learned …" even for recipes you know.

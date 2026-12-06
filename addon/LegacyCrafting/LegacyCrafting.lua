@@ -2497,11 +2497,25 @@ for _, p in ipairs(D.profs) do
     end
   end
 end
+-- Match the hovered item by ID first, then by name ignoring capitalization
+-- (the game's spelling can differ from ours, e.g. "Double-Stitched").
+local BY_ID_SELL, BY_LOWER = {}, {}
+for nm in pairs(SELLABLE) do
+  BY_LOWER[nm:lower()] = nm
+  local id = (D.pids and D.pids[nm]) or (D.ids and D.ids[nm])
+  if id then BY_ID_SELL[id] = nm end
+end
+local function sellName(tt)
+  local okI, name, link = pcall(tt.GetItem, tt)
+  if not okI then return end
+  local id = link and tonumber(link:match("item:(%d+)"))
+  return (id and BY_ID_SELL[id]) or (name and (SELLABLE[name] and name or BY_LOWER[name:lower()]))
+end
 
 local function addSellLines(tt)
   if not DB or DB.sellTips == false or not tt or not tt.GetItem then return end
-  local okI, name = pcall(tt.GetItem, tt)
-  if not (okI and name and SELLABLE[name]) then return end
+  local name = sellName(tt)
+  if not name then return end
   local a, vd = sellPrices(name)
   if not a and not vd then return end
   tt:AddLine(" ")

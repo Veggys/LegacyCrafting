@@ -285,7 +285,7 @@ profs.append(dict(
   ('T','75','<b>Train Journeyman Tailoring</b> (5s, level 10+): Sellandus (Stormwind), Jormund Stonebrow (Ironforge) or Me\'lynn (Darnassus). No skill above 75 until you do.'),
   ('75–80','Bolt of Woolen Cloth','~7','21 Wool Cloth'),
   ('80–95','Woolen Cape','22','22 Bolt of Woolen Cloth, 22 Fine Thread'),
-  ('95–100','Double-stitched Woolen Shoulders','5','15 Bolt of Woolen Cloth, 10 Fine Thread'),
+  ('95–100','Double-Stitched Woolen Shoulders','5','15 Bolt of Woolen Cloth, 10 Fine Thread'),
   ('100–120','Bolt of Silk Cloth','55','220 Silk Cloth'),
   ('120–125','Azure Silk Hood','5','10 Bolt of Silk Cloth, 10 Blue Dye, 5 Fine Thread'),
   ('125–140','Small Silk Pack','15','45 Bolt of Silk Cloth, 30 Heavy Leather, 45 Fine Thread'),
@@ -446,7 +446,7 @@ FEES = {
  'blacksmithing':{'Rough Sharpening Stone':None,'Rough Grinding Stone':100,'Coarse Grinding Stone':250,'Rough Bronze Leggings':300,'Patterned Bronze Bracers':500,'Heavy Grinding Stone':1000,'Silvered Bronze Boots':500,
             'Silvered Bronze Gauntlets':1000,'Green Iron Bracers':1000,'Solid Grinding Stone':2500,'Solid Sharpening Stone':2500,'Golden Scale Bracers':1000,'Mithril Plate Pants':5000,'Heavy Mithril Axe':10000,
             'Mithril Coif':15000,'Dense Sharpening Stone':10000,'Big Black Mace':15000,'Imperial Plate Belt':0,'Imperial Plate Bracers':0,'Imperial Plate Boots':0,'Imperial Plate Leggings':0},
- 'tailoring':{'Bolt of Linen Cloth':None,'Linen Belt':50,'Bolt of Woolen Cloth':100,'Woolen Cape':250,'Double-stitched Woolen Shoulders':500,'Bolt of Silk Cloth':500,'Azure Silk Hood':600,'Small Silk Pack':800,
+ 'tailoring':{'Bolt of Linen Cloth':None,'Linen Belt':50,'Bolt of Woolen Cloth':100,'Woolen Cape':250,'Double-Stitched Woolen Shoulders':500,'Bolt of Silk Cloth':500,'Azure Silk Hood':600,'Small Silk Pack':800,
             'Bolt of Mageweave':1000,'Crimson Silk Vest':2250,'Crimson Silk Pantaloons':3000,'Black Mageweave Leggings':4000,'Black Mageweave Shoulders':6000,'Bolt of Runecloth':10000,'Red Mageweave Bag':6500,
             'Runecloth Belt':10000,'Runecloth Gloves':16000,'Runecloth Cuffs':100000,'Runecloth Shoulders':None},
 }
