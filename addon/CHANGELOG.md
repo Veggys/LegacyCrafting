@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.13.1
+
+- The addon's version now shows in the top-right corner of the window, beside the close button. `/lc version` prints it too.
+
 ## 2.13.0
 
 - **Make the materials you need first:** when a step uses something you craft yourself (bolts of cloth, blasting powder, cured hides…) and you don't have enough, the step card now says **Next: make materials** with how many to make and what they take. The Craft button makes them, then the card goes back to the step.

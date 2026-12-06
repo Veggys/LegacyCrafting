@@ -1280,6 +1280,15 @@ close.x:SetText("x")
 close:SetScript("OnEnter", function(self) self.x:SetTextColor(1, 1, 1) end)
 close:SetScript("OnLeave", function(self) self.x:SetTextColor(unpack(C.dim)) end)
 close:SetScript("OnClick", function() frame:Hide() end)
+-- Version, small and quiet, beside the close button (read from the .toc)
+close.ver = text(frame, "small", { 0.42, 0.44, 0.49 }, "RIGHT")
+close.ver:SetPoint("RIGHT", close, "LEFT", -4, 0)
+do
+  local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+  local ok, v = pcall(getMeta, ADDON, "Version")
+  ns.version = (ok and v) or "?"
+  close.ver:SetText("v" .. ns.version)
+end
 
 -- Profession icons
 local selected
@@ -2668,6 +2677,8 @@ SlashCmdList.LEGACYCRAFTING = function(input)
   elseif cmd == "scandebug" then
     PR.SCAN.debug = not PR.SCAN.debug
     msg(PR.SCAN.debug and "Scan debug on: the next price scan prints what the auction house returns." or "Scan debug off.")
+  elseif cmd == "version" then
+    msg("Legacy Crafting Companion v" .. (ns.version or "?"))
   elseif cmd == "tooltip" or cmd == "tooltips" then
     DB.sellTips = (DB.sellTips == false)
     msg(DB.sellTips and "Sell notes on item tooltips are on." or "Sell notes on item tooltips are off. Type /lc tooltip to turn them back on.")
