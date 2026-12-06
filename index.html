@@ -113,7 +113,7 @@ tr.train b{color:var(--ink)}
 <style>
 .mktline{color:var(--muted);margin-top:10px}.mktline b{color:var(--ink,inherit)}
 .mktchip{font-size:12px;color:var(--muted)}
-.netline{font-size:13px}.netline:empty+br{display:none}.sellwhere{font-size:12.5px;color:var(--muted);display:inline-block;max-width:46ch;line-height:1.45}.sellwhere:empty+br{display:none}.sellwhere b{color:var(--text);font-weight:600}.addon-upd{margin-top:-6px}.profit{color:var(--green);font-weight:600}
+.netline{font-size:13px}.netline:empty+br{display:none}.sellwhere{font-size:12.5px;color:var(--muted);display:inline-block;max-width:46ch;line-height:1.45}.sellwhere:empty+br{display:none}.sellwhere b{color:var(--green);font-weight:600}.addon-upd{margin-top:-6px}.profit{color:var(--green);font-weight:600}
 .mtip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 14px}
 .herocta{display:inline-block;margin-top:22px;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:600;text-decoration:none;backdrop-filter:blur(4px)}
 .herocta:hover{background:rgba(255,255,255,.2)}
@@ -496,10 +496,10 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
         <li><b>A guide arrow.</b> Points to the trainer with the distance in yards, and a Target &amp; mark button puts an X on them when you arrive.</li>
         <li><b>A shopping list that knows your bags.</b> Split into auction house, vendor, bank and guild bank, with buttons to grab from the bank and guild bank.</li>
         <li><b>Your own realm's prices.</b> At the auction house, Scan prices looks up today's prices for your list. With Auctionator installed, its prices are used and one click sends the list to it.</li>
-        <li><b>Sell what you make.</b> Lists your leftover crafts under "Sell on the auction house" or "Sell to a vendor", whichever pays better, with your net cost or profit for the range.</li>
+        <li><b>Sell what you make.</b> Lists your leftover crafts with what each brings at the auction house and at a vendor, the better one highlighted, plus your net cost or profit for the range. You decide where to sell.</li>
         <li><b>Not learned yet?</b> It shows the trainer in each city so you can pick one and go.</li>
       </ul>
-      <p><a class="dl" href="https://veggys.github.io/LegacyCrafting/downloads/LegacyCrafting.zip" target="_blank" rel="noopener">Download the addon <span>v2.1.0 · zip</span></a></p>
+      <p><a class="dl" href="https://veggys.github.io/LegacyCrafting/downloads/LegacyCrafting.zip" target="_blank" rel="noopener">Download the addon <span>v2.2.0 · zip</span></a></p>
       <p class="muted addon-upd">Last updated December 6, 2026</p>
       <p class="muted">For WoW: Forever. No other addons needed; Auctionator is optional. English game client.</p>
       <h3>Install</h3>
@@ -515,7 +515,7 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
 </div></section>
 <section class="band" id="notes" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2 style="font-size:28px">Notes</h2>
-  <p>Prices come from the auction house you pick at the top (US or EU, Normal, PvP, RP or RP-PvP, Alliance or Horde), last refreshed <span class="asof">December 3, 2026</span>, and updated every morning. US Normal is the most complete; other markets fill in as the daily refresh finds them, and any gaps use US Normal prices. Vendor prices don't change. "After selling" counts only the crafts you don't need for later steps, at the auction price after the 5% cut or the vendor price, whichever is higher; selling takes time, so treat it as a best case. Craft counts with a ~ are estimates where a guide step was split at a training stop or a Legacy point. Prices marked est. are estimates for rare items with no price data yet. Material counts come from the <a href="https://www.wow-professions.com/forever" style="color:var(--green)">wow-professions.com Forever leveling guides</a>. Header art from Kalponic Studio's <a href="https://kalponic-studio.itch.io/painterly-battle-backgrounds" style="color:var(--green)">Painterly Battle Backgrounds</a> (CC0). Profession header textures from <a href="https://ambientcg.com" style="color:var(--green)">ambientCG</a> and <a href="https://polyhaven.com" style="color:var(--green)">Poly Haven</a>, and the Enchanting nebula from the Wenrexa space backgrounds pack on OpenGameArt, all CC0. Icons by Lorc and Delapouite from <a href="https://game-icons.net" style="color:var(--green)">game-icons.net</a>, licensed <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--green)">CC BY 3.0</a> and recolored. The enchanting macro uses Forever's modern professions window. If a patch renames that window, the macro will stop working until it's updated.</p>
+  <p>Prices come from the auction house you pick at the top (US or EU, Normal, PvP, RP or RP-PvP, Alliance or Horde), last refreshed <span class="asof">December 3, 2026</span>, and updated every morning. US Normal is the most complete; other markets fill in as the daily refresh finds them, and any gaps use US Normal prices. Vendor prices don't change. "After selling" counts only the crafts you don't need for later steps, at the auction price after the 5% cut or the vendor price, whichever is higher. Each profession lists both prices so you can choose; auction listings cost a deposit and take time to sell, so treat it as a best case. Craft counts with a ~ are estimates where a guide step was split at a training stop or a Legacy point. Prices marked est. are estimates for rare items with no price data yet. Material counts come from the <a href="https://www.wow-professions.com/forever" style="color:var(--green)">wow-professions.com Forever leveling guides</a>. Header art from Kalponic Studio's <a href="https://kalponic-studio.itch.io/painterly-battle-backgrounds" style="color:var(--green)">Painterly Battle Backgrounds</a> (CC0). Profession header textures from <a href="https://ambientcg.com" style="color:var(--green)">ambientCG</a> and <a href="https://polyhaven.com" style="color:var(--green)">Poly Haven</a>, and the Enchanting nebula from the Wenrexa space backgrounds pack on OpenGameArt, all CC0. Icons by Lorc and Delapouite from <a href="https://game-icons.net" style="color:var(--green)">game-icons.net</a>, licensed <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--green)">CC BY 3.0</a> and recolored. The enchanting macro uses Forever's modern professions window. If a patch renames that window, the macro will stop working until it's updated.</p>
 </div></section>
 <script type="application/json" id="prices">{
  "asOf": "2026-12-06",
@@ -1945,16 +1945,17 @@ ol.how{padding-left:22px}ol.how li{margin:6px 0}
       const full=S.reduce((a,b)=>a+bt[pid][b],0);
       if(!known){el.textContent='';continue}
       const net=full-back;el.innerHTML='Sell what you make: about '+m(back)+' back, '+(net>=0?'net ~'+m(net):'<span class="profit">profit ~'+m(-net)+'</span>')}
-    // Where to sell each leftover: the auction house only when it pays at least 25% more than a vendor
-    // after the 5% cut and at least 10s more for the batch (listing costs a deposit and takes time).
+    // Each leftover with what it would bring at the auction house (after the 5% cut) and at a vendor.
+    // The better one is bold; the player decides where to sell.
     const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
     for(const pid in bt){const el=document.querySelector(`#${pid} .sellwhere`);if(!el)continue;
       const S=BR[pid]==='all'?['1','2','3']:[BR[pid]||'1'];const qty={};
       for(const b of S)for(const[k,q]of Object.entries((SELL[pid]||{})[b]||{}))qty[k]=(qty[k]||0)+q;
-      const ah=[],vd=[];
-      for(const[k,q]of Object.entries(qty).sort()){const a=(k in P)?Math.floor(P[k]*0.95):0,v=PV[k]||0;
-        if(a&&(!v||(a>=v*1.25&&(a-v)*q>=1000)))ah.push(q+' '+esc(k));else if(v)vd.push(q+' '+esc(k))}
-      el.innerHTML=(ah.length?'<b>Auction house:</b> '+ah.join(', '):'')+(ah.length&&vd.length?'<br>':'')+(vd.length?'<b>Vendor:</b> '+vd.join(', '):'')}
+      const out=[];
+      for(const[k,q]of Object.entries(qty).sort()){const a=(k in P)?Math.floor(P[k]*0.95)*q:0,v=(PV[k]||0)*q;if(!a&&!v)continue;
+        const f=(x,o)=>x?(o&&x>o?'<b>'+m(x)+'</b>':m(x)):'?';
+        out.push(q+' '+esc(k)+': auction '+f(a,v)+' / vendor '+f(v,a))}
+      el.innerHTML=out.join('<br>')}
     renderTrends(D);renderDeals(D,P,m);
     const o1=Object.keys(bt).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);

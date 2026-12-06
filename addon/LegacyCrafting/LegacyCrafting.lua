@@ -544,23 +544,18 @@ local function vendorSell(name)
   if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
 end
 
--- Where to sell `qty` of a crafted item, and what each one brings in.
--- The auction house only wins when it pays clearly more than a vendor: at least 25% more
--- after the 5% cut, and at least 10 silver more for the whole batch. Listing costs a deposit
--- you lose if it doesn't sell, and it takes time, so small gains aren't worth it.
--- Returns "ah" or "vendor" (or nil if no price is known yet), the unit value, the auction
--- value after the cut, and the vendor price.
-local function sellAdvice(name, qty)
+-- What one crafted item brings in each way: the auction price after the 5% cut, and the
+-- vendor price. Either can be nil if not known yet. The player decides which to use.
+local function sellPrices(name)
   local ah = price(name)
-  local a = ah and math.floor(ah * 0.95) or nil
-  local vend = vendorSell(name)
-  if a and (not vend or (a >= vend * 1.25 and (a - vend) * (qty or 1) >= 1000)) then return "ah", a, a, vend end
-  if vend then return "vendor", vend, a, vend end
+  return ah and math.floor(ah * 0.95) or nil, vendorSell(name)
 end
 
+-- The better of the two, for totals.
 local function sellUnit(name)
-  local _, u = sellAdvice(name, 1)
-  return u
+  local a, v = sellPrices(name)
+  if a and v then return math.max(a, v) end
+  return a or v
 end
 
 local function money(c)
@@ -991,7 +986,7 @@ end
 
 -- Everything pricing-related the window needs, in one table (keeps Render under Lua's upvalue limit).
 local PR
-PR = { price = price, sellUnit = sellUnit, sellAdvice = sellAdvice, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
+PR = { price = price, sellUnit = sellUnit, sellPrices = sellPrices, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
 ns.PR, ns.scanFrame = PR, scanFrame -- for testing
 
 ------------------------------------------------------------------------
@@ -1266,6 +1261,29 @@ local function row(i)
   r.qty:SetPoint("RIGHT", -70, 0)
   r.cost = text(r, "small", C.dim, "RIGHT")
   r.cost:SetPoint("RIGHT", -2, 0)
+  r.cost2 = text(r, "small", C.dim, "RIGHT")
+  r.cost2:SetPoint("RIGHT", -2, 0)
+  r.cost2:Hide()
+  -- two = true: Auction and Vendor columns side by side (the sell list)
+  r.setTwo = function(two)
+    r.qty:ClearAllPoints(); r.cost:ClearAllPoints()
+    if two then
+      r.qty:SetPoint("RIGHT", -146, 0); r.cost:SetPoint("RIGHT", -74, 0); r.cost2:Show()
+      r.name:SetWidth(dim.cw - 196)
+    else
+      r.qty:SetPoint("RIGHT", -70, 0); r.cost:SetPoint("RIGHT", -2, 0); r.cost2:Hide(); r.cost2:SetText("")
+      r.name:SetWidth(dim.cw - 120)
+      r.tip = nil
+    end
+    r:EnableMouse(two and true or false)
+  end
+  r:SetScript("OnEnter", function(self)
+    if not self.tip then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    for li, l in ipairs(self.tip) do if li == 1 then GameTooltip:SetText(l) else GameTooltip:AddLine(l, 1, 1, 1) end end
+    GameTooltip:Show()
+  end)
+  r:SetScript("OnLeave", function() GameTooltip:Hide() end)
   r.line = r:CreateTexture(nil, "BACKGROUND")
   r.line:SetTexture(FLAT)
   r.line:SetVertexColor(1, 1, 1, 0.04)
@@ -1493,9 +1511,13 @@ Render = function()
     if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
     if cur.sell then
       local nm = next(cur.sell)
-      local where, u = nil, nil
-      if nm then where, u = PR.sellAdvice(nm, cur.sell[nm]) end
-      if u then bodyLines[#bodyLines + 1] = "|cff9da1aaEach " .. nm .. " sells for about|r " .. money(u) .. (where == "ah" and " |cff9da1aaon the auction house|r" or " |cff9da1aaat a vendor|r") end
+      if nm then
+        local a, vd = PR.sellPrices(nm)
+        local function show(c, other) if not c then return "|cff6b6f78?|r" end return (other and c > other) and ("|cff4dcca6" .. money(c) .. "|r") or money(c) end
+        if a or vd then
+          bodyLines[#bodyLines + 1] = "|cff9da1aaEach " .. nm .. ":|r auction " .. show(a, vd) .. " |cff9da1aa·|r vendor " .. show(vd, a)
+        end
+      end
     end
     if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
     if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
@@ -1598,6 +1620,7 @@ Render = function()
         for _, it in ipairs(g) do
           n = n + 1
           local r = ui.row(n)
+          r.setTwo(false)
           r:ClearAllPoints()
           r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
           r.name:SetText(it.name)
@@ -1662,71 +1685,78 @@ Render = function()
     ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 2, -titleY - 2)
     ui.shopTotal:SetText(grandKnown and ("about " .. money(grand) .. (missing > 0 and " +" or "")) or "")
 
-    -- What to do with the crafts left over in this range: auction house or vendor
+    -- The crafts left over in this range, with what each would bring at the auction house and
+    -- at a vendor. The better price is highlighted; the player decides where to sell.
     local sells = PR.sellList(p, v)
     if #sells > 0 then
-      local back, unknown = 0, 0
-      local sg = { {}, {} }
+      table.sort(sells, function(x, z) return x.name < z.name end)
+      local back, unknown, anyAH = 0, 0, false
+      local gi = 5
+      ui.secBand[gi]:ClearAllPoints()
+      ui.secBand[gi]:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
+      ui.secBand[gi]:Show()
+      ui.secRule[gi]:ClearAllPoints()
+      ui.secRule[gi]:SetPoint("TOPLEFT", ui.secBand[gi], "TOPLEFT")
+      ui.secRule[gi]:Show()
+      ui.secIcon[gi]:ClearAllPoints()
+      ui.secIcon[gi]:SetPoint("LEFT", ui.secBand[gi], "LEFT", 10, 0)
+      ui.secIcon[gi]:Show()
+      ui.secTitle[gi]:ClearAllPoints()
+      ui.secTitle[gi]:SetPoint("LEFT", ui.secIcon[gi], "RIGHT", 7, 0)
+      ui.secTitle[gi]:SetText("Sell what you make")
+      ui.secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
+      y = y + 30
+      n = n + 1
+      local h = ui.row(n)
+      h.setTwo(true)
+      h:EnableMouse(false)
+      h:ClearAllPoints()
+      h:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
+      h.name:SetText(""); h.qty:SetText("")
+      h.cost:SetText("|cff9da1aaAuction|r"); h.cost2:SetText("|cff9da1aaVendor|r")
+      h:Show()
+      y = y + 18
+      local GREEN = "|cff4dcca6"
       for _, it in ipairs(sells) do
-        local where, u, a, vend = PR.sellAdvice(it.name, it.qty)
-        it.u, it.a, it.vend = u, a, vend
-        if u then back = back + u * it.qty else unknown = unknown + 1 end
-        table.insert(sg[where == "vendor" and 2 or 1], it)
-      end
-      local SELL_LABEL = { "Sell on the auction house", "Sell to a vendor" }
-      for si, g in ipairs(sg) do
-        if #g > 0 then
-          table.sort(g, function(x, z) return x.name < z.name end)
-          local gi = si + 4
-          ui.secBand[gi]:ClearAllPoints()
-          ui.secBand[gi]:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
-          ui.secBand[gi]:Show()
-          ui.secRule[gi]:ClearAllPoints()
-          ui.secRule[gi]:SetPoint("TOPLEFT", ui.secBand[gi], "TOPLEFT")
-          ui.secRule[gi]:Show()
-          ui.secIcon[gi]:ClearAllPoints()
-          ui.secIcon[gi]:SetPoint("LEFT", ui.secBand[gi], "LEFT", 10, 0)
-          ui.secIcon[gi]:Show()
-          ui.secTitle[gi]:ClearAllPoints()
-          ui.secTitle[gi]:SetPoint("LEFT", ui.secIcon[gi], "RIGHT", 7, 0)
-          ui.secTitle[gi]:SetText(SELL_LABEL[si])
-          ui.secTitle[gi]:SetTextColor(unpack(SEC_COLOR[gi]))
-          local secY, sub = y + 5, 0
-          y = y + 30
-          for _, it in ipairs(g) do
-            n = n + 1
-            local r = ui.row(n)
-            r:ClearAllPoints()
-            r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
-            r.name:SetText(it.name)
-            r.name:SetTextColor(unpack(C.text))
-            r.qty:SetText(tostring(it.qty))
-            r.qty:SetTextColor(unpack(C.text))
-            if it.u then
-              sub = sub + it.u * it.qty
-              r.cost:SetText(money(it.u * it.qty))
-            else
-              r.cost:SetText("|cff6b6f78?|r")
-            end
-            r:Show()
-            y = y + 18
-          end
-          ui.secTotal[gi]:ClearAllPoints()
-          ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 8, -secY)
-          ui.secTotal[gi]:SetText(sub > 0 and money(sub) or "")
-          y = y + 10
+        local a, vd = PR.sellPrices(it.name)
+        n = n + 1
+        local r = ui.row(n)
+        r.setTwo(true)
+        r:ClearAllPoints()
+        r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
+        r.name:SetText(it.name)
+        r.name:SetTextColor(unpack(C.text))
+        r.qty:SetText(tostring(it.qty))
+        r.qty:SetTextColor(unpack(C.text))
+        local aBest = a and (not vd or a > vd)
+        local vBest = vd and (not a or vd > a)
+        r.cost:SetText(a and ((aBest and vd) and (GREEN .. money(a * it.qty) .. "|r") or money(a * it.qty)) or "|cff6b6f78?|r")
+        r.cost2:SetText(vd and ((vBest and a) and (GREEN .. money(vd * it.qty) .. "|r") or money(vd * it.qty)) or "|cff6b6f78?|r")
+        local tip = { it.name .. " x" .. it.qty }
+        tip[#tip + 1] = "Auction (after the 5% cut): " .. (a and (money(a) .. " each") or "not scanned yet")
+        tip[#tip + 1] = "Vendor: " .. (vd and (money(vd) .. " each") or "unknown")
+        if a and vd and a ~= vd then
+          tip[#tip + 1] = string.format("%s more %s for the batch", money(math.abs(a - vd) * it.qty), a > vd and "on the auction house" or "at a vendor")
         end
+        r.tip = tip
+        local best = (a and vd) and math.max(a, vd) or a or vd
+        if best then back = back + best * it.qty else unknown = unknown + 1 end
+        if a then anyAH = true end
+        r:Show()
+        y = y + 18
       end
+      y = y + 6
       local txt
       if back > 0 then
         local net = grand - back
-        txt = "|cff9da1aaAbout|r " .. money(back) .. " |cff9da1aaback" .. (unknown > 0 and " +" or "") .. "|r"
+        txt = "|cff9da1aaAt the better price for each:|r about " .. money(back) .. (unknown > 0 and " +" or "")
         if grandKnown then
-          txt = txt .. "  ·  " .. (net > 0 and ("net cost " .. money(net)) or ("|cff4dcca6profit " .. money(-net) .. "|r"))
+          txt = txt .. "  ·  " .. (net > 0 and ("net cost " .. money(net)) or (GREEN .. "profit " .. money(-net) .. "|r"))
         end
-        txt = txt .. "\n|cff9da1aaThe auction house is only listed when it pays at least 25% more than a vendor.|r"
+        txt = txt .. "\n|cff9da1aaAuction prices are after the 5% cut. Listing costs a deposit you lose if it doesn't sell.|r"
+        if not anyAH then txt = txt .. "\n|cff9da1aaScan prices at the auction house to compare.|r" end
       else
-        txt = "|cff9da1aaScan prices at the auction house to see what your crafts are worth and where to sell them.|r"
+        txt = "|cff9da1aaScan prices at the auction house to see what your crafts are worth.|r"
       end
       ui.sellFS:ClearAllPoints()
       ui.sellFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
