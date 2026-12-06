@@ -681,6 +681,11 @@ function LegacyCrafting_CraftNext()
   local id, learned = recipeIDFor(cur.r)
   if not id then msg("Couldn't find " .. cur.r .. " in your " .. p.name .. " window."); return end
   if not learned then msg("You haven't learned " .. cur.r .. " yet." .. (cur.recipe and (" " .. cur.recipe) or "")); return end
+  if ns.PR and ns.PR.bagsFull(cur) then
+    msg("Your bags are full. Free a bag slot so there's room for what you craft.")
+    if UIErrorsFrame then UIErrorsFrame:AddMessage("Legacy Crafting: your bags are full", 1, 0.42, 0.42) end
+    return
+  end
   local slot = enchantSlot(cur.r)
   if slot then
     if not (GetInventoryItemID and GetInventoryItemID("player", slot[1])) then
@@ -1087,6 +1092,26 @@ end
 local PR
 PR = { price = price, sellUnit = sellUnit, sellPrices = sellPrices, scanListed = scanListed, itemID = itemID, scanPrice = scanPrice, scanStart = scanStart, ahOpen = ahOpen, SCAN = SCAN, sellList = sellList }
 ns.PR, ns.scanFrame = PR, scanFrame -- for testing
+
+-- True when crafting this step would fail for lack of bag space: no free slot in a normal bag
+-- and no part-full stack of what it makes to add to. Enchants make nothing, so never full.
+PR.bagsFull = function(cur)
+  if not cur or enchantSlot(cur.r) then return false end
+  local fn = C_Container and C_Container.GetContainerNumFreeSlots
+  if not fn then return false end
+  for bag = 0, (NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS or 4) do
+    local ok, n, family = pcall(fn, bag)
+    if ok and type(n) == "number" and n > 0 and (family == nil or family == 0) then return false end
+  end
+  local made = (cur.prod and next(cur.prod)) or cur.r
+  local count = (C_Item and C_Item.GetItemCount and C_Item.GetItemCount(made)) or (GetItemCount and GetItemCount(made)) or 0
+  if count > 0 then
+    local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    local ok, _, _, _, _, _, _, _, stack = pcall(getInfo, made)
+    if ok and type(stack) == "number" and stack > 1 and count % stack ~= 0 then return false end
+  end
+  return true
+end
 
 ------------------------------------------------------------------------
 -- Look
@@ -1940,6 +1965,13 @@ Render = function()
         ui.craftBtn:SetLabel(open and string.format("Craft %d", rem) or string.format("Craft %d  (open %s)", rem, p.name))
         ui.craftBtn.tip = "Crafts " .. rem .. " " .. cur.r .. " (the rest of this step). You can also bind it to a key in Options > Keybindings > AddOns > Legacy Crafting."
       end
+      local full = PR.bagsFull(cur)
+      if full then
+        table.insert(bodyLines, 1, "|cffff6b6bYour bags are full. Free a bag slot to keep crafting.|r")
+        ui.craftBtn:SetLabel("Bags full")
+        ui.craftBtn.tip = "There's no room in your bags for what this makes. Sell, bank or destroy something, then craft."
+      end
+      if ui.craftBtn.SetUsable then ui.craftBtn:SetUsable(not full) end
     end
     local nextTrain = (tr and st and not due) and (" · train at " .. tr.t) or ""
     ui.afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")

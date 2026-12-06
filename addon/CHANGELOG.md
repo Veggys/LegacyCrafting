@@ -2,6 +2,13 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.12.0
+
+- **Full bags warning:** when there's no room for what the next step makes, the step card says **Your bags are full** in red and the Craft button turns grey and reads **Bags full**.
+- A part-full stack of the item still counts as room.
+- Pressing the keybind with full bags now gives a clear message instead of doing nothing.
+- The card updates as soon as you free a slot.
+
 ## 2.11.0
 
 - **City picks itself:** the city button now starts on **Auto**, which shows trainers in the capital you're standing in, or the last one you visited. Your faction's cities only.
