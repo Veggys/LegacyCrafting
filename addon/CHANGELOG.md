@@ -2,6 +2,10 @@
 
 Newest first. The top section is used as the CurseForge changelog when a new version is uploaded.
 
+## 2.8.1
+
+- **Tidier profession row:** professions you've learned show first. The rest fold behind a **+** at the end of the row; click it to show or hide them (remembered). A profession you're looking at always stays visible.
+
 ## 2.8.0
 
 - **Cooking and First Aid:** both secondary professions now have a full 1–300 leveling route, with two routes each. First Aid: the Bandage route (cloth) or the Potion route (herbs to 150). Cooking: the Fish route (fish from the auction house) or the Meat route (beast meat and trainer recipes, fish at the end). A switch on the Level up tab picks your route.

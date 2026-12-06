@@ -1173,6 +1173,20 @@ for i, p in ipairs(D.profs) do
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   icons[p.id] = b
 end
+-- "+" at the end of the row: shows the professions you haven't learned (folded away by default)
+local moreBtn = CreateFrame("Button", nil, frame, "BackdropTemplate")
+moreBtn:SetSize(26, 26)
+backdrop(moreBtn, { 1, 1, 1, 0.04 }, { 0, 0, 0, 0 })
+moreBtn.tex = moreBtn:CreateTexture(nil, "ARTWORK")
+moreBtn.tex:SetSize(14, 14)
+moreBtn.tex:SetPoint("CENTER")
+moreBtn:SetScript("OnClick", function() DB.showAllProfs = not DB.showAllProfs; if Render then Render() end end)
+moreBtn:SetScript("OnEnter", function(self)
+  if not self.tip then return end
+  GameTooltip:SetOwner(self, "ANCHOR_BOTTOM"); GameTooltip:SetText(self.tip, 1, 1, 1, 1, true); GameTooltip:Show()
+end)
+moreBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+moreBtn:Hide()
 
 local nameFS = text(frame, "big", C.text)
 nameFS:SetPoint("TOPLEFT", PAD, -52)
@@ -1528,7 +1542,44 @@ end
 frame:SetScript("OnSizeChanged", function(self) if self:IsShown() and Render then Render() end end)
 
 -- The window's parts, gathered in one table so Render stays under Lua's 60-upvalue limit.
-local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs, secHit = secHit, routeBtn = routeBtn }
+local ui = { accent = accent, afterFS = afterFS, autoBtn = autoBtn, barFill = barFill, body = body, card = card, cardBody = cardBody, cardBtns = cardBtns, cardKicker = cardKicker, cardTitle = cardTitle, cityBtn = cityBtn, frame = frame, gGrabBtn = gGrabBtn, grabBtn = grabBtn, haveFS = haveFS, hintFS = hintFS, icons = icons, legacyFS = legacyFS, marks = marks, nameFS = nameFS, rows = rows, sendBtn = sendBtn, secBand = secBand, secIcon = secIcon, secRule = secRule, secTitle = secTitle, secTotal = secTotal, shopTitle = shopTitle, shopTotal = shopTotal, skillFS = skillFS, row = row, dim = dim, relayout = relayout, craftBtn = craftBtn, sellFS = sellFS, scanBtn = scanBtn, layoutPinned = layoutPinned, tabs = tabs, secHit = secHit, routeBtn = routeBtn, moreBtn = moreBtn }
+
+-- Profession row: learned professions first, the one you're looking at always, and the rest only
+-- when "+" is open. With nothing learned yet, everything shows.
+function ui.layoutIcons(learned, sel)
+  local hasLearned = next(learned) ~= nil
+  local showAll = (DB and DB.showAllProfs) or not hasLearned
+  local shown, hidden = {}, 0
+  for _, p in ipairs(D.profs) do if learned[p.id] then shown[#shown + 1] = p.id end end
+  if sel and not learned[sel] then shown[#shown + 1] = sel end
+  for _, p in ipairs(D.profs) do
+    if not learned[p.id] and p.id ~= sel then
+      if showAll then shown[#shown + 1] = p.id else hidden = hidden + 1 end
+    end
+  end
+  for _, b in pairs(ui.icons) do b:Hide() end
+  for i, id in ipairs(shown) do
+    local b = ui.icons[id]
+    b:ClearAllPoints()
+    b:SetPoint("TOPLEFT", ui.frame, "TOPLEFT", 14 + (i - 1) * 30, -14)
+    b:Show()
+  end
+  local m = ui.moreBtn
+  if hasLearned and (hidden > 0 or (DB and DB.showAllProfs)) then
+    m:ClearAllPoints()
+    m:SetPoint("TOPLEFT", ui.frame, "TOPLEFT", 14 + #shown * 30, -14)
+    if hidden > 0 then
+      m.tex:SetTexture("Interface\\Buttons\\UI-PlusButton-Up")
+      m.tip = string.format("Show %d more profession%s you haven't learned", hidden, hidden == 1 and "" or "s")
+    else
+      m.tex:SetTexture("Interface\\Buttons\\UI-MinusButton-Up")
+      m.tip = "Hide professions you haven't learned"
+    end
+    m:Show()
+  else
+    m:Hide()
+  end
+end
 
 -- Points each two-route profession's steps at the route the player picked (the first one by default).
 function ui.applyRoutes()
@@ -1580,6 +1631,7 @@ Render = function()
   local st = learned[p.id]
   local v, max = st and st.skill or 0, st and st.max or 0
 
+  ui.layoutIcons(learned, selected)
   for id, b in pairs(ui.icons) do
     local on = (id == selected)
     b.tex:SetDesaturated(not learned[id] and not on)
