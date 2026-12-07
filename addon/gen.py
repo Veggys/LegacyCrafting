@@ -802,7 +802,7 @@ for p in profs:
     panels.append(f'<div class="panel" id="{p["id"]}" role="tabpanel" aria-labelledby="t-{p["id"]}" hidden>\n{sec}\n</div>')
 
 def _cell(p,b):
-    best=min(profs,key=lambda q:q['bt'][b])['id']==p['id']
+    best=min(CRAFT,key=lambda q:q['bt'][b])['id']==p['id']
     return f'<td class="n" data-l="{["to 150","150–225","225–300"][b-1]}">~<span data-bt="{p["id"]}:{b}">{money(p["bt"][b])}</span>{"<span class=badge>Cheapest</span>" if best else ""}</td>'
 cost_rows = ''.join(
     f'<tr data-prof="{p["id"]}"><td><a class="plink" href="#{p["id"]}">{gicon(p["id"])}{p["name"]}</a></td>{_cell(p,1)}{_cell(p,2)}{_cell(p,3)}<td class="n" data-l="Total">~<span data-all="{p["id"]}">{money(p["all"])}</span></td><td class="n" data-l="After selling"><span data-net="{p["id"]}">—</span></td><td class="n" data-l="Training">{money(sum(v[0] for v in p["fees"].values()))}{f'<small class=muted> +{sum(v[1] for v in p["fees"].values())} not listed</small>' if sum(v[1] for v in p["fees"].values()) else ""}</td></tr>'
@@ -1271,13 +1271,14 @@ script = '''<script>
         out.push('<div class="sl-row">'+ic(k)+'<span class="nm '+qc(k)+'">'+esc(k)+'<span class="qy">×'+q+'</span></span>'+cell('Auction',a,v)+cell('Vendor',v,a)+((few||pace)?'<span class="sl-meta">'+few+pace+'</span>':'')+'</div>')}
       el.innerHTML=out.join('')}
     window.__mh=marketHist(D,mkey,facKey);renderTrends(D);renderDeals(D,P,m);
-    const o1=Object.keys(bt).sort((x,y)=>bt[x][1]-bt[y][1]);
+    const CRAFT=__CRAFTIDS__;  // only these give Legacy points
+    const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
     document.getElementById('f-cheapname').textContent=document.getElementById('t-'+o1[0]).textContent.trim();
     document.getElementById('f-all').textContent=mr(o1.reduce((a,id)=>a+bt[id][1]+bt[id][2]+bt[id][3],0));
     let SKs={};try{SKs=JSON.parse(localStorage.getItem('craft150-skill')||'{}')||{}}catch(err){}
     let best=null;
-    for(const pid in bt){const v=+SKs[pid]||1;if(v>=300)continue;const b=v<150?'1':v<225?'2':'3';const c=cost(calc(pid,v,[b]).q,P);
+    for(const pid in bt){if(!CRAFT.includes(pid))continue;const v=+SKs[pid]||1;if(v>=300)continue;const b=v<150?'1':v<225?'2':'3';const c=cost(calc(pid,v,[b]).q,P);
       if(!best||c<best.c)best={pid,v,b,c}}
     const np=document.getElementById('nextpt');
     if(best){const nm=document.getElementById('t-'+best.pid).textContent.trim();const to={1:150,2:225,3:300}[best.b];
@@ -1484,7 +1485,7 @@ script = '''<script>
   });
 }
 </script>''' % (repr(ids).replace("'", '"'))
-script = script.replace('__ICONS__', json.dumps(ICONS))
+script = script.replace('__ICONS__', json.dumps(ICONS)).replace('__CRAFTIDS__', json.dumps([p['id'] for p in CRAFT]))
 
 page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + sec_css + '\n' + macro_css + '\n'
         + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
