@@ -179,7 +179,7 @@ body .phead{background:var(--bg)!important;border-bottom:1px solid var(--line);p
 body .phead .wm{opacity:.05!important;color:var(--gold)}
 body .phead::before,body .phead::after{opacity:.18!important}
 body .sec-head{border-bottom:0;padding-bottom:0;display:block}
-body .sec-head h2{font-size:clamp(44px,11vw,76px);margin-bottom:6px}
+body .sec-head h2{font-size:clamp(36px,9.5vw,76px);margin-bottom:6px}
 body .sec-head>span{display:block;color:var(--ink2);font-size:15px}
 body .sec-head>span br{display:none}
 body .sec-head .brname,body .sec-head [data-total]{color:var(--gold2)}
@@ -257,6 +257,13 @@ body .star{color:var(--gold)}
 body .addon .dl{background:var(--gold)!important;color:var(--on)!important;border-radius:6px!important;font:700 16px var(--fd)!important;letter-spacing:.08em;text-transform:uppercase}
 body .addon .dl small,body .addon .dl span{color:#2a1a47!important}
 body .addon .tag{font:600 13px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+/* profession icons from the game */
+.pimg{width:28px;height:28px;flex:none;border:1px solid var(--line2);border-radius:4px;vertical-align:middle;object-fit:cover}
+body .tabs a .pimg{width:22px;height:22px;margin-right:8px;border-radius:3px;filter:saturate(.85) brightness(.85)}
+body .tabs a[aria-selected=true] .pimg{filter:none;border-color:var(--gold);box-shadow:var(--glow)}
+body table.ovw .plink .pimg{width:34px;height:34px;border-color:var(--gold)}
+body .sec-head h2{display:flex;align-items:center;gap:14px}
+body .sec-head h2 .pimg.lg{width:52px;height:52px;border:2px solid var(--gold);border-radius:6px;box-shadow:var(--glow)}
 /* trainers and other tables keep a simple stacked look */
 body table.trainers td{font-size:14px}
 body .addon,body #notes,body #ench-macros{background:var(--bg)!important}

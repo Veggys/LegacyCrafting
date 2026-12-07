@@ -551,6 +551,11 @@ RECIPE['cooking']={'Brilliant Smallfish':'Recipe from Tharynn Bouden (Goldshire,
 import json as _jj
 ICONS = _jj.load(open('/home/claude/build/icons.json'))
 def gicon(k, cls='gi'): return f'<svg class="{cls}" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-{k}"/></svg>'
+def picon(pid, cls='pimg'):
+    """The profession's in-game icon (fetched from Blizzard's API by tools/item_media.py), else the drawn one."""
+    if _os.path.exists(f"/home/claude/legacycrafting/icons/prof/{pid}.jpg"):
+        return f'<img class="{cls}" src="icons/prof/{pid}.jpg" alt="" width="28" height="28">'
+    return gicon(pid)
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ''.join(f'<symbol id="gi-{k}" viewBox="0 0 512 512"><path fill="currentColor" d="{d}"/></symbol>' for k,d in ICONS.items() if k != 'costs') + '</defs></svg>'
 ANVIL_SVG = gicon('anvil')
 PREV={
@@ -770,7 +775,7 @@ for p in profs:
     steps_h = f'Steps: {E(p["route"])}' if p.get('alt') else 'Steps'
 
     sec = f'''<section class="phead th-{p["id"]}"><span class="wm" aria-hidden="true">{gicon(p["id"], "wmsvg")}</span><div class="wrap">
-  <div class="sec-head"><h2>{p["name"]}</h2><span><span class="brname">1–150</span> · ~<span data-total="{p["id"]}">{money(p["total"])}</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="feeline" data-fees='{_j.dumps({str(b):v for b,v in p["fees"].items()})}'></span></span></div>
+  <div class="sec-head"><h2>{picon(p["id"], "pimg lg")}{p["name"]}</h2><span><span class="brname">1–150</span> · ~<span data-total="{p["id"]}">{money(p["total"])}</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="feeline" data-fees='{_j.dumps({str(b):v for b,v in p["fees"].items()})}'></span></span></div>
   {MACRO_BANNER if p.get("macros") else ""}
   <div class="brk" role="group" aria-label="Skill range" data-p="{p["id"]}"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">{"Each range ends at a training stop." if p.get("secondary") else "Each range ends in a Legacy point."} The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-{p["id"]}">Your current {p["name"]} skill</label><input id="sk-{p["id"]}" class="skill" data-p="{p["id"]}" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="{p["id"]}">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
@@ -805,7 +810,7 @@ def _cell(p,b):
     best=min(CRAFT,key=lambda q:q['bt'][b])['id']==p['id']
     return f'<td class="n" data-l="{["to 150","150–225","225–300"][b-1]}">~<span data-bt="{p["id"]}:{b}">{money(p["bt"][b])}</span>{"<span class=badge>Cheapest</span>" if best else ""}</td>'
 cost_rows = ''.join(
-    f'<tr data-prof="{p["id"]}"><td><a class="plink" href="#{p["id"]}">{gicon(p["id"])}{p["name"]}</a></td>{_cell(p,1)}{_cell(p,2)}{_cell(p,3)}<td class="n" data-l="Total">~<span data-all="{p["id"]}">{money(p["all"])}</span></td><td class="n" data-l="After selling"><span data-net="{p["id"]}">—</span></td><td class="n" data-l="Training">{money(sum(v[0] for v in p["fees"].values()))}{f'<small class=muted> +{sum(v[1] for v in p["fees"].values())} not listed</small>' if sum(v[1] for v in p["fees"].values()) else ""}</td></tr>'
+    f'<tr data-prof="{p["id"]}"><td><a class="plink" href="#{p["id"]}">{picon(p["id"])}{p["name"]}</a></td>{_cell(p,1)}{_cell(p,2)}{_cell(p,3)}<td class="n" data-l="Total">~<span data-all="{p["id"]}">{money(p["all"])}</span></td><td class="n" data-l="After selling"><span data-net="{p["id"]}">—</span></td><td class="n" data-l="Training">{money(sum(v[0] for v in p["fees"].values()))}{f'<small class=muted> +{sum(v[1] for v in p["fees"].values())} not listed</small>' if sum(v[1] for v in p["fees"].values()) else ""}</td></tr>'
     for p in order)
 
 tabs = [('costs','Overview')] + [(p['id'], p['name']) for p in order] + [(p['id'], p['name']) for p in SECONDARY]
@@ -1133,7 +1138,8 @@ script = '''<script>
   const ids=%s;
   const IC=__ICONS__;
   const uri=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-28 -28 568 568'><path d='${IC[k]}' fill='#1b2333' stroke='#ffffff' stroke-width='40' stroke-linejoin='round' paint-order='stroke'/></svg>`);
-  for(const t of ids){const a=document.getElementById('t-'+t);a.insertAdjacentHTML('afterbegin',`<svg class="ticon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${IC[t]}"/></svg>`)}
+  const PI=__PROFIMG__;  // professions with their in-game icon (from Blizzard's API)
+  for(const t of ids){const a=document.getElementById('t-'+t);a.insertAdjacentHTML('afterbegin',PI.includes(t)?`<img class="ticon pimg" src="icons/prof/${t}.jpg" alt="" width="22" height="22">`:`<svg class="ticon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${IC[t]}"/></svg>`)}
   const tabsEl=document.querySelector('.tabs');
   const show=id=>{
     if(!ids.includes(id))id='costs';
@@ -1485,7 +1491,8 @@ script = '''<script>
   });
 }
 </script>''' % (repr(ids).replace("'", '"'))
-script = script.replace('__ICONS__', json.dumps(ICONS)).replace('__CRAFTIDS__', json.dumps([p['id'] for p in CRAFT]))
+_PROFIMG = [p['id'] for p in profs if _os.path.exists(f"/home/claude/legacycrafting/icons/prof/{p['id']}.jpg")]
+script = script.replace('__PROFIMG__', json.dumps(_PROFIMG)).replace('__ICONS__', json.dumps(ICONS)).replace('__CRAFTIDS__', json.dumps([p['id'] for p in CRAFT]))
 
 page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + sec_css + '\n' + macro_css + '\n'
         + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
