@@ -19,12 +19,24 @@
 "id":16206,
 "q":"COMMON"
 },
+"Arcanite Skeleton Key":{
+"id":15872,
+"q":"UNCOMMON"
+},
 "Arclight Spanner":{
 "id":6219,
 "q":"COMMON"
 },
+"Arthas' Tears":{
+"id":8836,
+"q":"COMMON"
+},
 "Azerothian Diamond":{
 "id":12800,
+"q":"UNCOMMON"
+},
+"Azerothium Bar":{
+"id":249726,
 "q":"UNCOMMON"
 },
 "Azure Silk Hood":{
@@ -50,6 +62,10 @@
 "Big Black Mace":{
 "id":7945,
 "q":"UNCOMMON"
+},
+"Black Dragonscale":{
+"id":15416,
+"q":"COMMON"
 },
 "Black Dye":{
 "id":2325,
@@ -219,6 +235,10 @@
 "id":15407,
 "q":"COMMON"
 },
+"Dark Iron Bar":{
+"id":11371,
+"q":"COMMON"
+},
 "Dark Iron Ore":{
 "id":11370,
 "q":"COMMON"
@@ -227,12 +247,28 @@
 "id":4249,
 "q":"UNCOMMON"
 },
+"Death Lotus":{
+"id":248822,
+"q":"UNCOMMON"
+},
 "Deeprock Salt":{
 "id":8150,
 "q":"COMMON"
 },
+"Delicate Arcanite Converter":{
+"id":16006,
+"q":"COMMON"
+},
+"Demonsage":{
+"id":248821,
+"q":"COMMON"
+},
 "Dense Blasting Powder":{
 "id":15992,
+"q":"COMMON"
+},
+"Dense Grinding Stone":{
+"id":12644,
 "q":"COMMON"
 },
 "Dense Sharpening Stone":{
@@ -263,8 +299,16 @@
 "id":2449,
 "q":"COMMON"
 },
+"Elixir of Ferocity":{
+"id":250350,
+"q":"COMMON"
+},
 "Elixir of Fire Power":{
 "id":6373,
+"q":"COMMON"
+},
+"Elixir of Greater Fortitude":{
+"id":250335,
 "q":"COMMON"
 },
 "Elixir of Greater Intellect":{
@@ -293,6 +337,10 @@
 },
 "Elixir of the Mongoose":{
 "id":13452,
+"q":"COMMON"
+},
+"Elixir of the Owl":{
+"id":250337,
 "q":"COMMON"
 },
 "Embossed Leather Gloves":{
@@ -335,6 +383,14 @@
 "id":4384,
 "q":"COMMON"
 },
+"Fel Crystal":{
+"id":248819,
+"q":"UNCOMMON"
+},
+"Fel Hide":{
+"id":248824,
+"q":"COMMON"
+},
 "Felcloth":{
 "id":14256,
 "q":"COMMON"
@@ -371,12 +427,24 @@
 "id":13510,
 "q":"COMMON"
 },
+"Forceful Rugged Armor Kit":{
+"id":252488,
+"q":"UNCOMMON"
+},
+"Ghost Mushroom":{
+"id":8845,
+"q":"COMMON"
+},
 "Giant Egg":{
 "id":12207,
 "q":"COMMON"
 },
 "Goblin Deviled Clams":{
 "id":5527,
+"q":"COMMON"
+},
+"Goblin Sapper Charge":{
+"id":10646,
 "q":"COMMON"
 },
 "Golden Pearl":{
@@ -491,6 +559,10 @@
 "id":2838,
 "q":"COMMON"
 },
+"Heavy Thorium Ore":{
+"id":248815,
+"q":"COMMON"
+},
 "Heavy Wool Bandage":{
 "id":3531,
 "q":"COMMON"
@@ -571,6 +643,10 @@
 "id":12799,
 "q":"UNCOMMON"
 },
+"Large Radiant Shard":{
+"id":11178,
+"q":"RARE"
+},
 "Large Raw Mightfish":{
 "id":13893,
 "q":"COMMON"
@@ -578,6 +654,10 @@
 "Leaded Vial":{
 "id":3372,
 "q":"COMMON"
+},
+"Legionite Bar":{
+"id":251290,
+"q":"UNCOMMON"
 },
 "Lesser Healing Potion":{
 "id":858,
@@ -647,6 +727,10 @@
 "id":13444,
 "q":"COMMON"
 },
+"Major Spellblasting Potion":{
+"id":250937,
+"q":"COMMON"
+},
 "Mana Potion":{
 "id":3827,
 "q":"COMMON"
@@ -707,6 +791,10 @@
 "id":14342,
 "q":"COMMON"
 },
+"Mooncloth Bag":{
+"id":14155,
+"q":"UNCOMMON"
+},
 "Moss Agate":{
 "id":1206,
 "q":"UNCOMMON"
@@ -718,6 +806,10 @@
 "Mountain Silversage":{
 "id":13465,
 "q":"COMMON"
+},
+"Mystic Rugged Armor Kit":{
+"id":252487,
+"q":"UNCOMMON"
 },
 "Nature Protection Potion":{
 "id":6052,
@@ -750,6 +842,10 @@
 "Plaguebloom":{
 "id":13466,
 "q":"COMMON"
+},
+"Pristine Scale":{
+"id":249429,
+"q":"UNCOMMON"
 },
 "Purple Lotus":{
 "id":8831,
@@ -795,6 +891,10 @@
 "id":159,
 "q":"COMMON"
 },
+"Righteous Orb":{
+"id":12811,
+"q":"UNCOMMON"
+},
 "Roast Raptor":{
 "id":12210,
 "q":"COMMON"
@@ -823,6 +923,10 @@
 "id":2835,
 "q":"COMMON"
 },
+"Rugged Armor Kit":{
+"id":15564,
+"q":"COMMON"
+},
 "Rugged Hide":{
 "id":8171,
 "q":"COMMON"
@@ -841,6 +945,10 @@
 },
 "Runecloth":{
 "id":14047,
+"q":"COMMON"
+},
+"Runecloth Bag":{
+"id":14046,
 "q":"COMMON"
 },
 "Runecloth Bandage":{
@@ -887,8 +995,16 @@
 "id":15094,
 "q":"UNCOMMON"
 },
+"SAF-T Clever Dynamite":{
+"id":260814,
+"q":"COMMON"
+},
 "Salt":{
 "id":4289,
+"q":"COMMON"
+},
+"Salt Shaker":{
+"id":15846,
 "q":"COMMON"
 },
 "Shadowgem":{
@@ -937,6 +1053,10 @@
 },
 "Small Silk Pack":{
 "id":4245,
+"q":"COMMON"
+},
+"Sniper Scope":{
+"id":10548,
 "q":"COMMON"
 },
 "Solid Blasting Powder":{
@@ -1027,6 +1147,10 @@
 "id":10620,
 "q":"COMMON"
 },
+"Thorium Shield Spike":{
+"id":12645,
+"q":"UNCOMMON"
+},
 "Thorium Tube":{
 "id":16000,
 "q":"COMMON"
@@ -1034,6 +1158,10 @@
 "Thorium Widget":{
 "id":15994,
 "q":"COMMON"
+},
+"Torbernite":{
+"id":248820,
+"q":"UNCOMMON"
 },
 "Truesilver Rod":{
 "id":11144,
