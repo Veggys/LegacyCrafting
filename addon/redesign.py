@@ -61,7 +61,7 @@ body p{color:var(--ink2)}
 body .band{padding:clamp(22px,4vw,48px) max(4.5vw,16px)}body .wrap{max-width:var(--maxw)}
 
 /* money: mono digits, colored unit letters */
-.mu{font-size:.78em;margin:0 0 0 .04em;font-family:var(--fm)}.mu-g{color:#d7b45a}.mu-s{color:#b8c0c6}.mu-c{color:#c98757}
+.mu{font-size:.78em;margin:0 0 0 .04em;font-family:var(--fm)}.mv{white-space:nowrap}.mv-g,.mu-g{color:#d7b45a}.mv-s,.mu-s{color:#c3cad0}.mv-c,.mu-c{color:#c98757}
 td.n,[data-bt],[data-all],[data-total],[data-net],.dp,.qty,.sl-v b,.sl-v span.v,.tile b,#f-cheap,#f-all{font-family:var(--fm);font-variant-numeric:tabular-nums;font-weight:500}
 
 /* rarity */
@@ -370,17 +370,17 @@ body input,body select,body textarea{color-scheme:dark}
 
 JS = r'''<script>
 (function(){
-  // Money: color the g/s/c unit letters in price text, wherever prices are written (and rewritten).
-  const SEL='table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
-  const RX=/(\d)([gsc])(?![a-z])/g;
+  // Money: gold amounts in gold, silver in silver, copper in copper (like the addon), wherever prices are written.
+  const SEL='.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
+  const RX=/(\d+)([gsc])(?![a-z])/g;
   let busy=false;
   function paint(root){
     busy=true;
     for(const el of (root.matches&&root.matches(SEL)?[root]:[]).concat([...root.querySelectorAll(SEL)])){
       const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;
-      while((n=w.nextNode()))if(!n.parentElement.closest('.mu')&&/\d[gsc](?![a-z])/.test(n.nodeValue))nodes.push(n);
+      while((n=w.nextNode()))if(!n.parentElement.closest('.mu,.mv')&&/\d[gsc](?![a-z])/.test(n.nodeValue))nodes.push(n);
       for(const t of nodes){const f=document.createDocumentFragment();let last=0;const s=t.nodeValue;RX.lastIndex=0;let m;
-        while((m=RX.exec(s))){f.append(s.slice(last,m.index+1));const u=document.createElement('span');u.className='mu mu-'+m[2];u.textContent=m[2];f.append(u);last=m.index+2}
+        while((m=RX.exec(s))){f.append(s.slice(last,m.index));const v=document.createElement('span');v.className='mv mv-'+m[2];v.textContent=m[1];const u=document.createElement('span');u.className='mu mu-'+m[2];u.textContent=m[2];v.append(u);f.append(v);last=m.index+m[0].length}
         f.append(s.slice(last));t.replaceWith(f)}
     }
     busy=false;

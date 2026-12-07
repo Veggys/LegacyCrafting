@@ -1358,9 +1358,13 @@ script = '''<script>
   // history once it has 2+ days, otherwise the longer US Normal history.
   function marketHist(D,mkey,fac){
     const mh=D.mh||{},mix=mh.mix||[],days=(((mh.d||{})[mkey]||{})[fac])||{};
-    if(Object.keys(days).length>=2||mkey!=='US-PvE'){const o={};for(const d in days){o[d]={};days[d].forEach((p,i)=>{if(p)o[d][mix[i]]=p})}
-      if(Object.keys(o).length>=2)return o}
-    const H=(D&&D.history)||{};const f=(fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';return H[f]||{};
+    const o={};for(const d in days){o[d]={};days[d].forEach((p,i)=>{if(p)o[d][mix[i]]=p})}
+    if(mkey!=='US-PvE')return Object.keys(o).length>=2?o:{};
+    // US Normal also has a longer daily history: use it, with the per-market days layered on top
+    const H=(D&&D.history)||{};const f=(fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';
+    const out={};for(const d in (H[f]||{}))out[d]=Object.assign({},H[f][d]);
+    for(const d in o)out[d]=Object.assign(out[d]||{},o[d]);
+    return out;
   }
   // Market tab: endgame goods, today's price against the last 7 days in this market
   function renderMarket(D,mkey,fac,m,ic,qc,LSTf,SOLDf){
