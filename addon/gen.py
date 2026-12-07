@@ -1364,6 +1364,7 @@ script = '''<script>
   }
   // Market tab: endgame goods, today's price against the last 7 days in this market
   function renderMarket(D,mkey,fac,m,ic,qc,LSTf,SOLDf){
+    const m0=m;m=c=>{c=Math.round(c);if(c>=10000||c<100)return m0(c);const sv=Math.floor(c/100),cp=c%%100;return cp?sv+'s '+String(cp).padStart(2,'0')+'c':sv+'s'};  // cheap goods: keep the copper
     let G={};try{G=JSON.parse(document.getElementById('mkitems').textContent)}catch(err){return}
     const now=((D.mk||{})[mkey]||{})[fac]||{};
     const mh=D.mh||{},mix=mh.mix||[],days=(((mh.d||{})[mkey]||{})[fac])||{};
