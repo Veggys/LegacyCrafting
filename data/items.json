@@ -244,65 +244,98 @@
  "market": {
   "Herbalism": {
    "Black Lotus": 13468,
+   "Death Lotus": 248822,
    "Dreamfoil": 13463,
    "Mountain Silversage": 13465,
+   "Ghost Mushroom": 8845,
    "Plaguebloom": 13466,
-   "Icecap": 13467,
-   "Golden Sansam": 13464,
    "Gromsblood": 8846,
+   "Demonsage": 248821,
+   "Arthas' Tears": 8836,
    "Sungrass": 8838
   },
   "Mining": {
-   "Thorium Ore": 10620,
-   "Thorium Bar": 12359,
    "Arcane Crystal": 12363,
-   "Dark Iron Ore": 11370,
-   "Star Ruby": 7910,
-   "Huge Emerald": 12364,
-   "Azerothian Diamond": 12800,
+   "Fel Crystal": 248819,
    "Blue Sapphire": 12361,
-   "Large Opal": 12799
+   "Dark Iron Bar": 11371,
+   "Torbernite": 248820,
+   "Heavy Thorium Ore": 248815,
+   "Thorium Bar": 12359,
+   "Thorium Ore": 10620,
+   "Dark Iron Ore": 11370,
+   "Azerothium Bar": 249726,
+   "Star Ruby": 7910
   },
   "Skinning": {
-   "Rugged Leather": 8170,
-   "Thick Leather": 4304,
-   "Rugged Hide": 8171,
+   "Fel Hide": 248824,
+   "Pristine Scale": 249429,
    "Devilsaur Leather": 15417,
-   "Core Leather": 17012
+   "Black Dragonscale": 15416,
+   "Rugged Leather": 8170
   },
   "Leatherworking": {
-   "Deeprock Salt": 8150,
    "Refined Deeprock Salt": 15409,
    "Cured Rugged Hide": 15407,
-   "Enchanted Leather": 12810
+   "Mystic Rugged Armor Kit": 252487,
+   "Forceful Rugged Armor Kit": 252488,
+   "Enchanted Leather": 12810,
+   "Rugged Armor Kit": 15564
   },
   "Tailoring": {
-   "Runecloth": 14047,
-   "Bolt of Runecloth": 14048,
+   "Mooncloth Bag": 14155,
+   "Mooncloth": 14342,
+   "Runecloth Bag": 14046,
+   "Ironweb Spider Silk": 14227,
    "Felcloth": 14256,
-   "Mooncloth": 14342
+   "Bolt of Runecloth": 14048,
+   "Runecloth": 14047
   },
   "Alchemy": {
-   "Flask of the Titans": 13510,
-   "Flask of Supreme Power": 13512,
    "Flask of Distilled Wisdom": 13511,
-   "Arcanite Bar": 12360,
-   "Elixir of the Mongoose": 13452,
+   "Flask of Supreme Power": 13512,
+   "Flask of the Titans": 13510,
+   "Major Spellblasting Potion": 250937,
+   "Elixir of the Owl": 250337,
+   "Elixir of Ferocity": 250350,
    "Greater Fire Protection Potion": 13457,
-   "Major Mana Potion": 13444,
-   "Essence of Fire": 7078,
+   "Elixir of the Mongoose": 13452,
+   "Elixir of Greater Fortitude": 250335,
+   "Major Mana Potion": 13444
+  },
+  "Transmutes": {
+   "Legionite Bar": 251290,
+   "Arcanite Bar": 12360,
    "Essence of Water": 7080,
+   "Living Essence": 12803,
    "Essence of Earth": 7076,
    "Essence of Air": 7082,
-   "Living Essence": 12803,
+   "Essence of Fire": 7078,
    "Essence of Undeath": 12808
   },
   "Enchanting": {
-   "Large Brilliant Shard": 14344,
-   "Small Brilliant Shard": 14343,
-   "Illusion Dust": 16204,
+   "Nexus Crystal": 20725,
+   "Righteous Orb": 12811,
    "Greater Eternal Essence": 16203,
-   "Nexus Crystal": 20725
+   "Large Brilliant Shard": 14344,
+   "Large Radiant Shard": 11178,
+   "Illusion Dust": 16204
+  },
+  "Blacksmithing": {
+   "Arcanite Rod": 16206,
+   "Arcanite Skeleton Key": 15872,
+   "Thorium Shield Spike": 12645,
+   "Dense Grinding Stone": 12644,
+   "Dense Sharpening Stone": 12404
+  },
+  "Engineering": {
+   "Delicate Arcanite Converter": 16006,
+   "Salt Shaker": 15846,
+   "Sniper Scope": 10548,
+   "SAF-T Clever Dynamite": 260814,
+   "Thorium Widget": 15994,
+   "Goblin Sapper Charge": 10646,
+   "Dense Blasting Powder": 15992
   }
  }
 }

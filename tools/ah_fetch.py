@@ -220,7 +220,9 @@ def main():
                     sold_hours.setdefault(key, {})[fac] = round(min(hours, 24), 1)
                 got = {}
                 for nm, iid in names.items():
-                    p, q = price_of(L.get(iid), COMMODITY_WANT if iid in commodity_like else ITEM_WANT)
+                    ent = L.get(iid) or []
+                    stacks = iid in commodity_like and any(q > 1 for _, q in ent)  # bags and gear don't stack
+                    p, q = price_of(ent, COMMODITY_WANT if stacks else ITEM_WANT)
                     if p:
                         got[nm] = p
                         listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
