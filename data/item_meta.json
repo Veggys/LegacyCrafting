@@ -7,6 +7,14 @@
 "id":7909,
 "q":"UNCOMMON"
 },
+"Arcane Crystal":{
+"id":12363,
+"q":"UNCOMMON"
+},
+"Arcanite Bar":{
+"id":12360,
+"q":"UNCOMMON"
+},
 "Arcanite Rod":{
 "id":16206,
 "q":"COMMON"
@@ -14,6 +22,10 @@
 "Arclight Spanner":{
 "id":6219,
 "q":"COMMON"
+},
+"Azerothian Diamond":{
+"id":12800,
+"q":"UNCOMMON"
 },
 "Azure Silk Hood":{
 "id":7048,
@@ -43,6 +55,10 @@
 "id":2325,
 "q":"COMMON"
 },
+"Black Lotus":{
+"id":13468,
+"q":"UNCOMMON"
+},
 "Black Mageweave Leggings":{
 "id":9999,
 "q":"UNCOMMON"
@@ -66,6 +82,10 @@
 "Blue Dye":{
 "id":6260,
 "q":"COMMON"
+},
+"Blue Sapphire":{
+"id":12361,
+"q":"UNCOMMON"
 },
 "Bolt of Linen Cloth":{
 "id":2996,
@@ -151,6 +171,10 @@
 "id":6217,
 "q":"COMMON"
 },
+"Core Leather":{
+"id":17012,
+"q":"COMMON"
+},
 "Coyote Meat":{
 "id":2673,
 "q":"COMMON"
@@ -191,9 +215,21 @@
 "id":4233,
 "q":"COMMON"
 },
+"Cured Rugged Hide":{
+"id":15407,
+"q":"COMMON"
+},
+"Dark Iron Ore":{
+"id":11370,
+"q":"COMMON"
+},
 "Dark Leather Belt":{
 "id":4249,
 "q":"UNCOMMON"
+},
+"Deeprock Salt":{
+"id":8150,
+"q":"COMMON"
 },
 "Dense Blasting Powder":{
 "id":15992,
@@ -207,12 +243,20 @@
 "id":12365,
 "q":"COMMON"
 },
+"Devilsaur Leather":{
+"id":15417,
+"q":"COMMON"
+},
 "Double-Stitched Woolen Shoulders":{
 "id":4314,
 "q":"UNCOMMON"
 },
 "Dream Dust":{
 "id":11176,
+"q":"COMMON"
+},
+"Dreamfoil":{
+"id":13463,
 "q":"COMMON"
 },
 "Earthroot":{
@@ -247,6 +291,10 @@
 "id":3383,
 "q":"COMMON"
 },
+"Elixir of the Mongoose":{
+"id":13452,
+"q":"COMMON"
+},
 "Embossed Leather Gloves":{
 "id":4239,
 "q":"UNCOMMON"
@@ -259,8 +307,36 @@
 "id":3371,
 "q":"COMMON"
 },
+"Enchanted Leather":{
+"id":12810,
+"q":"COMMON"
+},
+"Essence of Air":{
+"id":7082,
+"q":"UNCOMMON"
+},
+"Essence of Earth":{
+"id":7076,
+"q":"UNCOMMON"
+},
+"Essence of Fire":{
+"id":7078,
+"q":"UNCOMMON"
+},
+"Essence of Undeath":{
+"id":12808,
+"q":"UNCOMMON"
+},
+"Essence of Water":{
+"id":7080,
+"q":"UNCOMMON"
+},
 "Explosive Sheep":{
 "id":4384,
+"q":"COMMON"
+},
+"Felcloth":{
+"id":14256,
 "q":"COMMON"
 },
 "Fine Leather Belt":{
@@ -283,6 +359,18 @@
 "id":6359,
 "q":"COMMON"
 },
+"Flask of Distilled Wisdom":{
+"id":13511,
+"q":"COMMON"
+},
+"Flask of Supreme Power":{
+"id":13512,
+"q":"COMMON"
+},
+"Flask of the Titans":{
+"id":13510,
+"q":"COMMON"
+},
 "Giant Egg":{
 "id":12207,
 "q":"COMMON"
@@ -297,6 +385,10 @@
 },
 "Golden Rod":{
 "id":11128,
+"q":"COMMON"
+},
+"Golden Sansam":{
+"id":13464,
 "q":"COMMON"
 },
 "Golden Scale Bracers":{
@@ -323,6 +415,10 @@
 "id":16203,
 "q":"UNCOMMON"
 },
+"Greater Fire Protection Potion":{
+"id":13457,
+"q":"COMMON"
+},
 "Greater Mystic Essence":{
 "id":11135,
 "q":"UNCOMMON"
@@ -334,6 +430,10 @@
 "Green Iron Bracers":{
 "id":3835,
 "q":"UNCOMMON"
+},
+"Gromsblood":{
+"id":8846,
+"q":"COMMON"
 },
 "Guardian Gloves":{
 "id":5966,
@@ -407,6 +507,14 @@
 "id":2692,
 "q":"COMMON"
 },
+"Huge Emerald":{
+"id":12364,
+"q":"UNCOMMON"
+},
+"Icecap":{
+"id":13467,
+"q":"COMMON"
+},
 "Illusion Dust":{
 "id":16204,
 "q":"COMMON"
@@ -458,6 +566,10 @@
 "Large Brilliant Shard":{
 "id":14344,
 "q":"RARE"
+},
+"Large Opal":{
+"id":12799,
+"q":"UNCOMMON"
 },
 "Large Raw Mightfish":{
 "id":13893,
@@ -511,6 +623,10 @@
 "id":2589,
 "q":"COMMON"
 },
+"Living Essence":{
+"id":12803,
+"q":"UNCOMMON"
+},
 "Longjaw Mud Snapper":{
 "id":4592,
 "q":"COMMON"
@@ -525,6 +641,10 @@
 },
 "Mageweave Cloth":{
 "id":4338,
+"q":"COMMON"
+},
+"Major Mana Potion":{
+"id":13444,
 "q":"COMMON"
 },
 "Mana Potion":{
@@ -583,6 +703,10 @@
 "id":10559,
 "q":"COMMON"
 },
+"Mooncloth":{
+"id":14342,
+"q":"COMMON"
+},
 "Moss Agate":{
 "id":1206,
 "q":"UNCOMMON"
@@ -591,9 +715,17 @@
 "id":247786,
 "q":"COMMON"
 },
+"Mountain Silversage":{
+"id":13465,
+"q":"COMMON"
+},
 "Nature Protection Potion":{
 "id":6052,
 "q":"COMMON"
+},
+"Nexus Crystal":{
+"id":20725,
+"q":"EPIC"
 },
 "Nightscape Headband":{
 "id":8176,
@@ -613,6 +745,10 @@
 },
 "Philosopher's Stone":{
 "id":9149,
+"q":"COMMON"
+},
+"Plaguebloom":{
+"id":13466,
 "q":"COMMON"
 },
 "Purple Lotus":{
@@ -651,6 +787,10 @@
 "id":10051,
 "q":"COMMON"
 },
+"Refined Deeprock Salt":{
+"id":15409,
+"q":"COMMON"
+},
 "Refreshing Spring Water":{
 "id":159,
 "q":"COMMON"
@@ -681,6 +821,10 @@
 },
 "Rough Stone":{
 "id":2835,
+"q":"COMMON"
+},
+"Rugged Hide":{
+"id":8171,
 "q":"COMMON"
 },
 "Rugged Leather":{
@@ -877,6 +1021,10 @@
 },
 "Thorium Bar":{
 "id":12359,
+"q":"COMMON"
+},
+"Thorium Ore":{
+"id":10620,
 "q":"COMMON"
 },
 "Thorium Tube":{
