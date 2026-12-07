@@ -1,6 +1,7 @@
 import sys as _sys
 _sys.path.insert(0,'/home/claude/build')
 import sellplan
+import redesign as RD
 import json as _jids
 ITEM_IDS = _jids.load(open('/home/claude/build/item_ids.json'))
 import os as _os
@@ -12,6 +13,9 @@ def between(a, b, start=0):
     return old[i:j]
 
 head = old[:old.index('<header class="band hero">')]
+head = re.sub(r'https://fonts.googleapis.com/css2\?[^"]+', RD.FONTS.replace('&','&amp;'), head, count=1)
+head = head.replace('<meta name="theme-color"', '<meta name="x-old-theme"')
+head = head.replace('</head>', '<meta name="theme-color" content="#0e1211">\n</head>', 1) if '</head>' in head else head
 svg = open('/home/claude/build/forge.svg').read().strip()
 tab_css = between('<style>\n.tabs{', '</style>')
 table_css = between('<style>\ntable{', '</style>')
@@ -482,11 +486,12 @@ VENDOR = set()
 def slug(k): return k.lower().replace("'", "").replace(" ", "-")
 def item_table(items, vendor=False):
     def name(k):
-        if vendor: VENDOR.add(k); return E(k)
+        ic = RD.item_icon(k); qc = RD.qclass(k)
+        if vendor: VENDOR.add(k); return f'{ic}<span class="nm {qc}">{E(k)}</span>'
         _iid = ITEM_IDS.get(k)
         if _iid:
-            return f'<a class="live pricelink" data-slug="{slug(k)}" href="https://wow.gg/auction-house/forever/item/{_iid}/{slug(k)}" title="Live prices on every auction house">{E(k)}</a>'
-        return f'<a class="live pricelink" data-slug="{slug(k)}" data-wowfah="1" href="https://wowfah.com/us/normal/alliance/item/{slug(k)}" title="Live price on your auction house">{E(k)}</a>'
+            return f'{ic}<a class="live pricelink nm {qc}" data-slug="{slug(k)}" href="https://wow.gg/auction-house/forever/item/{_iid}/{slug(k)}" title="Live prices on every auction house">{E(k)}</a>'
+        return f'{ic}<a class="live pricelink nm {qc}" data-slug="{slug(k)}" data-wowfah="1" href="https://wowfah.com/us/normal/alliance/item/{slug(k)}" title="Live price on your auction house">{E(k)}</a>'
     tr = '' if vendor else '<td class="trend" data-trend="{k}"></td>'
     rows = ''.join(f'<tr data-row="{E(k)}"{" hidden" if not q else ""}><td>{name(k)}</td><td class="n qty">{q}</td><td class="n" data-item="{E(k)}" data-qty="{q}"{" data-est" if k in EST else ""}>{money(P[k]*q) if q else "—"}</td>{tr.replace("{k}",E(k))}</tr>' for k,q in items)
     th = '' if vendor else '<th>Trend</th>'
@@ -597,7 +602,7 @@ def steps_table(p, steps=None, cls='step'):
         nt = NOTES.get(p['id'],{}).get(st[0])
         nid = f"n-{p['id']}-{a_}" + ('' if cls == 'step' else '-alt')
         ch = f'<button class="chev" type="button" aria-expanded="false" aria-controls="{nid}" aria-label="Show tip for {E(st[1])}" title="Show tip"></button>' if nt else ''
-        out.append(f'<tr class="{cls}{" hasnote" if nt else ""}" data-b="{b}" data-s="{a_}" data-e="{b_}" data-m="{E(mj)}" data-p="{E(pj)}"><td>{st[0]}</td><td>{E(st[1])}{badge}</td><td class="n">{st[2]}</td><td>{ch}{E(st[3])}</td></tr>')
+        out.append(f'<tr class="{cls}{" hasnote" if nt else ""}" data-b="{b}" data-s="{a_}" data-e="{b_}" data-m="{E(mj)}" data-p="{E(pj)}"><td>{st[0]}</td><td>{RD.item_icon(st[1])}<span class="nm {RD.qclass(st[1])}">{E(st[1])}</span>{badge}</td><td class="n">{st[2]}</td><td>{ch}{E(st[3])}</td></tr>')
         if nt: out.append(f'<tr class="note" data-b="{b}" id="{nid}" hidden><td data-l=""></td><td colspan="3" data-l="">{nt}</td></tr>')
         if b_ in (150,225,300) and not p.get('secondary'):
             out.append(f'<tr class="legacy" data-b="{b}" data-t="{b_}"><td>{b_}</td><td colspan="3"><span class="star" aria-hidden="true">{gicon("legacy")}</span> <b>Legacy point</b> for reaching {b_} {p["name"]}</td></tr>')
@@ -765,12 +770,13 @@ for p in profs:
     steps_h = f'Steps: {E(p["route"])}' if p.get('alt') else 'Steps'
 
     sec = f'''<section class="phead th-{p["id"]}"><span class="wm" aria-hidden="true">{gicon(p["id"], "wmsvg")}</span><div class="wrap">
-  <div class="sec-head"><h2>{p["name"]}</h2><span><span class="brname">1–150</span> · ~<span data-total="{p["id"]}">{money(p["total"])}</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="netline"></span><br><span class="sellwhere"></span><br><span class="feeline" data-fees='{_j.dumps({str(b):v for b,v in p["fees"].items()})}'></span></span></div>
+  <div class="sec-head"><h2>{p["name"]}</h2><span><span class="brname">1–150</span> · ~<span data-total="{p["id"]}">{money(p["total"])}</span> <span class="togo" hidden></span><br><span class="mktchip">Prices: <span class="mkt">US Normal · Alliance</span></span><br><span class="feeline" data-fees='{_j.dumps({str(b):v for b,v in p["fees"].items()})}'></span></span></div>
   {MACRO_BANNER if p.get("macros") else ""}
   <div class="brk" role="group" aria-label="Skill range" data-p="{p["id"]}"><button class="opt sm" type="button" data-b="1" aria-pressed="true">1–150</button><button class="opt sm" type="button" data-b="2" aria-pressed="false">150–225</button><button class="opt sm" type="button" data-b="3" aria-pressed="false">225–300</button><button class="opt sm" type="button" data-b="all" aria-pressed="false">All</button><span class="muted brhint">{"Each range ends at a training stop." if p.get("secondary") else "Each range ends in a Legacy point."} The steps, shopping list, cost and exports follow the range you pick.</span></div>
   <div class="skillbox"><label for="sk-{p["id"]}">Your current {p["name"]} skill</label><input id="sk-{p["id"]}" class="skill" data-p="{p["id"]}" type="number" inputmode="numeric" min="1" max="300" placeholder="1"><button class="opt sm reset" type="button" data-p="{p["id"]}">Start over</button><span class="skstat muted" aria-live="polite">Enter your skill and the guide jumps to your range, and the steps and shopping list shrink to what's left.</span></div>
 </div></section>
 <section class="band pbody"><div class="wrap">
+  <div class="sellcard"><h3>Sell what you make</h3><p class="netline"></p><div class="sellwhere"></div></div>
   <div class="cols">
     <div><h3>Buy from the auction house</h3>{item_table(p["ah"])}<p class="muted livehint">Tap an item for its live price. Trend: daily prices on your auction house, compared with the 7-day average.</p>
       <div class="exp"><button class="copy sm" type="button" data-exp="auctionator" data-p="{p["id"]}">Copy Auctionator list</button><button class="copy sm alt" type="button" data-exp="text" data-p="{p["id"]}">Copy as text list</button></div>
@@ -799,7 +805,7 @@ def _cell(p,b):
     best=min(profs,key=lambda q:q['bt'][b])['id']==p['id']
     return f'<td class="n" data-l="{["to 150","150–225","225–300"][b-1]}">~<span data-bt="{p["id"]}:{b}">{money(p["bt"][b])}</span>{"<span class=badge>Cheapest</span>" if best else ""}</td>'
 cost_rows = ''.join(
-    f'<tr data-prof="{p["id"]}"><td><a class="plink" href="#{p["id"]}">{p["name"]}</a></td>{_cell(p,1)}{_cell(p,2)}{_cell(p,3)}<td class="n" data-l="Total">~<span data-all="{p["id"]}">{money(p["all"])}</span></td><td class="n" data-l="After selling"><span data-net="{p["id"]}">—</span></td><td class="n" data-l="Training">{money(sum(v[0] for v in p["fees"].values()))}{f'<small class=muted> +{sum(v[1] for v in p["fees"].values())} not listed</small>' if sum(v[1] for v in p["fees"].values()) else ""}</td></tr>'
+    f'<tr data-prof="{p["id"]}"><td><a class="plink" href="#{p["id"]}">{gicon(p["id"])}{p["name"]}</a></td>{_cell(p,1)}{_cell(p,2)}{_cell(p,3)}<td class="n" data-l="Total">~<span data-all="{p["id"]}">{money(p["all"])}</span></td><td class="n" data-l="After selling"><span data-net="{p["id"]}">—</span></td><td class="n" data-l="Training">{money(sum(v[0] for v in p["fees"].values()))}{f'<small class=muted> +{sum(v[1] for v in p["fees"].values())} not listed</small>' if sum(v[1] for v in p["fees"].values()) else ""}</td></tr>'
     for p in order)
 
 tabs = [('costs','Overview')] + [(p['id'], p['name']) for p in order] + [(p['id'], p['name']) for p in SECONDARY]
@@ -812,7 +818,7 @@ hero = f'''<header class="band hero photo">
       <span class="tag">WoW Forever · Legacy points</span>
       <h1>Crafting professions to 300, the cheap way</h1>
       <p>Shopping lists, step-by-step recipes and training stops for all six crafting professions, plus Cooking and First Aid and one-key enchanting macros. Each crafting profession gives a Legacy point at 150, 225 and 300, so that's 18 points to collect.</p>
-      <div class="facts"><span><b>18</b>Legacy points</span><span><b>~<span id="f-cheap">{money_round(order[0]['total'])}</span></b>cheapest to 150 (<span id="f-cheapname">{order[0]['name']}</span>)</span><span><b>~<span id="f-all">{money_round(grand)}</span></b>all six to 300</span></div>
+      <div class="facts"><span><small>Legacy points</small><b>18</b></span><span><small>Cheapest to 150 · <span id="f-cheapname">{order[0]['name']}</span></small><b>~<span id="f-cheap">{money_round(order[0]['total'])}</span></b></span><span><small>All six to 300</small><b>~<span id="f-all">{money_round(grand)}</span></b></span></div>
       <a class="herocta" href="#addon">Get the in-game companion addon</a>
     </div>
   </div>
@@ -1233,10 +1239,13 @@ script = '''<script>
       const S=BR[pid]==='all'?['1','2','3']:[BR[pid]||'1'];const back=S.reduce((a,b)=>a+sb[pid][b].t,0),known=S.reduce((a,b)=>a+sb[pid][b].known,0);
       const full=S.reduce((a,b)=>a+bt[pid][b],0);
       if(!known){el.textContent='';continue}
-      const net=full-back;el.innerHTML='Sell what you make: about '+m(back)+' back, '+(net>=0?'net ~'+m(net):'<span class="profit">profit ~'+m(-net)+'</span>')}
+      const net=full-back;el.innerHTML='Leftover crafts bring about '+m(back)+' back, '+(net>=0?'net ~'+m(net):'<span class="profit">profit ~'+m(-net)+'</span>')}
     // Each leftover with what it would bring at the auction house (after the 5%% cut) and at a vendor.
     // The better one is bold; the player decides where to sell.
     const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const IM=window.__IM||(window.__IM=(()=>{try{return JSON.parse(document.getElementById('imap').textContent)}catch(err){return{}}})());
+    const ic=window.__ic=k=>{const x=IM[k];return x?'<img class="ii q-'+x[1]+'" src="icons/items/'+x[0]+'.jpg" alt="" loading="lazy" width="28" height="28">':'<span class="ii noimg" aria-hidden="true"></span>'};
+    const qc=window.__qc=k=>'q-'+((IM[k]||[])[1]||'c');
     // exact money down to copper below 1g, so close prices don't round to the same number
     const mc=c=>{c=Math.round(c);const g=Math.floor(c/10000),sv=Math.floor((c%%10000)/100),cp=c%%100;return g?g+'g '+String(sv).padStart(2,'0')+'s':(sv?sv+'s'+(cp?' '+cp+'c':''):cp+'c')};
     // how many are listed in the market the price came from (falls back to US Normal like the prices do)
@@ -1258,8 +1267,9 @@ script = '''<script>
         if(a&&sd!=null){const st=(n!=null&&sd+n>0)?Math.round(sd/(sd+n)*100):null;
           const tip='Estimated from auctions that disappeared before expiring over the last day (some were cancelled, not bought).'+(st!=null?' Sell-through '+st+'%%: of what was up for sale, about this share sold.':'');
           pace=' <span class="pace'+(sd===0?' slow':'')+'" title="'+tip+'">'+(sd===0?'rarely sells':'sells ~'+sd+'/day')+'</span>'}
-        out.push(q+' '+esc(k)+': auction '+f(a,v)+few+pace+' / vendor '+f(v,a))}
-      el.innerHTML=out.join('<br>')}
+        const cell=(lab,x,o)=>'<span class="sl-v'+(x&&x>o?' best':'')+'"><span class="lab">'+lab+'</span><span class="v">'+(x?mc(x):'?')+'</span></span>';
+        out.push('<div class="sl-row">'+ic(k)+'<span class="nm '+qc(k)+'">'+esc(k)+'<span class="qy">×'+q+'</span></span>'+cell('Auction',a,v)+cell('Vendor',v,a)+((few||pace)?'<span class="sl-meta">'+few+pace+'</span>':'')+'</div>')}
+      el.innerHTML=out.join('')}
     window.__mh=marketHist(D,mkey,facKey);renderTrends(D);renderDeals(D,P,m);
     const o1=Object.keys(bt).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
@@ -1306,7 +1316,7 @@ script = '''<script>
     note.textContent='Materials at least 10%% under their average of the last week on your auction house. Good time to stock up.';
     for(const d of out.slice(0,8)){
       const li=document.createElement('li');
-      const a=document.createElement('b');a.textContent=d.k;
+      const a=document.createElement('b');a.textContent=d.k;a.className='nm '+(window.__qc?window.__qc(d.k):'');if(window.__ic)li.insertAdjacentHTML('afterbegin',window.__ic(d.k));
       const t=document.createElement('span');t.className='tt lo';t.textContent=`${-d.pct}%% under avg`;
       const p=document.createElement('span');p.className='dp';p.textContent=`${m(d.cur)} (usually ${m(d.avg)})`;
       const u=document.createElement('span');u.className='muted du';u.textContent=[...uses[d.k]].join(', ');
@@ -1476,8 +1486,8 @@ script = '''<script>
 </script>''' % (repr(ids).replace("'", '"'))
 script = script.replace('__ICONS__', json.dumps(ICONS))
 
-page = (head + SPRITE + hero + '\n' + picker + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + sec_css + '\n' + macro_css + '\n'
-        + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + price_block + '\n' + sell_block + '\n' + script + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
+page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + sec_css + '\n' + macro_css + '\n'
+        + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
 page = page.replace('<title>Crafting to 150 Guide</title>', '<title>Crafting to 300 Guide</title>')
 open('/home/claude/guide/index.html', 'w').write(page)
 print('ok', len(page))
