@@ -814,7 +814,7 @@ cost_rows = ''.join(
     for p in order)
 
 MK_GROUPS = _jj.load(open('/home/claude/legacycrafting/data/items.json')).get('market', {})
-MK_PROF = {'Herbalism': 'herbalism', 'Mining': 'mining', 'Skinning': 'skinning', 'Leatherworking': 'leatherworking',
+MK_PROF = {'Herbalism': 'herbalism', 'Mining': 'mining', 'Skinning': 'skinning', 'Leatherworking': 'leatherworking', 'Transmutes': 'alchemy', 'Blacksmithing': 'blacksmithing', 'Engineering': 'engineering',
            'Tailoring': 'tailoring', 'Alchemy': 'alchemy', 'Enchanting': 'enchanting'}
 def _mkcard(g, items):
     ico = MK_PROF.get(g)
