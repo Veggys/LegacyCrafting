@@ -15,7 +15,8 @@ Houses 112/115/118 are an empty, unused slot.
 Sales estimates. Each run keeps the tracked items' auction IDs (in .ahstate/, carried between runs by
 the Actions cache, not committed). An auction that vanishes before its last two hours (time left
 LONG or VERY_LONG at the previous snapshot), or a commodity listing whose quantity drops, counts as
-sold. Some of those are cancellations, so it's an estimate. Totals over the last 24 hours become
+sold. Snapshots are timed by Blizzard's Last-Modified header, and a snapshot seen twice is only counted
+once. Some of those are cancellations, so it's an estimate. Totals over the last 24 hours become
 "sold per day" once there are 6+ hours of snapshots. Runs hourly; the page is only rewritten every
 3 hours (AH_WRITE=0 in between) so the repository doesn't grow too fast.
 
@@ -47,14 +48,20 @@ PAGE = os.path.join(ROOT, "index.html")
 ITEMS = json.load(open(os.path.join(ROOT, "data", "items.json")))
 BLOCK = re.compile(r'(<script type="application/json" id="prices">)(.*?)(</script>)', re.S)
 
-def http(url, data=None, headers=None, tries=4):
+def http(url, data=None, headers=None, tries=4, meta=None):
+    """JSON from url. If meta is a dict, it gets the response's Last-Modified and status (304 = unchanged)."""
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=headers or {})
             with urllib.request.urlopen(req, timeout=180) as r:
+                if meta is not None:
+                    meta["lm"], meta["status"] = r.headers.get("Last-Modified") or "", r.status
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
+            if e.code == 304 and meta is not None:
+                meta["lm"], meta["status"] = e.headers.get("Last-Modified") or "", 304
+                return None
             last = f"HTTP {e.code}"
             if e.code in (400, 401, 403, 404):
                 break
@@ -73,17 +80,32 @@ def token():
         sys.exit("Could not get a Blizzard API token. Check the BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET secrets.")
     return js["access_token"]
 
-def api(tok, region, path, ns="dynamic-forever"):
+def api(tok, region, path, ns="dynamic-forever", meta=None, since=None):
     q = urllib.parse.urlencode({"namespace": f"{ns}-{region}", "locale": "en_US"})
-    return http(f"https://{region}.api.blizzard.com{path}?{q}", headers={"Authorization": "Bearer " + tok})
+    h = {"Authorization": "Bearer " + tok}
+    if since:
+        h["If-Modified-Since"] = since
+    return http(f"https://{region}.api.blizzard.com{path}?{q}", headers=h, meta=meta)
+
+def probe(since=""):
+    """Print when Blizzard last refreshed the auction data (US Normal, Alliance), as its Last-Modified
+    header. With If-Modified-Since the API answers 304 and no body when nothing changed, so the
+    workflow can check every few minutes cheaply and fetch everything only right after a refresh."""
+    meta = {}
+    api(token(), "us", f"/data/wow/ruleset/{RULESET_ID}/auctions/{HOUSES['PvE'][0]}", meta=meta, since=since or None)
+    print(meta.get("lm") or since)
+    print(f"probe: HTTP {meta.get('status')}, Last-Modified {meta.get('lm')!r}", file=sys.stderr)
 
 def listings(tok, region, house, tracked):
     """item id -> list of (unit price, quantity), and auction id -> [item id, quantity, time left]
     for the tracked items, from commodities and regular auctions."""
-    out, raw = {}, {}
+    out, raw, lms = {}, {}, []
     base = f"/data/wow/ruleset/{RULESET_ID}/auctions/{house}"
     for path in (base + "/commodities", base):
-        js = api(tok, region, path) or {}
+        meta = {}
+        js = api(tok, region, path, meta=meta) or {}
+        if meta.get("lm"):
+            lms.append(meta["lm"])
         for e in js.get("auctions") or js.get("commodities") or []:
             iid = (e.get("item") or {}).get("id")
             q = max(1, e.get("quantity") or 1)
@@ -92,7 +114,18 @@ def listings(tok, region, house, tracked):
                 out.setdefault(iid, []).append((unit, q))
             if iid in tracked and e.get("id"):
                 raw[str(e["id"])] = [iid, q, e.get("time_left") or ""]
-    return out, raw
+    return out, raw, "|".join(lms)
+
+def lm_time(lm, default):
+    """Seconds since 1970 for the newest Last-Modified in 'a|b', else default."""
+    import email.utils
+    ts = []
+    for x in (lm or "").split("|"):
+        try:
+            ts.append(email.utils.parsedate_to_datetime(x).timestamp())
+        except Exception:
+            pass
+    return max(ts) if ts else default
 
 def sold_between(prev, cur):
     """item id -> units that look sold between two snapshots of the same house."""
@@ -156,18 +189,22 @@ def main():
         for rule, (ha, hh) in HOUSES.items():
             key = f"{region.upper()}-{rule}"
             for fac, house in (("alliance", ha), ("horde", hh)):
-                L, raw = listings(tok, region, house, tracked)
+                L, raw, lm = listings(tok, region, house, tracked)
                 if not L:
                     report.append(f"{key} {fac}: no data, kept previous prices")
                     continue
                 hk = f"{key}/{fac}"
                 prev = state["houses"].get(hk)
                 buckets = state["sales"].setdefault(hk, [])
-                if prev and 0 < now - prev["t"] <= 6 * 3600:
-                    s = sold_between(prev["auc"], raw)
-                    buckets.append([now, (now - prev["t"]) / 3600, {id_name[i]: n for i, n in s.items()}])
+                t = lm_time(lm, now)  # when Blizzard took this snapshot
+                if prev and lm and prev.get("lm") == lm:
+                    report.append(f"{key} {fac}: same snapshot as last time, sales not counted again")
+                else:
+                    if prev and 0 < t - prev["t"] <= 6 * 3600:
+                        s = sold_between(prev["auc"], raw)
+                        buckets.append([t, (t - prev["t"]) / 3600, {id_name[i]: n for i, n in s.items()}])
+                    state["houses"][hk] = {"t": t, "auc": raw, "lm": lm}
                 buckets[:] = [b for b in buckets if b[0] > now - 24 * 3600 - 300]
-                state["houses"][hk] = {"t": now, "auc": raw}
                 hours = sum(b[1] for b in buckets)
                 if hours >= MIN_HOURS:
                     tot = {}
@@ -270,4 +307,7 @@ def main():
     print(f"vendor buy prices known: {len(vb)}/{len(ITEMS.get('vendor', {}))}")
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--probe":
+        probe(sys.argv[2] if len(sys.argv) > 2 else "")
+    else:
+        main()

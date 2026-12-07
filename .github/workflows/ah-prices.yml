@@ -1,7 +1,8 @@
 name: Auction house prices
-# Hourly snapshots for sales estimates. GitHub delays or skips scheduled runs a lot, so one run stays
-# up for about 5 hours, taking a snapshot every hour, then starts the next run itself. The page is
-# rewritten every 3rd hour. Only one run is active at a time (concurrency); a run that arrives while
+# Snapshots for sales estimates, one per Blizzard refresh (about hourly). GitHub delays or skips
+# scheduled runs a lot, so one run stays up for about 5 hours, checks every 5 minutes whether Blizzard
+# has new auction data (a cheap conditional request), takes a snapshot right after each refresh, then
+# starts the next run itself. The page is rewritten at most every 3 hours. Only one run is active at a time (concurrency); a run that arrives while
 # one is going waits, and the newest waiting run replaces older ones, so the chain never doubles up.
 # The schedule is a backup that restarts the chain if it ever breaks.
 # To deploy a change to ah_fetch.py right away, cancel the running run; the pushed one then starts.
@@ -10,9 +11,9 @@ on:
     - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
-      rounds:
-        description: Hourly snapshots in this run before it starts the next one
-        default: '6'
+      hours:
+        description: Hours this run stays up before it starts the next one
+        default: '5'
   push:
     branches: [main]
     paths: ['tools/ah_fetch.py', '.github/workflows/ah-prices.yml']
@@ -36,38 +37,46 @@ jobs:
           path: .ahstate
           key: ah-state-${{ github.run_id }}
           restore-keys: ah-state-
-      - name: Snapshot every hour
+      - name: Snapshot after every Blizzard refresh
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-          ROUNDS: ${{ github.event.inputs.rounds || '6' }}
-          EVENT: ${{ github.event_name }}
+          HOURS: ${{ github.event.inputs.hours || '5' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          for r in $(seq 1 "$ROUNDS"); do
-            start=$(date +%s)
-            # Work on the newest page, so a site rebuild pushed in between isn't overwritten
-            git fetch -q origin main && git reset -q --hard origin/main
-            write=0
-            [ $(( 10#$(date -u +%H) % 3 )) -eq 0 ] && write=1
-            [ "$r" -eq 1 ] && [ "$EVENT" != "schedule" ] && write=1
-            echo "== round $r/$ROUNDS at $(date -u +%H:%MZ), write=$write"
-            AH_WRITE=$write python3 tools/ah_fetch.py || echo "fetch failed this round"
-            if [ "$write" = 1 ]; then
-              git add index.html
-              if ! git diff --cached --quiet; then
-                git commit -q -m "Prices from Blizzard API $(date -u +%Y-%m-%dT%H:%MZ)"
-                for i in 1 2 3; do
-                  if git pull -q --rebase origin main && git push -q origin main; then break; fi
-                  git rebase --abort 2>/dev/null || true
-                  sleep 10
-                done
+          stop=$(( $(date +%s) + HOURS * 3600 ))
+          last=""; lastw=0; n=0
+          while [ "$(date +%s)" -lt "$stop" ]; do
+            # Cheap check (HTTP 304 when nothing changed): has Blizzard refreshed the auction data?
+            lm=$(python3 tools/ah_fetch.py --probe "$last" || true)
+            if [ -n "$lm" ] && [ "$lm" != "$last" ]; then
+              [ -n "$last" ] && sleep 120   # give every auction house a moment to refresh too
+              n=$((n+1))
+              # Work on the newest page, so a site rebuild pushed in between isn't overwritten
+              git fetch -q origin main && git reset -q --hard origin/main
+              write=0
+              [ $(( $(date +%s) - lastw )) -ge 10200 ] && write=1   # page at most every ~3 hours
+              echo "== snapshot $n at $(date -u +%H:%MZ), Blizzard data from $lm, write=$write"
+              if AH_WRITE=$write python3 tools/ah_fetch.py; then
+                last="$lm"
+                if [ "$write" = 1 ]; then
+                  lastw=$(date +%s)
+                  git add index.html
+                  if ! git diff --cached --quiet; then
+                    git commit -q -m "Prices from Blizzard API $(date -u +%Y-%m-%dT%H:%MZ)"
+                    for i in 1 2 3; do
+                      if git pull -q --rebase origin main && git push -q origin main; then break; fi
+                      git rebase --abort 2>/dev/null || true
+                      sleep 10
+                    done
+                  fi
+                fi
+              else
+                echo "fetch failed; trying again at the next check"
               fi
             fi
-            if [ "$r" -lt "$ROUNDS" ]; then
-              wait=$(( 3600 - ($(date +%s) - start) )); [ "$wait" -gt 0 ] && sleep "$wait"
-            fi
+            sleep 300
           done
       - name: Save snapshot
         if: always()
