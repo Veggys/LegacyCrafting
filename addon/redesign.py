@@ -168,6 +168,22 @@ body .nextpt{background:var(--s1);border:1px solid var(--line);border-left:4px s
 body .mktline{color:var(--ink2)}
 
 /* deals */
+body .nextpt{display:none!important}
+body .dash{display:grid;gap:14px;margin:18px 0 26px}
+body .dash .dpanel{background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:0;min-width:0}
+body .dash .dpanel h3{margin:0 0 4px}
+body .dash .dnote{font-size:12.5px;margin:0 0 6px;min-height:2.6em}
+body .dash .dlist{grid-template-columns:1fr!important;gap:0}
+body .dash .dlist li{grid-template-columns:auto minmax(0,1fr) auto;gap:1px 12px;padding:9px 0!important}
+body .dash .dlist li>.ii,body .dash .dlist li>.pimg{grid-row:span 2}
+body .dash .dlist .nm{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+body .dash .dlist a.nm{color:var(--ink);text-decoration:none}
+body .dash .dlist a.nm:hover{color:var(--gold2)}
+body .dash .dlist .dp{grid-column:3;text-align:right;color:var(--ink);font-size:14px;white-space:nowrap}
+body .dash .dlist .du{grid-column:2;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .dash .dlist .tt{grid-column:3;justify-self:end;font-size:10px;padding:1px 6px}
+@media(min-width:760px){body .dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){body .dash{grid-template-columns:repeat(4,minmax(0,1fr))}}
 body .deals{background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:18px 0}
 body .deals h3{margin-top:0}
 body .dlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px}

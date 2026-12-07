@@ -835,7 +835,12 @@ overview = f'''<section class="band panel" id="costs" role="tabpanel" aria-label
   <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house. Playing somewhere else? Totals will differ; the <a href="#addon">in-game addon</a> uses your own market's prices.</p>
   <p>Only the six crafting professions give Legacy points: one each at skill 150, 225 and 300. Gathering professions, Cooking and First Aid don't count, though Cooking and First Aid have their own guides in the tabs. Each column is the materials for that range, so you can grab the cheap points first. Click a profession for its full guide.</p>
   <p class="nextpt" id="nextpt"></p>
-  <div class="deals" id="deals"><h3>Deals today</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+  <div class="dash">
+    <div class="dpanel deals" id="deals"><h3>Deals today</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+    <div class="dpanel" id="risers"><h3>Prices climbing</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+    <div class="dpanel" id="nextpts"><h3>Next Legacy point</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+    <div class="dpanel" id="sellers"><h3>Fastest-selling crafts</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+  </div>
   <table class="stack ovw"><thead><tr><th>Profession</th><th class="n">To 150</th><th class="n">150–225</th><th class="n">225–300</th><th class="n">Materials total</th><th class="n" title="Materials minus what the crafts you don\'t need sell for">After selling</th><th class="n">Training &amp; recipes</th></tr></thead><tbody>{cost_rows}</tbody></table>
   <p class="muted">Auction house prices from the US Normal (PvE) <span class="facname">Alliance</span> auction house as of <b class="asof">December 3, 2026</b>, refreshed every 3 hours from Blizzard's own auction data. "Sells ~N/day" is an estimate from hourly snapshots: auctions that disappeared before expiring, some of which were cancelled rather than bought. Tap any auction house item in a guide for its live price. Prices move through the day, so check your own auction house before buying. Vendor items use Classic vendor prices. Materials columns don't include training. The last column adds up rank training (5s, 50s, 5g) and the recipe fees we could confirm for Forever on timesaver.gg; fees still unlisted there are counted as "not listed", not guessed. Tools like the Blacksmith Hammer aren't included. A few rare materials (pearls, shards, rods, some gems) had no price data, so their prices are estimates marked <i>est.</i> until the daily refresh finds real ones. Material counts follow the wow-professions.com Forever guides.</p>
   <h3>Every profession, the same rhythm</h3>
@@ -1290,6 +1295,27 @@ script = '''<script>
     if(best){const nm=document.getElementById('t-'+best.pid).textContent.trim();const to={1:150,2:225,3:300}[best.b];
       np.innerHTML='';const s1=document.createElement('b');s1.textContent='Your cheapest next Legacy point: ';np.append(s1,`${nm} to ${to}, about ${mr(best.c)} in materials`+(best.v>1?` from skill ${best.v}.`:'.')+(Object.keys(SKs).length?'':' Enter your skill in each guide and this picks the cheapest point you can get next.'))}
     else np.textContent='You have all 18 Legacy points. Nice.';
+    // Dashboard: next Legacy point for every crafting profession, cheapest first
+    (function(){const bx=document.getElementById('nextpts');if(!bx)return;const ul=bx.querySelector('.dlist');ul.innerHTML='';
+      const rows=[],done=[];
+      for(const pid of CRAFT){if(!bt[pid])continue;const v=+SKs[pid]||1;const nm=document.getElementById('t-'+pid).textContent.trim();
+        if(v>=300){done.push(nm);continue}
+        const b=v<150?'1':v<225?'2':'3';rows.push({pid,nm,v,to:{1:150,2:225,3:300}[b],c:cost(calc(pid,v,[b]).q,P)})}
+      rows.sort((a,b)=>a.c-b.c);
+      const PIm=(typeof PI!=='undefined')?PI:[];
+      rows.forEach((r,i)=>ul.appendChild(dashRow({icon:PIm.includes(r.pid)?'<img class="pimg" src="icons/prof/'+r.pid+'.jpg" alt="" width="28" height="28">':'',name:r.nm+' to '+r.to,href:'#'+r.pid,value:m(r.c),sub:r.v>1?'from skill '+r.v:'from skill 1',tag:i===0?'Cheapest':'',tagCls:'lo'})));
+      bx.querySelector('.dnote').textContent=(Object.keys(SKs).length?"Materials to each profession’s next point, from the skill you entered in its guide.":"Materials to each profession’s next point. Enter your skill in a guide and these update.")+(done.length?' Done: '+done.join(', ')+'.':'');
+    })();
+    // Dashboard: crafted items from the guides that sell fastest on this auction house
+    (function(){const bx=document.getElementById('sellers');if(!bx)return;const ul=bx.querySelector('.dlist'),n=bx.querySelector('.dnote');ul.innerHTML='';
+      const from={};
+      for(const pid in SELL){const nm=document.getElementById('t-'+pid);if(!nm)continue;for(const b in SELL[pid])for(const k in SELL[pid][b])(from[k]=from[k]||new Set()).add(nm.textContent.trim())}
+      const list=[];for(const k in from){const sd=SOLDf(k);if(sd>0&&(k in P))list.push({k,sd,n:LSTf(k)})}
+      list.sort((a,b)=>b.sd-a.sd);
+      if(!list.length){n.textContent='Sales estimates show up after a few hours of auction snapshots.';return}
+      n.textContent='Leftover crafts that sell quickest here, estimated from the last day of hourly snapshots. Price is after the 5%% auction cut.';
+      for(const d of list.slice(0,6))ul.appendChild(dashRow({icon:ic(d.k),name:d.k,cls:qc(d.k),value:m(Math.floor(P[d.k]*0.95)),sub:[...from[d.k]].join(', ')+(d.n!=null?' · '+d.n+' listed':''),tag:'~'+d.sd+'/day',tagCls:'mid'}))
+    })();
     const d=new Date(D.asOf+'T12:00:00');
     const ds=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
     for(const el of document.querySelectorAll('.asof'))el.textContent=ds;
@@ -1303,32 +1329,37 @@ script = '''<script>
       if(Object.keys(o).length>=2)return o}
     const H=(D&&D.history)||{};const f=(fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';return H[f]||{};
   }
+  // one compact dashboard row: icon | name, value / sub line, tag
+  function dashRow(o){
+    const li=document.createElement('li');
+    li.insertAdjacentHTML('afterbegin',o.icon||'');
+    const a=document.createElement(o.href?'a':'b');a.className='nm '+(o.cls||'');a.textContent=o.name;if(o.href)a.href=o.href;
+    const p=document.createElement('span');p.className='dp';p.textContent=o.value||'';
+    const u=document.createElement('span');u.className='muted du';u.textContent=o.sub||'';
+    const t=document.createElement('span');t.className='tt '+(o.tagCls||'');t.textContent=o.tag||'';if(!o.tag)t.hidden=true;
+    li.append(a,p,u,t);return li;
+  }
   function renderDeals(D,P,m){
-    const box=document.getElementById('deals');if(!box)return;
+    const box=document.getElementById('deals'),rbox=document.getElementById('risers');if(!box)return;
     const hist=window.__mh||{};const dates=Object.keys(hist).sort().slice(-14);
     const uses={};
     for(const td of document.querySelectorAll('table.shop.ah td[data-item]')){const pid=td.closest('.panel').id;const nm=document.getElementById('t-'+pid).textContent.trim();(uses[td.dataset.item]=uses[td.dataset.item]||new Set()).add(nm)}
-    const out=[];let enough=0;
+    const lo=[],hi=[];let enough=0;
     for(const k in uses){
       if((D.estimates||[]).includes(k))continue;
       const vals=dates.map(d=>hist[d][k]).filter(v=>typeof v==='number'&&v>0);
       if(vals.length<3)continue;enough++;
       const cur=P[k]||vals[vals.length-1],prev=vals.slice(-8,-1),avg=prev.reduce((a,b)=>a+b,0)/prev.length,pct=Math.round((cur-avg)/avg*100);
-      if(pct<=-10)out.push({k,pct,cur,avg});
+      if(pct<=-10)lo.push({k,pct,cur,avg});else if(pct>=15)hi.push({k,pct,cur,avg});
     }
-    out.sort((a,b)=>a.pct-b.pct);
-    const ul=box.querySelector('.dlist'),note=box.querySelector('.dnote');ul.innerHTML='';
-    if(!enough){note.textContent='Deals show up here once there are 3 days of daily prices to compare. Check back in a day or two.';return}
-    if(!out.length){note.textContent='Nothing used in these guides is 10%% or more under its recent average right now.';return}
-    note.textContent='Materials at least 10%% under their average of the last week on your auction house. Good time to stock up.';
-    for(const d of out.slice(0,8)){
-      const li=document.createElement('li');
-      const a=document.createElement('b');a.textContent=d.k;a.className='nm '+(window.__qc?window.__qc(d.k):'');if(window.__ic)li.insertAdjacentHTML('afterbegin',window.__ic(d.k));
-      const t=document.createElement('span');t.className='tt lo';t.textContent=`${-d.pct}%% under avg`;
-      const p=document.createElement('span');p.className='dp';p.textContent=`${m(d.cur)} (usually ${m(d.avg)})`;
-      const u=document.createElement('span');u.className='muted du';u.textContent=[...uses[d.k]].join(', ');
-      li.append(a,t,p,u);ul.appendChild(li);
-    }
+    lo.sort((a,b)=>a.pct-b.pct);hi.sort((a,b)=>b.pct-a.pct);
+    const fill=(bx,list,empty,note,tag,cls)=>{if(!bx)return;const ul=bx.querySelector('.dlist'),n=bx.querySelector('.dnote');ul.innerHTML='';
+      if(!enough){n.textContent='This fills in once there are 3 days of daily prices to compare.';return}
+      if(!list.length){n.textContent=empty;return}
+      n.textContent=note;
+      for(const d of list.slice(0,6))ul.appendChild(dashRow({icon:window.__ic?window.__ic(d.k):'',name:d.k,cls:window.__qc?window.__qc(d.k):'',value:m(d.cur),sub:'usually '+m(d.avg)+' · '+[...uses[d.k]].join(', '),tag:(d.pct<0?-d.pct+'%% under':'+'+d.pct+'%% over'),tagCls:cls}))};
+    fill(box,lo,'Nothing in these guides is 10%% or more under its recent average right now.','Materials at least 10%% under their average of the last week. Good time to stock up.','',  'lo');
+    fill(rbox,hi,'Nothing in these guides is 15%% or more over its recent average right now.','Materials 15%% or more over their average of the last week. Wait for them to settle if you can.','','hi');
   }
   function renderTrends(D){
     const hist=window.__mh||{};const dates=Object.keys(hist).sort().slice(-14);
