@@ -1,0 +1,938 @@
+{
+"Alterac Swiss":{
+"id":3927,
+"q":"COMMON"
+},
+"Aquamarine":{
+"id":7909,
+"q":"UNCOMMON"
+},
+"Arcanite Rod":{
+"id":16206,
+"q":"COMMON"
+},
+"Arclight Spanner":{
+"id":6219,
+"q":"COMMON"
+},
+"Azure Silk Hood":{
+"id":7048,
+"q":"UNCOMMON"
+},
+"Barbaric Harness":{
+"id":5739,
+"q":"UNCOMMON"
+},
+"Barbaric Shoulders":{
+"id":5964,
+"q":"UNCOMMON"
+},
+"Big Bear Meat":{
+"id":3730,
+"q":"COMMON"
+},
+"Big Bear Steak":{
+"id":3726,
+"q":"COMMON"
+},
+"Big Black Mace":{
+"id":7945,
+"q":"UNCOMMON"
+},
+"Black Dye":{
+"id":2325,
+"q":"COMMON"
+},
+"Black Mageweave Leggings":{
+"id":9999,
+"q":"UNCOMMON"
+},
+"Black Mageweave Shoulders":{
+"id":10027,
+"q":"UNCOMMON"
+},
+"Black Pearl":{
+"id":7971,
+"q":"UNCOMMON"
+},
+"Black Vitriol":{
+"id":9262,
+"q":"COMMON"
+},
+"Blindweed":{
+"id":8839,
+"q":"COMMON"
+},
+"Blue Dye":{
+"id":6260,
+"q":"COMMON"
+},
+"Bolt of Linen Cloth":{
+"id":2996,
+"q":"COMMON"
+},
+"Bolt of Mageweave":{
+"id":4339,
+"q":"COMMON"
+},
+"Bolt of Runecloth":{
+"id":14048,
+"q":"COMMON"
+},
+"Bolt of Silk Cloth":{
+"id":4305,
+"q":"COMMON"
+},
+"Bolt of Woolen Cloth":{
+"id":2997,
+"q":"COMMON"
+},
+"Briarthorn":{
+"id":2450,
+"q":"COMMON"
+},
+"Brilliant Smallfish":{
+"id":6290,
+"q":"COMMON"
+},
+"Bristle Whisker Catfish":{
+"id":4593,
+"q":"COMMON"
+},
+"Bronze Bar":{
+"id":2841,
+"q":"COMMON"
+},
+"Bronze Framework":{
+"id":4382,
+"q":"COMMON"
+},
+"Bronze Tube":{
+"id":4371,
+"q":"COMMON"
+},
+"Bruiseweed":{
+"id":2453,
+"q":"COMMON"
+},
+"Charred Wolf Meat":{
+"id":2679,
+"q":"COMMON"
+},
+"Citrine":{
+"id":3864,
+"q":"UNCOMMON"
+},
+"Coarse Blasting Powder":{
+"id":4364,
+"q":"COMMON"
+},
+"Coarse Dynamite":{
+"id":4365,
+"q":"COMMON"
+},
+"Coarse Grinding Stone":{
+"id":3478,
+"q":"COMMON"
+},
+"Coarse Stone":{
+"id":2836,
+"q":"COMMON"
+},
+"Coarse Thread":{
+"id":2320,
+"q":"COMMON"
+},
+"Copper Bar":{
+"id":2840,
+"q":"COMMON"
+},
+"Copper Rod":{
+"id":6217,
+"q":"COMMON"
+},
+"Coyote Meat":{
+"id":2673,
+"q":"COMMON"
+},
+"Coyote Steak":{
+"id":2684,
+"q":"COMMON"
+},
+"Crab Cake":{
+"id":2683,
+"q":"COMMON"
+},
+"Crawler Meat":{
+"id":2674,
+"q":"COMMON"
+},
+"Crimson Silk Pantaloons":{
+"id":7062,
+"q":"UNCOMMON"
+},
+"Crimson Silk Vest":{
+"id":7058,
+"q":"UNCOMMON"
+},
+"Crystal Vial":{
+"id":8925,
+"q":"COMMON"
+},
+"Cured Heavy Hide":{
+"id":4236,
+"q":"COMMON"
+},
+"Cured Light Hide":{
+"id":4231,
+"q":"COMMON"
+},
+"Cured Medium Hide":{
+"id":4233,
+"q":"COMMON"
+},
+"Dark Leather Belt":{
+"id":4249,
+"q":"UNCOMMON"
+},
+"Dense Blasting Powder":{
+"id":15992,
+"q":"COMMON"
+},
+"Dense Sharpening Stone":{
+"id":12404,
+"q":"COMMON"
+},
+"Dense Stone":{
+"id":12365,
+"q":"COMMON"
+},
+"Double-Stitched Woolen Shoulders":{
+"id":4314,
+"q":"UNCOMMON"
+},
+"Dream Dust":{
+"id":11176,
+"q":"COMMON"
+},
+"Earthroot":{
+"id":2449,
+"q":"COMMON"
+},
+"Elixir of Fire Power":{
+"id":6373,
+"q":"COMMON"
+},
+"Elixir of Greater Intellect":{
+"id":9179,
+"q":"COMMON"
+},
+"Elixir of Minor Defense":{
+"id":5997,
+"q":"COMMON"
+},
+"Elixir of Minor Force":{
+"id":247755,
+"q":"COMMON"
+},
+"Elixir of Minor Fortitude":{
+"id":2458,
+"q":"COMMON"
+},
+"Elixir of Superior Defense":{
+"id":13445,
+"q":"COMMON"
+},
+"Elixir of Wisdom":{
+"id":3383,
+"q":"COMMON"
+},
+"Embossed Leather Gloves":{
+"id":4239,
+"q":"UNCOMMON"
+},
+"Embossed Leather Pants":{
+"id":4242,
+"q":"UNCOMMON"
+},
+"Empty Vial":{
+"id":3371,
+"q":"COMMON"
+},
+"Explosive Sheep":{
+"id":4384,
+"q":"COMMON"
+},
+"Fine Leather Belt":{
+"id":4246,
+"q":"UNCOMMON"
+},
+"Fine Thread":{
+"id":2321,
+"q":"COMMON"
+},
+"Fire Oil":{
+"id":6371,
+"q":"COMMON"
+},
+"Firebloom":{
+"id":4625,
+"q":"COMMON"
+},
+"Firefin Snapper":{
+"id":6359,
+"q":"COMMON"
+},
+"Giant Egg":{
+"id":12207,
+"q":"COMMON"
+},
+"Goblin Deviled Clams":{
+"id":5527,
+"q":"COMMON"
+},
+"Golden Pearl":{
+"id":13926,
+"q":"UNCOMMON"
+},
+"Golden Rod":{
+"id":11128,
+"q":"COMMON"
+},
+"Golden Scale Bracers":{
+"id":6040,
+"q":"UNCOMMON"
+},
+"Goldthorn":{
+"id":3821,
+"q":"COMMON"
+},
+"Goldthorn Tea":{
+"id":10841,
+"q":"COMMON"
+},
+"Gray Dye":{
+"id":4340,
+"q":"COMMON"
+},
+"Greater Astral Essence":{
+"id":11082,
+"q":"UNCOMMON"
+},
+"Greater Eternal Essence":{
+"id":16203,
+"q":"UNCOMMON"
+},
+"Greater Mystic Essence":{
+"id":11135,
+"q":"UNCOMMON"
+},
+"Green Dye":{
+"id":2605,
+"q":"COMMON"
+},
+"Green Iron Bracers":{
+"id":3835,
+"q":"UNCOMMON"
+},
+"Guardian Gloves":{
+"id":5966,
+"q":"UNCOMMON"
+},
+"Gyromatic Micro-Adjustor":{
+"id":10498,
+"q":"COMMON"
+},
+"Handful of Copper Bolts":{
+"id":4359,
+"q":"COMMON"
+},
+"Healing Potion":{
+"id":929,
+"q":"COMMON"
+},
+"Heavy Grinding Stone":{
+"id":3486,
+"q":"COMMON"
+},
+"Heavy Hide":{
+"id":4235,
+"q":"COMMON"
+},
+"Heavy Leather":{
+"id":4234,
+"q":"COMMON"
+},
+"Heavy Linen Bandage":{
+"id":2581,
+"q":"COMMON"
+},
+"Heavy Mageweave Bandage":{
+"id":8545,
+"q":"COMMON"
+},
+"Heavy Mithril Axe":{
+"id":7941,
+"q":"UNCOMMON"
+},
+"Heavy Runecloth Bandage":{
+"id":14530,
+"q":"COMMON"
+},
+"Heavy Silk Bandage":{
+"id":6451,
+"q":"COMMON"
+},
+"Heavy Silken Thread":{
+"id":8343,
+"q":"COMMON"
+},
+"Heavy Stone":{
+"id":2838,
+"q":"COMMON"
+},
+"Heavy Wool Bandage":{
+"id":3531,
+"q":"COMMON"
+},
+"Hi-Explosive Bomb":{
+"id":10562,
+"q":"COMMON"
+},
+"Hillman's Leather Gloves":{
+"id":4247,
+"q":"UNCOMMON"
+},
+"Hot Spices":{
+"id":2692,
+"q":"COMMON"
+},
+"Illusion Dust":{
+"id":16204,
+"q":"COMMON"
+},
+"Imperial Plate Belt":{
+"id":12424,
+"q":"UNCOMMON"
+},
+"Imperial Plate Boots":{
+"id":12426,
+"q":"UNCOMMON"
+},
+"Imperial Plate Bracers":{
+"id":12425,
+"q":"UNCOMMON"
+},
+"Imperial Plate Leggings":{
+"id":12429,
+"q":"UNCOMMON"
+},
+"Iridescent Pearl":{
+"id":5500,
+"q":"UNCOMMON"
+},
+"Iron Bar":{
+"id":3575,
+"q":"COMMON"
+},
+"Iron Buckle":{
+"id":7071,
+"q":"COMMON"
+},
+"Iron Grenade":{
+"id":4390,
+"q":"COMMON"
+},
+"Ironweb Spider Silk":{
+"id":14227,
+"q":"COMMON"
+},
+"Khadgar's Whisker":{
+"id":3358,
+"q":"COMMON"
+},
+"Kingsblood":{
+"id":3356,
+"q":"COMMON"
+},
+"Large Brilliant Shard":{
+"id":14344,
+"q":"RARE"
+},
+"Large Raw Mightfish":{
+"id":13893,
+"q":"COMMON"
+},
+"Leaded Vial":{
+"id":3372,
+"q":"COMMON"
+},
+"Lesser Healing Potion":{
+"id":858,
+"q":"COMMON"
+},
+"Lesser Magic Essence":{
+"id":10938,
+"q":"UNCOMMON"
+},
+"Lesser Mana Oil":{
+"id":20747,
+"q":"COMMON"
+},
+"Lesser Mana Potion":{
+"id":3385,
+"q":"COMMON"
+},
+"Lesser Wizard Oil":{
+"id":20746,
+"q":"COMMON"
+},
+"Liferoot":{
+"id":3357,
+"q":"COMMON"
+},
+"Light Hide":{
+"id":783,
+"q":"COMMON"
+},
+"Light Leather":{
+"id":2318,
+"q":"COMMON"
+},
+"Linen Bandage":{
+"id":1251,
+"q":"COMMON"
+},
+"Linen Belt":{
+"id":7026,
+"q":"COMMON"
+},
+"Linen Cloth":{
+"id":2589,
+"q":"COMMON"
+},
+"Longjaw Mud Snapper":{
+"id":4592,
+"q":"COMMON"
+},
+"Mageroyal":{
+"id":785,
+"q":"COMMON"
+},
+"Mageweave Bandage":{
+"id":8544,
+"q":"COMMON"
+},
+"Mageweave Cloth":{
+"id":4338,
+"q":"COMMON"
+},
+"Mana Potion":{
+"id":3827,
+"q":"COMMON"
+},
+"Maple Seed":{
+"id":17034,
+"q":"COMMON"
+},
+"Medium Hide":{
+"id":4232,
+"q":"COMMON"
+},
+"Medium Leather":{
+"id":2319,
+"q":"COMMON"
+},
+"Mightfish Steak":{
+"id":13934,
+"q":"COMMON"
+},
+"Mild Spices":{
+"id":2678,
+"q":"COMMON"
+},
+"Minor Healing Potion":{
+"id":118,
+"q":"COMMON"
+},
+"Minor Mana Oil":{
+"id":20745,
+"q":"COMMON"
+},
+"Minor Mana Potion":{
+"id":2455,
+"q":"COMMON"
+},
+"Mithril Bar":{
+"id":3860,
+"q":"COMMON"
+},
+"Mithril Casing":{
+"id":10561,
+"q":"COMMON"
+},
+"Mithril Coif":{
+"id":7931,
+"q":"UNCOMMON"
+},
+"Mithril Headed Trout":{
+"id":8364,
+"q":"COMMON"
+},
+"Mithril Tube":{
+"id":10559,
+"q":"COMMON"
+},
+"Moss Agate":{
+"id":1206,
+"q":"UNCOMMON"
+},
+"Mote of Magic":{
+"id":247786,
+"q":"COMMON"
+},
+"Nature Protection Potion":{
+"id":6052,
+"q":"COMMON"
+},
+"Nightscape Headband":{
+"id":8176,
+"q":"UNCOMMON"
+},
+"Nightscape Pants":{
+"id":8193,
+"q":"UNCOMMON"
+},
+"Patterned Bronze Bracers":{
+"id":2868,
+"q":"UNCOMMON"
+},
+"Peacebloom":{
+"id":2447,
+"q":"COMMON"
+},
+"Philosopher's Stone":{
+"id":9149,
+"q":"COMMON"
+},
+"Purple Lotus":{
+"id":8831,
+"q":"COMMON"
+},
+"Raptor Flesh":{
+"id":12184,
+"q":"COMMON"
+},
+"Raw Brilliant Smallfish":{
+"id":6291,
+"q":"COMMON"
+},
+"Raw Bristle Whisker Catfish":{
+"id":6308,
+"q":"COMMON"
+},
+"Raw Longjaw Mud Snapper":{
+"id":6289,
+"q":"COMMON"
+},
+"Raw Mithril Head Trout":{
+"id":8365,
+"q":"COMMON"
+},
+"Raw Spotted Yellowtail":{
+"id":4603,
+"q":"COMMON"
+},
+"Red Dye":{
+"id":2604,
+"q":"COMMON"
+},
+"Red Mageweave Bag":{
+"id":10051,
+"q":"COMMON"
+},
+"Refreshing Spring Water":{
+"id":159,
+"q":"COMMON"
+},
+"Roast Raptor":{
+"id":12210,
+"q":"COMMON"
+},
+"Rough Blasting Powder":{
+"id":4357,
+"q":"COMMON"
+},
+"Rough Bronze Leggings":{
+"id":2865,
+"q":"UNCOMMON"
+},
+"Rough Copper Bomb":{
+"id":4360,
+"q":"COMMON"
+},
+"Rough Grinding Stone":{
+"id":3470,
+"q":"COMMON"
+},
+"Rough Sharpening Stone":{
+"id":2862,
+"q":"COMMON"
+},
+"Rough Stone":{
+"id":2835,
+"q":"COMMON"
+},
+"Rugged Leather":{
+"id":8170,
+"q":"COMMON"
+},
+"Ruined Leather Scraps":{
+"id":2934,
+"q":"COMMON"
+},
+"Rune Thread":{
+"id":14341,
+"q":"COMMON"
+},
+"Runecloth":{
+"id":14047,
+"q":"COMMON"
+},
+"Runecloth Bandage":{
+"id":14529,
+"q":"COMMON"
+},
+"Runecloth Belt":{
+"id":13856,
+"q":"UNCOMMON"
+},
+"Runecloth Cuffs":{
+"id":254123,
+"q":"UNCOMMON"
+},
+"Runecloth Gloves":{
+"id":13863,
+"q":"UNCOMMON"
+},
+"Runecloth Shoulders":{
+"id":13867,
+"q":"UNCOMMON"
+},
+"Runed Arcanite Rod":{
+"id":16207,
+"q":"COMMON"
+},
+"Runed Copper Rod":{
+"id":6218,
+"q":"COMMON"
+},
+"Runed Golden Rod":{
+"id":11130,
+"q":"COMMON"
+},
+"Runed Silver Rod":{
+"id":6339,
+"q":"COMMON"
+},
+"Runed Truesilver Rod":{
+"id":11145,
+"q":"COMMON"
+},
+"Runic Leather Headband":{
+"id":15094,
+"q":"UNCOMMON"
+},
+"Salt":{
+"id":4289,
+"q":"COMMON"
+},
+"Shadowgem":{
+"id":1210,
+"q":"UNCOMMON"
+},
+"Silk Bandage":{
+"id":6450,
+"q":"COMMON"
+},
+"Silk Cloth":{
+"id":4306,
+"q":"COMMON"
+},
+"Silken Thread":{
+"id":4291,
+"q":"COMMON"
+},
+"Silver Bar":{
+"id":2842,
+"q":"UNCOMMON"
+},
+"Silver Contact":{
+"id":4404,
+"q":"COMMON"
+},
+"Silver Rod":{
+"id":6338,
+"q":"COMMON"
+},
+"Silvered Bronze Boots":{
+"id":3482,
+"q":"UNCOMMON"
+},
+"Silvered Bronze Gauntlets":{
+"id":3483,
+"q":"UNCOMMON"
+},
+"Silverleaf":{
+"id":765,
+"q":"COMMON"
+},
+"Small Brilliant Shard":{
+"id":14343,
+"q":"RARE"
+},
+"Small Silk Pack":{
+"id":4245,
+"q":"COMMON"
+},
+"Solid Blasting Powder":{
+"id":10505,
+"q":"COMMON"
+},
+"Solid Grinding Stone":{
+"id":7966,
+"q":"COMMON"
+},
+"Solid Sharpening Stone":{
+"id":7964,
+"q":"COMMON"
+},
+"Solid Stone":{
+"id":7912,
+"q":"COMMON"
+},
+"Soothing Spices":{
+"id":3713,
+"q":"COMMON"
+},
+"Soul Dust":{
+"id":11083,
+"q":"COMMON"
+},
+"Spider Sausage":{
+"id":17222,
+"q":"COMMON"
+},
+"Spotted Yellowtail":{
+"id":6887,
+"q":"COMMON"
+},
+"Standard Scope":{
+"id":4406,
+"q":"COMMON"
+},
+"Star Ruby":{
+"id":7910,
+"q":"UNCOMMON"
+},
+"Steel Bar":{
+"id":3859,
+"q":"COMMON"
+},
+"Stonescale Eel":{
+"id":13422,
+"q":"COMMON"
+},
+"Stonescale Oil":{
+"id":13423,
+"q":"COMMON"
+},
+"Strange Dust":{
+"id":10940,
+"q":"COMMON"
+},
+"Stranglekelp":{
+"id":3820,
+"q":"COMMON"
+},
+"Stranglethorn Seed":{
+"id":17035,
+"q":"COMMON"
+},
+"Stringy Wolf Meat":{
+"id":2672,
+"q":"COMMON"
+},
+"Sungrass":{
+"id":8838,
+"q":"COMMON"
+},
+"Tangy Clam Meat":{
+"id":5504,
+"q":"COMMON"
+},
+"Thick Leather":{
+"id":4304,
+"q":"COMMON"
+},
+"Thorium Bar":{
+"id":12359,
+"q":"COMMON"
+},
+"Thorium Tube":{
+"id":16000,
+"q":"COMMON"
+},
+"Thorium Widget":{
+"id":15994,
+"q":"COMMON"
+},
+"Truesilver Rod":{
+"id":11144,
+"q":"COMMON"
+},
+"Unstable Trigger":{
+"id":10560,
+"q":"COMMON"
+},
+"Vision Dust":{
+"id":11137,
+"q":"COMMON"
+},
+"Weak Flux":{
+"id":2880,
+"q":"COMMON"
+},
+"Whirring Bronze Gizmo":{
+"id":4375,
+"q":"COMMON"
+},
+"White Spider Meat":{
+"id":12205,
+"q":"COMMON"
+},
+"Wicked Leather Gauntlets":{
+"id":15083,
+"q":"UNCOMMON"
+},
+"Wizard Oil":{
+"id":20750,
+"q":"COMMON"
+},
+"Wool Bandage":{
+"id":3530,
+"q":"COMMON"
+},
+"Wool Cloth":{
+"id":2592,
+"q":"COMMON"
+},
+"Woolen Cape":{
+"id":2584,
+"q":"UNCOMMON"
+},
+"Zesty Clam Meat":{
+"id":7974,
+"q":"COMMON"
+}
+}
