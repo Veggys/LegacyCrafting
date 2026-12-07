@@ -820,7 +820,7 @@ def _mkcard(g, items):
     ico = MK_PROF.get(g)
     img = f'<img class="pimg" src="icons/prof/{ico}.jpg" alt="" width="30" height="30" onerror="this.remove()">' if ico else ''
     return (f'<section class="mkcard"><h3>{img}{g}</h3>'
-            f'<div class="mkhead" aria-hidden="true"><span>Item</span><span>Price today</span><span>7-day range</span><span></span></div>'
+            f'<div class="mkhead" aria-hidden="true"><span>Item</span><span>Price today</span><span>Last 7 days</span><span></span></div>'
             f'<div class="mkrows" data-grp="{g}"></div></section>')
 market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-labelledby="t-market" hidden><div class="wrap">
   <h2>Endgame market</h2>
@@ -1394,9 +1394,18 @@ script = '''<script>
           else if(pct<=-10){tag='Hold';tc='hold';why=pct+'%% vs its 7-day average'}
           else{tag='Normal';tc='mid';why=(pct>0?'+':'')+pct+'%% vs its 7-day average'}}
         const sub=[];if(n!=null&&n>=0)sub.push(n.toLocaleString('en-US')+' listed');if(sd!=null&&sd>=0)sub.push(sd===0?'rarely sells':'~'+sd.toLocaleString('en-US')+' sold/day');
+        // 7-day price line: one point per day, today's price as the dot at the end
         let range='<span class="mkrange none">'+(cur?'Building history':'')+'</span>';
-        if(cur&&hi>lo){const pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1);
-          range='<span class="mkrange" title="7-day low '+m(lo)+', average '+m(avg||cur)+', high '+m(hi)+'"><span class="rl">'+m(lo)+'</span><span class="bar"><i class="avg" style="left:'+pos(avg||cur)+'%%"></i><i class="now '+tc+'" style="left:'+pos(cur)+'%%"></i></span><span class="rh">'+m(hi)+'</span></span>'}
+        const pts=series.filter(x=>x.d!==today).map(x=>x.p).concat(cur?[cur]:[]);
+        if(cur&&pts.length>=2){
+          const W=120,H=26,pad=4,mn=Math.min(...pts),mx=Math.max(...pts),span=mx-mn||1;
+          const X=i=>(pad+i*(W-2*pad)/(pts.length-1)).toFixed(1),Y=v=>(mx===mn?H/2:pad+(mx-v)/span*(H-2*pad)).toFixed(1);
+          const d=pts.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+          const lx=X(pts.length-1),ly=Y(cur);
+          const where=mx===mn?'':cur>=mx?'Highest this week':cur<=mn?'Lowest this week':'';
+          range='<span class="mkrange" title="Daily price over the last '+pts.length+' days; the dot is today">'
+            +'<svg class="spark" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+d+'"/><circle class="'+tc+'" cx="'+lx+'" cy="'+ly+'" r="3.5"/></svg>'
+            +'<small>'+m(mn)+' – '+m(mx)+'</small>'+(where?'<small class="wk '+(cur>=mx?'up':'dn')+'">'+where+'</small>':'')+'</span>'}
         out.push('<div class="mkrow">'+ic(k)+'<span class="nm '+qc(k)+'">'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
           +'<span class="mkp">'+(cur?m(cur):'<span class="muted">No listings</span>')+(why?'<small>'+why+'</small>':'')+'</span>'
           +range+'<span class="mkt-tag">'+(tag?'<span class="tt '+tc+'">'+tag+'</span>':'')+'</span></div>');

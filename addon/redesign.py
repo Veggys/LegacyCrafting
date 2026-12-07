@@ -197,14 +197,17 @@ body .mkrow .nm{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellips
 body .mkrow small{display:block;font-weight:400;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body .mkrow .mkp{text-align:right;font-family:var(--fm);font-size:14px;white-space:nowrap}
 body .mkrow .mkp small{font-family:inherit;font-size:11.5px}
-body .mkrange{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11.5px;color:var(--muted);min-width:0}
+body .mkrange{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;color:var(--muted)}
+body .mkrange small{font-family:var(--fm);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body .spark{display:block;overflow:visible}
+body .mkrange small.wk{font-family:inherit;font-size:11.5px}
+body .mkrange small.wk.up{color:#d7b45a}
+body .mkrange small.wk.dn{color:var(--gold2)}
+body .spark path{fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+body .spark circle{fill:var(--ink);stroke:var(--s1);stroke-width:2}
+body .spark circle.sell{fill:#d7b45a}
+body .spark circle.hold{fill:var(--gold2)}
 body .mkrange.none{font-family:inherit;font-size:12px}
-body .mkrange .bar{position:relative;flex:1;height:6px;border-radius:3px;background:var(--line);min-width:40px}
-body .mkrange .bar i{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%}
-body .mkrange .bar .avg{width:2px;height:12px;border-radius:1px;background:var(--muted)}
-body .mkrange .bar .now{width:11px;height:11px;background:var(--ink);box-shadow:0 0 0 2px var(--s1)}
-body .mkrange .bar .now.sell{background:#d7b45a}
-body .mkrange .bar .now.hold{background:var(--gold2)}
 body .tt.sell{color:#d7b45a;border-color:rgba(215,180,90,.55)}
 body .tt.hold{color:var(--gold2);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
 body .mkt-tag{justify-self:end}
