@@ -848,6 +848,8 @@ overview = f'''<section class="band panel" id="costs" role="tabpanel" aria-label
 </div></section>'''
 
 import re as _re_v
+import hashlib as _hl
+ADDON_PNG_V = _hl.md5(open('/home/claude/legacycrafting/addon.png','rb').read()).hexdigest()[:8]  # new screenshot = new URL, so browsers don't show a cached old one
 ADDON_VER = _re_v.search(r'## Version: (\S+)', open('/home/claude/addon/LegacyCrafting/LegacyCrafting.toc').read()).group(1)
 ADDON_ZIP = 'https://legacycraftingguide.com/downloads/LegacyCrafting.zip'
 def _addon_date():
@@ -891,7 +893,7 @@ addon_section = f'''<section class="band addon" id="addon"><div class="wrap">
       </ol>
       <p class="muted">Updating: replace the folder and type <code>/reload</code>. Source on <a href="https://github.com/Veggys/LegacyCrafting/tree/main/addon/LegacyCrafting">GitHub</a>.</p>
     </div>
-    <figure class="addon-shot"><img src="addon.png" width="569" height="984" alt="The Legacy Crafting Companion window in game at Tailoring 150: the next step (reach level 20 for Expert Tailoring), the shopping list with auction and vendor prices, and the sell list comparing auction and vendor prices" loading="lazy"><figcaption>The window beside the game, at Tailoring 150.</figcaption></figure>
+    <figure class="addon-shot"><img src="addon.png?v={ADDON_PNG_V}" width="569" height="984" alt="The Legacy Crafting Companion window in game at Tailoring 150: the next step (reach level 20 for Expert Tailoring), the shopping list with auction and vendor prices, and the sell list comparing auction and vendor prices" loading="lazy"><figcaption>The window beside the game, at Tailoring 150.</figcaption></figure>
   </div>
 </div></section>'''
 
