@@ -51,7 +51,7 @@ p{max-width:68ch}.muted{color:var(--muted);font-size:14px}
       <span class="tag">WoW Forever · Legacy points</span>
       <h1>Crafting professions to 300, the cheap way</h1>
       <p>Shopping lists, step-by-step recipes and training stops for all six crafting professions, plus Cooking and First Aid and one-key enchanting macros. Each crafting profession gives a Legacy point at 150, 225 and 300, so that's 18 points to collect.</p>
-      <div class="facts"><span><small>Legacy points</small><b>18</b></span><span><small>Cheapest to 150 · <span id="f-cheapname">Alchemy</span></small><b>~<span id="f-cheap">2g 84s</span></b></span><span><small>All six to 300</small><b>~<span id="f-all">1532g 92s</span></b></span></div>
+      <div class="facts"><span class="f-pts"><small>Legacy points</small><b>18</b><em>3 per profession, at skill 150, 225 and 300</em></span><span class="f-cheap"><small>Cheapest point</small><span class="f-prof"><img class="pimg" id="f-cheapimg" src="icons/prof/alchemy.jpg" alt="" width="36" height="36"><span><span id="f-cheapname">Alchemy</span> to 150</span></span><b>~<span id="f-cheap">2g 84s</span></b></span><span class="f-all"><small>All six to 300</small><span class="f-icons"><img class="pimg" src="icons/prof/alchemy.jpg" alt="" width="28" height="28"><img class="pimg" src="icons/prof/enchanting.jpg" alt="" width="28" height="28"><img class="pimg" src="icons/prof/engineering.jpg" alt="" width="28" height="28"><img class="pimg" src="icons/prof/leatherworking.jpg" alt="" width="28" height="28"><img class="pimg" src="icons/prof/tailoring.jpg" alt="" width="28" height="28"><img class="pimg" src="icons/prof/blacksmithing.jpg" alt="" width="28" height="28"></span><b>~<span id="f-all">1532g 92s</span></b><em>Materials only, before you sell the leftovers</em></span></div>
       <a class="herocta" href="#addon">Get the in-game companion addon</a>
     </div>
   </div>
@@ -697,7 +697,15 @@ body .hero .facts>span{display:flex;flex-direction:column;justify-content:flex-s
 body .hero .facts>span:last-child{border-right:0}
 body .hero.photo .wrap>div{max-width:680px}
 body .hero .facts b{white-space:nowrap;font:500 clamp(22px,5vw,28px) var(--fm);letter-spacing:0;text-transform:none;color:var(--ink)}
-@media(max-width:560px){body .hero .facts{grid-template-columns:1fr 1fr}body .hero .facts>span:nth-child(2){border-right:0}body .hero .facts>span:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line2)}}
+body .hero .facts small{font:500 15px var(--fb,inherit);font-family:inherit;letter-spacing:0;text-transform:none;color:var(--ink2)}
+body .hero .facts em{font-style:normal;font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400}
+body .hero .facts .f-prof{display:flex;align-items:center;gap:10px;font:600 20px var(--fd);letter-spacing:.02em;text-transform:none;color:var(--ink)}
+body .hero .facts .f-prof .pimg{width:36px;height:36px;border-color:var(--gold);box-shadow:var(--glow)}
+body .hero .facts .f-icons{display:flex;gap:6px;flex-wrap:wrap}
+body .hero .facts .f-icons .pimg{width:26px;height:26px}
+body .hero .facts b .mu-g,body .hero .facts b .mu-s,body .hero .facts b .mu-c{font-size:.62em;margin-left:2px}
+body .hero .facts .f-pts b{color:var(--gold2)}
+@media(max-width:560px){body .hero .facts .f-prof{font-size:16px;gap:8px}body .hero .facts .f-prof .pimg{width:30px;height:30px}body .hero .facts small{font-size:14px}body .hero .facts{grid-template-columns:1fr 1fr}body .hero .facts>span:nth-child(2){border-right:0}body .hero .facts>span:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line2)}}
 body .herocta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--gold);border-radius:6px;background:transparent;color:var(--gold2);font:700 16px var(--fd);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 body .herocredit{color:var(--muted)}
 body .pick:not(.sheet .pick){display:none}
@@ -1036,6 +1044,7 @@ body input,body select,body textarea{color-scheme:dark}
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
     document.getElementById('f-cheapname').textContent=document.getElementById('t-'+o1[0]).textContent.trim();
+    {const im=document.getElementById('f-cheapimg');if(im&&(typeof PI==='undefined'||PI.includes(o1[0])))im.src='icons/prof/'+o1[0]+'.jpg'}
     document.getElementById('f-all').textContent=mr(o1.reduce((a,id)=>a+bt[id][1]+bt[id][2]+bt[id][3],0));
     let SKs={};try{SKs=JSON.parse(localStorage.getItem('craft150-skill')||'{}')||{}}catch(err){}
     let best=null;

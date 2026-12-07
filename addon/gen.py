@@ -823,7 +823,7 @@ hero = f'''<header class="band hero photo">
       <span class="tag">WoW Forever · Legacy points</span>
       <h1>Crafting professions to 300, the cheap way</h1>
       <p>Shopping lists, step-by-step recipes and training stops for all six crafting professions, plus Cooking and First Aid and one-key enchanting macros. Each crafting profession gives a Legacy point at 150, 225 and 300, so that's 18 points to collect.</p>
-      <div class="facts"><span><small>Legacy points</small><b>18</b></span><span><small>Cheapest to 150 · <span id="f-cheapname">{order[0]['name']}</span></small><b>~<span id="f-cheap">{money_round(order[0]['total'])}</span></b></span><span><small>All six to 300</small><b>~<span id="f-all">{money_round(grand)}</span></b></span></div>
+      <div class="facts"><span class="f-pts"><small>Legacy points</small><b>18</b><em>3 per profession, at skill 150, 225 and 300</em></span><span class="f-cheap"><small>Cheapest point</small><span class="f-prof"><img class="pimg" id="f-cheapimg" src="icons/prof/{order[0]['id']}.jpg" alt="" width="36" height="36"><span><span id="f-cheapname">{order[0]['name']}</span> to 150</span></span><b>~<span id="f-cheap">{money_round(order[0]['total'])}</span></b></span><span class="f-all"><small>All six to 300</small><span class="f-icons">{"".join(picon(p['id']) for p in order)}</span><b>~<span id="f-all">{money_round(grand)}</span></b><em>Materials only, before you sell the leftovers</em></span></div>
       <a class="herocta" href="#addon">Get the in-game companion addon</a>
     </div>
   </div>
@@ -1286,6 +1286,7 @@ script = '''<script>
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
     document.getElementById('f-cheapname').textContent=document.getElementById('t-'+o1[0]).textContent.trim();
+    {const im=document.getElementById('f-cheapimg');if(im&&(typeof PI==='undefined'||PI.includes(o1[0])))im.src='icons/prof/'+o1[0]+'.jpg'}
     document.getElementById('f-all').textContent=mr(o1.reduce((a,id)=>a+bt[id][1]+bt[id][2]+bt[id][3],0));
     let SKs={};try{SKs=JSON.parse(localStorage.getItem('craft150-skill')||'{}')||{}}catch(err){}
     let best=null;
