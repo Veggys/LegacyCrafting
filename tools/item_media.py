@@ -45,7 +45,32 @@ def main():
             miss += 1
             print(f"  no data for {nm} ({iid})", file=sys.stderr)
     json.dump(dict(sorted(meta.items())), open(meta_path, "w"), indent=0, separators=(",", ":"))
+    profession_icons(tok)
     print(f"fetched {got}, missing {miss}, total known {len(meta)}")
+
+# Profession icons: the icon of each profession's Apprentice spell, as shown in the game's spellbook.
+PROF_SPELLS = {"alchemy": 2259, "blacksmithing": 2018, "enchanting": 7411, "engineering": 4036,
+               "leatherworking": 2108, "tailoring": 3908, "cooking": 2550, "firstaid": 3273}
+
+def profession_icons(tok):
+    d = os.path.join(ROOT, "icons", "prof")
+    os.makedirs(d, exist_ok=True)
+    for pid, sid in PROF_SPELLS.items():
+        path = os.path.join(d, f"{pid}.jpg")
+        if os.path.exists(path):
+            continue
+        url = None
+        for ns in ("static-forever", "static-classic", "static"):
+            md = api(tok, "us", f"/data/wow/media/spell/{sid}", ns=ns) or {}
+            url = next((a.get("value") for a in md.get("assets", []) if a.get("key") == "icon"), None)
+            if url:
+                break
+        if not url:
+            print(f"  no icon for {pid}", file=sys.stderr)
+            continue
+        with urllib.request.urlopen(url, timeout=60) as r:
+            open(path, "wb").write(r.read())
+        print(f"  {pid}: {url.rsplit('/', 1)[-1]}")
 
 if __name__ == "__main__":
     main()
