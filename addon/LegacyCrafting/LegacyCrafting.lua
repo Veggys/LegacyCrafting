@@ -8,7 +8,7 @@ local D = ns.DATA
 
 local DB -- saved variables, set on ADDON_LOADED
 
-local GOLD, GREEN, GRAY, RED, WHITE, BLUE = "|cffd7b45a", "|cff33ff99", "|cff9d9d9d", "|cffff6b6b", "|cffffffff", "|cffc39bff"
+local GOLD, GREEN, GRAY, RED, WHITE, BLUE = "|cffd7b45a", "|cff7cc47a", "|cff9d9d9d", "|cffff6b6b", "|cffffffff", "|cffc39bff"
 local R = "|r"
 
 local RANKS = { A = 1, J = 2, X = 3, R = 4 }
@@ -595,10 +595,10 @@ end
 -- Icon and rarity color for an item name (icon works for any id; quality needs the item cached).
 ns.itemLook = function(nm)
   if not nm then return nil end
-  local id = (D.ids and D.ids[nm]) or (DB and DB.ids and DB.ids[nm])
-  local tex, q
+  local id = (D.ids and D.ids[nm]) or (D.pids and D.pids[nm]) or (DB and DB.ids and DB.ids[nm])
+  local tex, q = nil, D.qual and D.qual[nm]
   if id and C_Item and C_Item.GetItemIconByID then tex = C_Item.GetItemIconByID(id) end
-  if id and C_Item and C_Item.GetItemQualityByID then q = C_Item.GetItemQualityByID(id) end
+  if not q and id and C_Item and C_Item.GetItemQualityByID then q = C_Item.GetItemQualityByID(id) end
   if not q and GetItemInfo then local ok, _, _, qq = pcall(GetItemInfo, id or nm); if ok then q = qq end end
   if id and not q and C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
   local hex = q and q >= 2 and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q] and ITEM_QUALITY_COLORS[q].hex or nil

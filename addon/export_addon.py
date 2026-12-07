@@ -117,6 +117,7 @@ lua = ['-- Generated from the Crafting to 300 Guide data. Do not edit by hand.',
        ' vendor=' + L({k: int(G['P'].get(k) or 1) for k in vendor}) + ',',
        ' ids=' + L(ITEM_IDS) + ',',
        ' pids=' + L({v['name']: v['id'] for k, v in PRODUCTS.items() if not k.startswith('Enchant ')}) + ',',
+       ' qual=' + L({k: {'UNCOMMON': 2, 'RARE': 3, 'EPIC': 4}[v['q']] for k, v in _json.load(open('/home/claude/legacycrafting/data/item_meta.json')).items() if v.get('q') in ('UNCOMMON', 'RARE', 'EPIC')}) + ',',  # rarity, so names are colored before the game caches them
        '}', '']
 dst = '/home/claude/addon/LegacyCrafting/Data.lua'
 os.makedirs(os.path.dirname(dst), exist_ok=True)

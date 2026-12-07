@@ -2,6 +2,11 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.15.1
+
+- Crafted items in the sell list now show their icons too, and items are in their rarity color straight away instead of only after the game has loaded them.
+- "Profit" uses the same green as the site.
+
 ## 2.15.0
 
 - **New look to match the site:** black and purple instead of teal. Purple buttons, tabs and skill bar, gold Legacy point marks and training cards, and a thin purple line along the top of the window.
