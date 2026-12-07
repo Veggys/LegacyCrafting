@@ -1528,6 +1528,6 @@ script = script.replace('__PROFIMG__', json.dumps(_PROFIMG)).replace('__ICONS__'
 
 page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + sec_css + '\n' + macro_css + '\n'
         + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
-page = page.replace('<title>Crafting to 150 Guide</title>', '<title>Crafting to 300 Guide</title>')
+page = _re_v.sub(r'<title>[^<]*</title>', '<title>Legacy Crafting · WoW Forever crafting guide to 300</title>', page, count=1)
 open('/home/claude/guide/index.html', 'w').write(page)
 print('ok', len(page))
