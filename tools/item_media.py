@@ -49,6 +49,8 @@ def main():
     print(f"fetched {got}, missing {miss}, total known {len(meta)}")
 
 # Profession icons: the icon of each profession's Apprentice spell, as shown in the game's spellbook.
+PROF_LINES = {"alchemy": 171, "blacksmithing": 164, "enchanting": 333, "engineering": 202,
+              "leatherworking": 165, "tailoring": 197, "cooking": 185, "firstaid": 129}
 PROF_SPELLS = {"alchemy": 2259, "blacksmithing": 2018, "enchanting": 7411, "engineering": 4036,
                "leatherworking": 2108, "tailoring": 3908, "cooking": 2550, "firstaid": 3273}
 
@@ -60,9 +62,13 @@ def profession_icons(tok):
         if os.path.exists(path):
             continue
         url = None
-        for ns in ("static-forever", "static-classic", "static"):
-            md = api(tok, "us", f"/data/wow/media/spell/{sid}", ns=ns) or {}
+        # Classic-style spell icon first, then the profession's own icon from the retail API
+        tries = [(f"/data/wow/media/spell/{sid}", ns) for ns in ("static-forever", "static-classic", "static")]
+        tries += [(f"/data/wow/media/profession/{PROF_LINES[pid]}", ns) for ns in ("static-forever", "static-classic", "static")]
+        for path_, ns in tries:
+            md = api(tok, "us", path_, ns=ns) or {}
             url = next((a.get("value") for a in md.get("assets", []) if a.get("key") == "icon"), None)
+            print(f"  {pid}: {path_} [{ns}] -> {url}")
             if url:
                 break
         if not url:
