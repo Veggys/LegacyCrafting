@@ -825,7 +825,7 @@ def _mkcard(g, items):
 market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-labelledby="t-market" hidden><div class="wrap">
   <h2>Endgame market</h2>
   <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours.</p>
-  <p class="mkintro">What raiders and crafters buy at level 60, by profession. Each item's price today is set against its last 7 days, so you can see when it's worth posting and when to hang on to it.</p>
+  <p class="mkintro">What raiders and crafters buy at level 60, by profession, most valuable first. Each item's price today is set against its last 7 days, so you can see when it's worth posting and when to hang on to it.</p>
   <ul class="mklegend">
     <li><span class="tt sell">Sell now</span> At least 15% above its 7-day average, and still selling.</li>
     <li><span class="tt hold">Hold</span> 10% or more below its average. Keep yours, or buy some cheap.</li>
@@ -1378,7 +1378,9 @@ script = '''<script>
     for(const g in G){
       const box=document.querySelector('.mkrows[data-grp="'+g+'"]');if(!box)continue;
       const out=[];
-      for(const k in G[g]){
+      // most valuable first; items with no listings at the bottom
+      const order=Object.keys(G[g]).sort((a,b)=>(now[b]||0)-(now[a]||0));
+      for(const k of order){
         const cur=now[k];const i=col[k];
         const series=i==null?[]:dates.map(d=>({d,p:days[d][i]||0})).filter(x=>x.p>0);
         const prior=series.filter(x=>x.d!==today).map(x=>x.p);maxPrior=Math.max(maxPrior,prior.length);
