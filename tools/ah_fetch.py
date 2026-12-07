@@ -19,6 +19,10 @@ sold. Some of those are cancellations, so it's an estimate. Totals over the last
 "sold per day" once there are 6+ hours of snapshots. Runs hourly; the page is only rewritten every
 3 hours (AH_WRITE=0 in between) so the repository doesn't grow too fast.
 
+Market tab. data/items.json "market" lists endgame goods per profession (herbs, ore, leather, salt,
+flasks, essences, shards). They get prices in every market (D.mk), listed and sold counts, and daily
+history in D.mh like the route materials.
+
 Price: average of the cheapest 15% of listed units (at least 20 units for materials, 3 for gear,
 or everything listed if less), so a few lowball listings don't set the price.
 """
@@ -137,7 +141,12 @@ def main():
     m = BLOCK.search(page)
     D = json.loads(m.group(2))
     names = dict(ITEMS["materials"]); names.update(ITEMS["products"])
-    commodity_like = set(ITEMS["materials"].values())
+    MARKET = {}  # endgame goods for the Market tab (herbs, ore, leather, flasks, essences...)
+    for grp in (ITEMS.get("market") or {}).values():
+        MARKET.update(grp)
+    names.update(MARKET)
+    commodity_like = set(ITEMS["materials"].values()) | set(MARKET.values())
+    mk_out = {}
     markets = D.setdefault("markets", {})
     listed_out, sold_out, sold_hours = {}, {}, {}
     id_name = {iid: nm for nm, iid in names.items()}
@@ -173,6 +182,7 @@ def main():
                     if p:
                         got[nm] = p
                         listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
+                mk_out.setdefault(key, {})[fac] = {k: v for k, v in got.items() if k in MARKET}
                 mats = {k: v for k, v in got.items() if k in ITEMS["materials"]}
                 prods = {k: v for k, v in got.items() if k in ITEMS["products"]}
                 if key == "US-PvE":
@@ -221,8 +231,16 @@ def main():
     D["sold"] = {k: {f: [v.get(nm, -1) for nm in ix] for f, v in fv.items()} for k, fv in sold_out.items()} or old_sold
     D["soldH"] = sold_hours or D.get("soldH", {})
     D.pop("listed", None)
+    # Market tab prices, every market (items with no listing keep their last price)
+    old_mk = D.get("mk") or {}
+    for k, fv in mk_out.items():
+        for f, prices in fv.items():
+            merged = dict((old_mk.get(k) or {}).get(f) or {})
+            merged.update(prices)
+            old_mk.setdefault(k, {})[f] = {nm: p for nm, p in merged.items() if nm in MARKET}
+    D["mk"] = old_mk
     # Daily material prices per market (last HIST_DAYS days), aligned to D["mh"]["mix"]
-    mix = sorted(ITEMS["materials"])
+    mix = sorted(set(ITEMS["materials"]) | set(MARKET))
     oldmh = D.get("mh") or {}
     omix = oldmh.get("mix") or []
     hist = {}
@@ -235,7 +253,8 @@ def main():
             cur = dict(prices)
             if k == "US-PvE":
                 cur = dict(D["auction"] if f == "alliance" else D["auctionHorde"])
-            hist.setdefault(k, {}).setdefault(f, {})[today] = {nm: p for nm, p in cur.items() if nm in ITEMS["materials"]}
+            cur.update((D["mk"].get(k) or {}).get(f) or {})
+            hist.setdefault(k, {}).setdefault(f, {})[today] = {nm: p for nm, p in cur.items() if nm in ITEMS["materials"] or nm in MARKET}
     D["mh"] = {"mix": mix, "d": {k: {f: {day: [days[day].get(nm, 0) for nm in mix] for day in sorted(days)[-HIST_DAYS:]}
                                      for f, days in fv.items()} for k, fv in hist.items()}}
     save_state(state)

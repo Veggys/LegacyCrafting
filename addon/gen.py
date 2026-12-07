@@ -1129,6 +1129,10 @@ pdata = {'asOf':(CUR or {}).get('asOf','2026-12-03'),'market':'US Normal (PvE). 
          'products':sellplan.product_names(),
          'productVendor':(CUR or {}).get('productVendor',{}),
          'markets':(CUR or {}).get('markets',{})}
+# Keep everything else the price job wrote (per-market history, listed/sold counts, Market tab prices...).
+# Rebuilding the page must never wipe it; the job only fills these in every 3 hours.
+for _k, _v in (CUR or {}).items():
+    pdata.setdefault(_k, _v)
 SELL = {}
 for _p in profs:
     _plan = sellplan.plan(_p, step_mats, KEEP)

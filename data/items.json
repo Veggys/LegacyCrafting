@@ -240,5 +240,69 @@
   "Soothing Spices": 3713,
   "Stranglethorn Seed": 17035,
   "Weak Flux": 2880
+ },
+ "market": {
+  "Herbalism": {
+   "Black Lotus": 13468,
+   "Dreamfoil": 13463,
+   "Mountain Silversage": 13465,
+   "Plaguebloom": 13466,
+   "Icecap": 13467,
+   "Golden Sansam": 13464,
+   "Gromsblood": 8846,
+   "Sungrass": 8838
+  },
+  "Mining": {
+   "Thorium Ore": 10620,
+   "Thorium Bar": 12359,
+   "Arcane Crystal": 12363,
+   "Dark Iron Ore": 11370,
+   "Star Ruby": 7910,
+   "Huge Emerald": 12364,
+   "Azerothian Diamond": 12800,
+   "Blue Sapphire": 12361,
+   "Large Opal": 12799
+  },
+  "Skinning": {
+   "Rugged Leather": 8170,
+   "Thick Leather": 4304,
+   "Rugged Hide": 8171,
+   "Devilsaur Leather": 15417,
+   "Core Leather": 17012
+  },
+  "Leatherworking": {
+   "Deeprock Salt": 8150,
+   "Refined Deeprock Salt": 15409,
+   "Cured Rugged Hide": 15407,
+   "Enchanted Leather": 12810
+  },
+  "Tailoring": {
+   "Runecloth": 14047,
+   "Bolt of Runecloth": 14048,
+   "Felcloth": 14256,
+   "Mooncloth": 14342
+  },
+  "Alchemy": {
+   "Flask of the Titans": 13510,
+   "Flask of Supreme Power": 13512,
+   "Flask of Distilled Wisdom": 13511,
+   "Arcanite Bar": 12360,
+   "Elixir of the Mongoose": 13452,
+   "Greater Fire Protection Potion": 13457,
+   "Major Mana Potion": 13444,
+   "Essence of Fire": 7078,
+   "Essence of Water": 7080,
+   "Essence of Earth": 7076,
+   "Essence of Air": 7082,
+   "Living Essence": 12803,
+   "Essence of Undeath": 12808
+  },
+  "Enchanting": {
+   "Large Brilliant Shard": 14344,
+   "Small Brilliant Shard": 14343,
+   "Illusion Dust": 16204,
+   "Greater Eternal Essence": 16203,
+   "Nexus Crystal": 20725
+  }
  }
 }

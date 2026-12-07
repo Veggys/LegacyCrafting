@@ -16,6 +16,8 @@ def main():
     names = {}
     for group in ("materials", "products", "vendor"):
         names.update(items.get(group, {}))
+    for grp in (items.get("market") or {}).values():
+        names.update(grp)
     names.update(json.load(open(os.path.join(ROOT, "data", "item_ids.json"))))
     meta_path = os.path.join(ROOT, "data", "item_meta.json")
     meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
@@ -30,6 +32,11 @@ def main():
             continue
         js = api(tok, "us", f"/data/wow/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/item/{iid}", ns="static") or {}
         q = (js.get("quality") or {}).get("type")
+        api_name = js.get("name")
+        if isinstance(api_name, dict):
+            api_name = api_name.get("en_US")
+        if api_name and api_name != nm:
+            print(f"  NAME MISMATCH {iid}: ours {nm!r}, Blizzard {api_name!r}", file=sys.stderr)
         md = api(tok, "us", f"/data/wow/media/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/media/item/{iid}", ns="static") or {}
         url = next((a.get("value") for a in md.get("assets", []) if a.get("key") == "icon"), None)
         if url and not os.path.exists(path):
@@ -50,9 +57,11 @@ def main():
 
 # Profession icons: the icon of each profession's Apprentice spell, as shown in the game's spellbook.
 PROF_LINES = {"alchemy": 171, "blacksmithing": 164, "enchanting": 333, "engineering": 202,
-              "leatherworking": 165, "tailoring": 197, "cooking": 185, "firstaid": 129}
+              "leatherworking": 165, "tailoring": 197, "cooking": 185, "firstaid": 129,
+              "herbalism": 182, "mining": 186, "skinning": 393}
 PROF_SPELLS = {"alchemy": 2259, "blacksmithing": 2018, "enchanting": 7411, "engineering": 4036,
-               "leatherworking": 2108, "tailoring": 3908, "cooking": 2550, "firstaid": 3273}
+               "leatherworking": 2108, "tailoring": 3908, "cooking": 2550, "firstaid": 3273,
+               "herbalism": 2366, "mining": 2575, "skinning": 8613}
 
 def profession_icons(tok):
     d = os.path.join(ROOT, "icons", "prof")
