@@ -19,11 +19,14 @@ def qclass(name):
     m = META.get(name)
     return 'q-' + QCODE.get(m.get('q'), 'c') if m else 'q-c'
 
-def item_icon(name, size=''):
+def item_icon(name, size='', prof=None):
     m = META.get(name)
     cls = f'ii {qclass(name)}{" " + size if size else ""}'
     if m and os.path.exists(f'/home/claude/legacycrafting/icons/items/{m["id"]}.jpg'):
         return f'<img class="{cls}" src="icons/items/{m["id"]}.jpg" alt="" loading="lazy" width="28" height="28">'
+    if prof and os.path.exists(f'/home/claude/legacycrafting/icons/prof/{prof}.jpg'):
+        # A recipe that makes no item (an enchant, say): the profession's icon
+        return f'<img class="ii q-c" src="icons/prof/{prof}.jpg" alt="" loading="lazy" width="28" height="28">'
     return f'<span class="{cls} noimg" aria-hidden="true"></span>'
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@400;500'
@@ -110,9 +113,14 @@ a.live:hover{text-decoration:underline}
 .sheet-done{box-shadow:var(--glow);display:block;width:100%;margin-top:18px;min-height:52px;border:0;border-radius:6px;background:var(--gold);color:var(--on);font:700 17px var(--fd);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 
 /* hero */
-body .hero.photo{background:var(--bg) url(hero.jpg) center top/cover no-repeat!important;padding-block:36px 30px!important;min-height:0!important}
-@media(max-width:900px){body .hero.photo{background-image:url(hero-sm.jpg)!important}}
-body .hero.photo::before{background:linear-gradient(180deg,rgba(14,18,17,.62) 0%,rgba(14,18,17,.88) 55%,#0e1211 100%)!important}
+body .hero.photo{background:
+  radial-gradient(60% 70% at 85% 10%,rgba(166,107,255,.22),transparent 70%),
+  radial-gradient(45% 55% at 0% 100%,rgba(166,107,255,.10),transparent 70%),
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,
+  var(--bg)!important;padding-block:40px 34px!important;min-height:0!important;border-bottom:1px solid var(--line)}
+body .hero.photo::before{background:linear-gradient(180deg,transparent 60%,var(--bg))!important}
+body .herocredit{display:none}
 body .hero h1{font-size:clamp(40px,9vw,72px);text-transform:uppercase;margin:6px 0 12px}
 body .hero .tag{font:600 13px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 body .hero p{font-size:16px;color:var(--ink2);max-width:60ch}

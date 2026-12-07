@@ -607,7 +607,7 @@ def steps_table(p, steps=None, cls='step'):
         nt = NOTES.get(p['id'],{}).get(st[0])
         nid = f"n-{p['id']}-{a_}" + ('' if cls == 'step' else '-alt')
         ch = f'<button class="chev" type="button" aria-expanded="false" aria-controls="{nid}" aria-label="Show tip for {E(st[1])}" title="Show tip"></button>' if nt else ''
-        out.append(f'<tr class="{cls}{" hasnote" if nt else ""}" data-b="{b}" data-s="{a_}" data-e="{b_}" data-m="{E(mj)}" data-p="{E(pj)}"><td>{st[0]}</td><td>{RD.item_icon(st[1])}<span class="nm {RD.qclass(st[1])}">{E(st[1])}</span>{badge}</td><td class="n">{st[2]}</td><td>{ch}{E(st[3])}</td></tr>')
+        out.append(f'<tr class="{cls}{" hasnote" if nt else ""}" data-b="{b}" data-s="{a_}" data-e="{b_}" data-m="{E(mj)}" data-p="{E(pj)}"><td>{st[0]}</td><td>{RD.item_icon(st[1], prof=p["id"])}<span class="nm {RD.qclass(st[1])}">{E(st[1])}</span>{badge}</td><td class="n">{st[2]}</td><td>{ch}{E(st[3])}</td></tr>')
         if nt: out.append(f'<tr class="note" data-b="{b}" id="{nid}" hidden><td data-l=""></td><td colspan="3" data-l="">{nt}</td></tr>')
         if b_ in (150,225,300) and not p.get('secondary'):
             out.append(f'<tr class="legacy" data-b="{b}" data-t="{b_}"><td>{b_}</td><td colspan="3"><span class="star" aria-hidden="true">{gicon("legacy")}</span> <b>Legacy point</b> for reaching {b_} {p["name"]}</td></tr>')
