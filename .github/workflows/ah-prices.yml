@@ -1,47 +1,82 @@
 name: Auction house prices
+# Hourly snapshots for sales estimates. GitHub delays or skips scheduled runs a lot, so one run stays
+# up for about 5 hours, taking a snapshot every hour, then starts the next run itself. The page is
+# rewritten every 3rd hour. Only one run is active at a time (concurrency); a run that arrives while
+# one is going waits, and the newest waiting run replaces older ones, so the chain never doubles up.
+# The schedule is a backup that restarts the chain if it ever breaks.
+# To deploy a change to ah_fetch.py right away, cancel the running run; the pushed one then starts.
 on:
   schedule:
-    - cron: '17 * * * *'   # hourly, to track sales; the page itself is rewritten every 3 hours
+    - cron: '17 */3 * * *'
   workflow_dispatch:
+    inputs:
+      rounds:
+        description: Hourly snapshots in this run before it starts the next one
+        default: '6'
   push:
     branches: [main]
     paths: ['tools/ah_fetch.py', '.github/workflows/ah-prices.yml']
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: ah-prices
   cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - name: Restore last snapshot (for sales estimates)
         uses: actions/cache/restore@v4
         with:
           path: .ahstate
           key: ah-state-${{ github.run_id }}
           restore-keys: ah-state-
-      - name: Fetch from Blizzard
+      - name: Snapshot every hour
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          ROUNDS: ${{ github.event.inputs.rounds || '6' }}
+          EVENT: ${{ github.event_name }}
         run: |
-          # Rewrite the page every 3rd hour (and on manual or push runs); other hours only keep the snapshot
-          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( 10#$(date -u +%H) % 3 )) -ne 0 ]; then export AH_WRITE=0; fi
-          python3 tools/ah_fetch.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          for r in $(seq 1 "$ROUNDS"); do
+            start=$(date +%s)
+            # Work on the newest page, so a site rebuild pushed in between isn't overwritten
+            git fetch -q origin main && git reset -q --hard origin/main
+            write=0
+            [ $(( 10#$(date -u +%H) % 3 )) -eq 0 ] && write=1
+            [ "$r" -eq 1 ] && [ "$EVENT" != "schedule" ] && write=1
+            echo "== round $r/$ROUNDS at $(date -u +%H:%MZ), write=$write"
+            AH_WRITE=$write python3 tools/ah_fetch.py || echo "fetch failed this round"
+            if [ "$write" = 1 ]; then
+              git add index.html
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Prices from Blizzard API $(date -u +%Y-%m-%dT%H:%MZ)"
+                for i in 1 2 3; do
+                  if git pull -q --rebase origin main && git push -q origin main; then break; fi
+                  git rebase --abort 2>/dev/null || true
+                  sleep 10
+                done
+              fi
+            fi
+            if [ "$r" -lt "$ROUNDS" ]; then
+              wait=$(( 3600 - ($(date +%s) - start) )); [ "$wait" -gt 0 ] && sleep "$wait"
+            fi
+          done
       - name: Save snapshot
         if: always()
         uses: actions/cache/save@v4
         with:
           path: .ahstate
           key: ah-state-${{ github.run_id }}
-      - name: Commit results
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git diff --cached --quiet && exit 0
-          git commit -m "Prices from Blizzard API $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
+      - name: Start the next run
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ah-prices.yml --ref main
