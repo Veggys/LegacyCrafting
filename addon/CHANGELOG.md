@@ -2,6 +2,13 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.15.0
+
+- **New look to match the site:** black and purple instead of teal. Purple buttons, tabs and skill bar, gold Legacy point marks and training cards, and a thin purple line along the top of the window.
+- **Item icons and rarity colors:** shopping lists and the sell list show each item's icon, with uncommon, rare and epic items in their rarity color. The Profit view colors crafted items the same way.
+- **Clearer sell list:** the better of Auction and Vendor now gets a soft purple highlight instead of colored text, and the other price is dimmed. In the step card the better price has a small purple marker.
+- Gold, silver and copper use the same colors as the site.
+
 ## 2.14.2
 
 - The guide moved to **legacycraftingguide.com**. The addon's Guide link points there (the old address still redirects).

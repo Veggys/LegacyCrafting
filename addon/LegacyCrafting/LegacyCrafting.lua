@@ -8,7 +8,7 @@ local D = ns.DATA
 
 local DB -- saved variables, set on ADDON_LOADED
 
-local GOLD, GREEN, GRAY, RED, WHITE, BLUE = "|cffffd100", "|cff33ff99", "|cff9d9d9d", "|cffff6b6b", "|cffffffff", "|cff7fbfff"
+local GOLD, GREEN, GRAY, RED, WHITE, BLUE = "|cffd7b45a", "|cff33ff99", "|cff9d9d9d", "|cffff6b6b", "|cffffffff", "|cffc39bff"
 local R = "|r"
 
 local RANKS = { A = 1, J = 2, X = 3, R = 4 }
@@ -393,7 +393,7 @@ markBtn:RegisterForClicks("AnyUp", "AnyDown")
 markBtn:SetAttribute("type", "macro")
 local markBG = markBtn:CreateTexture(nil, "BACKGROUND")
 markBG:SetAllPoints()
-markBG:SetColorTexture(0.20, 0.45, 0.40, 0.95)
+markBG:SetColorTexture(0.30, 0.18, 0.52, 0.95)
 local markHL = markBtn:CreateTexture(nil, "HIGHLIGHT")
 markHL:SetAllPoints()
 markHL:SetColorTexture(1, 1, 1, 0.12)
@@ -592,12 +592,25 @@ local function sellUnit(name)
   return a or v
 end
 
+-- Icon and rarity color for an item name (icon works for any id; quality needs the item cached).
+ns.itemLook = function(nm)
+  if not nm then return nil end
+  local id = (D.ids and D.ids[nm]) or (DB and DB.ids and DB.ids[nm])
+  local tex, q
+  if id and C_Item and C_Item.GetItemIconByID then tex = C_Item.GetItemIconByID(id) end
+  if id and C_Item and C_Item.GetItemQualityByID then q = C_Item.GetItemQualityByID(id) end
+  if not q and GetItemInfo then local ok, _, _, qq = pcall(GetItemInfo, id or nm); if ok then q = qq end end
+  if id and not q and C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
+  local hex = q and q >= 2 and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q] and ITEM_QUALITY_COLORS[q].hex or nil
+  return tex, hex
+end
+
 local function money(c)
   if not c then return "" end
   local g, s, cp = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
-  if g > 0 then return string.format("|cffffd100%dg|r |cffc7c7cf%ds|r", g, s) end
-  if s > 0 then return string.format("|cffc7c7cf%ds|r |cffeda55f%dc|r", s, cp) end
-  return string.format("|cffeda55f%dc|r", cp)
+  if g > 0 then return string.format("|cffd7b45a%dg|r |cffb8c0c6%ds|r", g, s) end
+  if s > 0 then return string.format("|cffb8c0c6%ds|r |cffc98757%dc|r", s, cp) end
+  return string.format("|cffc98757%dc|r", cp)
 end
 
 local function sendToAuctionator(listName, items)
@@ -1217,14 +1230,14 @@ end
 ------------------------------------------------------------------------
 
 local C = {
-  bg = { 0.067, 0.075, 0.094, 0.97 },
-  edge = { 0.20, 0.22, 0.27, 1 },
-  card = { 0.110, 0.125, 0.160, 1 },
-  text = { 0.92, 0.93, 0.95 },
-  dim = { 0.58, 0.61, 0.67 },
-  train = { 1.00, 0.55, 0.30 },
-  craft = { 0.30, 0.80, 0.65 },
-  bar = { 0.30, 0.80, 0.65 },
+  bg = { 0.035, 0.035, 0.043, 0.97 },   -- #09090b
+  edge = { 0.17, 0.17, 0.20, 1 },       -- #2b2b33
+  card = { 0.071, 0.071, 0.086, 1 },    -- #121216
+  text = { 0.91, 0.91, 0.94 },          -- #e9e7f0
+  dim = { 0.56, 0.55, 0.61 },           -- #8e8b9b
+  train = { 0.84, 0.71, 0.35 },         -- gold, training stops
+  craft = { 0.65, 0.42, 1.00 },         -- #a66bff, the site's purple
+  bar = { 0.65, 0.42, 1.00 },
 }
 
 local ICON = {
@@ -1260,13 +1273,13 @@ end
 local function flatButton(parent, label, w, h, primary)
   local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
   b:SetSize(w, h or 22)
-  local base = primary and { 0.20, 0.45, 0.40, 1 } or { 0.16, 0.18, 0.23, 1 }
-  local hover = primary and { 0.25, 0.55, 0.48, 1 } or { 0.22, 0.25, 0.31, 1 }
-  backdrop(b, base, primary and { 0.30, 0.65, 0.55, 1 } or C.edge)
+  local base = primary and { 0.30, 0.18, 0.52, 1 } or { 0.10, 0.10, 0.12, 1 }
+  local hover = primary and { 0.38, 0.24, 0.64, 1 } or { 0.16, 0.15, 0.20, 1 }
+  backdrop(b, base, primary and { 0.65, 0.42, 1.00, 1 } or C.edge)
   b.label = text(b, "small", C.text, "CENTER")
   b.label:SetPoint("CENTER")
   b.label:SetText(label)
-  local off = { 0.13, 0.14, 0.17, 1 }
+  local off = { 0.07, 0.07, 0.08, 1 }
   b:SetScript("OnEnter", function(self)
     if self.usable ~= false then self:SetBackdropColor(unpack(hover)) end
     if self.tip then GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(self.tip, 1, 1, 1, 1, true); GameTooltip:Show() end
@@ -1278,7 +1291,7 @@ local function flatButton(parent, label, w, h, primary)
     self.usable = on and true or false
     if on then self:Enable() else self:Disable() end
     self:SetBackdropColor(unpack(on and base or off))
-    self:SetBackdropBorderColor(unpack(on and (primary and { 0.30, 0.65, 0.55, 1 } or C.edge) or C.edge))
+    self:SetBackdropBorderColor(unpack(on and (primary and { 0.65, 0.42, 1.00, 1 } or C.edge) or C.edge))
     self.label:SetTextColor(unpack(on and C.text or { 0.45, 0.47, 0.52 }))
   end
   return b
@@ -1301,6 +1314,11 @@ frame:RegisterForDrag("LeftButton")
 frame:Hide()
 backdrop(frame, C.bg, C.edge)
 tinsert(UISpecialFrames, "LegacyCraftingFrame")
+do -- thin purple line along the top, like the site's header
+  local t = frame:CreateTexture(nil, "OVERLAY")
+  t:SetTexture(FLAT); t:SetVertexColor(0.65, 0.42, 1.00, 0.9); t:SetHeight(2)
+  t:SetPoint("TOPLEFT", 1, -1); t:SetPoint("TOPRIGHT", -1, -1)
+end
 
 frame:SetScript("OnDragStart", function(self) self.anchored = nil; self:StartMoving() end)
 frame:SetScript("OnDragStop", function(self)
@@ -1315,7 +1333,7 @@ close:SetPoint("TOPRIGHT", -8, -8)
 close.x = text(close, "big", C.dim, "CENTER")
 close.x:SetPoint("CENTER", 0, 1)
 close.x:SetText("x")
-close:SetScript("OnEnter", function(self) self.x:SetTextColor(1, 1, 1) end)
+close:SetScript("OnEnter", function(self) self.x:SetTextColor(0.76, 0.61, 1.00) end)
 close:SetScript("OnLeave", function(self) self.x:SetTextColor(unpack(C.dim)) end)
 close:SetScript("OnClick", function() frame:Hide() end)
 -- Version, small and quiet, beside the close button (read from the .toc)
@@ -1454,7 +1472,7 @@ skillFS:SetPoint("TOPRIGHT", -PAD, -54)
 local BARW = W - PAD * 2
 local barBG = frame:CreateTexture(nil, "ARTWORK")
 barBG:SetTexture(FLAT)
-barBG:SetVertexColor(0.16, 0.18, 0.23)
+barBG:SetVertexColor(0.13, 0.13, 0.16)
 barBG:SetSize(BARW, 6)
 barBG:SetPoint("TOPLEFT", PAD, -78)
 local barFill = frame:CreateTexture(nil, "OVERLAY")
@@ -1475,7 +1493,7 @@ legacyFS:SetPoint("TOPLEFT", PAD, -92)
 legacyFS:SetWidth(BARW)
 
 -- View tabs: leveling route or profit
-local TAB_ON, TAB_OFF, TAB_HOVER = { 0.20, 0.45, 0.40, 1 }, { 0.13, 0.15, 0.19, 1 }, { 0.22, 0.25, 0.31, 1 }
+local TAB_ON, TAB_OFF, TAB_HOVER = { 0.30, 0.18, 0.52, 1 }, { 0.07, 0.07, 0.08, 1 }, { 0.16, 0.15, 0.20, 1 }
 local tabs = {}
 for i, def in ipairs({ { "level", "Level up" }, { "profit", "Profit" } }) do
   local b = flatButton(frame, def[2], 80, 20, false)
@@ -1538,7 +1556,7 @@ cardBody:SetWidth(CW - 28)
 cardBody:SetSpacing(3)
 -- Clickable trainer rows: name on top, where underneath, arrow on the right. Click = guide me there.
 local cardBtns = {}
-local ROW_BG, ROW_HOVER = { 0.16, 0.18, 0.23, 1 }, { 0.20, 0.30, 0.30, 1 }
+local ROW_BG, ROW_HOVER = { 0.10, 0.10, 0.12, 1 }, { 0.20, 0.14, 0.32, 1 }
 for i = 1, 4 do
   local b = CreateFrame("Button", nil, card, "BackdropTemplate")
   b:SetSize(CW - 28, 40)
@@ -1586,7 +1604,7 @@ local sellFS = text(body, "small", C.text)
 sellFS:SetWidth(CW - 4)
 local secTitle, secTotal, secBand, secIcon, secRule = {}, {}, {}, {}, {}
 local SEC_ICON = { MEDIA .. "gavel", MEDIA .. "twocoins", "Interface\\Minimap\\Tracking\\Banker", "Interface\\GossipFrame\\TabardGossipIcon", MEDIA .. "gavel", MEDIA .. "twocoins" }
-local SEC_COLOR = { { 0.95, 0.75, 0.35 }, { 0.55, 0.80, 0.95 }, { 0.79, 0.65, 0.95 }, { 0.50, 0.85, 0.55 }, { 0.30, 0.80, 0.65 }, { 0.30, 0.80, 0.65 } }
+local SEC_COLOR = { { 0.76, 0.61, 1.00 }, { 0.84, 0.71, 0.35 }, { 0.71, 0.68, 0.80 }, { 0.49, 0.77, 0.48 }, { 0.76, 0.61, 1.00 }, { 0.76, 0.61, 1.00 } }
 for i = 1, 6 do
   secBand[i] = body:CreateTexture(nil, "BACKGROUND")
   secBand[i]:SetTexture(FLAT)
@@ -1643,6 +1661,11 @@ local function row(i)
   if rows[i] then return rows[i] end
   local r = CreateFrame("Frame", nil, body)
   r:SetSize(dim.cw, 18)
+  r.icon = r:CreateTexture(nil, "ARTWORK")
+  r.icon:SetSize(15, 15)
+  r.icon:SetPoint("LEFT", 2, 0)
+  r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+  r.icon:Hide()
   r.name = text(r, "small", C.text)
   r.name:SetPoint("LEFT", 2, 0)
   r.name:SetWidth(dim.cw - 120)
@@ -1654,18 +1677,40 @@ local function row(i)
   r.cost2 = text(r, "small", C.dim, "RIGHT")
   r.cost2:SetPoint("RIGHT", -2, 0)
   r.cost2:Hide()
+  -- a faint purple fill behind the better of Auction / Vendor (1 or 2), nil for none
+  r.hl = r:CreateTexture(nil, "BACKGROUND", nil, 1)
+  r.hl:SetTexture(FLAT)
+  r.hl:SetVertexColor(0.65, 0.42, 1.00, 0.16)
+  r.hl:SetSize(70, 16)
+  r.hl:Hide()
+  r.best = function(which)
+    if not which then r.hl:Hide(); return end
+    r.hl:ClearAllPoints(); r.hl:SetPoint("RIGHT", which == 1 and -72 or 0, 0); r.hl:Show()
+    local fs, other = r.cost, r.cost2
+    if which == 2 then fs, other = r.cost2, r.cost end
+    other:SetAlpha(0.75); fs:SetAlpha(1)
+  end
+  -- name: the item's icon and its rarity color, like on the site
+  r.setItem = function(nm)
+    local tex, hex = ns.itemLook(nm)
+    r.name:ClearAllPoints()
+    if tex then r.icon:SetTexture(tex); r.icon:Show(); r.name:SetPoint("LEFT", 21, 0) else r.icon:Hide(); r.name:SetPoint("LEFT", 2, 0) end
+    r.name:SetText(nm and ((hex or "|cffe9e7f0") .. nm .. "|r") or "")
+    r.name:SetTextColor(1, 1, 1)
+  end
   -- two = true: Auction and Vendor columns side by side (the sell list)
   r.setTwo = function(two)
     r.qty:ClearAllPoints(); r.cost:ClearAllPoints()
     if two then
       r.qty:SetPoint("RIGHT", -146, 0); r.cost:SetPoint("RIGHT", -74, 0); r.cost2:Show()
-      r.name:SetWidth(dim.cw - 196)
+      r.name:SetWidth(dim.cw - 216)
     else
       r.qty:SetPoint("RIGHT", -70, 0); r.cost:SetPoint("RIGHT", -2, 0); r.cost2:Hide(); r.cost2:SetText("")
-      r.name:SetWidth(dim.cw - 120)
+      r.name:SetWidth(dim.cw - 140)
       r.tip = nil
     end
     r:EnableMouse(two and true or false)
+    r.setItem(nil); r.best(nil); r.cost:SetAlpha(1); r.cost2:SetAlpha(1)
   end
   r:SetScript("OnEnter", function(self)
     if not self.tip then return end
@@ -1899,13 +1944,13 @@ Render = function()
   -- Header
   ui.nameFS:SetText(p.name)
   if st then
-    ui.skillFS:SetText(string.format("%d |cff9da1aa/ %d|r", v, max))
+    ui.skillFS:SetText(string.format("%d |cff8e8b9b/ %d|r", v, max))
   else
-    ui.skillFS:SetText("|cff9da1aaNot learned|r")
+    ui.skillFS:SetText("|cff8e8b9bNot learned|r")
   end
   ui.barFill:SetWidth(math.max(1, ui.dim.barw * math.min(v, 300) / 300))
   for i, pt in ipairs(LEGACY) do
-    if v >= pt then ui.marks[i]:SetVertexColor(1, 0.82, 0.3) else ui.marks[i]:SetVertexColor(0.45, 0.48, 0.55) end
+    if v >= pt then ui.marks[i]:SetVertexColor(0.84, 0.71, 0.35) else ui.marks[i]:SetVertexColor(0.36, 0.35, 0.42) end
   end
   local pt = nextLegacy(v)
   if not st then ui.legacyFS:SetText("Showing the route from skill 1.")
@@ -1943,7 +1988,7 @@ Render = function()
   if p.routes then
     local i = p.routeIdx or 1
     local nxt = i % #p.routes + 1
-    ui.routeBtn:SetLabel("Route: " .. p.routes[i].name .. "  |cff9da1aa·  switch to " .. p.routes[nxt].name .. "|r")
+    ui.routeBtn:SetLabel("Route: " .. p.routes[i].name .. "  |cff8e8b9b·  switch to " .. p.routes[nxt].name .. "|r")
     ui.routeBtn.tip = p.name .. " has two leveling routes. The steps and shopping list follow the one shown here."
     ui.routeBtn:SetScript("OnClick", function()
       DB.route = DB.route or {}
@@ -1999,10 +2044,10 @@ Render = function()
     local nxt = currentStep(p, v)
     local fb = lb.fallback
     if fb and nxt and nxt.r ~= fb.r then
-      bodyLines[#bodyLines + 1] = string.format("|cff9da1aa%s needs character level %d, and so does %s, the recipe for %d-%d. You're level %d.|r",
+      bodyLines[#bodyLines + 1] = string.format("|cff8e8b9b%s needs character level %d, and so does %s, the recipe for %d-%d. You're level %d.|r",
         what, lb.req, nxt.r, nxt.s, nxt.e, lb.lvl)
     else
-      bodyLines[#bodyLines + 1] = string.format("|cff9da1aa%s needs character level %d. You're level %d.|r", what, lb.req, lb.lvl)
+      bodyLines[#bodyLines + 1] = string.format("|cff8e8b9b%s needs character level %d. You're level %d.|r", what, lb.req, lb.lvl)
     end
     if fb then
       bodyLines[#bodyLines + 1] = " "
@@ -2017,15 +2062,15 @@ Render = function()
       local cost, known = 0, true
       for _, k in ipairs(mats) do
         local h = have(k)
-        local mark = (h >= fb.m[k]) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
-        bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags)|r", mark, fb.m[k], k, h)
+        local mark = (h >= fb.m[k]) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff8e8b9b·|r "
+        bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff8e8b9b(%d in bags)|r", mark, fb.m[k], k, h)
         local short = math.max(0, fb.m[k] - h)
         if short > 0 then
           local each = PR.price(k)
           if each then cost = cost + each * short else known = false end
         end
       end
-      if cost > 0 then bodyLines[#bodyLines + 1] = "|cff9da1aaTo buy what you're missing: about " .. money(cost) .. (known and "" or " +") .. "|r" end
+      if cost > 0 then bodyLines[#bodyLines + 1] = "|cff8e8b9bTo buy what you're missing: about " .. money(cost) .. (known and "" or " +") .. "|r" end
       local open = tradeWindowOpen()
       showCraft = true
       ui.craftBtn:SetLabel(open and string.format("Reach %d now: craft %d %s", fb.e, fb.n, fb.r) or string.format("Craft %d %s  (open %s)", fb.n, fb.r, p.name))
@@ -2044,7 +2089,7 @@ Render = function()
     local title, extra = splitHead(tr.head)
     ui.cardTitle:SetText(title)
     local cap = RANK_CAP[tr.rank]
-    bodyLines[#bodyLines + 1] = "|cff9da1aa" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
+    bodyLines[#bodyLines + 1] = "|cff8e8b9b" .. (extra and (extra .. " · ") or "") .. "raises your cap to " .. (cap or "?") .. "|r"
     local trainers = trainersFor(p.id, tr.rank)
     for _, t in ipairs(trainers) do
       if nBtn >= #ui.cardBtns then break end
@@ -2053,12 +2098,12 @@ Render = function()
         ui.cardBtns[nBtn]:SetTrainer(t, whereOf(t) .. string.format("  (%.1f, %.1f)", t.x, t.y))
       else
         bodyLines[#bodyLines + 1] = " "
-        bodyLines[#bodyLines + 1] = t.name .. "  |cff9da1aa" .. whereOf(t) .. "|r"
+        bodyLines[#bodyLines + 1] = t.name .. "  |cff8e8b9b" .. whereOf(t) .. "|r"
       end
     end
     if tr.note ~= "" and not tr.note:find("^No skill above") then
       bodyLines[#bodyLines + 1] = " "
-      bodyLines[#bodyLines + 1] = "|cff9da1aa" .. tr.note .. "|r"
+      bodyLines[#bodyLines + 1] = "|cff8e8b9b" .. tr.note .. "|r"
     end
     ui.afterFS:SetText(cur and ("After training: " .. cur.r .. "  (" .. cur.s .. "-" .. cur.e .. ")") or "")
   elseif cur and st and PR.isKnown(p, cur.r) == false then
@@ -2068,11 +2113,11 @@ Render = function()
     ui.cardKicker:SetText(string.format("Next: learn the recipe  ·  skill %d-%d", cur.s, cur.e))
     ui.cardTitle:SetText("Learn " .. cur.r)
     if cur.recipe then
-      bodyLines[#bodyLines + 1] = "|cff7fbfffWhere:|r " .. cur.recipe
+      bodyLines[#bodyLines + 1] = "|cffc39bffWhere:|r " .. cur.recipe
     else
       local cost = PR.trainCost(cur.r)
       bodyLines[#bodyLines + 1] = "Your " .. p.name .. " trainer teaches it" .. (cost and (" for " .. money(cost)) or "") .. "."
-      if not cost then bodyLines[#bodyLines + 1] = "|cff9da1aaThe price shows in the trainer's list.|r" end
+      if not cost then bodyLines[#bodyLines + 1] = "|cff8e8b9bThe price shows in the trainer's list.|r" end
       local rank = (max <= 75 and "A") or (max <= 150 and "J") or (max <= 225 and "X") or "R"
       for _, t in ipairs(trainersFor(p.id, rank)) do
         if nBtn >= #ui.cardBtns then break end
@@ -2089,17 +2134,17 @@ Render = function()
     local src = mp.src
     ui.accent:SetVertexColor(unpack(C.craft))
     ui.cardKicker:SetText("Next: make materials  ·  for " .. cur.r)
-    ui.cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", mp.r, mp.n))
-    bodyLines[#bodyLines + 1] = string.format("|cff9da1aaThe coming steps need %d %s. You have %d in your bags.|r", mp.need, mp.name, mp.have)
+    ui.cardTitle:SetText(string.format("%s  |cff8e8b9bx%d|r", mp.r, mp.n))
+    bodyLines[#bodyLines + 1] = string.format("|cff8e8b9bThe coming steps need %d %s. You have %d in your bags.|r", mp.need, mp.name, mp.have)
     local mats = {}
     for k in pairs(src.m) do mats[#mats + 1] = k end
     table.sort(mats)
     for _, k in ipairs(mats) do
       local q = scaled(src.m[k], mp.n, src.n)
       local h, inBank = have(k)
-      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
-      local bankTxt = (inBank > 0) and string.format(" · |cffc9a7f2%d in bank|r", inBank) or ""
-      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags%s|cff9da1aa)|r", mark, q, k, h, bankTxt)
+      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff8e8b9b·|r "
+      local bankTxt = (inBank > 0) and string.format(" · |cffb8c0c6%d in bank|r", inBank) or ""
+      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff8e8b9b(%d in bags%s|cff8e8b9b)|r", mark, q, k, h, bankTxt)
     end
     local open = tradeWindowOpen()
     showCraft = true
@@ -2116,30 +2161,30 @@ Render = function()
     ui.accent:SetVertexColor(unpack(C.craft))
     local rem = remainingCrafts(cur, v)
     ui.cardKicker:SetText(string.format("Next: craft  ·  skill %d-%d", cur.s, cur.e))
-    ui.cardTitle:SetText(string.format("%s  |cff9da1aax%d|r", cur.r, rem))
+    ui.cardTitle:SetText(string.format("%s  |cff8e8b9bx%d|r", cur.r, rem))
     local mats = {}
     for k in pairs(cur.m) do mats[#mats + 1] = k end
     table.sort(mats)
     for _, k in ipairs(mats) do
       local q = scaled(cur.m[k], rem, cur.n)
       local h, inBank = have(k)
-      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff9da1aa·|r "
-      local bankTxt = (inBank > 0) and string.format(" · |cffc9a7f2%d in bank|r", inBank) or ""
-      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff9da1aa(%d in bags%s|cff9da1aa)|r", mark, q, k, h, bankTxt)
+      local mark = (h >= q) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:12:12|t " or "|cff8e8b9b·|r "
+      local bankTxt = (inBank > 0) and string.format(" · |cffb8c0c6%d in bank|r", inBank) or ""
+      bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff8e8b9b(%d in bags%s|cff8e8b9b)|r", mark, q, k, h, bankTxt)
     end
-    if cur.anvil then bodyLines[#bodyLines + 1] = "|cff9da1aaCraft next to an anvil.|r" end
+    if cur.anvil then bodyLines[#bodyLines + 1] = "|cff8e8b9bCraft next to an anvil.|r" end
     if cur.sell then
       local nm = next(cur.sell)
       if nm then
         local a, vd = PR.sellPrices(nm)
-        local function show(c, other) if not c then return "|cff6b6f78?|r" end return (other and c > other) and ("|cff4dcca6" .. money(c) .. "|r") or money(c) end
+        local function show(c, other) if not c then return "|cff6b6f78?|r" end return (other and c > other) and (money(c) .. " |cffc39bff<|r") or money(c) end
         if a or vd then
-          bodyLines[#bodyLines + 1] = "|cff9da1aaEach " .. nm .. ":|r auction " .. show(a, vd) .. " |cff9da1aa·|r vendor " .. show(vd, a)
+          bodyLines[#bodyLines + 1] = "|cff8e8b9bEach " .. nm .. ":|r auction " .. show(a, vd) .. " |cff8e8b9b·|r vendor " .. show(vd, a)
         end
       end
     end
-    if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffRecipe:|r " .. cur.recipe end
-    if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cff7fbfffKeep:|r " .. cur.keep end
+    if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffRecipe:|r " .. cur.recipe end
+    if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffKeep:|r " .. cur.keep end
     if st then
       local slot = enchantSlot(cur.r)
       local open = tradeWindowOpen()
@@ -2162,7 +2207,7 @@ Render = function()
     local nextTrain = (tr and st and not due) and (" · train at " .. tr.t) or ""
     ui.afterFS:SetText(after and ("Then: " .. after.r .. "  (" .. after.s .. "-" .. after.e .. ")" .. nextTrain) or "")
   else
-    ui.accent:SetVertexColor(1, 0.82, 0.3)
+    ui.accent:SetVertexColor(0.84, 0.71, 0.35)
     ui.cardKicker:SetText("Done")
     ui.cardTitle:SetText("You've reached 300")
     if st then
@@ -2213,7 +2258,7 @@ Render = function()
     for _, g in ipairs(groups) do table.sort(g, function(x, z) return x.name < z.name end) end
     table.sort(owned)
 
-    ui.shopTitle:SetText("Shopping list  |cff9da1aa" .. BAND_NAME[b] .. "|r")
+    ui.shopTitle:SetText("Shopping list  |cff8e8b9b" .. BAND_NAME[b] .. "|r")
     ui.shopTitle:ClearAllPoints()
     ui.shopTitle:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
     local titleY = y
@@ -2246,15 +2291,14 @@ Render = function()
           r.setTwo(false)
           r:ClearAllPoints()
           r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
-          r.name:SetText(it.name)
-          r.name:SetTextColor(unpack(C.text))
+          r.setItem(it.name)
           r.qty:SetText(tostring((gi == 3 and it.take) or (gi == 4 and it.gtake) or it.buy))
           r.qty:SetTextColor(unpack(C.text))
           local each = (gi <= 2) and price(it.name) or nil
           if gi == 3 then
-            r.cost:SetText("|cff9da1aaIn bank|r")
+            r.cost:SetText("|cff8e8b9bIn bank|r")
           elseif gi == 4 then
-            r.cost:SetText("|cff9da1aaGuild bank|r")
+            r.cost:SetText("|cff8e8b9bGuild bank|r")
           elseif each then
             sub = sub + each * it.buy; subKnown = true
             r.cost:SetText(money(each * it.buy))
@@ -2268,7 +2312,7 @@ Render = function()
         if folded then
           for k = nStart + 1, n do ui.row(k):Hide() end
           y = secY - 5 + 30
-          ui.secTitle[gi]:SetText(LABEL[gi] .. string.format("  |cff9da1aa(%d)|r", #g))
+          ui.secTitle[gi]:SetText(LABEL[gi] .. string.format("  |cff8e8b9b(%d)|r", #g))
         end
         ui.secTotal[gi]:ClearAllPoints()
         ui.secTotal[gi]:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 8, -secY)
@@ -2344,10 +2388,9 @@ Render = function()
       h:ClearAllPoints()
       h:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
       h.name:SetText(""); h.qty:SetText("")
-      h.cost:SetText("|cff9da1aaAuction|r"); h.cost2:SetText("|cff9da1aaVendor|r")
+      h.cost:SetText("|cff8e8b9bAuction|r"); h.cost2:SetText("|cff8e8b9bVendor|r")
       h:Show()
       y = y + 18
-      local GREEN = "|cff4dcca6"
       for _, it in ipairs(sells) do
         local a, vd = PR.sellPrices(it.name)
         n = n + 1
@@ -2355,14 +2398,14 @@ Render = function()
         r.setTwo(true)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, -y)
-        r.name:SetText(it.name)
-        r.name:SetTextColor(unpack(C.text))
+        r.setItem(it.name)
         r.qty:SetText(tostring(it.qty))
         r.qty:SetTextColor(unpack(C.text))
         local aBest = a and (not vd or a > vd)
         local vBest = vd and (not a or vd > a)
-        r.cost:SetText(a and ((aBest and vd) and (GREEN .. money(a * it.qty) .. "|r") or money(a * it.qty)) or "|cff6b6f78?|r")
-        r.cost2:SetText(vd and ((vBest and a) and (GREEN .. money(vd * it.qty) .. "|r") or money(vd * it.qty)) or "|cff6b6f78?|r")
+        r.cost:SetText(a and money(a * it.qty) or "|cff6b6f78?|r")
+        r.cost2:SetText(vd and money(vd * it.qty) or "|cff6b6f78?|r")
+        r.best((aBest and vd) and 1 or (vBest and a) and 2 or nil)
         local tip = { it.name .. " x" .. it.qty }
         tip[#tip + 1] = "Auction (after the 5% cut): " .. (a and (money(a) .. " each") or "not scanned yet")
         tip[#tip + 1] = "Vendor: " .. (vd and (money(vd) .. " each") or "unknown")
@@ -2380,19 +2423,19 @@ Render = function()
       if sellFolded then
         for k = sellStart + 1, n do ui.row(k):Hide() end
         y = sellY + 30
-        ui.secTitle[gi]:SetText(string.format("Sell what you make  |cff9da1aa(%d)|r", #sells))
+        ui.secTitle[gi]:SetText(string.format("Sell what you make  |cff8e8b9b(%d)|r", #sells))
       end
       local txt
       if back > 0 then
         local net = grand - back
-        txt = "|cff9da1aaAt the better price for each:|r about " .. money(back) .. (unknown > 0 and " +" or "")
+        txt = "|cff8e8b9bAt the better price for each:|r about " .. money(back) .. (unknown > 0 and " +" or "")
         if grandKnown then
           txt = txt .. "  ·  " .. (net > 0 and ("net cost " .. money(net)) or (GREEN .. "profit " .. money(-net) .. "|r"))
         end
 
-        if not anyAH then txt = txt .. "\n|cff9da1aaScan prices at the auction house to compare.|r" end
+        if not anyAH then txt = txt .. "\n|cff8e8b9bScan prices at the auction house to compare.|r" end
       else
-        txt = "|cff9da1aaScan prices at the auction house to see what your crafts are worth.|r"
+        txt = "|cff8e8b9bScan prices at the auction house to see what your crafts are worth.|r"
       end
       ui.sellFS:ClearAllPoints()
       ui.sellFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
@@ -2720,15 +2763,15 @@ local function addSellLines(tt)
   tt:AddLine(" ")
   if a and vd and a ~= vd then
     if a > vd then
-      tt:AddLine("Sell on Auction House", 0.30, 0.80, 0.65)
+      tt:AddLine("Sell on Auction House", 0.76, 0.61, 1.00)
     else
-      tt:AddLine("Sell to Vendor", 0.30, 0.80, 0.65)
+      tt:AddLine("Sell to Vendor", 0.76, 0.61, 1.00)
     end
   else
-    tt:AddLine("Legacy Crafting", 0.30, 0.80, 0.65)
+    tt:AddLine("Legacy Crafting", 0.76, 0.61, 1.00)
   end
-  tt:AddDoubleLine("Auction (after 5% cut)", a and money(a) or "|cff9da1aanot scanned yet|r", 0.85, 0.85, 0.85, 1, 1, 1)
-  tt:AddDoubleLine("Vendor", vd and money(vd) or "|cff9da1aaunknown|r", 0.85, 0.85, 0.85, 1, 1, 1)
+  tt:AddDoubleLine("Auction (after 5% cut)", a and money(a) or "|cff8e8b9bnot scanned yet|r", 0.85, 0.85, 0.85, 1, 1, 1)
+  tt:AddDoubleLine("Vendor", vd and money(vd) or "|cff8e8b9bunknown|r", 0.85, 0.85, 0.85, 1, 1, 1)
   local listed = PR.scanListed(name)
   if a and listed then tt:AddDoubleLine("Listed at last scan", tostring(listed), 0.62, 0.63, 0.67, 0.62, 0.63, 0.67) end
   tt:Show()
@@ -2747,7 +2790,7 @@ end
 -- Bag tags: a small "AH" or "V" in the corner of crafted items in the default bags, whichever pays
 -- more (same rule as the tooltip). Bottom-right, or top-right when the stack count is there.
 -- Nothing is shown until both prices are known.
-local TAG_AH, TAG_V = { 0.30, 0.80, 0.65 }, { 0.85, 0.75, 0.45 }
+local TAG_AH, TAG_V = { 0.76, 0.61, 1.00 }, { 0.84, 0.71, 0.35 }
 local function tagFor(itemID, link)
   local name = itemID and BY_ID_SELL[itemID]
   if not name and link then

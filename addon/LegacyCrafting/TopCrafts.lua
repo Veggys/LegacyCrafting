@@ -5,7 +5,7 @@ local _, ns = ...
 local TC = {}
 ns.TC = TC
 
-local GREEN, ORANGE, DIM, RED = "|cff4dcca6", "|cffff9a6b", "|cff9da1aa", "|cffff5a4d"
+local GREEN, ORANGE, DIM, RED = "|cff7cc47a", "|cffff9a6b", "|cff8e8b9b", "|cffe2858b"
 -- Recipes known to have a cooldown, in case the game only reports one while it's running.
 local CD_PATTERNS = { "^Transmute", "^Mooncloth$" }
 
@@ -246,7 +246,7 @@ local function buildSlider(parent)
   h.backdrop(slider, { 0.13, 0.15, 0.19, 1 }, { 0.20, 0.22, 0.27, 1 })
   local thumb = slider:CreateTexture(nil, "OVERLAY")
   thumb:SetTexture("Interface\\Buttons\\WHITE8X8")
-  thumb:SetVertexColor(0.30, 0.80, 0.65, 1)
+  thumb:SetVertexColor(0.65, 0.42, 1.00, 1)
   thumb:SetSize(10, 16)
   slider:SetThumbTexture(thumb)
   slider:SetValueStep(1)
@@ -293,7 +293,7 @@ function TC.render(ui, y, p, Refresh)
   ui.secTitle[gi]:ClearAllPoints()
   ui.secTitle[gi]:SetPoint("LEFT", ui.secIcon[gi], "RIGHT", 7, 0)
   ui.secTitle[gi]:SetText("Your crafts by profit")
-  ui.secTitle[gi]:SetTextColor(0.30, 0.80, 0.65)
+  ui.secTitle[gi]:SetTextColor(0.76, 0.61, 1.00)
   ui.secTotal[gi]:ClearAllPoints()
   ui.secTotal[gi]:SetPoint("RIGHT", ui.secBand[gi], "RIGHT", -8, 0)
   ui.secTotal[gi]:SetText(DIM .. "Per craft|r")
@@ -362,17 +362,18 @@ function TC.render(ui, y, p, Refresh)
     local r = e.r
     c:SetWidth(cw)
     c.title:SetWidth(cw - 110)
-    c.title:SetText(r.name)
+    local _, hex = ns.itemLook and ns.itemLook(r.name)
+    c.title:SetText((hex or "") .. r.name .. (hex and "|r" or ""))
     local color
     if not e.known then
       color = { 0.45, 0.47, 0.52 }
       c.profit:SetText(DIM .. "no price|r")
     elseif e.profit > 0 then
-      color = { 0.30, 0.80, 0.65 }
+      color = { 0.49, 0.77, 0.48 }
       c.profit:SetText(GREEN .. "+" .. money(e.profit) .. "|r")
     else
-      color = { 0.85, 0.40, 0.35 }
-      c.profit:SetText("|cffd9665a-" .. money(-e.profit) .. "|r")
+      color = { 0.89, 0.52, 0.55 }
+      c.profit:SetText("|cffe2858b-" .. money(-e.profit) .. "|r")
     end
     c.rule:SetVertexColor(color[1], color[2], color[3], 1)
     local bits = {}
