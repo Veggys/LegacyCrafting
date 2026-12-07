@@ -26,26 +26,28 @@ def item_icon(name, size=''):
         return f'<img class="{cls}" src="icons/items/{m["id"]}.jpg" alt="" loading="lazy" width="28" height="28">'
     return f'<span class="{cls} noimg" aria-hidden="true"></span>'
 
-FONTS = ('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500'
+FONTS = ('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@400;500'
          '&family=Inter:wght@400;500;600&display=swap')
 
 TOPBAR = '''<div class="topbar" role="banner"><div class="tb-in">
-  <a class="brand" href="#costs" aria-label="Legacy Crafting, overview"><span class="mark" aria-hidden="true">LC</span><span class="wm1">Legacy</span><span class="wm2">Crafting</span></a>
-  <button class="mktbtn" type="button" aria-haspopup="dialog" aria-controls="mktsheet" aria-expanded="false"><span class="dot" aria-hidden="true"></span><span class="mktlbl">US Normal</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <a class="brand" href="#costs" aria-label="Legacy Crafting, overview"><span class="mark" aria-hidden="true"><span>LC</span></span><span class="wm1">Legacy</span><span class="wm2">Crafting</span></a>
+  <button class="mktbtn locbtn" type="button" data-sheet="loc" aria-haspopup="dialog" aria-controls="mktsheet" aria-expanded="false" title="Region, faction and city"><span class="dot" aria-hidden="true"></span><span class="mktlbl">US</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="mktbtn rulebtn" type="button" data-sheet="rule" aria-haspopup="dialog" aria-controls="mktsheet" aria-expanded="false" title="Ruleset"><span class="mktlbl">Normal</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <a class="tbaddon" href="#addon">Addon</a>
 </div></div>'''
 
 SHEET_OPEN = '''<div class="sheet" id="mktsheet" hidden><div class="sheet-bd" data-close></div>
 <div class="sheet-pn" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="grab" aria-hidden="true"></div>
-<h2 id="sheet-t">Your auction house</h2>'''
+<h2 id="sheet-t">Your location</h2>'''
 SHEET_CLOSE = '''<button class="sheet-done" type="button" data-close>Show these prices</button></div></div>'''
 
 CSS = r'''<style id="theme">
 :root,:root[data-theme]{color-scheme:dark;
-  --bg:#0e1211;--s1:#141a19;--s2:#1a2120;--s3:#212a28;--line:#27312f;--line2:#36433f;
-  --ink:#e2e7e3;--ink2:#c2cac5;--muted:#8a9591;--gold:#d0a24c;--gold2:#e3bd6c;--green:#7cc47a;--red:#de8572;--blue:#6fa6e8;
-  --card:var(--s1);--band:#1c2423;--band2:#151b1a;--code:#0b0f0e;
-  --fd:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#09090b;--s1:#111114;--s2:#17171c;--s3:#1f1f26;--line:#24242c;--line2:#33333e;
+  --ink:#e9e7f0;--ink2:#c5c2d0;--muted:#8e8b9b;--gold:#a66bff;--gold2:#c39bff;--green:#7cc47a;--red:#e2858b;--blue:#6fa6e8;
+  --glow:0 0 18px rgba(166,107,255,.28);--on:#0d0817;
+  --card:var(--s1);--band:#15151a;--band2:#0f0f12;--code:#060608;
+  --fd:"Rajdhani","Arial Narrow",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --qp:#9d9d9d;--qc:#e6e6e6;--qu:#72c95a;--qr:#5fa2ea;--qe:#b07ee8;--ql:#e7984c}
 html body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 html{scroll-padding-top:112px}
@@ -56,7 +58,7 @@ body p{color:var(--ink2)}
 body .band{padding:clamp(22px,4vw,48px) max(4.5vw,16px)}body .wrap{max-width:1100px}
 
 /* money: mono digits, colored unit letters */
-.mu{font-size:.78em;margin:0 0 0 .04em;font-family:var(--fm)}.mu-g{color:var(--gold)}.mu-s{color:#b8c0c6}.mu-c{color:#c98757}
+.mu{font-size:.78em;margin:0 0 0 .04em;font-family:var(--fm)}.mu-g{color:#d7b45a}.mu-s{color:#b8c0c6}.mu-c{color:#c98757}
 td.n,[data-bt],[data-all],[data-total],[data-net],.dp,.qty,.sl-v b,.sl-v span.v,.tile b,#f-cheap,#f-all{font-family:var(--fm);font-variant-numeric:tabular-nums;font-weight:500}
 
 /* rarity */
@@ -72,11 +74,14 @@ a.live:hover{text-decoration:underline}
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar{padding:0 max(4.5vw,16px)}
 .tb-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 0}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto;font-family:var(--fd);font-weight:700;font-size:clamp(18px,5vw,23px);white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
-.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:15px}
-.brand .wm1{color:var(--gold)}.brand .wm2{color:var(--ink)}
-@media(max-width:480px){.brand .wm2{display:none}.brand .mark{width:28px;height:28px;font-size:13px}.mktbtn,.tbaddon{padding:0 10px;font-size:13px}}
-.mktbtn{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:var(--s1);color:var(--gold2);font:600 14px var(--fd);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:clamp(18px,5vw,23px);white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
+.brand .mark{display:grid;place-items:center;width:26px;height:26px;margin:0 4px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:4px;box-shadow:var(--glow)}
+.brand .mark span{transform:rotate(-45deg);color:var(--gold2);font-size:12px;line-height:1}
+.brand .wm1{color:var(--ink)}.brand .wm2{color:var(--gold2)}
+@media(max-width:560px){.brand .wm1,.brand .wm2{display:none}.mktbtn,.tbaddon{padding:0 10px;font-size:14px}.tb-in{gap:8px}}
+.mktbtn{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:var(--s1);color:var(--ink);font:700 15px var(--fd);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.mktbtn:hover,.mktbtn[aria-expanded=true]{border-color:var(--gold);box-shadow:var(--glow)}
+.locbtn{margin-left:auto}
 .mktbtn svg{width:11px;height:8px;color:var(--muted)}
 .mktbtn .dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
 .mktbtn.horde .dot{background:var(--red)}
@@ -98,9 +103,11 @@ a.live:hover{text-decoration:underline}
 .sheet .opt{border-radius:0;border:0;border-right:1px solid var(--line2);background:var(--bg);min-height:46px;padding:0 6px;font:600 15px var(--fd);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet #cities{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet #cities .opt{border-bottom:1px solid var(--line2)}.sheet #cities .opt:nth-child(2n){border-right:0}
 .sheet .opt:last-child{border-right:0}
-.sheet .opt[aria-pressed=true],.sheet .opt.alliance[aria-pressed=true],.sheet .opt.horde[aria-pressed=true]{background:var(--gold);color:#16130c}
+.sheet .opt[aria-pressed=true],.sheet .opt.alliance[aria-pressed=true],.sheet .opt.horde[aria-pressed=true]{background:var(--gold);color:var(--on)}
 .sheet .pnote{margin-top:14px}
-.sheet-done{display:block;width:100%;margin-top:18px;min-height:52px;border:0;border-radius:6px;background:var(--gold);color:#16130c;font:700 17px var(--fd);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.sheet.m-loc [aria-label=Ruleset]{display:none}
+.sheet.m-rule #q-fac,.sheet.m-rule [aria-labelledby=q-fac],.sheet.m-rule [aria-label=Region],.sheet.m-rule #q-city,.sheet.m-rule #cities{display:none}
+.sheet-done{box-shadow:var(--glow);display:block;width:100%;margin-top:18px;min-height:52px;border:0;border-radius:6px;background:var(--gold);color:var(--on);font:700 17px var(--fd);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 
 /* hero */
 body .hero.photo{background:var(--bg) url(hero.jpg) center top/cover no-repeat!important;padding-block:36px 30px!important;min-height:0!important}
@@ -124,7 +131,7 @@ body .tabs{position:sticky;top:57px;z-index:20;background:var(--bg);border-botto
 body .tabs{padding:0 max(4.5vw,16px)}
 body .tabs .scroll{max-width:1100px;padding:0;gap:2px}
 body .tabs a{font:600 15px var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-height:48px;padding:0 12px;border-bottom:3px solid transparent}
-body .tabs a[aria-selected=true]{color:var(--gold2);border-bottom-color:var(--gold)}
+body .tabs a[aria-selected=true]{color:var(--gold2);border-bottom-color:var(--gold);text-shadow:0 0 12px rgba(166,107,255,.45)}
 body .tabs a .gi,body .tabs a svg{color:currentColor}
 
 body .panel,body .phead,body .tabs{--acc:var(--gold)!important}
@@ -182,7 +189,7 @@ body .brk{display:flex;flex-wrap:wrap;gap:0;margin-top:18px}
 body .brk .opt{border-radius:0;border:1px solid var(--line2);border-right-width:0;background:var(--s1);color:var(--ink2);min-height:44px;padding:0 16px;font:600 16px var(--fd);letter-spacing:.06em}
 body .brk .opt:first-of-type{border-radius:6px 0 0 6px}
 body .brk .opt:nth-of-type(4){border-right-width:1px;border-radius:0 6px 6px 0}
-body .brk .opt[aria-pressed=true]{background:var(--gold);color:#16130c;border-color:var(--gold)}
+body .brk .opt[aria-pressed=true]{background:var(--gold);color:var(--on);border-color:var(--gold);box-shadow:var(--glow)}
 body .brk .brhint{flex-basis:100%;margin-top:8px}
 body .skillbox{background:var(--s1)!important;border:1px solid var(--line);border-radius:6px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px}
 body .skillbox label{font:600 14px var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -247,8 +254,8 @@ body .keep,body .rcp,body .anvil{background:var(--s3);border:1px solid var(--lin
 body .keep{color:var(--green)}body .rcp{color:var(--blue)}body .anvil{color:var(--muted)}
 body .star{color:var(--gold)}
 
-body .addon .dl{background:var(--gold)!important;color:#16130c!important;border-radius:6px!important;font:700 16px var(--fd)!important;letter-spacing:.08em;text-transform:uppercase}
-body .addon .dl small,body .addon .dl span{color:#3b3016!important}
+body .addon .dl{background:var(--gold)!important;color:var(--on)!important;border-radius:6px!important;font:700 16px var(--fd)!important;letter-spacing:.08em;text-transform:uppercase}
+body .addon .dl small,body .addon .dl span{color:#2a1a47!important}
 body .addon .tag{font:600 13px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 /* trainers and other tables keep a simple stacked look */
 body table.trainers td{font-size:14px}
@@ -262,7 +269,7 @@ body input,body select,body textarea{color-scheme:dark}
 JS = r'''<script>
 (function(){
   // Money: color the g/s/c unit letters in price text, wherever prices are written (and rewritten).
-  const SEL='[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
+  const SEL='table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
   const RX=/(\d)([gsc])(?![a-z])/g;
   let busy=false;
   function paint(root){
@@ -281,18 +288,24 @@ JS = r'''<script>
   window.addEventListener('DOMContentLoaded',()=>{paint(document.body);mo.observe(document.body,{subtree:true,childList:true,characterData:true})});
 
   // Market sheet: the faction / region / ruleset / city choices live in a sheet opened from the top bar.
-  const sheet=document.getElementById('mktsheet'),btn=document.querySelector('.mktbtn');
+  const sheet=document.getElementById('mktsheet'),btns=[...document.querySelectorAll('.mktbtn')];let btn=btns[0];
   const RN={PvE:'Normal',PvP:'PvP',RP:'RP',RPPvP:'RP-PvP'};
   function label(){
     const r=document.querySelector('.sheet [data-region][aria-pressed=true]'),u=document.querySelector('.sheet [data-rule][aria-pressed=true]'),f=document.querySelector('.sheet [data-fac][aria-pressed=true]');
-    if(!btn)return;btn.querySelector('.mktlbl').textContent=(r?r.dataset.region:'US')+' '+(u?RN[u.dataset.rule]:'Normal');
-    btn.classList.toggle('horde',!!f&&f.dataset.fac==='horde');
-    btn.title=(f&&f.dataset.fac==='horde'?'Horde':'Alliance')+' auction house. Tap to change.';
+    const lb=document.querySelector('.locbtn'),rb=document.querySelector('.rulebtn');if(!lb||!rb)return;
+    const horde=!!f&&f.dataset.fac==='horde';
+    lb.querySelector('.mktlbl').textContent=(r?r.dataset.region:'US');lb.classList.toggle('horde',horde);
+    lb.title=(r?r.dataset.region:'US')+' · '+(horde?'Horde':'Alliance')+'. Tap to change region, faction or city.';
+    rb.querySelector('.mktlbl').textContent=u?RN[u.dataset.rule]:'Normal';rb.title='Ruleset: '+(u?RN[u.dataset.rule]:'Normal')+'. Tap to change.';
   }
-  function open(){sheet.hidden=false;btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';const p=sheet.querySelector('[aria-pressed=true]');if(p)p.focus()}
+  const qm=document.getElementById('q-mkt'),st=document.getElementById('sheet-t');
+  function open(e){btn=e&&e.currentTarget||btns[0];const mode=btn.dataset.sheet||'loc';
+    sheet.classList.toggle('m-loc',mode==='loc');sheet.classList.toggle('m-rule',mode==='rule');
+    if(st)st.textContent=mode==='rule'?'Your ruleset':'Your location';if(qm)qm.textContent=mode==='rule'?'Which ruleset are your realms?':'Which region do you play in?';
+    sheet.hidden=false;btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';const p=[...sheet.querySelectorAll('[aria-pressed=true]')].find(x=>x.offsetParent);if(p)p.focus()}
   function close(){sheet.hidden=true;btn.setAttribute('aria-expanded','false');document.body.style.overflow='';btn.focus()}
-  if(btn&&sheet){
-    btn.addEventListener('click',open);
+  if(btns.length&&sheet){
+    for(const b of btns)b.addEventListener('click',open);
     sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close();else setTimeout(label,0)});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close()});
     window.addEventListener('DOMContentLoaded',()=>setTimeout(label,0));setTimeout(label,300);
