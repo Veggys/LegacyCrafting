@@ -11,8 +11,18 @@ link only echoes the URL used, so the house -> ruleset mapping isn't in the API.
 the ID layout (110-118 = Alliance/Horde/Blackwater for three slots, then 119-121 and
 123-125), and was confirmed against wow.gg's per-ruleset prices on 2026-12-06 in US and EU.
 Houses 112/115/118 are an empty, unused slot.
+
+Sales estimates. Each run keeps the tracked items' auction IDs (in .ahstate/, carried between runs by
+the Actions cache, not committed). An auction that vanishes before its last two hours (time left
+LONG or VERY_LONG at the previous snapshot), or a commodity listing whose quantity drops, counts as
+sold. Some of those are cancellations, so it's an estimate. Totals over the last 24 hours become
+"sold per day" once there are 6+ hours of snapshots. Runs hourly; the page is only rewritten every
+3 hours (AH_WRITE=0 in between) so the repository doesn't grow too fast.
+
+Price: average of the cheapest 15% of listed units (at least 20 units for materials, 3 for gear,
+or everything listed if less), so a few lowball listings don't set the price.
 """
-import base64, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, datetime, gzip, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 HOUSES = {  # ruleset key -> (Alliance house id, Horde house id)
     "PvP": (110, 113),
@@ -21,8 +31,13 @@ HOUSES = {  # ruleset key -> (Alliance house id, Horde house id)
     "RPPvP": (123, 124),
 }
 RULESET_ID = 2             # any valid ruleset id serves every house
-COMMODITY_WANT = 50        # price = average of the cheapest listings covering this many units
-ITEM_WANT = 3              # same, for non-stacking items (most crafted gear)
+SHARE = 0.15              # price = average of the cheapest 15% of listed units...
+COMMODITY_WANT = 20        # ...but at least this many units for materials
+ITEM_WANT = 3              # ...and this many for non-stacking items (most crafted gear)
+SOLD_TL = ("LONG", "VERY_LONG")   # vanishing from these counts as a sale
+MIN_HOURS = 6              # hours of snapshots before "sold per day" is shown
+HIST_DAYS = 7              # daily price history kept per market, for trends and deals
+STATE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".ahstate", "state.json.gz")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "index.html")
 ITEMS = json.load(open(os.path.join(ROOT, "data", "items.json")))
@@ -58,9 +73,10 @@ def api(tok, region, path, ns="dynamic-forever"):
     q = urllib.parse.urlencode({"namespace": f"{ns}-{region}", "locale": "en_US"})
     return http(f"https://{region}.api.blizzard.com{path}?{q}", headers={"Authorization": "Bearer " + tok})
 
-def listings(tok, region, house):
-    """item id -> list of (unit price, quantity), from commodities and regular auctions."""
-    out = {}
+def listings(tok, region, house, tracked):
+    """item id -> list of (unit price, quantity), and auction id -> [item id, quantity, time left]
+    for the tracked items, from commodities and regular auctions."""
+    out, raw = {}, {}
     base = f"/data/wow/ruleset/{RULESET_ID}/auctions/{house}"
     for path in (base + "/commodities", base):
         js = api(tok, region, path) or {}
@@ -70,14 +86,40 @@ def listings(tok, region, house):
             unit = e.get("unit_price") or (e.get("buyout") and e["buyout"] / q)
             if iid and unit:
                 out.setdefault(iid, []).append((unit, q))
-    return out
+            if iid in tracked and e.get("id"):
+                raw[str(e["id"])] = [iid, q, e.get("time_left") or ""]
+    return out, raw
+
+def sold_between(prev, cur):
+    """item id -> units that look sold between two snapshots of the same house."""
+    sold = {}
+    for aid, (iid, q, tl) in prev.items():
+        c = cur.get(aid)
+        if c:
+            if c[1] < q:
+                sold[iid] = sold.get(iid, 0) + q - c[1]
+        elif tl in SOLD_TL:
+            sold[iid] = sold.get(iid, 0) + q
+    return sold
+
+def load_state():
+    try:
+        with gzip.open(STATE, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"houses": {}, "sales": {}}
+
+def save_state(st):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with gzip.open(STATE, "wt", encoding="utf-8") as f:
+        json.dump(st, f, separators=(",", ":"))
 
 def price_of(entries, want):
     if not entries:
         return None, 0
     entries.sort()
     listed = sum(q for _, q in entries)
-    want = min(want, listed)
+    want = min(max(want, math.ceil(listed * SHARE)), listed)
     got = cost = 0
     for unit, q in entries:
         take = min(q, want - got)
@@ -89,22 +131,42 @@ def price_of(entries, want):
 
 def main():
     tok = token()
+    now = time.time()
+    state = load_state()
     page = open(PAGE, encoding="utf-8").read()
     m = BLOCK.search(page)
     D = json.loads(m.group(2))
     names = dict(ITEMS["materials"]); names.update(ITEMS["products"])
     commodity_like = set(ITEMS["materials"].values())
     markets = D.setdefault("markets", {})
-    listed_out = {}
+    listed_out, sold_out, sold_hours = {}, {}, {}
+    id_name = {iid: nm for nm, iid in names.items()}
+    tracked = set(id_name)
     report = []
     for region in ("us", "eu"):
         for rule, (ha, hh) in HOUSES.items():
             key = f"{region.upper()}-{rule}"
             for fac, house in (("alliance", ha), ("horde", hh)):
-                L = listings(tok, region, house)
+                L, raw = listings(tok, region, house, tracked)
                 if not L:
                     report.append(f"{key} {fac}: no data, kept previous prices")
                     continue
+                hk = f"{key}/{fac}"
+                prev = state["houses"].get(hk)
+                buckets = state["sales"].setdefault(hk, [])
+                if prev and 0 < now - prev["t"] <= 6 * 3600:
+                    s = sold_between(prev["auc"], raw)
+                    buckets.append([now, (now - prev["t"]) / 3600, {id_name[i]: n for i, n in s.items()}])
+                buckets[:] = [b for b in buckets if b[0] > now - 24 * 3600 - 300]
+                state["houses"][hk] = {"t": now, "auc": raw}
+                hours = sum(b[1] for b in buckets)
+                if hours >= MIN_HOURS:
+                    tot = {}
+                    for b in buckets:
+                        for nm, n in b[2].items():
+                            tot[nm] = tot.get(nm, 0) + n
+                    sold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / hours) for nm in names}
+                    sold_hours.setdefault(key, {})[fac] = round(min(hours, 24), 1)
                 got = {}
                 for nm, iid in names.items():
                     p, q = price_of(L.get(iid), COMMODITY_WANT if iid in commodity_like else ITEM_WANT)
@@ -151,7 +213,36 @@ def main():
     for fac in ("alliance", "horde"):
         for old in sorted(H[fac])[:-30]:
             del H[fac][old]
-    D["listed"] = listed_out
+    # Compact per-market data, aligned to D["ix"] (item names): listed now, sold per day (-1 = unknown)
+    ix = sorted(names)
+    D["ix"] = ix
+    D["lst"] = {k: {f: [v.get(nm, -1) for nm in ix] for f, v in fv.items()} for k, fv in listed_out.items()}
+    old_sold = D.get("sold") or {}
+    D["sold"] = {k: {f: [v.get(nm, -1) for nm in ix] for f, v in fv.items()} for k, fv in sold_out.items()} or old_sold
+    D["soldH"] = sold_hours or D.get("soldH", {})
+    D.pop("listed", None)
+    # Daily material prices per market (last HIST_DAYS days), aligned to D["mh"]["mix"]
+    mix = sorted(ITEMS["materials"])
+    oldmh = D.get("mh") or {}
+    omix = oldmh.get("mix") or []
+    hist = {}
+    for k, fv in (oldmh.get("d") or {}).items():
+        for f, days in fv.items():
+            for day, arr in days.items():
+                hist.setdefault(k, {}).setdefault(f, {})[day] = {omix[i]: p for i, p in enumerate(arr) if p and i < len(omix)}
+    for k, fv in markets.items():
+        for f, prices in fv.items():
+            cur = dict(prices)
+            if k == "US-PvE":
+                cur = dict(D["auction"] if f == "alliance" else D["auctionHorde"])
+            hist.setdefault(k, {}).setdefault(f, {})[today] = {nm: p for nm, p in cur.items() if nm in ITEMS["materials"]}
+    D["mh"] = {"mix": mix, "d": {k: {f: {day: [days[day].get(nm, 0) for nm in mix] for day in sorted(days)[-HIST_DAYS:]}
+                                     for f, days in fv.items()} for k, fv in hist.items()}}
+    save_state(state)
+    if os.environ.get("AH_WRITE", "1") == "0":
+        print("\n".join(report))
+        print("Snapshot kept for sales tracking; page not rewritten this hour.")
+        return
     blk = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
     page = page[:m.start(2)] + blk + page[m.end(2):]
     open(PAGE, "w", encoding="utf-8").write(page)

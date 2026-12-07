@@ -826,7 +826,7 @@ overview = f'''<section class="band panel" id="costs" role="tabpanel" aria-label
   <p class="nextpt" id="nextpt"></p>
   <div class="deals" id="deals"><h3>Deals today</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
   <table class="stack ovw"><thead><tr><th>Profession</th><th class="n">To 150</th><th class="n">150–225</th><th class="n">225–300</th><th class="n">Materials total</th><th class="n" title="Materials minus what the crafts you don\'t need sell for">After selling</th><th class="n">Training &amp; recipes</th></tr></thead><tbody>{cost_rows}</tbody></table>
-  <p class="muted">Auction house prices from the US Normal (PvE) <span class="facname">Alliance</span> auction house as of <b class="asof">December 3, 2026</b>, refreshed every 3 hours from Blizzard's own auction data. Tap any auction house item in a guide for its live price. Prices move through the day, so check your own auction house before buying. Vendor items use Classic vendor prices. Materials columns don't include training. The last column adds up rank training (5s, 50s, 5g) and the recipe fees we could confirm for Forever on timesaver.gg; fees still unlisted there are counted as "not listed", not guessed. Tools like the Blacksmith Hammer aren't included. A few rare materials (pearls, shards, rods, some gems) had no price data, so their prices are estimates marked <i>est.</i> until the daily refresh finds real ones. Material counts follow the wow-professions.com Forever guides.</p>
+  <p class="muted">Auction house prices from the US Normal (PvE) <span class="facname">Alliance</span> auction house as of <b class="asof">December 3, 2026</b>, refreshed every 3 hours from Blizzard's own auction data. "Sells ~N/day" is an estimate from hourly snapshots: auctions that disappeared before expiring, some of which were cancelled rather than bought. Tap any auction house item in a guide for its live price. Prices move through the day, so check your own auction house before buying. Vendor items use Classic vendor prices. Materials columns don't include training. The last column adds up rank training (5s, 50s, 5g) and the recipe fees we could confirm for Forever on timesaver.gg; fees still unlisted there are counted as "not listed", not guessed. Tools like the Blacksmith Hammer aren't included. A few rare materials (pearls, shards, rods, some gems) had no price data, so their prices are estimates marked <i>est.</i> until the daily refresh finds real ones. Material counts follow the wow-professions.com Forever guides.</p>
   <h3>Every profession, the same rhythm</h3>
   <p>Train <b>Journeyman</b> (5s, level 10+) at 75, <b>Expert</b> (50s, level 20+) at 150 and <b>Artisan</b> (5g, level 35+) by 225, or you stop gaining points. Blacksmithing and Tailoring need Expert a little early, at 140. Engineering, Leatherworking, Blacksmithing and Tailoring need Artisan before 225 because their next recipe is Artisan-only. Artisan trainers are out in the world, not in the capitals. The training stops are marked in gold in each guide's steps.</p>
 </div></section>'''
@@ -887,7 +887,7 @@ notes = '''<section class="band" id="notes" style="border-top:1px solid var(--li
 extra_css = '''<style>
 .mktline{color:var(--muted);margin-top:10px}.mktline b{color:var(--ink,inherit)}
 .mktchip{font-size:12px;color:var(--muted)}
-.netline{font-size:13px}.netline:empty+br{display:none}.sellwhere{font-size:12.5px;color:var(--muted);display:inline-block;max-width:46ch;line-height:1.45}.sellwhere:empty+br{display:none}.sellwhere b{color:var(--green);font-weight:600}.sellwhere .few{color:var(--gold,#d8b26a);font-size:11.5px}.addon-upd{margin-top:-6px}.profit{color:var(--green);font-weight:600}
+.netline{font-size:13px}.netline:empty+br{display:none}.sellwhere{font-size:12.5px;color:var(--muted);display:inline-block;max-width:46ch;line-height:1.45}.sellwhere:empty+br{display:none}.sellwhere b{color:var(--green);font-weight:600}.sellwhere .few{color:var(--gold,#d8b26a);font-size:11.5px}.sellwhere .pace{color:var(--muted);font-size:11.5px;white-space:nowrap}.sellwhere .pace.slow{color:var(--gold,#d8b26a)}.addon-upd{margin-top:-6px}.profit{color:var(--green);font-weight:600}
 .mtip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 14px}
 .herocta{display:inline-block;margin-top:22px;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:600;text-decoration:none;backdrop-filter:blur(4px)}
 .herocta:hover{background:rgba(255,255,255,.2)}
@@ -1240,17 +1240,27 @@ script = '''<script>
     // exact money down to copper below 1g, so close prices don't round to the same number
     const mc=c=>{c=Math.round(c);const g=Math.floor(c/10000),sv=Math.floor((c%%10000)/100),cp=c%%100;return g?g+'g '+String(sv).padStart(2,'0')+'s':(sv?sv+'s'+(cp?' '+cp+'c':''):cp+'c')};
     // how many are listed in the market the price came from (falls back to US Normal like the prices do)
-    const LS=D.listed||{},LST=Object.assign({},((LS['US-PvE']||{})[facKey])||{},mkey==='US-PvE'?{}:(((LS[mkey]||{})[facKey])||{}));
+    // listed now and sold per day (estimates), from the compact arrays aligned to D.ix; falls back to US Normal
+    const IXi={};(D.ix||[]).forEach((n,i)=>IXi[n]=i);
+    const pick=(src,k)=>{const i=IXi[k];if(i==null)return null;for(const mk of [mkey,'US-PvE']){const a=((src||{})[mk]||{})[facKey];if(a&&a[i]!=null&&a[i]>=0)return a[i]}return null};
+    const legacy=D.listed||{};
+    const LSTf=k=>{const v=pick(D.lst,k);if(v!=null)return v;const o=Object.assign({},((legacy['US-PvE']||{})[facKey])||{},mkey==='US-PvE'?{}:(((legacy[mkey]||{})[facKey])||{}));return o[k]};
+    const SOLDf=k=>pick(D.sold,k);
     for(const pid in bt){const el=document.querySelector(`#${pid} .sellwhere`);if(!el)continue;
       const S=BR[pid]==='all'?['1','2','3']:[BR[pid]||'1'];const qty={};
       for(const b of S)for(const[k,q]of Object.entries((SELL[pid]||{})[b]||{}))qty[k]=(qty[k]||0)+q;
       const out=[];
       for(const[k,q]of Object.entries(qty).sort()){const a=(k in P)?Math.floor(P[k]*0.95)*q:0,v=(PV[k]||0)*q;if(!a&&!v)continue;
         const f=(x,o)=>x?(o&&x>o?'<b>'+mc(x)+'</b>':mc(x)):'?';
-        const n=LST[k],few=a&&n!=null&&n<=2?' <span class="few" title="Only '+n+' listed right now, so this price may not hold">('+(n===1?'1 listed':n+' listed')+')</span>':'';
-        out.push(q+' '+esc(k)+': auction '+f(a,v)+few+' / vendor '+f(v,a))}
+        const n=LSTf(k),few=a&&n!=null&&n<=2?' <span class="few" title="Only '+n+' listed right now, so this price may not hold">('+(n===1?'1 listed':n+' listed')+')</span>':'';
+        // how fast it sells: estimated from auctions that vanished before expiring over the last day
+        const sd=SOLDf(k);let pace='';
+        if(a&&sd!=null){const st=(n!=null&&sd+n>0)?Math.round(sd/(sd+n)*100):null;
+          const tip='Estimated from auctions that disappeared before expiring over the last day (some were cancelled, not bought).'+(st!=null?' Sell-through '+st+'%%: of what was up for sale, about this share sold.':'');
+          pace=' <span class="pace'+(sd===0?' slow':'')+'" title="'+tip+'">'+(sd===0?'rarely sells':'sells ~'+sd+'/day')+'</span>'}
+        out.push(q+' '+esc(k)+': auction '+f(a,v)+few+pace+' / vendor '+f(v,a))}
       el.innerHTML=out.join('<br>')}
-    renderTrends(D);renderDeals(D,P,m);
+    window.__mh=marketHist(D,mkey,facKey);renderTrends(D);renderDeals(D,P,m);
     const o1=Object.keys(bt).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
     document.getElementById('f-cheapname').textContent=document.getElementById('t-'+o1[0]).textContent.trim();
@@ -1268,11 +1278,17 @@ script = '''<script>
     for(const el of document.querySelectorAll('.asof'))el.textContent=ds;
   }catch(err){console.error(err)}};
 
+  // Daily material prices for the chosen market and faction ({date:{item:price}}). Uses the per-market
+  // history once it has 2+ days, otherwise the longer US Normal history.
+  function marketHist(D,mkey,fac){
+    const mh=D.mh||{},mix=mh.mix||[],days=(((mh.d||{})[mkey]||{})[fac])||{};
+    if(Object.keys(days).length>=2||mkey!=='US-PvE'){const o={};for(const d in days){o[d]={};days[d].forEach((p,i)=>{if(p)o[d][mix[i]]=p})}
+      if(Object.keys(o).length>=2)return o}
+    const H=(D&&D.history)||{};const f=(fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';return H[f]||{};
+  }
   function renderDeals(D,P,m){
     const box=document.getElementById('deals');if(!box)return;
-    const H=(D&&D.history)||{};
-    const fac=(window.__fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';
-    const hist=H[fac]||{};const dates=Object.keys(hist).sort().slice(-14);
+    const hist=window.__mh||{};const dates=Object.keys(hist).sort().slice(-14);
     const uses={};
     for(const td of document.querySelectorAll('table.shop.ah td[data-item]')){const pid=td.closest('.panel').id;const nm=document.getElementById('t-'+pid).textContent.trim();(uses[td.dataset.item]=uses[td.dataset.item]||new Set()).add(nm)}
     const out=[];let enough=0;
@@ -1298,9 +1314,7 @@ script = '''<script>
     }
   }
   function renderTrends(D){
-    const H=(D&&D.history)||{};
-    const fac=(window.__fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';
-    const hist=H[fac]||{};const dates=Object.keys(hist).sort().slice(-14);
+    const hist=window.__mh||{};const dates=Object.keys(hist).sort().slice(-14);
     for(const td of document.querySelectorAll('td[data-trend]')){
       const k=td.dataset.trend;const vals=dates.map(d=>hist[d][k]).filter(v=>typeof v==='number'&&v>0);
       td.textContent='';
