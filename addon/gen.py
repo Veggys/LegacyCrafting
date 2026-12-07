@@ -813,9 +813,33 @@ cost_rows = ''.join(
     f'<tr data-prof="{p["id"]}"><td><a class="plink" href="#{p["id"]}">{picon(p["id"])}{p["name"]}</a></td>{_cell(p,1)}{_cell(p,2)}{_cell(p,3)}<td class="n" data-l="Total">~<span data-all="{p["id"]}">{money(p["all"])}</span></td><td class="n" data-l="After selling"><span data-net="{p["id"]}">—</span></td><td class="n" data-l="Training">{money(sum(v[0] for v in p["fees"].values()))}{f'<small class=muted> +{sum(v[1] for v in p["fees"].values())} not listed</small>' if sum(v[1] for v in p["fees"].values()) else ""}</td></tr>'
     for p in order)
 
+MK_GROUPS = _jj.load(open('/home/claude/legacycrafting/data/items.json')).get('market', {})
+MK_PROF = {'Herbalism': 'herbalism', 'Mining': 'mining', 'Skinning': 'skinning', 'Leatherworking': 'leatherworking',
+           'Tailoring': 'tailoring', 'Alchemy': 'alchemy', 'Enchanting': 'enchanting'}
+def _mkcard(g, items):
+    ico = MK_PROF.get(g)
+    img = f'<img class="pimg" src="icons/prof/{ico}.jpg" alt="" width="30" height="30" onerror="this.remove()">' if ico else ''
+    return (f'<section class="mkcard"><h3>{img}{g}</h3>'
+            f'<div class="mkhead" aria-hidden="true"><span>Item</span><span>Price today</span><span>7-day range</span><span></span></div>'
+            f'<div class="mkrows" data-grp="{g}"></div></section>')
+market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-labelledby="t-market" hidden><div class="wrap">
+  <h2>Endgame market</h2>
+  <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours.</p>
+  <p class="mkintro">What raiders and crafters buy at level 60, by profession. Each item's price today is set against its last 7 days, so you can see when it's worth posting and when to hang on to it.</p>
+  <ul class="mklegend">
+    <li><span class="tt sell">Sell now</span> At least 15% above its 7-day average, and still selling.</li>
+    <li><span class="tt hold">Hold</span> 10% or more below its average. Keep yours, or buy some cheap.</li>
+    <li><span class="tt mid">Normal</span> In its usual range.</li>
+  </ul>
+  <p class="muted mknote" id="mknote"></p>
+  <div class="mkgrid">{''.join(_mkcard(g, it) for g, it in MK_GROUPS.items())}</div>
+  <script type="application/json" id="mkitems">{_jj.dumps(MK_GROUPS, ensure_ascii=False)}</script>
+</div></section>'''
+
 tabs = [('costs','Overview')] + [(p['id'], p['name']) for p in order] + [(p['id'], p['name']) for p in SECONDARY]
+nav_tabs = tabs[:1] + [('market', 'Market')] + tabs[1:]
 nav = '<nav class="tabs" aria-label="Professions"><div class="scroll" role="tablist">' + ''.join(
-    f'<a href="#{i}" role="tab" id="t-{i}" aria-controls="{i}" aria-selected="{"true" if i=="costs" else "false"}">{n}</a>' for i,n in tabs) + '</div></nav>'
+    f'<a href="#{i}" role="tab" id="t-{i}" aria-controls="{i}" aria-selected="{"true" if i=="costs" else "false"}">{n}</a>' for i,n in nav_tabs) + '</div></nav>'
 
 hero = f'''<header class="band hero photo">
   <div class="wrap">
@@ -899,7 +923,7 @@ addon_section = f'''<section class="band addon" id="addon"><div class="wrap">
 
 notes = '''<section class="band" id="notes" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2 style="font-size:28px">Notes</h2>
-  <p>Prices come from the auction house you pick at the top (US or EU, Normal, PvP, RP or RP-PvP, Alliance or Horde), last refreshed <span class="asof">December 3, 2026</span>, and updated every 3 hours straight from Blizzard's auction house data. Each price is the average of the cheapest listings covering 50 units (3 for gear), so one lucky listing doesn't skew it. If an item has no listings in your market, the US Normal price is used. Vendor prices don't change. "After selling" counts only the crafts you don't need for later steps, at the auction price after the 5% cut or the vendor price, whichever is higher. Each profession lists both prices so you can choose; auction listings cost a deposit and take time to sell, so treat it as a best case. Craft counts with a ~ are estimates where a guide step was split at a training stop or a Legacy point. Prices marked est. are estimates for rare items with no price data yet. Material counts come from the <a href="https://www.wow-professions.com/forever" style="color:var(--green)">wow-professions.com Forever leveling guides</a>; Cooking and First Aid routes follow Wowhead's Forever guides, checked against each recipe's skill colors in the Forever client data. Header art from Kalponic Studio's <a href="https://kalponic-studio.itch.io/painterly-battle-backgrounds" style="color:var(--green)">Painterly Battle Backgrounds</a> (CC0). Profession header textures from <a href="https://ambientcg.com" style="color:var(--green)">ambientCG</a> and <a href="https://polyhaven.com" style="color:var(--green)">Poly Haven</a>, and the Enchanting nebula from the Wenrexa space backgrounds pack on OpenGameArt, all CC0. Icons by Lorc and Delapouite from <a href="https://game-icons.net" style="color:var(--green)">game-icons.net</a>, licensed <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--green)">CC BY 3.0</a> and recolored. The enchanting macro uses Forever's modern professions window. If a patch renames that window, the macro will stop working until it's updated.</p>
+  <p>Prices come from the auction house you pick at the top (US or EU, Normal, PvP, RP or RP-PvP, Alliance or Horde), last refreshed <span class="asof">December 3, 2026</span>, and updated every 3 hours straight from Blizzard's auction house data. Each price is the average of the cheapest 15% of units listed (at least 20 for materials, 3 for gear), so one lucky listing doesn't skew it. If an item has no listings in your market, the US Normal price is used. Vendor prices don't change. "After selling" counts only the crafts you don't need for later steps, at the auction price after the 5% cut or the vendor price, whichever is higher. Each profession lists both prices so you can choose; auction listings cost a deposit and take time to sell, so treat it as a best case. Craft counts with a ~ are estimates where a guide step was split at a training stop or a Legacy point. Prices marked est. are estimates for rare items with no price data yet. Material counts come from the <a href="https://www.wow-professions.com/forever" style="color:var(--green)">wow-professions.com Forever leveling guides</a>; Cooking and First Aid routes follow Wowhead's Forever guides, checked against each recipe's skill colors in the Forever client data. Header art from Kalponic Studio's <a href="https://kalponic-studio.itch.io/painterly-battle-backgrounds" style="color:var(--green)">Painterly Battle Backgrounds</a> (CC0). Profession header textures from <a href="https://ambientcg.com" style="color:var(--green)">ambientCG</a> and <a href="https://polyhaven.com" style="color:var(--green)">Poly Haven</a>, and the Enchanting nebula from the Wenrexa space backgrounds pack on OpenGameArt, all CC0. Icons by Lorc and Delapouite from <a href="https://game-icons.net" style="color:var(--green)">game-icons.net</a>, licensed <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--green)">CC BY 3.0</a> and recolored. The enchanting macro uses Forever's modern professions window. If a patch renames that window, the macro will stop working until it's updated.</p>
 </div></section>'''
 
 extra_css = '''<style>
@@ -1147,17 +1171,18 @@ cheap_ids = [p['id'] for p in profs]
 script = '''<script>
 {
   const ids=%s;
+  const TABS=[ids[0],'market',...ids.slice(1)];  // every tab; ids stays the Overview + professions
   const IC=__ICONS__;
   const uri=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-28 -28 568 568'><path d='${IC[k]}' fill='#1b2333' stroke='#ffffff' stroke-width='40' stroke-linejoin='round' paint-order='stroke'/></svg>`);
   const PI=__PROFIMG__;  // professions with their in-game icon (from Blizzard's API)
-  for(const t of ids){const a=document.getElementById('t-'+t);a.insertAdjacentHTML('afterbegin',PI.includes(t)?`<img class="ticon pimg" src="icons/prof/${t}.jpg" alt="" width="22" height="22">`:`<svg class="ticon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${IC[t]}"/></svg>`)}
+  for(const t of TABS){const a=document.getElementById('t-'+t);a.insertAdjacentHTML('afterbegin',PI.includes(t)?`<img class="ticon pimg" src="icons/prof/${t}.jpg" alt="" width="22" height="22">`:`<svg class="ticon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${IC[t]}"/></svg>`)}
   const tabsEl=document.querySelector('.tabs');
   const show=id=>{
-    if(!ids.includes(id))id='costs';
+    if(!TABS.includes(id))id='costs';
     const u=`url("${uri(id)}") 2 2`;
     document.documentElement.style.setProperty('--cur',u+', auto');
     document.documentElement.style.setProperty('--curp',u+', pointer');
-    for(const t of ids){
+    for(const t of TABS){
       document.getElementById(t).hidden=t!==id;
       const a=document.getElementById('t-'+t);a.setAttribute('aria-selected',t===id?'true':'false');
       if(t===id){const st=a.parentElement;if(st.scrollWidth>st.clientWidth){const l=a.offsetLeft-st.offsetLeft,r=l+a.offsetWidth;if(l<st.scrollLeft)st.scrollLeft=l-24;else if(r>st.scrollLeft+st.clientWidth)st.scrollLeft=r-st.clientWidth+24}}
@@ -1169,8 +1194,8 @@ script = '''<script>
   document.getElementById('costs').addEventListener('click',e=>{const a=e.target.closest('a.plink');if(!a)return;e.preventDefault();go(a.getAttribute('href').slice(1))});
   tabsEl.addEventListener('keydown',e=>{
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    const cur=ids.findIndex(t=>!document.getElementById(t).hidden);
-    const next=ids[(cur+(e.key==='ArrowRight'?1:ids.length-1))%%ids.length];
+    const cur=TABS.findIndex(t=>!document.getElementById(t).hidden);
+    const next=TABS[(cur+(e.key==='ArrowRight'?1:TABS.length-1))%%TABS.length];
     show(next);document.getElementById('t-'+next).focus();
   });
   addEventListener('hashchange',route);route();
@@ -1288,6 +1313,7 @@ script = '''<script>
         out.push('<div class="sl-row">'+ic(k)+'<span class="nm '+qc(k)+'">'+esc(k)+'<span class="qy">×'+q+'</span></span>'+cell('Auction',a,v)+cell('Vendor',v,a)+((few||pace)?'<span class="sl-meta">'+few+pace+'</span>':'')+'</div>')}
       el.innerHTML=out.join('')}
     window.__mh=marketHist(D,mkey,facKey);renderTrends(D);renderDeals(D,P,m);
+    try{renderMarket(D,mkey,facKey,m,ic,qc,LSTf,SOLDf)}catch(err){console.error(err)}
     const CRAFT=__CRAFTIDS__;  // only these give Legacy points
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
@@ -1335,6 +1361,43 @@ script = '''<script>
     if(Object.keys(days).length>=2||mkey!=='US-PvE'){const o={};for(const d in days){o[d]={};days[d].forEach((p,i)=>{if(p)o[d][mix[i]]=p})}
       if(Object.keys(o).length>=2)return o}
     const H=(D&&D.history)||{};const f=(fac==='horde'&&H.horde&&Object.keys(H.horde).length)?'horde':'alliance';return H[f]||{};
+  }
+  // Market tab: endgame goods, today's price against the last 7 days in this market
+  function renderMarket(D,mkey,fac,m,ic,qc,LSTf,SOLDf){
+    let G={};try{G=JSON.parse(document.getElementById('mkitems').textContent)}catch(err){return}
+    const now=((D.mk||{})[mkey]||{})[fac]||{};
+    const mh=D.mh||{},mix=mh.mix||[],days=(((mh.d||{})[mkey]||{})[fac])||{};
+    const dates=Object.keys(days).sort().slice(-7),today=D.asOf;
+    const col={};mix.forEach((k,i)=>col[k]=i);
+    let maxPrior=0;
+    for(const g in G){
+      const box=document.querySelector('.mkrows[data-grp="'+g+'"]');if(!box)continue;
+      const out=[];
+      for(const k in G[g]){
+        const cur=now[k];const i=col[k];
+        const series=i==null?[]:dates.map(d=>({d,p:days[d][i]||0})).filter(x=>x.p>0);
+        const prior=series.filter(x=>x.d!==today).map(x=>x.p);maxPrior=Math.max(maxPrior,prior.length);
+        const all=series.map(x=>x.p).concat(cur?[cur]:[]);
+        const lo=all.length?Math.min(...all):0,hi=all.length?Math.max(...all):0;
+        const avg=prior.length?prior.reduce((a,b)=>a+b,0)/prior.length:0;
+        const n=LSTf(k),sd=SOLDf(k);
+        let tag='',tc='',why='';
+        if(cur&&prior.length>=2&&avg){const pct=Math.round((cur-avg)/avg*100);
+          if(pct>=15&&sd!==0){tag='Sell now';tc='sell';why='+'+pct+'%% vs its 7-day average'}
+          else if(pct<=-10){tag='Hold';tc='hold';why=pct+'%% vs its 7-day average'}
+          else{tag='Normal';tc='mid';why=(pct>0?'+':'')+pct+'%% vs its 7-day average'}}
+        const sub=[];if(n!=null&&n>=0)sub.push(n.toLocaleString('en-US')+' listed');if(sd!=null&&sd>=0)sub.push(sd===0?'rarely sells':'~'+sd.toLocaleString('en-US')+' sold/day');
+        let range='<span class="mkrange none">'+(cur?'Building history':'')+'</span>';
+        if(cur&&hi>lo){const pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1);
+          range='<span class="mkrange" title="7-day low '+m(lo)+', average '+m(avg||cur)+', high '+m(hi)+'"><span class="rl">'+m(lo)+'</span><span class="bar"><i class="avg" style="left:'+pos(avg||cur)+'%%"></i><i class="now '+tc+'" style="left:'+pos(cur)+'%%"></i></span><span class="rh">'+m(hi)+'</span></span>'}
+        out.push('<div class="mkrow">'+ic(k)+'<span class="nm '+qc(k)+'">'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
+          +'<span class="mkp">'+(cur?m(cur):'<span class="muted">No listings</span>')+(why?'<small>'+why+'</small>':'')+'</span>'
+          +range+'<span class="mkt-tag">'+(tag?'<span class="tt '+tc+'">'+tag+'</span>':'')+'</span></div>');
+      }
+      box.innerHTML=out.join('');
+    }
+    const note=document.getElementById('mknote');
+    if(note)note.textContent=maxPrior>=2?'':'These items were added on December 7, 2026. Prices show now; the Sell now and Hold tags start once there are 2 days of history here, and get more reliable over the first week.';
   }
   // one compact dashboard row: icon | name, value / sub line, tag
   function dashRow(o){
@@ -1532,7 +1595,7 @@ script = '''<script>
 _PROFIMG = [p['id'] for p in profs if _os.path.exists(f"/home/claude/legacycrafting/icons/prof/{p['id']}.jpg")]
 script = script.replace('__PROFIMG__', json.dumps(_PROFIMG)).replace('__ICONS__', json.dumps(ICONS)).replace('__CRAFTIDS__', json.dumps([p['id'] for p in CRAFT]))
 
-page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + sec_css + '\n' + macro_css + '\n'
+page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + market_panel + '\n' + sec_css + '\n' + macro_css + '\n'
         + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
 page = _re_v.sub(r'<title>[^<]*</title>', '<title>Legacy Crafting · WoW Forever crafting guide to 300</title>', page, count=1)
 open('/home/claude/guide/index.html', 'w').write(page)

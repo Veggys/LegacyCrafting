@@ -177,6 +177,48 @@ body .mktline{color:var(--ink2)}
 
 /* deals */
 body .nextpt{display:none!important}
+/* Market tab */
+body #market .mkintro{max-width:72ch}
+body .mklegend{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink2)}
+body .mklegend li{display:flex;align-items:center;gap:8px}
+body .mknote{font-size:13.5px;margin:6px 0 0}
+body .mknote:empty{display:none}
+body .mkgrid{display:grid;gap:14px;margin-top:18px}
+body .mkcard{background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:14px 16px 6px;min-width:0}
+body .mkcard h3{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+body .mkcard h3 .pimg{width:30px;height:30px}
+body .mkhead,body .mkrow{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(88px,.8fr) minmax(0,1.2fr) 74px;gap:12px;align-items:center}
+body .mkhead{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+body .mkhead span:first-child{grid-column:1/3}
+body .mkhead span:nth-child(2){text-align:right}
+body .mkrow{padding:9px 0;border-bottom:1px solid var(--line)}
+body .mkrow:last-child{border-bottom:0}
+body .mkrow .nm{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .mkrow small{display:block;font-weight:400;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .mkrow .mkp{text-align:right;font-family:var(--fm);font-size:14px;white-space:nowrap}
+body .mkrow .mkp small{font-family:inherit;font-size:11.5px}
+body .mkrange{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11.5px;color:var(--muted);min-width:0}
+body .mkrange.none{font-family:inherit;font-size:12px}
+body .mkrange .bar{position:relative;flex:1;height:6px;border-radius:3px;background:var(--line);min-width:40px}
+body .mkrange .bar i{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+body .mkrange .bar .avg{width:2px;height:12px;border-radius:1px;background:var(--muted)}
+body .mkrange .bar .now{width:11px;height:11px;background:var(--ink);box-shadow:0 0 0 2px var(--s1)}
+body .mkrange .bar .now.sell{background:#d7b45a}
+body .mkrange .bar .now.hold{background:var(--gold2)}
+body .tt.sell{color:#d7b45a;border-color:rgba(215,180,90,.55)}
+body .tt.hold{color:var(--gold2);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+body .mkt-tag{justify-self:end}
+body .mkt-tag .tt,body .mklegend .tt{font-size:11px;padding:2px 8px;white-space:nowrap}
+@media(min-width:1100px){body .mkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  body .mkhead{display:none}
+  body .mkrow{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"i n p" "i r t";row-gap:6px}
+  body .mkrow>.ii{grid-area:i;align-self:start}
+  body .mkrow .nm{grid-area:n}
+  body .mkrow .mkp{grid-area:p}
+  body .mkrow .mkrange{grid-area:r}
+  body .mkrow .mkt-tag{grid-area:t}
+}
 body .dash{display:grid;gap:14px;margin:18px 0 26px}
 body .dash .dpanel{background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:0;min-width:0}
 body .dash .dpanel h3{margin:0 0 4px}
