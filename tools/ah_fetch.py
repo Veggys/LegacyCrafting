@@ -92,8 +92,11 @@ def probe(since=""):
     header. With If-Modified-Since the API answers 304 and no body when nothing changed, so the
     workflow can check every few minutes cheaply and fetch everything only right after a refresh."""
     meta = {}
+    if since.startswith("clock-"):
+        since = ""  # the workflow's hourly fallback marker, not a date
     api(token(), "us", f"/data/wow/ruleset/{RULESET_ID}/auctions/{HOUSES['PvE'][0]}", meta=meta, since=since or None)
-    print(meta.get("lm") or since)
+    # unchanged (304) -> the same date back; no Last-Modified at all -> empty, and the workflow goes hourly
+    print(since if meta.get("status") == 304 else (meta.get("lm") or ""))
     print(f"probe: HTTP {meta.get('status')}, Last-Modified {meta.get('lm')!r}", file=sys.stderr)
 
 def listings(tok, region, house, tracked):
@@ -197,6 +200,8 @@ def main():
                 prev = state["houses"].get(hk)
                 buckets = state["sales"].setdefault(hk, [])
                 t = lm_time(lm, now)  # when Blizzard took this snapshot
+                if key == "US-PvE" and fac == "alliance":
+                    D["blizzardLM"] = lm or "none"  # Blizzard's refresh time, to check the job keeps up
                 if prev and lm and prev.get("lm") == lm:
                     report.append(f"{key} {fac}: same snapshot as last time, sales not counted again")
                 else:

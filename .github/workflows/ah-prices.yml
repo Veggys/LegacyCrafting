@@ -46,12 +46,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           stop=$(( $(date +%s) + HOURS * 3600 ))
-          last=""; lastw=0; n=0
+          last=""; lastw=0; lastf=0; n=0
           while [ "$(date +%s)" -lt "$stop" ]; do
             # Cheap check (HTTP 304 when nothing changed): has Blizzard refreshed the auction data?
             lm=$(python3 tools/ah_fetch.py --probe "$last" || true)
-            if [ -n "$lm" ] && [ "$lm" != "$last" ]; then
-              [ -n "$last" ] && sleep 120   # give every auction house a moment to refresh too
+            # No Last-Modified from Blizzard: fall back to one snapshot an hour
+            if [ -z "$lm" ]; then [ $(( $(date +%s) - lastf )) -ge 3300 ] && lm="clock-$(date +%s)" || lm="$last"; fi
+            if [ "$lm" != "$last" ]; then
+              lastf=$(date +%s)
+              [ -n "$last" ] && [ "${lm#clock-}" = "$lm" ] && sleep 120   # give every auction house a moment to refresh too
               n=$((n+1))
               # Work on the newest page, so a site rebuild pushed in between isn't overwritten
               git fetch -q origin main && git reset -q --hard origin/main
