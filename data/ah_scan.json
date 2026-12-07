@@ -1,0 +1,6397 @@
+{
+"market": "US Normal",
+"items": [
+{
+"id": 1728,
+"name": "Teebu's Blazing Longsword",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 1,
+"listings": 1,
+"price": {
+"horde": 888888888
+},
+"value": 888888888
+},
+{
+"id": 14342,
+"name": "Mooncloth",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 387,
+"listings": 313,
+"price": {
+"alliance": 502425,
+"horde": 601343
+},
+"value": 221146335
+},
+{
+"id": 15407,
+"name": "Cured Rugged Hide",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 692,
+"listings": 160,
+"price": {
+"alliance": 199997,
+"horde": 202941
+},
+"value": 139837540
+},
+{
+"id": 15409,
+"name": "Refined Deeprock Salt",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 363,
+"listings": 351,
+"price": {
+"alliance": 372365,
+"horde": 378941
+},
+"value": 136365327
+},
+{
+"id": 12360,
+"name": "Arcanite Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 377,
+"listings": 265,
+"price": {
+"alliance": 329813,
+"horde": 348067
+},
+"value": 126913315
+},
+{
+"id": 20725,
+"name": "Nexus Crystal",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 167,
+"listings": 70,
+"price": {
+"alliance": 590000,
+"horde": 626500
+},
+"value": 101377000
+},
+{
+"id": 15696,
+"name": "Ruined Tome",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 59,
+"listings": 59,
+"price": {
+"alliance": 16666928,
+"horde": 26
+},
+"value": 100002946
+},
+{
+"id": 13343,
+"name": "Pet Stone",
+"class": "Miscellaneous",
+"subclass": "Pet",
+"quality": "COMMON",
+"level": 20,
+"stack": null,
+"units": 1,
+"listings": 1,
+"price": {
+"alliance": 100000100
+},
+"value": 100000100
+},
+{
+"id": 13493,
+"name": "Recipe: Greater Arcane Elixir",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 57,
+"stack": null,
+"units": 23,
+"listings": 23,
+"price": {
+"alliance": 2341414,
+"horde": 5196831
+},
+"value": 99539194
+},
+{
+"id": 14557,
+"name": "The Lion Horn of Stormwind",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 8351428,
+"horde": 9504999
+},
+"value": 96479992
+},
+{
+"id": 13468,
+"name": "Black Lotus",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 649,
+"listings": 207,
+"price": {
+"alliance": 140025,
+"horde": 128544
+},
+"value": 86065686
+},
+{
+"id": 647,
+"name": "Destiny",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 21,
+"listings": 21,
+"price": {
+"alliance": 3929548,
+"horde": 4078454
+},
+"value": 84456286
+},
+{
+"id": 22383,
+"name": "Sageblade",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "EPIC",
+"level": 64,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 7499996,
+"horde": 7099988
+},
+"value": 80099908
+},
+{
+"id": 252483,
+"name": "Dawn Armor",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 27,
+"listings": 27,
+"price": {
+"alliance": 2829999,
+"horde": 2947484
+},
+"value": 78994643
+},
+{
+"id": 13512,
+"name": "Flask of Supreme Power",
+"class": "Consumable",
+"subclass": "Flasks",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 245,
+"listings": 48,
+"price": {
+"alliance": 309899,
+"horde": 327997
+},
+"value": 77535977
+},
+{
+"id": 16006,
+"name": "Delicate Arcanite Converter",
+"class": "Trade Goods",
+"subclass": "Parts",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 201,
+"listings": 75,
+"price": {
+"alliance": 377946,
+"horde": 388490
+},
+"value": 76989914
+},
+{
+"id": 13511,
+"name": "Flask of Distilled Wisdom",
+"class": "Consumable",
+"subclass": "Flasks",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 225,
+"listings": 51,
+"price": {
+"alliance": 326435,
+"horde": 349999
+},
+"value": 75992787
+},
+{
+"id": 12640,
+"name": "Lionheart Helm",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 5241665,
+"horde": 5350000
+},
+"value": 74249990
+},
+{
+"id": 16203,
+"name": "Greater Eternal Essence",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 1869,
+"listings": 180,
+"price": {
+"alliance": 39062,
+"horde": 38066
+},
+"value": 71833590
+},
+{
+"id": 14552,
+"name": "Stockade Pauldrons",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 30,
+"listings": 30,
+"price": {
+"alliance": 1438135,
+"horde": 2945088
+},
+"value": 71776157
+},
+{
+"id": 18405,
+"name": "Belt of the Archmage",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 5991394,
+"horde": 6833700
+},
+"value": 70959170
+},
+{
+"id": 14554,
+"name": "Cloudkeeper Legplates",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 20,
+"listings": 20,
+"price": {
+"alliance": 2787998,
+"horde": 3911999
+},
+"value": 66999970
+},
+{
+"id": 1168,
+"name": "Skullflame Shield",
+"class": "Armor",
+"subclass": "Shield",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 12,
+"listings": 12,
+"price": {
+"alliance": 5376062,
+"horde": 5745000
+},
+"value": 65988496
+},
+{
+"id": 252561,
+"name": "Living Crown",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 20,
+"listings": 20,
+"price": {
+"alliance": 3265936,
+"horde": 3185307
+},
+"value": 64593059
+},
+{
+"id": 13463,
+"name": "Dreamfoil",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 54,
+"stack": null,
+"units": 13921,
+"listings": 596,
+"price": {
+"alliance": 4607,
+"horde": 4544
+},
+"value": 63718562
+},
+{
+"id": 2243,
+"name": "Hand of Edward the Odd",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "EPIC",
+"level": 29,
+"stack": 1,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 5234998,
+"horde": 7999999
+},
+"value": 60939987
+},
+{
+"id": 944,
+"name": "Elemental Mage Staff",
+"class": "Weapon",
+"subclass": "Staff",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 15,
+"listings": 15,
+"price": {
+"alliance": 4064999,
+"horde": 3784444
+},
+"value": 58449990
+},
+{
+"id": 12363,
+"name": "Arcane Crystal",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 395,
+"listings": 155,
+"price": {
+"alliance": 139904,
+"horde": 150395
+},
+"value": 58052686
+},
+{
+"id": 252605,
+"name": "Black Dragonscale Helm",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 39,
+"listings": 39,
+"price": {
+"alliance": 1463000,
+"horde": 1467441
+},
+"value": 57136938
+},
+{
+"id": 16252,
+"name": "Formula: Enchant Weapon - Crusader",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 61,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 5001225,
+"horde": 5288571
+},
+"value": 57024897
+},
+{
+"id": 18510,
+"name": "Hide of the Wild",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 27,
+"listings": 27,
+"price": {
+"alliance": 1967853,
+"horde": 2354999
+},
+"value": 56229199
+},
+{
+"id": 12644,
+"name": "Dense Grinding Stone",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 13721,
+"listings": 285,
+"price": {
+"alliance": 3420,
+"horde": 4844
+},
+"value": 55949708
+},
+{
+"id": 252606,
+"name": "Pristine Scorpid Leggings",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 39,
+"listings": 39,
+"price": {
+"alliance": 1438724,
+"horde": 1341277
+},
+"value": 53868955
+},
+{
+"id": 16722,
+"name": "Lightforge Bracers",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 68,
+"listings": 68,
+"price": {
+"alliance": 697990,
+"horde": 887750
+},
+"value": 53345880
+},
+{
+"id": 9484,
+"name": "Spellshock Leggings",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 25,
+"stack": null,
+"units": 2,
+"listings": 2,
+"price": {
+"alliance": 26000000
+},
+"value": 52000000
+},
+{
+"id": 16206,
+"name": "Arcanite Rod",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 41,
+"listings": 41,
+"price": {
+"alliance": 1108490,
+"horde": 1150958
+},
+"value": 46764598
+},
+{
+"id": 273131,
+"name": "Bottled Screams",
+"class": "Miscellaneous",
+"subclass": "Reagent",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 2532,
+"listings": 620,
+"price": {
+"alliance": 19426,
+"horde": 17597
+},
+"value": 46421184
+},
+{
+"id": 13519,
+"name": "Recipe: Flask of the Titans",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 30,
+"listings": 30,
+"price": {
+"alliance": 1549249,
+"horde": 1546000
+},
+"value": 46399494
+},
+{
+"id": 13510,
+"name": "Flask of the Titans",
+"class": "Consumable",
+"subclass": "Flasks",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 153,
+"listings": 28,
+"price": {
+"alliance": 306294,
+"horde": 299995
+},
+"value": 46283474
+},
+{
+"id": 19267,
+"name": "Elementals Deck",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "EPIC",
+"level": 1,
+"stack": null,
+"units": 29,
+"listings": 29,
+"price": {
+"alliance": 1478398,
+"horde": 1653393
+},
+"value": 45673462
+},
+{
+"id": 871,
+"name": "Flurry Axe",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "EPIC",
+"level": 25,
+"stack": null,
+"units": 12,
+"listings": 12,
+"price": {
+"alliance": 3218000,
+"horde": 4171332
+},
+"value": 45289324
+},
+{
+"id": 812,
+"name": "Glowing Brightwood Staff",
+"class": "Weapon",
+"subclass": "Staff",
+"quality": "EPIC",
+"level": 27,
+"stack": null,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 1722518,
+"horde": 1772783
+},
+"value": 45237853
+},
+{
+"id": 13465,
+"name": "Mountain Silversage",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 56,
+"stack": null,
+"units": 25442,
+"listings": 1016,
+"price": {
+"alliance": 1436,
+"horde": 2109
+},
+"value": 45019896
+},
+{
+"id": 14555,
+"name": "Alcor's Sunrazor",
+"class": "Weapon",
+"subclass": "Dagger",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 8,
+"listings": 8,
+"price": {
+"alliance": 6000000,
+"horde": 5457143
+},
+"value": 44200001
+},
+{
+"id": 13521,
+"name": "Recipe: Flask of Supreme Power",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 37,
+"listings": 37,
+"price": {
+"alliance": 1104465,
+"horde": 1511425
+},
+"value": 43713925
+},
+{
+"id": 14155,
+"name": "Mooncloth Bag",
+"class": "Container",
+"subclass": "Bag",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 66,
+"listings": 66,
+"price": {
+"alliance": 625625,
+"horde": 724827
+},
+"value": 43572896
+},
+{
+"id": 1263,
+"name": "Brain Hacker",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 2281898,
+"horde": 2741818
+},
+"value": 41569488
+},
+{
+"id": 16253,
+"name": "Formula: Enchant Chest - Greater Stats",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 62,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 5173939,
+"horde": 3907498
+},
+"value": 41499687
+},
+{
+"id": 18401,
+"name": "Nostro's Compendium of Dragon Slaying",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "EPIC",
+"level": 60,
+"stack": 1,
+"units": 5,
+"listings": 5,
+"price": {
+"alliance": 6000000,
+"horde": 8484850
+},
+"value": 39939400
+},
+{
+"id": 2244,
+"name": "Krol Blade",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 33,
+"listings": 33,
+"price": {
+"alliance": 1145823,
+"horde": 1292702
+},
+"value": 39574707
+},
+{
+"id": 22384,
+"name": "Persuader",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "EPIC",
+"level": 63,
+"stack": null,
+"units": 5,
+"listings": 5,
+"price": {
+"alliance": 8000900,
+"horde": 7786667
+},
+"value": 39361801
+},
+{
+"id": 251290,
+"name": "Legionite Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 103,
+"listings": 99,
+"price": {
+"alliance": 382123,
+"horde": 364415
+},
+"value": 38420145
+},
+{
+"id": 14344,
+"name": "Large Brilliant Shard",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "RARE",
+"level": 55,
+"stack": null,
+"units": 1286,
+"listings": 120,
+"price": {
+"alliance": 29994,
+"horde": 29115
+},
+"value": 38247933
+},
+{
+"id": 15062,
+"name": "Devilsaur Leggings",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 60,
+"stack": null,
+"units": 96,
+"listings": 96,
+"price": {
+"alliance": 400000,
+"horde": 394832
+},
+"value": 38141600
+},
+{
+"id": 287033,
+"name": null,
+"class": null,
+"subclass": null,
+"quality": null,
+"level": null,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 2832500,
+"horde": 2804444
+},
+"value": 36569996
+},
+{
+"id": 273112,
+"name": "Blueprint: Alchemy Laboratory",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 35,
+"listings": 35,
+"price": {
+"alliance": 840556,
+"horde": 1239904
+},
+"value": 36208376
+},
+{
+"id": 12811,
+"name": "Righteous Orb",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 392,
+"listings": 191,
+"price": {
+"alliance": 66933,
+"horde": 148888
+},
+"value": 36154291
+},
+{
+"id": 12717,
+"name": "Plans: Lionheart Helm",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 2455278,
+"horde": 2810000
+},
+"value": 36147502
+},
+{
+"id": 7080,
+"name": "Essence of Water",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 598,
+"listings": 147,
+"price": {
+"alliance": 57879,
+"horde": 60985
+},
+"value": 35437838
+},
+{
+"id": 23203,
+"name": "Libram of Fervor",
+"class": "Armor",
+"subclass": "Libram",
+"quality": "RARE",
+"level": 65,
+"stack": 1,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 1195433,
+"horde": 1435258
+},
+"value": 35158283
+},
+{
+"id": 254079,
+"name": "Runecloth Reagent Bag",
+"class": "Container",
+"subclass": "Reagent Bag",
+"quality": "COMMON",
+"level": 52,
+"stack": null,
+"units": 1284,
+"listings": 1284,
+"price": {
+"alliance": 27293,
+"horde": 27314
+},
+"value": 35058786
+},
+{
+"id": 6622,
+"name": "Sword of Zeal",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 10,
+"listings": 10,
+"price": {
+"alliance": 3492727,
+"horde": 3436665
+},
+"value": 34590898
+},
+{
+"id": 250937,
+"name": "Major Spellblasting Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 5,
+"stack": null,
+"units": 1757,
+"listings": 84,
+"price": {
+"alliance": 19600,
+"horde": 18770
+},
+"value": 33543290
+},
+{
+"id": 18360,
+"name": "Harnessing Shadows",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 60,
+"stack": 1,
+"units": 35,
+"listings": 35,
+"price": {
+"alliance": 811336,
+"horde": 1043012
+},
+"value": 33261956
+},
+{
+"id": 13520,
+"name": "Recipe: Flask of Distilled Wisdom",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 931851,
+"horde": 2288461
+},
+"value": 32545546
+},
+{
+"id": 19228,
+"name": "Beasts Deck",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "EPIC",
+"level": 1,
+"stack": null,
+"units": 39,
+"listings": 39,
+"price": {
+"alliance": 811544,
+"horde": 817000
+},
+"value": 31792072
+},
+{
+"id": 250599,
+"name": "Stalwart Helm",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 6,
+"listings": 6,
+"price": {
+"alliance": 5299999,
+"horde": 5212041
+},
+"value": 31536120
+},
+{
+"id": 2246,
+"name": "Myrmidon's Signet",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 1039290,
+"horde": 970863
+},
+"value": 31465293
+},
+{
+"id": 21341,
+"name": "Felcloth Bag",
+"class": "Container",
+"subclass": "Soul Bag",
+"quality": "RARE",
+"level": 57,
+"stack": null,
+"units": 85,
+"listings": 85,
+"price": {
+"alliance": 397749,
+"horde": 350796
+},
+"value": 31461015
+},
+{
+"id": 273125,
+"name": "Lich's Index Finger",
+"class": "Miscellaneous",
+"subclass": "Reagent",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 1541,
+"listings": 395,
+"price": {
+"alliance": 18800,
+"horde": 21998
+},
+"value": 31353310
+},
+{
+"id": 248822,
+"name": "Death Lotus",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 407,
+"listings": 129,
+"price": {
+"alliance": 82367,
+"horde": 72041
+},
+"value": 31282627
+},
+{
+"id": 254133,
+"name": "Mooncloth Reagent Bag",
+"class": "Container",
+"subclass": "Reagent Bag",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 44,
+"listings": 44,
+"price": {
+"alliance": 646650,
+"horde": 762495
+},
+"value": 30537810
+},
+{
+"id": 13457,
+"name": "Greater Fire Protection Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 2567,
+"listings": 161,
+"price": {
+"alliance": 12565,
+"horde": 10194
+},
+"value": 30298280
+},
+{
+"id": 22389,
+"name": "Plans: Sageblade",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "EPIC",
+"level": 64,
+"stack": null,
+"units": 22,
+"listings": 22,
+"price": {
+"alliance": 1045000,
+"horde": 1476250
+},
+"value": 29890000
+},
+{
+"id": 7082,
+"name": "Essence of Air",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 1375,
+"listings": 338,
+"price": {
+"alliance": 23454,
+"horde": 18799
+},
+"value": 29819340
+},
+{
+"id": 8845,
+"name": "Ghost Mushroom",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 47,
+"stack": null,
+"units": 4339,
+"listings": 600,
+"price": {
+"alliance": 7495,
+"horde": 6511
+},
+"value": 29631781
+},
+{
+"id": 13466,
+"name": "Plaguebloom",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 57,
+"stack": null,
+"units": 12637,
+"listings": 717,
+"price": {
+"alliance": 2477,
+"horde": 2004
+},
+"value": 28327152
+},
+{
+"id": 14227,
+"name": "Ironweb Spider Silk",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 3056,
+"listings": 550,
+"price": {
+"alliance": 10871,
+"horde": 8233
+},
+"value": 28048658
+},
+{
+"id": 11178,
+"name": "Large Radiant Shard",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "RARE",
+"level": 45,
+"stack": null,
+"units": 1466,
+"listings": 157,
+"price": {
+"alliance": 18500,
+"horde": 19475
+},
+"value": 27892225
+},
+{
+"id": 249870,
+"name": "Sage's Tea",
+"class": "Consumable",
+"subclass": "Food & Drink",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 8874,
+"listings": 72,
+"price": {
+"alliance": 2995,
+"horde": 3198
+},
+"value": 27889822
+},
+{
+"id": 5263,
+"name": "Pocket Lint",
+"class": "Miscellaneous",
+"subclass": "Junk",
+"quality": "POOR",
+"level": 1,
+"stack": null,
+"units": 4,
+"listings": 4,
+"price": {
+"alliance": 8999999,
+"horde": 100100
+},
+"value": 27100097
+},
+{
+"id": 14510,
+"name": "Pattern: Bottomless Bag",
+"class": "Recipe",
+"subclass": "Tailoring",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 29,
+"listings": 29,
+"price": {
+"alliance": 825925,
+"horde": 1042142
+},
+"value": 26978863
+},
+{
+"id": 12820,
+"name": "Winterfall Firewater",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 3201,
+"listings": 463,
+"price": {
+"alliance": 7149,
+"horde": 8815
+},
+"value": 26442525
+},
+{
+"id": 8846,
+"name": "Gromsblood",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 5745,
+"listings": 312,
+"price": {
+"alliance": 4389,
+"horde": 4838
+},
+"value": 26266363
+},
+{
+"id": 250335,
+"name": "Elixir of Greater Fortitude",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 2330,
+"listings": 180,
+"price": {
+"alliance": 10755,
+"horde": 11579
+},
+"value": 26172374
+},
+{
+"id": 8170,
+"name": "Rugged Leather",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 15154,
+"listings": 490,
+"price": {
+"alliance": 1596,
+"horde": 1783
+},
+"value": 26037084
+},
+{
+"id": 13452,
+"name": "Elixir of the Mongoose",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 56,
+"stack": null,
+"units": 2745,
+"listings": 169,
+"price": {
+"alliance": 9210,
+"horde": 10000
+},
+"value": 25952160
+},
+{
+"id": 14553,
+"name": "Sash of Mercy",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 2496450,
+"horde": 2180040
+},
+"value": 25878900
+},
+{
+"id": 15994,
+"name": "Thorium Widget",
+"class": "Trade Goods",
+"subclass": "Parts",
+"quality": "COMMON",
+"level": 52,
+"stack": null,
+"units": 3456,
+"listings": 208,
+"price": {
+"alliance": 6398,
+"horde": 7796
+},
+"value": 25438728
+},
+{
+"id": 19933,
+"name": "Glowing Scorpid Blood",
+"class": "Miscellaneous",
+"subclass": "Junk",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 6384,
+"listings": 485,
+"price": {
+"alliance": 3047,
+"horde": 4613
+},
+"value": 25427904
+},
+{
+"id": 2245,
+"name": "Helm of Narv",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 38,
+"listings": 38,
+"price": {
+"alliance": 673827,
+"horde": 653308
+},
+"value": 25338679
+},
+{
+"id": 11371,
+"name": "Dark Iron Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 1107,
+"listings": 67,
+"price": {
+"alliance": 20000,
+"horde": 29500
+},
+"value": 25237000
+},
+{
+"id": 12361,
+"name": "Blue Sapphire",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 560,
+"listings": 297,
+"price": {
+"alliance": 50850,
+"horde": 36876
+},
+"value": 25122240
+},
+{
+"id": 811,
+"name": "Axe of the Deep Woods",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 36,
+"listings": 36,
+"price": {
+"alliance": 693743,
+"horde": 674256
+},
+"value": 24701930
+},
+{
+"id": 12692,
+"name": "Plans: Thorium Shield Spike",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 2000000,
+"horde": 1587012
+},
+"value": 24696096
+},
+{
+"id": 1169,
+"name": "Blackskull Shield",
+"class": "Armor",
+"subclass": "Shield",
+"quality": "EPIC",
+"level": 24,
+"stack": null,
+"units": 19,
+"listings": 19,
+"price": {
+"alliance": 1434156,
+"horde": 566000
+},
+"value": 24644496
+},
+{
+"id": 18333,
+"name": "Libram of Focus",
+"class": "Recipe",
+"subclass": "Book",
+"quality": "UNCOMMON",
+"level": 50,
+"stack": 1,
+"units": 102,
+"listings": 102,
+"price": {
+"alliance": 182684,
+"horde": 350869
+},
+"value": 24520243
+},
+{
+"id": 11737,
+"name": "Libram of Voracity",
+"class": "Recipe",
+"subclass": "Book",
+"quality": "UNCOMMON",
+"level": 50,
+"stack": 1,
+"units": 86,
+"listings": 86,
+"price": {
+"alliance": 299998,
+"horde": 259970
+},
+"value": 24398848
+},
+{
+"id": 273127,
+"name": "Golem Heart",
+"class": "Miscellaneous",
+"subclass": "Reagent",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 1175,
+"listings": 356,
+"price": {
+"alliance": 16998,
+"horde": 22986
+},
+"value": 24266046
+},
+{
+"id": 18335,
+"name": "Pristine Black Diamond",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 141,
+"listings": 94,
+"price": {
+"alliance": 125128,
+"horde": 205000
+},
+"value": 24112680
+},
+{
+"id": 4500,
+"name": "Traveler's Backpack",
+"class": "Container",
+"subclass": "Bag",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 111,
+"listings": 111,
+"price": {
+"alliance": 240225,
+"horde": 193489
+},
+"value": 24001023
+},
+{
+"id": 12803,
+"name": "Living Essence",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 698,
+"listings": 321,
+"price": {
+"alliance": 35892,
+"horde": 33248
+},
+"value": 23905120
+},
+{
+"id": 12359,
+"name": "Thorium Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 12399,
+"listings": 202,
+"price": {
+"alliance": 1823,
+"horde": 1994
+},
+"value": 23730780
+},
+{
+"id": 250350,
+"name": "Elixir of Ferocity",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 915,
+"listings": 75,
+"price": {
+"alliance": 21673,
+"horde": 27997
+},
+"value": 23087655
+},
+{
+"id": 14136,
+"name": "Robe of Winter Night",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 57,
+"stack": null,
+"units": 43,
+"listings": 43,
+"price": {
+"alliance": 546697,
+"horde": 506270
+},
+"value": 22861139
+},
+{
+"id": 873,
+"name": "Staff of Jordan",
+"class": "Weapon",
+"subclass": "Staff",
+"quality": "EPIC",
+"level": 22,
+"stack": null,
+"units": 18,
+"listings": 18,
+"price": {
+"alliance": 1267483,
+"horde": 1266747
+},
+"value": 22811750
+},
+{
+"id": 250337,
+"name": "Elixir of the Owl",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 743,
+"listings": 61,
+"price": {
+"alliance": 28899,
+"horde": 31933
+},
+"value": 22728033
+},
+{
+"id": 13023,
+"name": "Eaglehorn Long Bow",
+"class": "Weapon",
+"subclass": "Bow",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 8,
+"listings": 8,
+"price": {
+"alliance": 2684996,
+"horde": 2975000
+},
+"value": 22639984
+},
+{
+"id": 943,
+"name": "Warden Staff",
+"class": "Weapon",
+"subclass": "Staff",
+"quality": "EPIC",
+"level": 25,
+"stack": null,
+"units": 36,
+"listings": 36,
+"price": {
+"alliance": 715841,
+"horde": 544474
+},
+"value": 22514303
+},
+{
+"id": 252487,
+"name": "Mystic Rugged Armor Kit",
+"class": "Consumable",
+"subclass": "Permanent",
+"quality": "UNCOMMON",
+"level": 50,
+"stack": null,
+"units": 232,
+"listings": 33,
+"price": {
+"alliance": 91000,
+"horde": 111523
+},
+"value": 22507564
+},
+{
+"id": 19268,
+"name": "Ace of Elementals",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 919988,
+"horde": 838625
+},
+"value": 22455154
+},
+{
+"id": 16224,
+"name": "Formula: Enchant Cloak - Superior Defense",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "COMMON",
+"level": 57,
+"stack": null,
+"units": 40,
+"listings": 40,
+"price": {
+"alliance": 684452,
+"horde": 353393
+},
+"value": 22412195
+},
+{
+"id": 13494,
+"name": "Recipe: Greater Fire Protection Potion",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 58,
+"stack": null,
+"units": 43,
+"listings": 43,
+"price": {
+"alliance": 436415,
+"horde": 590964
+},
+"value": 22165923
+},
+{
+"id": 250333,
+"name": "Greater Cleric's Elixir",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 1560,
+"listings": 98,
+"price": {
+"alliance": 13187,
+"horde": 14530
+},
+"value": 21801908
+},
+{
+"id": 7076,
+"name": "Essence of Earth",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 666,
+"listings": 218,
+"price": {
+"alliance": 36862,
+"horde": 29998
+},
+"value": 21502476
+},
+{
+"id": 250943,
+"name": "Major Frenzy Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 1059,
+"listings": 73,
+"price": {
+"alliance": 20635,
+"horde": 19798
+},
+"value": 21446520
+},
+{
+"id": 12365,
+"name": "Dense Stone",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 21003,
+"listings": 690,
+"price": {
+"alliance": 767,
+"horde": 1132
+},
+"value": 21215651
+},
+{
+"id": 19050,
+"name": "Mantle of the Timbermaw",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 61,
+"stack": null,
+"units": 5,
+"listings": 5,
+"price": {
+"alliance": 3699500,
+"horde": 4345625
+},
+"value": 21082000
+},
+{
+"id": 252486,
+"name": "Ironfeather Leggings",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 693748,
+"horde": 666757
+},
+"value": 21047341
+},
+{
+"id": 12810,
+"name": "Enchanted Leather",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 1246,
+"listings": 41,
+"price": {
+"alliance": 17572,
+"horde": 16012
+},
+"value": 20854192
+},
+{
+"id": 833,
+"name": "Lifestone",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 665788,
+"horde": 670139
+},
+"value": 20709044
+},
+{
+"id": 18518,
+"name": "Pattern: Hide of the Wild",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 10,
+"listings": 10,
+"price": {
+"alliance": 2255000,
+"horde": 1944999
+},
+"value": 20689994
+},
+{
+"id": 252484,
+"name": "Timbermaw Tunic",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 10,
+"listings": 10,
+"price": {
+"alliance": 2150100,
+"horde": 2021377
+},
+"value": 20599939
+},
+{
+"id": 2099,
+"name": "Dwarven Hand Cannon",
+"class": "Weapon",
+"subclass": "Gun",
+"quality": "EPIC",
+"level": 28,
+"stack": null,
+"units": 28,
+"listings": 28,
+"price": {
+"alliance": 788089,
+"horde": 652272
+},
+"value": 20436688
+},
+{
+"id": 5267,
+"name": "Scarlet Kris",
+"class": "Weapon",
+"subclass": "Dagger",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 17,
+"listings": 17,
+"price": {
+"alliance": 961548,
+"horde": 1628333
+},
+"value": 20347026
+},
+{
+"id": 13458,
+"name": "Greater Nature Protection Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 1733,
+"listings": 71,
+"price": {
+"alliance": 13486,
+"horde": 10495
+},
+"value": 20251625
+},
+{
+"id": 271668,
+"name": "Thendal Survivalist's Shirt",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 56,
+"listings": 56,
+"price": {
+"alliance": 3622,
+"horde": 1057710
+},
+"value": 20230504
+},
+{
+"id": 15417,
+"name": "Devilsaur Leather",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 3195,
+"listings": 320,
+"price": {
+"alliance": 6398,
+"horde": 5999
+},
+"value": 19638024
+},
+{
+"id": 5117,
+"name": "Vibrant Plume",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 17002,
+"listings": 810,
+"price": {
+"alliance": 1035,
+"horde": 1293
+},
+"value": 19622112
+},
+{
+"id": 248815,
+"name": "Heavy Thorium Ore",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 7418,
+"listings": 496,
+"price": {
+"alliance": 2250,
+"horde": 2945
+},
+"value": 19475365
+},
+{
+"id": 252939,
+"name": "Pattern: Black Dragonscale Helm",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 41,
+"listings": 41,
+"price": {
+"alliance": 441220,
+"horde": 480974
+},
+"value": 19322394
+},
+{
+"id": 7077,
+"name": "Heart of Fire",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 2071,
+"listings": 870,
+"price": {
+"alliance": 9256,
+"horde": 9112
+},
+"value": 19142536
+},
+{
+"id": 7067,
+"name": "Elemental Earth",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "COMMON",
+"level": 25,
+"stack": null,
+"units": 4353,
+"listings": 896,
+"price": {
+"alliance": 4957,
+"horde": 4032
+},
+"value": 19088646
+},
+{
+"id": 18407,
+"name": "Felcloth Gloves",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 37,
+"listings": 37,
+"price": {
+"alliance": 508679,
+"horde": 521697
+},
+"value": 18964321
+},
+{
+"id": 12645,
+"name": "Thorium Shield Spike",
+"class": "Consumable",
+"subclass": "Permanent",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 190,
+"listings": 44,
+"price": {
+"alliance": 101065,
+"horde": 95725
+},
+"value": 18930010
+},
+{
+"id": 13444,
+"name": "Major Mana Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 59,
+"stack": null,
+"units": 1035,
+"listings": 221,
+"price": {
+"alliance": 17501,
+"horde": 18885
+},
+"value": 18597935
+},
+{
+"id": 12628,
+"name": "Demon Forged Breastplate",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 22,
+"listings": 22,
+"price": {
+"alliance": 964150,
+"horde": 772856
+},
+"value": 18533184
+},
+{
+"id": 19257,
+"name": "Warlords Deck",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "EPIC",
+"level": 1,
+"stack": null,
+"units": 30,
+"listings": 30,
+"price": {
+"alliance": 534180,
+"horde": 665278
+},
+"value": 18516262
+},
+{
+"id": 15066,
+"name": "Ironfeather Breastplate",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 58,
+"stack": null,
+"units": 55,
+"listings": 55,
+"price": {
+"alliance": 346208,
+"horde": 333250
+},
+"value": 18484246
+},
+{
+"id": 252603,
+"name": "Red Dragonscale Leggings",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 1407140,
+"horde": 1231414
+},
+"value": 18469878
+},
+{
+"id": 273121,
+"name": "Blueprint: Sewing Machine",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 17,
+"listings": 17,
+"price": {
+"alliance": 922660,
+"horde": 1149164
+},
+"value": 18403268
+},
+{
+"id": 13442,
+"name": "Mighty Rage Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 51,
+"stack": null,
+"units": 1136,
+"listings": 94,
+"price": {
+"alliance": 15648,
+"horde": 16995
+},
+"value": 18246231
+},
+{
+"id": 14558,
+"name": "Lady Maye's Pendant",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 5,
+"listings": 5,
+"price": {
+"alliance": 2900000,
+"horde": 4750000
+},
+"value": 18200000
+},
+{
+"id": 9264,
+"name": "Elixir of Shadow Power",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 786,
+"listings": 140,
+"price": {
+"alliance": 24587,
+"horde": 21927
+},
+"value": 18160302
+},
+{
+"id": 14513,
+"name": "Pattern: Robe of the Archmage",
+"class": "Recipe",
+"subclass": "Tailoring",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 28,
+"listings": 28,
+"price": {
+"alliance": 916536,
+"horde": 375321
+},
+"value": 18085998
+},
+{
+"id": 19044,
+"name": "Might of the Timbermaw",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 58,
+"stack": null,
+"units": 22,
+"listings": 22,
+"price": {
+"alliance": 715939,
+"horde": 899999
+},
+"value": 17959378
+},
+{
+"id": 18509,
+"name": "Chromatic Cloak",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 10,
+"listings": 10,
+"price": {
+"alliance": 1785713,
+"horde": 1793333
+},
+"value": 17879990
+},
+{
+"id": 273128,
+"name": "Maker's Spark",
+"class": "Miscellaneous",
+"subclass": "Reagent",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 822,
+"listings": 309,
+"price": {
+"alliance": 19714,
+"horde": 23446
+},
+"value": 17846988
+},
+{
+"id": 248824,
+"name": "Fel Hide",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 549,
+"listings": 209,
+"price": {
+"alliance": 29880,
+"horde": 33310
+},
+"value": 17806990
+},
+{
+"id": 249429,
+"name": "Pristine Scale",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 2487,
+"listings": 474,
+"price": {
+"alliance": 7410,
+"horde": 6468
+},
+"value": 17610072
+},
+{
+"id": 14256,
+"name": "Felcloth",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 2113,
+"listings": 392,
+"price": {
+"alliance": 8066,
+"horde": 8621
+},
+"value": 17602343
+},
+{
+"id": 11302,
+"name": "Uther's Strength",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "RARE",
+"level": 27,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 840665,
+"horde": 2508088
+},
+"value": 17598337
+},
+{
+"id": 13486,
+"name": "Recipe: Transmute Undeath to Water",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 1376316,
+"horde": 1266666
+},
+"value": 17563158
+},
+{
+"id": 2824,
+"name": "Hurricane",
+"class": "Weapon",
+"subclass": "Bow",
+"quality": "EPIC",
+"level": 27,
+"stack": null,
+"units": 27,
+"listings": 27,
+"price": {
+"alliance": 614286,
+"horde": 683697
+},
+"value": 17488065
+},
+{
+"id": 8396,
+"name": "Vulture Gizzard",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 816,
+"listings": 97,
+"price": {
+"alliance": 21398,
+"horde": 21449
+},
+"value": 17478414
+},
+{
+"id": 284587,
+"name": null,
+"class": null,
+"subclass": null,
+"quality": null,
+"level": null,
+"stack": null,
+"units": 12,
+"listings": 12,
+"price": {
+"alliance": 1504033,
+"horde": 1394285
+},
+"value": 17280160
+},
+{
+"id": 1443,
+"name": "Jeweled Amulet of Cainwyn",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "EPIC",
+"level": 29,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 1262375,
+"horde": 1181567
+},
+"value": 17188402
+},
+{
+"id": 273119,
+"name": "Blueprint: Fishing Hut",
+"class": "Recipe",
+"subclass": "Fishing",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 662812,
+"horde": 649322
+},
+"value": 17030762
+},
+{
+"id": 252488,
+"name": "Forceful Rugged Armor Kit",
+"class": "Consumable",
+"subclass": "Permanent",
+"quality": "UNCOMMON",
+"level": 50,
+"stack": null,
+"units": 243,
+"listings": 48,
+"price": {
+"alliance": 68400,
+"horde": 72964
+},
+"value": 16913296
+},
+{
+"id": 19049,
+"name": "Timbermaw Brawlers",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 61,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 1159590,
+"horde": 1313349
+},
+"value": 16849296
+},
+{
+"id": 18736,
+"name": "Plaguehound Leggings",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 27,
+"stack": null,
+"units": 8,
+"listings": 8,
+"price": {
+"alliance": 1999996,
+"horde": 2165409
+},
+"value": 16827033
+},
+{
+"id": 252485,
+"name": "Warbear Helm",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 22,
+"listings": 22,
+"price": {
+"alliance": 700000,
+"horde": 786829
+},
+"value": 16789264
+},
+{
+"id": 20520,
+"name": "Dark Rune",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 837,
+"listings": 354,
+"price": {
+"alliance": 19508,
+"horde": 20261
+},
+"value": 16628643
+},
+{
+"id": 9206,
+"name": "Elixir of Greater Strength",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 48,
+"stack": null,
+"units": 1954,
+"listings": 146,
+"price": {
+"alliance": 7897,
+"horde": 8732
+},
+"value": 16457788
+},
+{
+"id": 252892,
+"name": "Pattern: Dawn Armor",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 39,
+"listings": 39,
+"price": {
+"alliance": 449881,
+"horde": 393460
+},
+"value": 16360518
+},
+{
+"id": 16672,
+"name": "Gauntlets of Elements",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 41,
+"listings": 41,
+"price": {
+"alliance": 361285,
+"horde": 499991
+},
+"value": 16199745
+},
+{
+"id": 12809,
+"name": "Guardian Stone",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 470,
+"listings": 151,
+"price": {
+"alliance": 30855,
+"horde": 37050
+},
+"value": 16019625
+},
+{
+"id": 20769,
+"name": "Disgusting Oozeling",
+"class": "Miscellaneous",
+"subclass": "Pet",
+"quality": "COMMON",
+"level": 55,
+"stack": 1,
+"units": 34,
+"listings": 34,
+"price": {
+"alliance": 311709,
+"horde": 518194
+},
+"value": 15760231
+},
+{
+"id": 12620,
+"name": "Enchanted Thorium Helm",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 6,
+"listings": 6,
+"price": {
+"horde": 2609972
+},
+"value": 15659832
+},
+{
+"id": 18362,
+"name": "Holy Bologna: What the Light Won't Tell You",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 60,
+"stack": 1,
+"units": 17,
+"listings": 17,
+"price": {
+"alliance": 990000,
+"horde": 838927
+},
+"value": 15168197
+},
+{
+"id": 250070,
+"name": "Bear Bruscitti",
+"class": "Consumable",
+"subclass": "Food & Drink",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 9096,
+"listings": 85,
+"price": {
+"alliance": 2165,
+"horde": 1148
+},
+"value": 15077694
+},
+{
+"id": 1973,
+"name": "Orb of Deception",
+"class": "Miscellaneous",
+"subclass": "Other",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 44,
+"listings": 44,
+"price": {
+"alliance": 483644,
+"horde": 260999
+},
+"value": 15046276
+},
+{
+"id": 2291,
+"name": "Kang the Decapitator",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "EPIC",
+"level": 25,
+"stack": null,
+"units": 24,
+"listings": 24,
+"price": {
+"alliance": 503246,
+"horde": 707264
+},
+"value": 14934156
+},
+{
+"id": 273129,
+"name": "Essence of Anarchy",
+"class": "Miscellaneous",
+"subclass": "Reagent",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 842,
+"listings": 337,
+"price": {
+"alliance": 14220,
+"horde": 22996
+},
+"value": 14842992
+},
+{
+"id": 15063,
+"name": "Devilsaur Gauntlets",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 58,
+"stack": null,
+"units": 117,
+"listings": 117,
+"price": {
+"alliance": 130799,
+"horde": 124896
+},
+"value": 14784019
+},
+{
+"id": 8494,
+"name": "Parrot Cage (Hyacinth Macaw)",
+"class": "Miscellaneous",
+"subclass": "Pet",
+"quality": "COMMON",
+"level": 20,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 1759960,
+"horde": 742500
+},
+"value": 14739800
+},
+{
+"id": 8838,
+"name": "Sungrass",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 46,
+"stack": null,
+"units": 7005,
+"listings": 618,
+"price": {
+"alliance": 2119,
+"horde": 2037
+},
+"value": 14682055
+},
+{
+"id": 12404,
+"name": "Dense Sharpening Stone",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 12789,
+"listings": 319,
+"price": {
+"alliance": 883,
+"horde": 1394
+},
+"value": 14576373
+},
+{
+"id": 16204,
+"name": "Illusion Dust",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 9411,
+"listings": 275,
+"price": {
+"alliance": 1711,
+"horde": 1362
+},
+"value": 14522647
+},
+{
+"id": 250591,
+"name": "Blessed Plate Leggings",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "UNCOMMON",
+"level": 59,
+"stack": null,
+"units": 79,
+"listings": 79,
+"price": {
+"alliance": 210000,
+"horde": 148500
+},
+"value": 14437500
+},
+{
+"id": 10051,
+"name": "Red Mageweave Bag",
+"class": "Container",
+"subclass": "Bag",
+"quality": "COMMON",
+"level": 35,
+"stack": null,
+"units": 663,
+"listings": 663,
+"price": {
+"alliance": 23421,
+"horde": 19084
+},
+"value": 14404840
+},
+{
+"id": 249430,
+"name": "Magenta Dye",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 45,
+"stack": null,
+"units": 2383,
+"listings": 270,
+"price": {
+"alliance": 6195,
+"horde": 5874
+},
+"value": 14388399
+},
+{
+"id": 16736,
+"name": "Belt of Valor",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 222,
+"listings": 222,
+"price": {
+"alliance": 41299,
+"horde": 77590
+},
+"value": 14249118
+},
+{
+"id": 12431,
+"name": "Winterfall E'ko",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 1447,
+"listings": 182,
+"price": {
+"alliance": 9999,
+"horde": 9749
+},
+"value": 14237803
+},
+{
+"id": 279959,
+"name": "Loom",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 330,
+"listings": 82,
+"price": {
+"alliance": 39998,
+"horde": 46375
+},
+"value": 14187775
+},
+{
+"id": 12217,
+"name": "Dragonbreath Chili",
+"class": "Consumable",
+"subclass": "Food & Drink",
+"quality": "COMMON",
+"level": 35,
+"stack": null,
+"units": 3662,
+"listings": 59,
+"price": {
+"alliance": 4294,
+"horde": 3322
+},
+"value": 14160680
+},
+{
+"id": 13867,
+"name": "Runecloth Shoulders",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "UNCOMMON",
+"level": 61,
+"stack": null,
+"units": 512,
+"listings": 512,
+"price": {
+"alliance": 26152,
+"horde": 28093
+},
+"value": 14102171
+},
+{
+"id": 273116,
+"name": "Blueprint: Arcane Forge",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 24,
+"listings": 24,
+"price": {
+"alliance": 573529,
+"horde": 617091
+},
+"value": 14069630
+},
+{
+"id": 13454,
+"name": "Greater Arcane Elixir",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 57,
+"stack": null,
+"units": 752,
+"listings": 29,
+"price": {
+"alliance": 18194,
+"horde": 18897
+},
+"value": 14062211
+},
+{
+"id": 252604,
+"name": "Blue Dragonscale Helm",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 8,
+"listings": 8,
+"price": {
+"alliance": 1743333,
+"horde": 1739999
+},
+"value": 13939996
+},
+{
+"id": 12794,
+"name": "Masterwork Stormhammer",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "RARE",
+"level": 63,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 1245600,
+"horde": 1252878
+},
+"value": 13745268
+},
+{
+"id": 250072,
+"name": "Swiftstrike Steak",
+"class": "Consumable",
+"subclass": "Food & Drink",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 4817,
+"listings": 48,
+"price": {
+"alliance": 1969,
+"horde": 2999
+},
+"value": 13640723
+},
+{
+"id": 279450,
+"name": "Fractured Insignia",
+"class": "Miscellaneous",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 1,
+"stack": null,
+"units": 79,
+"listings": 69,
+"price": {
+"alliance": 172225,
+"horde": 171989
+},
+"value": 13599875
+},
+{
+"id": 16249,
+"name": "Formula: Enchant 2H Weapon - Major Intellect",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 301524,
+"horde": 1550000
+},
+"value": 13563716
+},
+{
+"id": 15283,
+"name": "Lunar Wand",
+"class": "Weapon",
+"subclass": "Wand",
+"quality": "UNCOMMON",
+"level": 29,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 1193317,
+"horde": 129991
+},
+"value": 13516460
+},
+{
+"id": 809,
+"name": "Bloodrazor",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "EPIC",
+"level": 26,
+"stack": null,
+"units": 24,
+"listings": 24,
+"price": {
+"alliance": 582183,
+"horde": 489000
+},
+"value": 13506477
+},
+{
+"id": 18511,
+"name": "Shifting Cloak",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 4,
+"listings": 4,
+"price": {
+"alliance": 3500000,
+"horde": 2990000
+},
+"value": 13490000
+},
+{
+"id": 16673,
+"name": "Cord of Elements",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 146,
+"listings": 146,
+"price": {
+"alliance": 53973,
+"horde": 135036
+},
+"value": 13392342
+},
+{
+"id": 250348,
+"name": "Elixir of the Whale",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 580,
+"listings": 34,
+"price": {
+"alliance": 22775,
+"horde": 24000
+},
+"value": 13355275
+},
+{
+"id": 15758,
+"name": "Pattern: Devilsaur Gauntlets",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 21,
+"listings": 21,
+"price": {
+"alliance": 700074,
+"horde": 596038
+},
+"value": 13349086
+},
+{
+"id": 15416,
+"name": "Black Dragonscale",
+"class": "Trade Goods",
+"subclass": "Leather",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 3619,
+"listings": 529,
+"price": {
+"alliance": 2958,
+"horde": 4519
+},
+"value": 13325921
+},
+{
+"id": 19233,
+"name": "Five of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 84,
+"listings": 84,
+"price": {
+"alliance": 78659,
+"horde": 214191
+},
+"value": 13248424
+},
+{
+"id": 21278,
+"name": "Stormshroud Gloves",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 1363332,
+"horde": 999897
+},
+"value": 13179477
+},
+{
+"id": 7068,
+"name": "Elemental Fire",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "COMMON",
+"level": 25,
+"stack": null,
+"units": 2833,
+"listings": 697,
+"price": {
+"alliance": 5174,
+"horde": 4475
+},
+"value": 13078901
+},
+{
+"id": 15052,
+"name": "Black Dragonscale Leggings",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 19,
+"listings": 19,
+"price": {
+"alliance": 617558,
+"horde": 776934
+},
+"value": 13008610
+},
+{
+"id": 15087,
+"name": "Wicked Leather Pants",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "UNCOMMON",
+"level": 58,
+"stack": null,
+"units": 50,
+"listings": 50,
+"price": {
+"alliance": 261934,
+"horde": 249669
+},
+"value": 12974050
+},
+{
+"id": 12436,
+"name": "Frostmaul E'ko",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 460,
+"listings": 46,
+"price": {
+"alliance": 28968,
+"horde": 27575
+},
+"value": 12960314
+},
+{
+"id": 1713,
+"name": "Ankh of Life",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "RARE",
+"level": 24,
+"stack": null,
+"units": 29,
+"listings": 29,
+"price": {
+"alliance": 437514,
+"horde": 460000
+},
+"value": 12935252
+},
+{
+"id": 10608,
+"name": "Schematic: Sniper Scope",
+"class": "Recipe",
+"subclass": "Engineering",
+"quality": "RARE",
+"level": 48,
+"stack": null,
+"units": 39,
+"listings": 39,
+"price": {
+"alliance": 228429,
+"horde": 408750
+},
+"value": 12875793
+},
+{
+"id": 16735,
+"name": "Bracers of Valor",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 218,
+"listings": 218,
+"price": {
+"alliance": 34900,
+"horde": 75650
+},
+"value": 12824200
+},
+{
+"id": 16717,
+"name": "Wildheart Gloves",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 32,
+"listings": 32,
+"price": {
+"alliance": 410167,
+"horde": 396942
+},
+"value": 12821169
+},
+{
+"id": 14139,
+"name": "Mooncloth Shoulders",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 61,
+"stack": null,
+"units": 4,
+"listings": 4,
+"price": {
+"alliance": 2990000,
+"horde": 3753800
+},
+"value": 12723800
+},
+{
+"id": 273130,
+"name": "Undeath Engine",
+"class": "Miscellaneous",
+"subclass": "Reagent",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 583,
+"listings": 239,
+"price": {
+"alliance": 22069,
+"horde": 21602
+},
+"value": 12693904
+},
+{
+"id": 14048,
+"name": "Bolt of Runecloth",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 4497,
+"listings": 214,
+"price": {
+"alliance": 2780,
+"horde": 2821
+},
+"value": 12594566
+},
+{
+"id": 16246,
+"name": "Formula: Enchant Bracer - Superior Strength",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 59,
+"stack": null,
+"units": 8,
+"listings": 8,
+"price": {
+"alliance": 1189100,
+"horde": 1624286
+},
+"value": 12559102
+},
+{
+"id": 273101,
+"name": "Blueprint: Expert Campfire",
+"class": "Recipe",
+"subclass": "Cooking",
+"quality": "UNCOMMON",
+"level": 40,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 405455,
+"horde": 401944
+},
+"value": 12491863
+},
+{
+"id": 10626,
+"name": "Ragehammer",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 189285,
+"horde": 586285
+},
+"value": 12464410
+},
+{
+"id": 16202,
+"name": "Lesser Eternal Essence",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 50,
+"stack": null,
+"units": 930,
+"listings": 104,
+"price": {
+"alliance": 13641,
+"horde": 13299
+},
+"value": 12430656
+},
+{
+"id": 279990,
+"name": "Alchemy Laboratory",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 351,
+"listings": 44,
+"price": {
+"alliance": 39700,
+"horde": 30000
+},
+"value": 12421500
+},
+{
+"id": 252891,
+"name": "Pattern: Living Crown",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 36,
+"listings": 36,
+"price": {
+"alliance": 324899,
+"horde": 357000
+},
+"value": 12402586
+},
+{
+"id": 19234,
+"name": "Six of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 84,
+"listings": 84,
+"price": {
+"alliance": 202544,
+"horde": 91581
+},
+"value": 12353250
+},
+{
+"id": 10620,
+"name": "Thorium Ore",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 40,
+"stack": null,
+"units": 6865,
+"listings": 265,
+"price": {
+"alliance": 1708,
+"horde": 1877
+},
+"value": 12321821
+},
+{
+"id": 252893,
+"name": "Pattern: Timbermaw Tunic",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 1186000,
+"horde": 1063330
+},
+"value": 12309980
+},
+{
+"id": 19277,
+"name": "Portals Deck",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "EPIC",
+"level": 1,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 345426,
+"horde": 442475
+},
+"value": 12260990
+},
+{
+"id": 16254,
+"name": "Formula: Enchant Weapon - Lifestealing",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 17,
+"listings": 17,
+"price": {
+"alliance": 569998,
+"horde": 855555
+},
+"value": 12259979
+},
+{
+"id": 23199,
+"name": "Totem of the Storm",
+"class": "Armor",
+"subclass": "Totem",
+"quality": "RARE",
+"level": 65,
+"stack": 1,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 912640,
+"horde": 1272458
+},
+"value": 12197948
+},
+{
+"id": 15872,
+"name": "Arcanite Skeleton Key",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 65,
+"listings": 19,
+"price": {
+"alliance": 182971,
+"horde": 189403
+},
+"value": 12182555
+},
+{
+"id": 15564,
+"name": "Rugged Armor Kit",
+"class": "Consumable",
+"subclass": "Permanent",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 1350,
+"listings": 125,
+"price": {
+"alliance": 7465,
+"horde": 9498
+},
+"value": 12061958
+},
+{
+"id": 16680,
+"name": "Beaststalker's Belt",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 216,
+"listings": 216,
+"price": {
+"alliance": 44974,
+"horde": 62461
+},
+"value": 12057642
+},
+{
+"id": 7078,
+"name": "Essence of Fire",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 949,
+"listings": 439,
+"price": {
+"alliance": 12946,
+"horde": 12068
+},
+"value": 11953870
+},
+{
+"id": 11370,
+"name": "Dark Iron Ore",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 4947,
+"listings": 374,
+"price": {
+"alliance": 2011,
+"horde": 2841
+},
+"value": 11941247
+},
+{
+"id": 279945,
+"name": "Sewing Machine",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 263,
+"listings": 47,
+"price": {
+"alliance": 43099,
+"horde": 46593
+},
+"value": 11904559
+},
+{
+"id": 8836,
+"name": "Arthas' Tears",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 44,
+"stack": null,
+"units": 3583,
+"listings": 440,
+"price": {
+"alliance": 3521,
+"horde": 3142
+},
+"value": 11879725
+},
+{
+"id": 260819,
+"name": "EZ-Thro Field Transporter: Gadgetzan",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 65,
+"listings": 65,
+"price": {
+"alliance": 189998,
+"horde": 170150
+},
+"value": 11853670
+},
+{
+"id": 250600,
+"name": "Martyr's Legplates",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "EPIC",
+"level": 61,
+"stack": null,
+"units": 2,
+"listings": 2,
+"price": {
+"horde": 5905555
+},
+"value": 11811110
+},
+{
+"id": 11137,
+"name": "Vision Dust",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "COMMON",
+"level": 35,
+"stack": null,
+"units": 14270,
+"listings": 275,
+"price": {
+"alliance": 842,
+"horde": 818
+},
+"value": 11779612
+},
+{
+"id": 274041,
+"name": "Document Box",
+"class": "Miscellaneous",
+"subclass": "Junk",
+"quality": "COMMON",
+"level": 1,
+"stack": 1,
+"units": 42,
+"listings": 42,
+"price": {
+"alliance": 260000,
+"horde": 287180
+},
+"value": 11762580
+},
+{
+"id": 250329,
+"name": "Elixir of the Phalanx",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 851,
+"listings": 54,
+"price": {
+"alliance": 13699,
+"horde": 14496
+},
+"value": 11720015
+},
+{
+"id": 8839,
+"name": "Blindweed",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 47,
+"stack": null,
+"units": 3659,
+"listings": 275,
+"price": {
+"alliance": 3139,
+"horde": 3174
+},
+"value": 11545066
+},
+{
+"id": 2164,
+"name": "Gut Ripper",
+"class": "Weapon",
+"subclass": "Dagger",
+"quality": "EPIC",
+"level": 24,
+"stack": null,
+"units": 29,
+"listings": 29,
+"price": {
+"alliance": 316348,
+"horde": 432985
+},
+"value": 11506832
+},
+{
+"id": 14551,
+"name": "Edgemaster's Handguards",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 25,
+"stack": null,
+"units": 35,
+"listings": 35,
+"price": {
+"alliance": 405857,
+"horde": 223480
+},
+"value": 11469340
+},
+{
+"id": 14146,
+"name": "Gloves of Spell Mastery",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 2,
+"listings": 2,
+"price": {
+"alliance": 5651200,
+"horde": 5750000
+},
+"value": 11401200
+},
+{
+"id": 862,
+"name": "Runed Ring",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "RARE",
+"level": 25,
+"stack": null,
+"units": 2,
+"listings": 2,
+"price": {
+"alliance": 9422927,
+"horde": 1965500
+},
+"value": 11388427
+},
+{
+"id": 248821,
+"name": "Demonsage",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 2213,
+"listings": 161,
+"price": {
+"alliance": 3576,
+"horde": 9500
+},
+"value": 11361456
+},
+{
+"id": 14047,
+"name": "Runecloth",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 22552,
+"listings": 521,
+"price": {
+"alliance": 507,
+"horde": 495
+},
+"value": 11308884
+},
+{
+"id": 12808,
+"name": "Essence of Undeath",
+"class": "Trade Goods",
+"subclass": "Elemental",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 1902,
+"listings": 688,
+"price": {
+"alliance": 6460,
+"horde": 5729
+},
+"value": 11284719
+},
+{
+"id": 11084,
+"name": "Large Glimmering Shard",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "RARE",
+"level": 25,
+"stack": null,
+"units": 2676,
+"listings": 169,
+"price": {
+"alliance": 4286,
+"horde": 4066
+},
+"value": 11229316
+},
+{
+"id": 19275,
+"name": "Eight of Elementals",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 96,
+"listings": 96,
+"price": {
+"alliance": 67698,
+"horde": 156653
+},
+"value": 11213623
+},
+{
+"id": 10548,
+"name": "Sniper Scope",
+"class": "Consumable",
+"subclass": "Device",
+"quality": "COMMON",
+"level": 48,
+"stack": null,
+"units": 589,
+"listings": 112,
+"price": {
+"alliance": 17398,
+"horde": 19657
+},
+"value": 11108101
+},
+{
+"id": 18413,
+"name": "Cloak of Warding",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 15,
+"listings": 15,
+"price": {
+"alliance": 778571,
+"horde": 704231
+},
+"value": 11083845
+},
+{
+"id": 8498,
+"name": "Tiny Emerald Whelpling",
+"class": "Miscellaneous",
+"subclass": "Pet",
+"quality": "COMMON",
+"level": 30,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 961089,
+"horde": 607500
+},
+"value": 11079801
+},
+{
+"id": 11174,
+"name": "Lesser Nether Essence",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 40,
+"stack": null,
+"units": 1751,
+"listings": 281,
+"price": {
+"alliance": 6404,
+"horde": 5662
+},
+"value": 10958156
+},
+{
+"id": 248819,
+"name": "Fel Crystal",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 62,
+"listings": 55,
+"price": {
+"alliance": 177875,
+"horde": 173133
+},
+"value": 10957120
+},
+{
+"id": 273115,
+"name": "Blueprint: Iron Oven",
+"class": "Recipe",
+"subclass": "Cooking",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 897500,
+"horde": 1038700
+},
+"value": 10860900
+},
+{
+"id": 13459,
+"name": "Greater Shadow Protection Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 1065,
+"listings": 99,
+"price": {
+"alliance": 10145,
+"horde": 10000
+},
+"value": 10780645
+},
+{
+"id": 15846,
+"name": "Salt Shaker",
+"class": "Consumable",
+"subclass": "Device",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 344,
+"listings": 344,
+"price": {
+"alliance": 29794,
+"horde": 32000
+},
+"value": 10776370
+},
+{
+"id": 11404,
+"name": "Evil Bat Eye",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 2950,
+"listings": 381,
+"price": {
+"alliance": 2897,
+"horde": 4427
+},
+"value": 10608590
+},
+{
+"id": 2163,
+"name": "Shadowblade",
+"class": "Weapon",
+"subclass": "Dagger",
+"quality": "EPIC",
+"level": 27,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 814151,
+"horde": 831599
+},
+"value": 10601411
+},
+{
+"id": 273120,
+"name": "Blueprint: Seed Hybridizer",
+"class": "Recipe",
+"subclass": "Book",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 892000,
+"horde": 266650
+},
+"value": 10519900
+},
+{
+"id": 2915,
+"name": "Taran Icebreaker",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "EPIC",
+"level": 27,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 959725,
+"horde": 954105
+},
+"value": 10517635
+},
+{
+"id": 11176,
+"name": "Dream Dust",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 4773,
+"listings": 123,
+"price": {
+"alliance": 2386,
+"horde": 1825
+},
+"value": 10444215
+},
+{
+"id": 248820,
+"name": "Torbernite",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 371,
+"listings": 255,
+"price": {
+"alliance": 18738,
+"horde": 31964
+},
+"value": 10443462
+},
+{
+"id": 4338,
+"name": "Mageweave Cloth",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 40,
+"stack": null,
+"units": 16736,
+"listings": 552,
+"price": {
+"alliance": 697,
+"horde": 586
+},
+"value": 10430228
+},
+{
+"id": 4402,
+"name": "Small Flame Sac",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 25,
+"stack": null,
+"units": 3288,
+"listings": 484,
+"price": {
+"alliance": 3405,
+"horde": 3128
+},
+"value": 10419763
+},
+{
+"id": 21546,
+"name": "Elixir of Holy Power",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 1485,
+"listings": 117,
+"price": {
+"alliance": 6889,
+"horde": 7092
+},
+"value": 10404948
+},
+{
+"id": 13036,
+"name": "Assassination Blade",
+"class": "Weapon",
+"subclass": "Sword",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 71,
+"listings": 71,
+"price": {
+"alliance": 95895,
+"horde": 189795
+},
+"value": 10282845
+},
+{
+"id": 15058,
+"name": "Stormshroud Shoulders",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 59,
+"stack": null,
+"units": 25,
+"listings": 25,
+"price": {
+"alliance": 409368,
+"horde": 404582
+},
+"value": 10205484
+},
+{
+"id": 252894,
+"name": "Pattern: Warbear Helm",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 1192500,
+"horde": 1074000
+},
+"value": 10140000
+},
+{
+"id": 7752,
+"name": "Dreamslayer",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "RARE",
+"level": 19,
+"stack": null,
+"units": 35,
+"listings": 35,
+"price": {
+"alliance": 440268,
+"horde": 110744
+},
+"value": 10136996
+},
+{
+"id": 13481,
+"name": "Recipe: Elixir of Brute Force",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 15,
+"listings": 15,
+"price": {
+"alliance": 462217,
+"horde": 985833
+},
+"value": 10074951
+},
+{
+"id": 20750,
+"name": "Wizard Oil",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 1537,
+"listings": 1537,
+"price": {
+"alliance": 7919,
+"horde": 3465
+},
+"value": 10051399
+},
+{
+"id": 4694,
+"name": "Burnished Pauldrons",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "COMMON",
+"level": 22,
+"stack": null,
+"units": 28,
+"listings": 28,
+"price": {
+"alliance": 1243,
+"horde": 589507
+},
+"value": 10035292
+},
+{
+"id": 250336,
+"name": "Elixir of Wicked Regeneration",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 497,
+"listings": 37,
+"price": {
+"alliance": 15798,
+"horde": 23900
+},
+"value": 10022942
+},
+{
+"id": 12555,
+"name": "Battlechaser's Greaves",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 941979,
+"horde": 600000
+},
+"value": 10019790
+},
+{
+"id": 3858,
+"name": "Mithril Ore",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 40,
+"stack": null,
+"units": 9353,
+"listings": 525,
+"price": {
+"alliance": 1063,
+"horde": 1078
+},
+"value": 10010519
+},
+{
+"id": 252940,
+"name": "Pattern: Pristine Scorpid Leggings",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 501632,
+"horde": 283571
+},
+"value": 9989578
+},
+{
+"id": 250341,
+"name": "Greater Mageblood Elixir",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 542,
+"listings": 22,
+"price": {
+"alliance": 18391,
+"horde": 18376
+},
+"value": 9964247
+},
+{
+"id": 19043,
+"name": "Heavy Timbermaw Belt",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 58,
+"stack": null,
+"units": 23,
+"listings": 23,
+"price": {
+"alliance": 490879,
+"horde": 299999
+},
+"value": 9954057
+},
+{
+"id": 13001,
+"name": "Maiden's Circle",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 12,
+"listings": 12,
+"price": {
+"alliance": 794444,
+"horde": 914646
+},
+"value": 9893934
+},
+{
+"id": 12632,
+"name": "Storm Gauntlets",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 59,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 662333,
+"horde": 737438
+},
+"value": 9873502
+},
+{
+"id": 1981,
+"name": "Icemail Jerkin",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 24,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 576686,
+"horde": 625384
+},
+"value": 9860050
+},
+{
+"id": 9088,
+"name": "Gift of Arthas",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 48,
+"stack": null,
+"units": 1275,
+"listings": 101,
+"price": {
+"alliance": 7919,
+"horde": 7399
+},
+"value": 9849725
+},
+{
+"id": 249726,
+"name": "Azerothium Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 719,
+"listings": 64,
+"price": {
+"alliance": 3100,
+"horde": 17000
+},
+"value": 9776600
+},
+{
+"id": 4339,
+"name": "Bolt of Mageweave",
+"class": "Trade Goods",
+"subclass": "Cloth",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 3089,
+"listings": 321,
+"price": {
+"alliance": 3480,
+"horde": 2951
+},
+"value": 9763664
+},
+{
+"id": 7910,
+"name": "Star Ruby",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 50,
+"stack": null,
+"units": 1599,
+"listings": 1056,
+"price": {
+"alliance": 6009,
+"horde": 6203
+},
+"value": 9744191
+},
+{
+"id": 12804,
+"name": "Powerful Mojo",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 1761,
+"listings": 449,
+"price": {
+"alliance": 5436,
+"horde": 5724
+},
+"value": 9711324
+},
+{
+"id": 21939,
+"name": "Fel Elemental Rod",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": 1,
+"units": 20,
+"listings": 20,
+"price": {
+"alliance": 479803,
+"horde": 489967
+},
+"value": 9687536
+},
+{
+"id": 18506,
+"name": "Mongoose Boots",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 62,
+"stack": null,
+"units": 12,
+"listings": 12,
+"price": {
+"alliance": 875000,
+"horde": 783332
+},
+"value": 9674988
+},
+{
+"id": 13453,
+"name": "Elixir of Brute Force",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 478,
+"listings": 33,
+"price": {
+"alliance": 12097,
+"horde": 21999
+},
+"value": 9654048
+},
+{
+"id": 249409,
+"name": "Cerulean Dye",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 25,
+"stack": null,
+"units": 914,
+"listings": 189,
+"price": {
+"alliance": 9876,
+"horde": 11212
+},
+"value": 9642560
+},
+{
+"id": 279987,
+"name": "Arcane Forge",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 32,
+"listings": 19,
+"price": {
+"alliance": 250000,
+"horde": 307596
+},
+"value": 9612688
+},
+{
+"id": 12798,
+"name": "Annihilator",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "RARE",
+"level": 63,
+"stack": null,
+"units": 2,
+"listings": 2,
+"price": {
+"alliance": 5105800,
+"horde": 4505800
+},
+"value": 9611600
+},
+{
+"id": 16724,
+"name": "Lightforge Gauntlets",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 18,
+"listings": 18,
+"price": {
+"alliance": 489999,
+"horde": 536515
+},
+"value": 9610754
+},
+{
+"id": 279955,
+"name": "Master Forge",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 177,
+"listings": 38,
+"price": {
+"alliance": 49400,
+"horde": 59086
+},
+"value": 9518680
+},
+{
+"id": 249431,
+"name": "Viridian Dye",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 3523,
+"listings": 152,
+"price": {
+"alliance": 2600,
+"horde": 2772
+},
+"value": 9508616
+},
+{
+"id": 940,
+"name": "Robes of Insight",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "EPIC",
+"level": 25,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 713560,
+"horde": 393326
+},
+"value": 9495556
+},
+{
+"id": 15065,
+"name": "Warbear Woolies",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 57,
+"stack": null,
+"units": 84,
+"listings": 84,
+"price": {
+"alliance": 108816,
+"horde": 114967
+},
+"value": 9478849
+},
+{
+"id": 250343,
+"name": "Elixir of Nature Power",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 668,
+"listings": 46,
+"price": {
+"alliance": 12563,
+"horde": 15899
+},
+"value": 9466276
+},
+{
+"id": 15056,
+"name": "Stormshroud Armor",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 57,
+"stack": null,
+"units": 17,
+"listings": 17,
+"price": {
+"alliance": 549998,
+"horde": 570900
+},
+"value": 9454476
+},
+{
+"id": 2825,
+"name": "Bow of Searing Arrows",
+"class": "Weapon",
+"subclass": "Bow",
+"quality": "EPIC",
+"level": 23,
+"stack": null,
+"units": 24,
+"listings": 24,
+"price": {
+"alliance": 455244,
+"horde": 350129
+},
+"value": 9454246
+},
+{
+"id": 273099,
+"name": "Blueprint: Spinning Wheel",
+"class": "Recipe",
+"subclass": "Tailoring",
+"quality": "UNCOMMON",
+"level": 25,
+"stack": null,
+"units": 35,
+"listings": 35,
+"price": {
+"alliance": 243491,
+"horde": 285912
+},
+"value": 9413026
+},
+{
+"id": 1980,
+"name": "Underworld Band",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "EPIC",
+"level": 23,
+"stack": null,
+"units": 23,
+"listings": 23,
+"price": {
+"alliance": 370393,
+"horde": 489999
+},
+"value": 9356281
+},
+{
+"id": 246948,
+"name": "Distilled Firewater",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 45,
+"stack": null,
+"units": 479,
+"listings": 37,
+"price": {
+"alliance": 15730,
+"horde": 20000
+},
+"value": 9349420
+},
+{
+"id": 8350,
+"name": "The 1 Ring",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "UNCOMMON",
+"level": 8,
+"stack": null,
+"units": 45,
+"listings": 45,
+"price": {
+"alliance": 135006,
+"horde": 247416
+},
+"value": 9335160
+},
+{
+"id": 4625,
+"name": "Firebloom",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 41,
+"stack": null,
+"units": 5181,
+"listings": 521,
+"price": {
+"alliance": 1742,
+"horde": 1920
+},
+"value": 9328970
+},
+{
+"id": 248710,
+"name": "Waylaid Crate: Expert Parts",
+"class": "Consumable",
+"subclass": "Other",
+"quality": "UNCOMMON",
+"level": 1,
+"stack": null,
+"units": 1883,
+"listings": 136,
+"price": {
+"alliance": 5105,
+"horde": 4923
+},
+"value": 9328613
+},
+{
+"id": 5079,
+"name": "Cold Basilisk Eye",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "UNCOMMON",
+"level": 40,
+"stack": null,
+"units": 39,
+"listings": 39,
+"price": {
+"alliance": 408910,
+"horde": 18918
+},
+"value": 9317626
+},
+{
+"id": 251291,
+"name": "Heavy Thorium Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 2785,
+"listings": 51,
+"price": {
+"alliance": 2966,
+"horde": 3750
+},
+"value": 9284998
+},
+{
+"id": 3860,
+"name": "Mithril Bar",
+"class": "Trade Goods",
+"subclass": "Metal & Stone",
+"quality": "COMMON",
+"level": 40,
+"stack": null,
+"units": 7538,
+"listings": 185,
+"price": {
+"alliance": 1263,
+"horde": 1200
+},
+"value": 9248775
+},
+{
+"id": 13066,
+"name": "Wyrmslayer Spaulders",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 26,
+"stack": null,
+"units": 55,
+"listings": 55,
+"price": {
+"alliance": 187795,
+"horde": 152630
+},
+"value": 9133115
+},
+{
+"id": 14046,
+"name": "Runecloth Bag",
+"class": "Container",
+"subclass": "Bag",
+"quality": "COMMON",
+"level": 52,
+"stack": null,
+"units": 134,
+"listings": 134,
+"price": {
+"alliance": 52145,
+"horde": 69897
+},
+"value": 9082166
+},
+{
+"id": 287040,
+"name": null,
+"class": null,
+"subclass": null,
+"quality": null,
+"level": null,
+"stack": null,
+"units": 3,
+"listings": 3,
+"price": {
+"alliance": 3000000
+},
+"value": 9000000
+},
+{
+"id": 19058,
+"name": "Golden Mantle of the Dawn",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 61,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 999999,
+"horde": 999899
+},
+"value": 8999591
+},
+{
+"id": 7989,
+"name": "Plans: Mithril Spurs",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "UNCOMMON",
+"level": 47,
+"stack": null,
+"units": 63,
+"listings": 63,
+"price": {
+"alliance": 103516,
+"horde": 194465
+},
+"value": 8886182
+},
+{
+"id": 18296,
+"name": "Marksman Bands",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 24,
+"stack": null,
+"units": 18,
+"listings": 18,
+"price": {
+"alliance": 590000,
+"horde": 480781
+},
+"value": 8872496
+},
+{
+"id": 16244,
+"name": "Formula: Enchant Gloves - Greater Strength",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 59,
+"stack": null,
+"units": 46,
+"listings": 46,
+"price": {
+"alliance": 164475,
+"horde": 240265
+},
+"value": 8854280
+},
+{
+"id": 10248,
+"name": "Master's Bracers",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "UNCOMMON",
+"level": 29,
+"stack": null,
+"units": 50,
+"listings": 50,
+"price": {
+"alliance": 375923,
+"horde": 32150
+},
+"value": 8826733
+},
+{
+"id": 13456,
+"name": "Greater Frost Protection Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 1147,
+"listings": 77,
+"price": {
+"alliance": 7956,
+"horde": 6883
+},
+"value": 8803632
+},
+{
+"id": 273122,
+"name": "Blueprint: Molten Foundry",
+"class": "Recipe",
+"subclass": "Book",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 593959,
+"horde": 727499
+},
+"value": 8789787
+},
+{
+"id": 16681,
+"name": "Beaststalker's Bindings",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 210,
+"listings": 210,
+"price": {
+"alliance": 28945,
+"horde": 45654
+},
+"value": 8785308
+},
+{
+"id": 11177,
+"name": "Small Radiant Shard",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "RARE",
+"level": 40,
+"stack": null,
+"units": 1208,
+"listings": 86,
+"price": {
+"alliance": 7385,
+"horde": 7038
+},
+"value": 8777422
+},
+{
+"id": 250594,
+"name": "Blessed Plate Chest",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "UNCOMMON",
+"level": 61,
+"stack": null,
+"units": 56,
+"listings": 56,
+"price": {
+"alliance": 150000,
+"horde": 165397
+},
+"value": 8769528
+},
+{
+"id": 19227,
+"name": "Ace of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 105,
+"listings": 105,
+"price": {
+"alliance": 77045,
+"horde": 91714
+},
+"value": 8764499
+},
+{
+"id": 16710,
+"name": "Shadowcraft Bracers",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 280,
+"listings": 280,
+"price": {
+"alliance": 28992,
+"horde": 32002
+},
+"value": 8680630
+},
+{
+"id": 19236,
+"name": "Eight of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 74,
+"listings": 74,
+"price": {
+"alliance": 67025,
+"horde": 139414
+},
+"value": 8651689
+},
+{
+"id": 252885,
+"name": "Pattern: Tooled Leather Bracers",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "UNCOMMON",
+"level": 59,
+"stack": null,
+"units": 25,
+"listings": 25,
+"price": {
+"alliance": 299319,
+"horde": 358755
+},
+"value": 8612259
+},
+{
+"id": 19276,
+"name": "Ace of Portals",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 114,
+"listings": 114,
+"price": {
+"alliance": 19322,
+"horde": 99939
+},
+"value": 8571451
+},
+{
+"id": 15051,
+"name": "Black Dragonscale Shoulders",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 60,
+"stack": null,
+"units": 15,
+"listings": 15,
+"price": {
+"alliance": 505544,
+"horde": 664872
+},
+"value": 8539128
+},
+{
+"id": 15281,
+"name": "Glowstar Rod",
+"class": "Weapon",
+"subclass": "Wand",
+"quality": "UNCOMMON",
+"level": 28,
+"stack": null,
+"units": 160,
+"listings": 160,
+"price": {
+"alliance": 55240,
+"horde": 51214
+},
+"value": 8496190
+},
+{
+"id": 260821,
+"name": "EZ and SAF Field Transporter: Mt. Hyjal",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 952498,
+"horde": 934000
+},
+"value": 8479992
+},
+{
+"id": 12633,
+"name": "Whitesoul Helm",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 60,
+"stack": null,
+"units": 40,
+"listings": 40,
+"price": {
+"alliance": 259900,
+"horde": 160692
+},
+"value": 8411840
+},
+{
+"id": 16242,
+"name": "Formula: Enchant Chest - Major Intellect",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 58,
+"stack": null,
+"units": 7,
+"listings": 7,
+"price": {
+"alliance": 1316667,
+"horde": 1111111
+},
+"value": 8394445
+},
+{
+"id": 22390,
+"name": "Plans: Persuader",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "EPIC",
+"level": 63,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 399665,
+"horde": 1993100
+},
+"value": 8377290
+},
+{
+"id": 273141,
+"name": "Blueprint: Fishing Rack",
+"class": "Recipe",
+"subclass": "Fishing",
+"quality": "UNCOMMON",
+"level": 25,
+"stack": null,
+"units": 43,
+"listings": 43,
+"price": {
+"alliance": 218306,
+"horde": 174265
+},
+"value": 8374215
+},
+{
+"id": 9428,
+"name": "Unearthed Bands",
+"class": "Armor",
+"subclass": "Leather",
+"quality": "RARE",
+"level": 22,
+"stack": null,
+"units": 43,
+"listings": 43,
+"price": {
+"alliance": 98964,
+"horde": 354631
+},
+"value": 8346124
+},
+{
+"id": 2100,
+"name": "Precisely Calibrated Boomstick",
+"class": "Weapon",
+"subclass": "Gun",
+"quality": "EPIC",
+"level": 25,
+"stack": null,
+"units": 11,
+"listings": 11,
+"price": {
+"alliance": 675375,
+"horde": 826666
+},
+"value": 8336871
+},
+{
+"id": 15050,
+"name": "Black Dragonscale Breastplate",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 58,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 500924,
+"horde": 527500
+},
+"value": 8333696
+},
+{
+"id": 13889,
+"name": "Raw Whitescale Salmon",
+"class": "Trade Goods",
+"subclass": "Cooking",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 14333,
+"listings": 259,
+"price": {
+"alliance": 581,
+"horde": 580
+},
+"value": 8320268
+},
+{
+"id": 13467,
+"name": "Icecap",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 58,
+"stack": null,
+"units": 4152,
+"listings": 262,
+"price": {
+"alliance": 1882,
+"horde": 2320
+},
+"value": 8308566
+},
+{
+"id": 13070,
+"name": "Sapphiron's Scale Boots",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 41,
+"listings": 41,
+"price": {
+"alliance": 218995,
+"horde": 188503
+},
+"value": 8307971
+},
+{
+"id": 11175,
+"name": "Greater Nether Essence",
+"class": "Trade Goods",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 45,
+"stack": null,
+"units": 440,
+"listings": 107,
+"price": {
+"alliance": 18990,
+"horde": 17182
+},
+"value": 8297744
+},
+{
+"id": 250935,
+"name": "Greater Spellblasting Potion",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 2232,
+"listings": 89,
+"price": {
+"alliance": 2498,
+"horde": 3829
+},
+"value": 8280128
+},
+{
+"id": 13513,
+"name": "Flask of Chromatic Resistance",
+"class": "Consumable",
+"subclass": "Flasks",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 36,
+"listings": 14,
+"price": {
+"alliance": 256969,
+"horde": 208075
+},
+"value": 8273004
+},
+{
+"id": 252462,
+"name": "Mystic Thick Armor Kit",
+"class": "Consumable",
+"subclass": "Permanent",
+"quality": "UNCOMMON",
+"level": 40,
+"stack": null,
+"units": 1373,
+"listings": 63,
+"price": {
+"alliance": 6155,
+"horde": 5299
+},
+"value": 8249655
+},
+{
+"id": 16216,
+"name": "Formula: Enchant Cloak - Greater Resistance",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 53,
+"stack": null,
+"units": 26,
+"listings": 26,
+"price": {
+"alliance": 459408,
+"horde": 149649
+},
+"value": 8227500
+},
+{
+"id": 250338,
+"name": "Elixir of Sages",
+"class": "Consumable",
+"subclass": "Elixirs",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 289,
+"listings": 25,
+"price": {
+"alliance": 30000,
+"horde": 27900
+},
+"value": 8224800
+},
+{
+"id": 18364,
+"name": "The Emerald Dream",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 60,
+"stack": 1,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 908888
+},
+"value": 8179992
+},
+{
+"id": 19047,
+"name": "Wisdom of the Timbermaw",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 58,
+"stack": null,
+"units": 28,
+"listings": 28,
+"price": {
+"alliance": 298198,
+"horde": 288177
+},
+"value": 8159145
+},
+{
+"id": 13496,
+"name": "Recipe: Greater Nature Protection Potion",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 58,
+"stack": null,
+"units": 40,
+"listings": 40,
+"price": {
+"alliance": 201336,
+"horde": 211667
+},
+"value": 8146419
+},
+{
+"id": 10251,
+"name": "Master's Gloves",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "UNCOMMON",
+"level": 29,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 190815,
+"horde": 436835
+},
+"value": 8129445
+},
+{
+"id": 268503,
+"name": "Tiny Azure Whelpling",
+"class": "Miscellaneous",
+"subclass": "Pet",
+"quality": "COMMON",
+"level": 30,
+"stack": null,
+"units": 38,
+"listings": 38,
+"price": {
+"alliance": 228380,
+"horde": 189726
+},
+"value": 8098630
+},
+{
+"id": 250954,
+"name": "Potion of Elemental Purging",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 543,
+"listings": 37,
+"price": {
+"alliance": 10001,
+"horde": 18509
+},
+"value": 8093547
+},
+{
+"id": 10328,
+"name": "Scarlet Chestpiece",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 22,
+"stack": null,
+"units": 13,
+"listings": 13,
+"price": {
+"alliance": 576714,
+"horde": 666667
+},
+"value": 8037000
+},
+{
+"id": 19272,
+"name": "Five of Elementals",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 73,
+"listings": 73,
+"price": {
+"alliance": 127120,
+"horde": 84492
+},
+"value": 8000920
+},
+{
+"id": 288206,
+"name": null,
+"class": null,
+"subclass": null,
+"quality": null,
+"level": null,
+"stack": null,
+"units": 70,
+"listings": 70,
+"price": {
+"alliance": 104223,
+"horde": 127852
+},
+"value": 7980851
+},
+{
+"id": 250615,
+"name": "Thorium Poleaxe",
+"class": "Weapon",
+"subclass": "Polearm",
+"quality": "RARE",
+"level": 57,
+"stack": null,
+"units": 32,
+"listings": 32,
+"price": {
+"alliance": 246450,
+"horde": 257044
+},
+"value": 7971152
+},
+{
+"id": 9210,
+"name": "Ghost Dye",
+"class": "Trade Goods",
+"subclass": "Other",
+"quality": "COMMON",
+"level": 49,
+"stack": null,
+"units": 954,
+"listings": 40,
+"price": {
+"alliance": 8878,
+"horde": 7690
+},
+"value": 7955208
+},
+{
+"id": 15047,
+"name": "Red Dragonscale Breastplate",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 61,
+"stack": null,
+"units": 30,
+"listings": 30,
+"price": {
+"alliance": 288787,
+"horde": 239332
+},
+"value": 7921785
+},
+{
+"id": 13091,
+"name": "Medallion of Grand Marshal Morris",
+"class": "Armor",
+"subclass": "Miscellaneous",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 58,
+"listings": 58,
+"price": {
+"alliance": 92033,
+"horde": 191074
+},
+"value": 7912980
+},
+{
+"id": 16697,
+"name": "Devout Bracers",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 242,
+"listings": 242,
+"price": {
+"alliance": 39595,
+"horde": 29838
+},
+"value": 7903786
+},
+{
+"id": 13006,
+"name": "Mass of McGowan",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 496305,
+"horde": 468967
+},
+"value": 7858866
+},
+{
+"id": 10646,
+"name": "Goblin Sapper Charge",
+"class": "Consumable",
+"subclass": "Explosives",
+"quality": "COMMON",
+"level": 41,
+"stack": null,
+"units": 1276,
+"listings": 63,
+"price": {
+"alliance": 6360,
+"horde": 5000
+},
+"value": 7843360
+},
+{
+"id": 13497,
+"name": "Recipe: Greater Arcane Protection Potion",
+"class": "Recipe",
+"subclass": "Alchemy",
+"quality": "UNCOMMON",
+"level": 58,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 245860,
+"horde": 265909
+},
+"value": 7842199
+},
+{
+"id": 1979,
+"name": "Wall of the Dead",
+"class": "Armor",
+"subclass": "Shield",
+"quality": "EPIC",
+"level": 26,
+"stack": null,
+"units": 15,
+"listings": 15,
+"price": {
+"alliance": 493191,
+"horde": 638333
+},
+"value": 7833291
+},
+{
+"id": 12720,
+"name": "Plans: Stronghold Gauntlets",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "EPIC",
+"level": 62,
+"stack": null,
+"units": 16,
+"listings": 16,
+"price": {
+"alliance": 592973,
+"horde": 382461
+},
+"value": 7803472
+},
+{
+"id": 287020,
+"name": null,
+"class": null,
+"subclass": null,
+"quality": null,
+"level": null,
+"stack": null,
+"units": 17,
+"listings": 17,
+"price": {
+"alliance": 516514,
+"horde": 441169
+},
+"value": 7801253
+},
+{
+"id": 12774,
+"name": "Dawn's Edge",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "RARE",
+"level": 55,
+"stack": null,
+"units": 18,
+"listings": 18,
+"price": {
+"alliance": 378420,
+"horde": 454100
+},
+"value": 7795400
+},
+{
+"id": 11608,
+"name": "Dark Iron Pulverizer",
+"class": "Weapon",
+"subclass": "Mace",
+"quality": "RARE",
+"level": 55,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 599595,
+"horde": 1198700
+},
+"value": 7792775
+},
+{
+"id": 18357,
+"name": "Codex of Defense",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 60,
+"stack": 1,
+"units": 8,
+"listings": 8,
+"price": {
+"alliance": 897400,
+"horde": 1020000
+},
+"value": 7792200
+},
+{
+"id": 15271,
+"name": "Colossal Great Axe",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "UNCOMMON",
+"level": 28,
+"stack": null,
+"units": 119,
+"listings": 119,
+"price": {
+"alliance": 56850,
+"horde": 77587
+},
+"value": 7760526
+},
+{
+"id": 8394,
+"name": "Basilisk Brain",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 758,
+"listings": 152,
+"price": {
+"alliance": 8045,
+"horde": 12739
+},
+"value": 7741010
+},
+{
+"id": 250069,
+"name": "Flank au Poivre",
+"class": "Consumable",
+"subclass": "Food & Drink",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 5211,
+"listings": 58,
+"price": {
+"alliance": 1509,
+"horde": 1446
+},
+"value": 7720137
+},
+{
+"id": 15996,
+"name": "Lifelike Mechanical Toad",
+"class": "Miscellaneous",
+"subclass": "Pet",
+"quality": "COMMON",
+"level": 53,
+"stack": null,
+"units": 78,
+"listings": 78,
+"price": {
+"alliance": 98824,
+"horde": 97911
+},
+"value": 7700055
+},
+{
+"id": 18742,
+"name": "Stratholme Militia Shoulderguard",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "RARE",
+"level": 27,
+"stack": null,
+"units": 6,
+"listings": 6,
+"price": {
+"alliance": 945000,
+"horde": 1450000
+},
+"value": 7690000
+},
+{
+"id": 14482,
+"name": "Pattern: Cindercloth Cloak",
+"class": "Recipe",
+"subclass": "Tailoring",
+"quality": "UNCOMMON",
+"level": 55,
+"stack": null,
+"units": 34,
+"listings": 34,
+"price": {
+"alliance": 190957,
+"horde": 294509
+},
+"value": 7631610
+},
+{
+"id": 3819,
+"name": "Wintersbite",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 39,
+"stack": null,
+"units": 3770,
+"listings": 449,
+"price": {
+"alliance": 1695,
+"horde": 2288
+},
+"value": 7611137
+},
+{
+"id": 19231,
+"name": "Three of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 110,
+"listings": 110,
+"price": {
+"alliance": 84500,
+"horde": 62000
+},
+"value": 7607500
+},
+{
+"id": 15992,
+"name": "Dense Blasting Powder",
+"class": "Trade Goods",
+"subclass": "Parts",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 3484,
+"listings": 150,
+"price": {
+"alliance": 1990,
+"horde": 2300
+},
+"value": 7585090
+},
+{
+"id": 13072,
+"name": "Stonegrip Gauntlets",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 29,
+"stack": null,
+"units": 29,
+"listings": 29,
+"price": {
+"alliance": 555069,
+"horde": 53375
+},
+"value": 7568203
+},
+{
+"id": 13934,
+"name": "Mightfish Steak",
+"class": "Consumable",
+"subclass": "Food & Drink",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 3620,
+"listings": 46,
+"price": {
+"alliance": 2395,
+"horde": 1674
+},
+"value": 7534325
+},
+{
+"id": 6367,
+"name": "Big Iron Fishing Pole",
+"class": "Weapon",
+"subclass": "Fishing Pole",
+"quality": "COMMON",
+"level": 30,
+"stack": null,
+"units": 51,
+"listings": 51,
+"price": {
+"alliance": 194259,
+"horde": 98909
+},
+"value": 7523459
+},
+{
+"id": 249399,
+"name": "Frilled Lichen",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "UNCOMMON",
+"level": 25,
+"stack": null,
+"units": 1532,
+"listings": 579,
+"price": {
+"alliance": 4579,
+"horde": 5389
+},
+"value": 7507508
+},
+{
+"id": 12783,
+"name": "Heartseeker",
+"class": "Weapon",
+"subclass": "Dagger",
+"quality": "RARE",
+"level": 63,
+"stack": null,
+"units": 1,
+"listings": 1,
+"price": {
+"horde": 7500000
+},
+"value": 7500000
+},
+{
+"id": 19057,
+"name": "Gloves of the Dawn",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 61,
+"stack": null,
+"units": 4,
+"listings": 4,
+"price": {
+"alliance": 2715769,
+"horde": 1003750
+},
+"value": 7439038
+},
+{
+"id": 250955,
+"name": "Potion of Beast Slaying",
+"class": "Consumable",
+"subclass": "Potions",
+"quality": "COMMON",
+"level": 55,
+"stack": null,
+"units": 1387,
+"listings": 229,
+"price": {
+"alliance": 3632,
+"horde": 6527
+},
+"value": 7431749
+},
+{
+"id": 19235,
+"name": "Seven of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 54,
+"listings": 54,
+"price": {
+"alliance": 62782,
+"horde": 201499
+},
+"value": 7413021
+},
+{
+"id": 16696,
+"name": "Devout Belt",
+"class": "Armor",
+"subclass": "Cloth",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 199,
+"listings": 199,
+"price": {
+"alliance": 44350,
+"horde": 28889
+},
+"value": 7372316
+},
+{
+"id": 12527,
+"name": "Ribsplitter",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 29,
+"listings": 29,
+"price": {
+"alliance": 264985,
+"horde": 240415
+},
+"value": 7340585
+},
+{
+"id": 16723,
+"name": "Lightforge Belt",
+"class": "Armor",
+"subclass": "Plate",
+"quality": "RARE",
+"level": 28,
+"stack": null,
+"units": 195,
+"listings": 195,
+"price": {
+"alliance": 42468,
+"horde": 28900
+},
+"value": 7317932
+},
+{
+"id": 273117,
+"name": "Blueprint: Anarchist's Workbench",
+"class": "Recipe",
+"subclass": "Engineering",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 20,
+"listings": 20,
+"price": {
+"alliance": 200712,
+"horde": 530020
+},
+"value": 7307320
+},
+{
+"id": 1935,
+"name": "Assassin's Blade",
+"class": "Weapon",
+"subclass": "Dagger",
+"quality": "RARE",
+"level": 13,
+"stack": null,
+"units": 23,
+"listings": 23,
+"price": {
+"alliance": 406889,
+"horde": 259893
+},
+"value": 7300503
+},
+{
+"id": 248823,
+"name": "Marefoil",
+"class": "Trade Goods",
+"subclass": "Herb",
+"quality": "COMMON",
+"level": 60,
+"stack": null,
+"units": 1484,
+"listings": 229,
+"price": {
+"alliance": 4976,
+"horde": 4805
+},
+"value": 7276825
+},
+{
+"id": 16214,
+"name": "Formula: Enchant Bracer - Greater Intellect",
+"class": "Recipe",
+"subclass": "Enchanting",
+"quality": "UNCOMMON",
+"level": 51,
+"stack": null,
+"units": 18,
+"listings": 18,
+"price": {
+"alliance": 407155,
+"horde": 397957
+},
+"value": 7264404
+},
+{
+"id": 252938,
+"name": "Pattern: Blue Dragonscale Helm",
+"class": "Recipe",
+"subclass": "Leatherworking",
+"quality": "EPIC",
+"level": 60,
+"stack": null,
+"units": 31,
+"listings": 31,
+"price": {
+"alliance": 110075,
+"horde": 299980
+},
+"value": 7210425
+},
+{
+"id": 260814,
+"name": "SAF-T Clever Dynamite",
+"class": "Consumable",
+"subclass": "Explosives",
+"quality": "COMMON",
+"level": 50,
+"stack": null,
+"units": 341,
+"listings": 24,
+"price": {
+"alliance": 17397,
+"horde": 24498
+},
+"value": 7203456
+},
+{
+"id": 17007,
+"name": "Stonerender Gauntlets",
+"class": "Armor",
+"subclass": "Mail",
+"quality": "EPIC",
+"level": 26,
+"stack": null,
+"units": 20,
+"listings": 20,
+"price": {
+"alliance": 253641,
+"horde": 417262
+},
+"value": 7199893
+},
+{
+"id": 273050,
+"name": "Blackmaw Pouch",
+"class": "Miscellaneous",
+"subclass": "Junk",
+"quality": "COMMON",
+"level": 1,
+"stack": null,
+"units": 1154,
+"listings": 153,
+"price": {
+"alliance": 6171,
+"horde": 6224
+},
+"value": 7172108
+},
+{
+"id": 273113,
+"name": "Blueprint: Master Forge",
+"class": "Recipe",
+"subclass": "Blacksmithing",
+"quality": "UNCOMMON",
+"level": 60,
+"stack": null,
+"units": 9,
+"listings": 9,
+"price": {
+"alliance": 846272,
+"horde": 382196
+},
+"value": 7152372
+},
+{
+"id": 19230,
+"name": "Two of Beasts",
+"class": "Quest",
+"subclass": "Quest",
+"quality": "RARE",
+"level": 1,
+"stack": null,
+"units": 122,
+"listings": 122,
+"price": {
+"alliance": 35830,
+"horde": 77896
+},
+"value": 7147616
+},
+{
+"id": 870,
+"name": "Fiery War Axe",
+"class": "Weapon",
+"subclass": "Axe",
+"quality": "EPIC",
+"level": 22,
+"stack": null,
+"units": 14,
+"listings": 14,
+"price": {
+"alliance": 424786,
+"horde": 619878
+},
+"value": 7117556
+}
+]
+}
