@@ -2,13 +2,13 @@
 ## Title: Legacy Crafting Companion
 ## Notes: Crafting companion for WoW: Forever. Profit for every recipe you know, cooldowns, your own auction prices, bank and guild bank pulls, and an optional leveling route to 300.
 ## Author: Veggys
-## Version: 2.14.1
+## Version: 2.14.2
 ## SavedVariables: LegacyCraftingDB
 ## OptionalDeps: Auctionator
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## AddonCompartmentFunc: LegacyCrafting_OnCompartmentClick
 ## X-Curse-Project-ID: 1856904
-## X-Website: https://veggys.github.io/LegacyCrafting/
+## X-Website: https://legacycraftingguide.com/
 
 Data.lua
 LegacyCrafting.lua

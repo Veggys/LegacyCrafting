@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.14.2
+
+- The guide moved to **legacycraftingguide.com**. The addon's Guide link points there (the old address still redirects).
+
 ## 2.14.1
 
 - **AH / V tags in your bags:** crafted items from the routes get a small **AH** (auction house pays more) or **V** (vendor pays more) in the corner of their icon in the default bags. Bottom-right, or top-right when the item shows a stack count. Same rule as the tooltip: auction price after the 5% cut against the vendor price, shown only once both are known.

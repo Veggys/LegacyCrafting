@@ -1,6 +1,6 @@
 # Legacy Crafting (WoW: Forever addon)
 
-In-game companion to the [Crafting to 300 Guide](https://veggys.github.io/LegacyCrafting/).
+In-game companion to the [Crafting to 300 Guide](https://legacycraftingguide.com/).
 
 - Reads your profession skill and shows the next recipe and how many more crafts it needs.
 - A shopping list for your current range (1-150, 150-225 or 225-300). Bags and bank are counted separately, and with your bank open, **Grab from bank** moves the materials you need into your bags. An **In guild bank** section shows what your guild vault has, and **Grab from guild bank** takes it (within your withdrawal limits).

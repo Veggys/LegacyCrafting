@@ -844,7 +844,7 @@ overview = f'''<section class="band panel" id="costs" role="tabpanel" aria-label
 
 import re as _re_v
 ADDON_VER = _re_v.search(r'## Version: (\S+)', open('/home/claude/addon/LegacyCrafting/LegacyCrafting.toc').read()).group(1)
-ADDON_ZIP = 'https://veggys.github.io/LegacyCrafting/downloads/LegacyCrafting.zip'
+ADDON_ZIP = 'https://legacycraftingguide.com/downloads/LegacyCrafting.zip'
 def _addon_date():
     import subprocess, filecmp, datetime, zoneinfo
     src, repo = '/home/claude/addon/LegacyCrafting', '/home/claude/legacycrafting/addon/LegacyCrafting'
