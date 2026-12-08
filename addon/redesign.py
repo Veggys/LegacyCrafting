@@ -204,6 +204,14 @@ body .crrow .crs small{display:block;font-family:inherit;font-size:11px;color:va
 body .mkrow small.best{white-space:normal;overflow:visible}
 body .mkrow small.best.up{color:#d7b45a}
 body .mkrow small.best.dn{color:var(--muted)}
+/* item tooltips, styled after the game's */
+.itip{position:fixed;z-index:60;max-width:320px;min-width:200px;padding:9px 11px;background:rgba(6,6,14,.96);border:1px solid #5a5a6e;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.6);font:13px/1.4 Inter,system-ui,sans-serif;color:#fff;pointer-events:none}
+.itip b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.itip b.q-p{color:var(--qp)}.itip b.q-c{color:#fff}.itip b.q-u{color:var(--qu)}.itip b.q-r{color:var(--qr)}.itip b.q-e{color:var(--qe)}.itip b.q-l{color:var(--ql)}
+.itip .two{display:flex;justify-content:space-between;gap:16px}
+.itip .g{color:#1eff00}.itip .y{color:#ffd100}.itip .d{color:#9d9d9d}
+.itip .sp{color:#fff;margin-top:2px}
+@media(prefers-reduced-motion:no-preference){.itip{transition:opacity .08s}}
 /* Market tab */
 body .crrows .crrow.extra{display:none}
 body .crrows.all .crrow.extra{display:block}
@@ -447,6 +455,49 @@ body input,body select,body textarea{color-scheme:dark}
 
 JS = r'''<script>
 (function(){
+  // Item tooltips: hover an item's icon or name (tap the icon on a phone) for its in-game tooltip,
+  // from Blizzard's Forever item data (data/item_tips.json, loaded the first time it's needed).
+  (function(){
+    let tips=null,loading=null,box=null,cur=null;
+    const load=()=>loading||(loading=fetch('data/item_tips.json').then(r=>r.ok?r.json():{}).then(j=>tips=j).catch(()=>tips={}));
+    const qcol={POOR:'q-p',COMMON:'q-c',UNCOMMON:'q-u',RARE:'q-r',EPIC:'q-e',LEGENDARY:'q-l'};
+    const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const coin=c=>{const g=Math.floor(c/10000),sv=Math.floor(c%10000/100),cp=c%100;return (g?g+'g ':'')+(sv||g?sv+'s ':'')+cp+'c'};
+    const idOf=img=>{const m=/icons\/items\/(\d+)\.jpg/.exec(img&&img.getAttribute('src')||'');return m?m[1]:null};
+    const find=el=>{
+      if(!el||!el.closest)return null;
+      if(el.matches('img.ii'))return el;
+      const t=el.closest('.nm,[data-item],.sl-name,td.item,.dlist b');if(!t)return null;
+      const row=t.closest('li,tr,.mkrow,summary,.sl-row')||t.parentElement;
+      return row&&row.querySelector('img.ii');
+    };
+    const place=(x,y)=>{if(!box)return;const r=box.getBoundingClientRect(),W=innerWidth,H=innerHeight;let l=x+16,t=y+16;if(l+r.width>W-8)l=Math.max(8,x-16-r.width);if(t+r.height>H-8)t=Math.max(8,y-16-r.height);box.style.left=l+'px';box.style.top=t+'px'};
+    const show=(img,x,y)=>{
+      const id=idOf(img);if(!id)return hide();cur=id;
+      load().then(()=>{
+        if(cur!==id)return;const d=tips&&tips[id];if(!d)return hide();
+        if(!box){box=document.createElement('div');box.className='itip';box.setAttribute('role','tooltip');document.body.appendChild(box)}
+        const [nm,q,L]=d;
+        box.innerHTML='<b class="'+(qcol[q]||'q-c')+'">'+esc(nm)+'</b>'+L.map(([t,k])=>{
+          if(k==='$')return '<div class="sp">Sell price: <span class="mv-g">'+coin(t)+'</span></div>';
+          const parts=String(t).split('\t');
+          return '<div class="'+(k==='g'?'g':k==='y'?'y':k==='d'?'d':'')+(parts.length>1?' two':'')+'">'+parts.map(esc).map(x=>'<span>'+x+'</span>').join('')+'</div>'}).join('');
+        box.hidden=false;place(x,y);
+      });
+    };
+    const hide=()=>{cur=null;if(box)box.hidden=true};
+    document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const img=find(e.target);if(img)show(img,e.clientX,e.clientY);else if(cur)hide()});
+    document.addEventListener('pointermove',e=>{if(cur&&e.pointerType!=='touch')place(e.clientX,e.clientY)});
+    document.addEventListener('click',e=>{
+      // phones: tap an item icon for its tooltip, tap anywhere else to close
+      if(e.pointerType==='mouse')return;
+      const img=e.target.closest&&e.target.closest('img.ii');
+      if(img&&idOf(img)){e.preventDefault();e.stopPropagation();if(cur===idOf(img))hide();else{const r=img.getBoundingClientRect();show(img,r.left,r.bottom)}}
+      else if(cur)hide();
+    },true);
+    addEventListener('scroll',()=>{if(cur&&matchMedia('(hover:none)').matches)hide()},{passive:true});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+  })();
   // The top bar is taller on phones (sections get their own row): keep sticky things below it
   const tbh=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};
   addEventListener('resize',tbh);addEventListener('DOMContentLoaded',tbh);

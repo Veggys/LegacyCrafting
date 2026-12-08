@@ -119,7 +119,7 @@ def listings(tok, region, house, tracked):
             if iid and unit:
                 out.setdefault(iid, []).append((unit, q))
             if iid in tracked and e.get("id"):
-                raw[str(e["id"])] = [iid, q, e.get("time_left") or ""]
+                raw[str(e["id"])] = [iid, q, e.get("time_left") or "", round(unit or 0)]
     return out, raw, "|".join(lms)
 
 def lm_time(lm, default):
@@ -134,23 +134,42 @@ def lm_time(lm, default):
     return max(ts) if ts else default
 
 def sold_between(prev, cur):
-    """item id -> units that look sold between two snapshots of the same house."""
+    """item id -> units that look sold between two snapshots of the same house.
+
+    A stack that shrank was partly bought. A listing that vanished counts as sold only if it had
+    plenty of time left AND nothing cheaper is still listed: buyers take the cheapest first, so a
+    pricier listing that disappears while cheaper ones remain was cancelled (usually to repost
+    lower), not bought. Without that check, undercutting churn counted as sales."""
+    cheapest = {}
+    for iid, q, tl, *u in cur.values():
+        if u and u[0] and (iid not in cheapest or u[0] < cheapest[iid]):
+            cheapest[iid] = u[0]
     sold = {}
-    for aid, (iid, q, tl) in prev.items():
+    for aid, (iid, q, tl, *u) in prev.items():
         c = cur.get(aid)
         if c:
             if c[1] < q:
                 sold[iid] = sold.get(iid, 0) + q - c[1]
-        elif tl in SOLD_TL:
-            sold[iid] = sold.get(iid, 0) + q
+        elif tl in SOLD_TL and u and u[0]:
+            low = cheapest.get(iid)
+            if low is None or u[0] <= low * 1.001:
+                sold[iid] = sold.get(iid, 0) + q
     return sold
+
+STATE_V = 2  # 2: listings carry their unit price; sales counted with the cheapest-first check
+SALES_RESET = False
 
 def load_state():
     try:
         with gzip.open(STATE, "rt", encoding="utf-8") as f:
-            return json.load(f)
+            st = json.load(f)
     except Exception:
-        return {"houses": {}, "sales": {}}
+        st = {"houses": {}, "sales": {}}
+    if st.get("v") != STATE_V:  # older sales counts included cancel-and-repost churn: start them over
+        global SALES_RESET
+        SALES_RESET = True
+        st = {"houses": st.get("houses", {}), "sales": {}, "v": STATE_V}
+    return st
 
 def save_state(st):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
@@ -276,7 +295,9 @@ def main():
     ix = sorted(names)
     D["ix"] = ix
     D["lst"] = {k: {f: [v.get(nm, -1) for nm in ix] for f, v in fv.items()} for k, fv in listed_out.items()}
-    old_sold = D.get("sold") or {}
+    old_sold = {} if SALES_RESET else (D.get("sold") or {})
+    if SALES_RESET:
+        D["soldH"] = {}
     D["sold"] = {k: {f: [v.get(nm, -1) for nm in ix] for f, v in fv.items()} for k, fv in sold_out.items()} or old_sold
     D["soldH"] = sold_hours or D.get("soldH", {})
     D.pop("listed", None)
