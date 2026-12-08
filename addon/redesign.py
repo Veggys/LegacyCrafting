@@ -201,6 +201,7 @@ body .crrow .crp{font-weight:500}
 body .crrow .crp small{display:block;font-family:var(--fb,inherit);font-weight:400;font-size:11.5px;color:var(--muted)}
 body .crrow .crp small.pd{color:var(--gold2)}
 body .crrow .crp.neg{color:#e2858b}
+body .crrow .crcd{display:inline-block;margin-left:8px;vertical-align:2px;font-size:10px;padding:1px 6px;color:var(--gold2);border-color:color-mix(in srgb,var(--gold) 55%,transparent);letter-spacing:.06em}
 body .crdet{padding:0 0 12px 40px;font-size:13px;color:var(--ink2)}
 body .crdet ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px;max-width:420px}
 body .crdet li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center}

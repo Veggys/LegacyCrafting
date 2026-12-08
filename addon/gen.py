@@ -1407,7 +1407,7 @@ script = '''<script>
         const meta=[];if(r.cd)meta.push(cdTxt(r.cd));if(sd!=null&&sd>=0)meta.push(sd===0?'rarely sells':'sells ~'+sd+'/day');if(r.note)meta.push(r.note);
         const pc=x.profit==null?'':x.profit>=0?'pos':'neg';
         return '<details class="crrow'+(i>=8?' extra':'')+'"><summary>'+ic(r.item)
-          +'<span class="nm '+qc(r.item)+'">'+(r.qty>1?r.qty+' × ':'')+esc(r.item)+(r.n!==r.item?'<small class="rn">'+esc(r.n)+'</small>':'')+'<small>'+esc(matsLine)+'</small></span>'
+          +'<span class="nm '+qc(r.item)+'">'+(r.qty>1?r.qty+' × ':'')+esc(r.item)+(r.cd?'<span class="tt crcd" title="'+cdTxt(r.cd)+'">'+(r.cd>=1?r.cd+'h':Math.round(r.cd*60)+'m')+' cooldown</span>':'')+(r.n!==r.item?'<small class="rn">'+esc(r.n)+'</small>':'')+'<small>'+esc(matsLine)+'</small></span>'
           +'<span class="crc">'+(x.miss.length?'<span class="muted">no price</span>':m(x.cost))+'</span>'
           +'<span class="crs">'+(x.sell==null?'<span class="muted">no price</span>':m(x.sell))+'</span>'
           +'<span class="crp '+pc+'">'+(x.profit==null?'—':(x.profit<0?'−':'+')+m(Math.abs(x.profit)))
