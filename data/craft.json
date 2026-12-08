@@ -1,0 +1,3183 @@
+{
+"alchemy": [
+{
+"n": "Gift of Arthas",
+"item": "Gift of Arthas",
+"qty": 1.0,
+"mats": [
+[
+"Arthas' Tears",
+1
+],
+[
+"Blindweed",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Greater Strength",
+"item": "Elixir of Greater Strength",
+"qty": 1.0,
+"mats": [
+[
+"Sungrass",
+1
+],
+[
+"Gromsblood",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Shadow Power",
+"item": "Elixir of Shadow Power",
+"qty": 1.0,
+"mats": [
+[
+"Ghost Mushroom",
+3
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Brute Force",
+"item": "Elixir of Brute Force",
+"qty": 1.0,
+"mats": [
+[
+"Gromsblood",
+2
+],
+[
+"Plaguebloom",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of the Mongoose",
+"item": "Elixir of the Mongoose",
+"qty": 1.0,
+"mats": [
+[
+"Mountain Silversage",
+2
+],
+[
+"Plaguebloom",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Arcane Elixir",
+"item": "Greater Arcane Elixir",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+3
+],
+[
+"Mountain Silversage",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Holy Power",
+"item": "Elixir of Holy Power",
+"qty": 1.0,
+"mats": [
+[
+"Fire Oil",
+3
+],
+[
+"Firebloom",
+3
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Distilled Firewater",
+"item": "Distilled Firewater",
+"qty": 1.0,
+"mats": [
+[
+"Wintersbite",
+4
+],
+[
+"Gromsblood",
+2
+],
+[
+"Leaded Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of the Phalanx",
+"item": "Elixir of the Phalanx",
+"qty": 1.0,
+"mats": [
+[
+"Golden Sansam",
+2
+],
+[
+"Sungrass",
+4
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Cleric's Elixir",
+"item": "Greater Cleric's Elixir",
+"qty": 1.0,
+"mats": [
+[
+"Arthas' Tears",
+3
+],
+[
+"Purple Lotus",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Greater Fortitude",
+"item": "Elixir of Greater Fortitude",
+"qty": 1.0,
+"mats": [
+[
+"Sungrass",
+4
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Wicked Regeneration",
+"item": "Elixir of Wicked Regeneration",
+"qty": 1.0,
+"mats": [
+[
+"Golden Sansam",
+3
+],
+[
+"Dreamfoil",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of the Owl",
+"item": "Elixir of the Owl",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+4
+],
+[
+"Mountain Silversage",
+2
+],
+[
+"Imbued Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Sages",
+"item": "Elixir of Sages",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+4
+],
+[
+"Golden Sansam",
+2
+],
+[
+"Imbued Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Mageblood Elixir",
+"item": "Greater Mageblood Elixir",
+"qty": 1.0,
+"mats": [
+[
+"Blindweed",
+3
+],
+[
+"Arthas' Tears",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Nature Power",
+"item": "Elixir of Nature Power",
+"qty": 1.0,
+"mats": [
+[
+"Golden Sansam",
+4
+],
+[
+"Sungrass",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of the Whale",
+"item": "Elixir of the Whale",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+3
+],
+[
+"Gromsblood",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Elixir of Ferocity",
+"item": "Elixir of Ferocity",
+"qty": 1.0,
+"mats": [
+[
+"Gromsblood",
+3
+],
+[
+"Ghost Mushroom",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Major Mana Potion",
+"item": "Major Mana Potion",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+3
+],
+[
+"Icecap",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Mighty Rage Potion",
+"item": "Mighty Rage Potion",
+"qty": 1.0,
+"mats": [
+[
+"Gromsblood",
+3
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Fire Protection Potion",
+"item": "Greater Fire Protection Potion",
+"qty": 1.0,
+"mats": [
+[
+"Elemental Fire",
+1
+],
+[
+"Dreamfoil",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Frost Protection Potion",
+"item": "Greater Frost Protection Potion",
+"qty": 1.0,
+"mats": [
+[
+"Elemental Water",
+1
+],
+[
+"Dreamfoil",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Nature Protection Potion",
+"item": "Greater Nature Protection Potion",
+"qty": 1.0,
+"mats": [
+[
+"Elemental Earth",
+1
+],
+[
+"Dreamfoil",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Shadow Protection Potion",
+"item": "Greater Shadow Protection Potion",
+"qty": 1.0,
+"mats": [
+[
+"Shadow Oil",
+1
+],
+[
+"Dreamfoil",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Greater Spellblasting Potion",
+"item": "Greater Spellblasting Potion",
+"qty": 1.0,
+"mats": [
+[
+"Kingsblood",
+2
+],
+[
+"Fadeleaf",
+1
+],
+[
+"Leaded Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Major Spellblasting Potion",
+"item": "Major Spellblasting Potion",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+2
+],
+[
+"Mountain Silversage",
+1
+],
+[
+"Imbued Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Major Frenzy Potion",
+"item": "Major Frenzy Potion",
+"qty": 1.0,
+"mats": [
+[
+"Plaguebloom",
+3
+],
+[
+"Blindweed",
+2
+],
+[
+"Imbued Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Potion of Elemental Purging",
+"item": "Potion of Elemental Purging",
+"qty": 1.0,
+"mats": [
+[
+"Firebloom",
+2
+],
+[
+"Wintersbite",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Potion of Beast Slaying",
+"item": "Potion of Beast Slaying",
+"qty": 1.0,
+"mats": [
+[
+"Gromsblood",
+2
+],
+[
+"Plaguebloom",
+2
+],
+[
+"Imbued Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Ghost Dye",
+"item": "Ghost Dye",
+"qty": 2.0,
+"mats": [
+[
+"Ghost Mushroom",
+2
+],
+[
+"Purple Dye",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Cerulean Dye",
+"item": "Cerulean Dye",
+"qty": 1.0,
+"mats": [
+[
+"Frilled Lichen",
+2
+],
+[
+"Empty Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Magenta Dye",
+"item": "Magenta Dye",
+"qty": 1.0,
+"mats": [
+[
+"Rosecap",
+2
+],
+[
+"Leaded Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Viridian Dye",
+"item": "Viridian Dye",
+"qty": 1.0,
+"mats": [
+[
+"Stranglevine",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Transmute: Air to Fire",
+"item": "Essence of Fire",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Air",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Earth to Water",
+"item": "Essence of Water",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Earth",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Earth to Life",
+"item": "Living Essence",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Earth",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Fire to Earth",
+"item": "Essence of Earth",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Fire",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Undeath to Water",
+"item": "Essence of Water",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Undeath",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Water to Air",
+"item": "Essence of Air",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Water",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Water to Undeath",
+"item": "Essence of Undeath",
+"qty": 1.0,
+"mats": [
+[
+"Essence of Water",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Life to Earth",
+"item": "Essence of Earth",
+"qty": 1.0,
+"mats": [
+[
+"Living Essence",
+1
+]
+],
+"cd": 23
+},
+{
+"n": "Transmute: Elemental Fire",
+"item": "Elemental Fire",
+"qty": 3.0,
+"mats": [
+[
+"Heart of Fire",
+1
+]
+],
+"cd": 0.16666666666666666
+},
+{
+"n": "Transmute: Arcanite",
+"item": "Arcanite Bar",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+1
+],
+[
+"Arcane Crystal",
+1
+]
+],
+"cd": 47
+},
+{
+"n": "Transmute: Legionite",
+"item": "Legionite Bar",
+"qty": 1.0,
+"mats": [
+[
+"Heavy Thorium Bar",
+1
+],
+[
+"Fel Crystal",
+1
+]
+],
+"cd": 47
+},
+{
+"n": "Flask of the Titans",
+"item": "Flask of the Titans",
+"qty": 1.0,
+"mats": [
+[
+"Gromsblood",
+30
+],
+[
+"Stonescale Oil",
+10
+],
+[
+"Black Lotus",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Flask of Distilled Wisdom",
+"item": "Flask of Distilled Wisdom",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+30
+],
+[
+"Icecap",
+10
+],
+[
+"Black Lotus",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Flask of Supreme Power",
+"item": "Flask of Supreme Power",
+"qty": 1.0,
+"mats": [
+[
+"Dreamfoil",
+30
+],
+[
+"Mountain Silversage",
+10
+],
+[
+"Black Lotus",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Flask of Chromatic Resistance",
+"item": "Flask of Chromatic Resistance",
+"qty": 1.0,
+"mats": [
+[
+"Icecap",
+30
+],
+[
+"Mountain Silversage",
+10
+],
+[
+"Black Lotus",
+1
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Alchemy Laboratory",
+"item": "Alchemy Laboratory",
+"qty": 1.0,
+"mats": [
+[
+"Lich's Index Finger",
+1
+],
+[
+"Crystal Vial",
+1
+],
+[
+"Dreamfoil",
+2
+]
+],
+"cd": null
+}
+],
+"blacksmithing": [
+{
+"n": "Dense Sharpening Stone",
+"item": "Dense Sharpening Stone",
+"qty": 1.0,
+"mats": [
+[
+"Dense Stone",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Masterwork Stormhammer",
+"item": "Masterwork Stormhammer",
+"qty": 1.0,
+"mats": [
+[
+"Enchanted Thorium Bar",
+20
+],
+[
+"Huge Emerald",
+8
+],
+[
+"Large Opal",
+8
+],
+[
+"Essence of Earth",
+6
+],
+[
+"Enchanted Leather",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Persuader",
+"item": "Persuader",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+15
+],
+[
+"Dark Iron Bar",
+10
+],
+[
+"Essence of Undeath",
+20
+],
+[
+"Dark Rune",
+20
+],
+[
+"Devilsaur Leather",
+10
+],
+[
+"Skin of Shadow",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Dawn's Edge",
+"item": "Dawn's Edge",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+30
+],
+[
+"Enchanted Thorium Bar",
+4
+],
+[
+"Star Ruby",
+4
+],
+[
+"Blue Sapphire",
+4
+],
+[
+"Dense Grinding Stone",
+2
+],
+[
+"Rugged Leather",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Annihilator",
+"item": "Annihilator",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+40
+],
+[
+"Arcanite Bar",
+12
+],
+[
+"Essence of Undeath",
+10
+],
+[
+"Huge Emerald",
+8
+],
+[
+"Dense Grinding Stone",
+2
+],
+[
+"Enchanted Leather",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Sageblade",
+"item": "Sageblade",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+12
+],
+[
+"Nexus Crystal",
+2
+],
+[
+"Flask of Supreme Power",
+2
+],
+[
+"Enchanted Leather",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Heartseeker",
+"item": "Heartseeker",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+10
+],
+[
+"Enchanted Thorium Bar",
+10
+],
+[
+"Enchanted Leather",
+2
+],
+[
+"Star Ruby",
+6
+],
+[
+"Azerothian Diamond",
+6
+],
+[
+"Large Opal",
+6
+],
+[
+"Dense Grinding Stone",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Dense Grinding Stone",
+"item": "Dense Grinding Stone",
+"qty": 1.0,
+"mats": [
+[
+"Dense Stone",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Dark Iron Pulverizer",
+"item": "Dark Iron Pulverizer",
+"qty": 1.0,
+"mats": [
+[
+"Dark Iron Bar",
+18
+],
+[
+"Heart of Fire",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Thorium Shield Spike",
+"item": "Thorium Shield Spike",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+4
+],
+[
+"Dense Grinding Stone",
+4
+],
+[
+"Essence of Earth",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Arcanite Skeleton Key",
+"item": "Arcanite Skeleton Key",
+"qty": 2.0,
+"mats": [
+[
+"Arcanite Bar",
+1
+],
+[
+"Dense Grinding Stone",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Arcanite Rod",
+"item": "Arcanite Rod",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+3
+],
+[
+"Dense Grinding Stone",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Gloves of the Dawn",
+"item": "Gloves of the Dawn",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+2
+],
+[
+"Truesilver Bar",
+10
+],
+[
+"Righteous Orb",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Blessed Plate Leggings",
+"item": "Blessed Plate Leggings",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+40
+],
+[
+"Blue Sapphire",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Martyr's Legplates",
+"item": "Martyr's Legplates",
+"qty": 1.0,
+"mats": [
+[
+"Legionite Bar",
+12
+],
+[
+"Heavy Thorium Bar",
+20
+],
+[
+"Essence of Fire",
+10
+],
+[
+"Flask of Distilled Wisdom",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Whitesoul Helm",
+"item": "Whitesoul Helm",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+20
+],
+[
+"Enchanted Thorium Bar",
+4
+],
+[
+"Truesilver Bar",
+6
+],
+[
+"Gold Bar",
+6
+],
+[
+"Azerothian Diamond",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Lionheart Helm",
+"item": "Lionheart Helm",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+80
+],
+[
+"Arcanite Bar",
+12
+],
+[
+"Wicked Claw",
+40
+],
+[
+"Blue Sapphire",
+10
+],
+[
+"Azerothian Diamond",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Enchanted Thorium Helm",
+"item": "Enchanted Thorium Helm",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+6
+],
+[
+"Enchanted Thorium Bar",
+16
+],
+[
+"Essence of Earth",
+6
+],
+[
+"Large Opal",
+2
+],
+[
+"Azerothian Diamond",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Stalwart Helm",
+"item": "Stalwart Helm",
+"qty": 1.0,
+"mats": [
+[
+"Legionite Bar",
+12
+],
+[
+"Thorium Bar",
+80
+],
+[
+"Star Ruby",
+10
+],
+[
+"Azerothian Diamond",
+4
+],
+[
+"Black Pearl",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Demon Forged Breastplate",
+"item": "Demon Forged Breastplate",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+40
+],
+[
+"Demonic Rune",
+10
+],
+[
+"Blue Sapphire",
+4
+],
+[
+"Star Ruby",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Blessed Plate Chest",
+"item": "Blessed Plate Chest",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+36
+],
+[
+"Blue Sapphire",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Thorium Poleaxe",
+"item": "Thorium Poleaxe",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+20
+],
+[
+"Heavy Thorium Bar",
+6
+],
+[
+"Azerothium Bar",
+10
+],
+[
+"Living Essence",
+4
+],
+[
+"Rugged Leather",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Master Forge",
+"item": "Master Forge",
+"qty": 1.0,
+"mats": [
+[
+"Golem Heart",
+1
+],
+[
+"Thorium Bar",
+5
+],
+[
+"Rugged Leather",
+2
+]
+],
+"cd": null
+}
+],
+"enchanting": [
+{
+"n": "Enchanted Leather",
+"item": "Enchanted Leather",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+1
+],
+[
+"Lesser Eternal Essence",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Wizard Oil",
+"item": "Wizard Oil",
+"qty": 1.0,
+"mats": [
+[
+"Illusion Dust",
+3
+],
+[
+"Firebloom",
+2
+],
+[
+"Crystal Vial",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Arcane Forge",
+"item": "Arcane Forge",
+"qty": 1.0,
+"mats": [
+[
+"Maker's Spark",
+1
+],
+[
+"Large Brilliant Shard",
+2
+],
+[
+"Greater Eternal Essence",
+4
+]
+],
+"cd": null
+}
+],
+"engineering": [
+{
+"n": "Dense Blasting Powder",
+"item": "Dense Blasting Powder",
+"qty": 1.0,
+"mats": [
+[
+"Dense Stone",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Thorium Widget",
+"item": "Thorium Widget",
+"qty": 1.0,
+"mats": [
+[
+"Thorium Bar",
+3
+],
+[
+"Runecloth",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Delicate Arcanite Converter",
+"item": "Delicate Arcanite Converter",
+"qty": 1.0,
+"mats": [
+[
+"Arcanite Bar",
+1
+],
+[
+"Ironweb Spider Silk",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Goblin Sapper Charge",
+"item": "Goblin Sapper Charge",
+"qty": 1.0,
+"mats": [
+[
+"Mageweave Cloth",
+1
+],
+[
+"Solid Blasting Powder",
+3
+],
+[
+"Unstable Trigger",
+1
+]
+],
+"cd": null
+},
+{
+"n": "SAF-T Clever Dynamite",
+"item": "SAF-T Clever Dynamite",
+"qty": 1.0,
+"mats": [
+[
+"Dense Blasting Powder",
+2
+],
+[
+"Runecloth",
+3
+],
+[
+"SAF-T Tube",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Sniper Scope",
+"item": "Sniper Scope",
+"qty": 1.0,
+"mats": [
+[
+"Mithril Tube",
+1
+],
+[
+"Star Ruby",
+1
+],
+[
+"Truesilver Bar",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Lifelike Mechanical Toad",
+"item": "Lifelike Mechanical Toad",
+"qty": 1.0,
+"mats": [
+[
+"Living Essence",
+1
+],
+[
+"Thorium Widget",
+4
+],
+[
+"Gold Power Core",
+1
+],
+[
+"Rugged Leather",
+1
+]
+],
+"cd": null
+},
+{
+"n": "EZ-Thro Field Transporter: Gadgetzan",
+"item": "EZ-Thro Field Transporter: Gadgetzan",
+"qty": 1.0,
+"mats": [
+[
+"Ultrasafe Transporter: Gadgetzan",
+1
+],
+[
+"EZ-Thro Shell",
+1
+]
+],
+"cd": null
+},
+{
+"n": "EZ and SAF Field Transporter: Mt. Hyjal",
+"item": "EZ and SAF Field Transporter: Mt. Hyjal",
+"qty": 1.0,
+"mats": [
+[
+"Dimensional Transporter - Mt. Hyjal",
+1
+],
+[
+"EZ-Thro Shell",
+1
+],
+[
+"SAF-T Tube",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Salt Shaker",
+"item": "Salt Shaker",
+"qty": 1.0,
+"mats": [
+[
+"Mithril Casing",
+1
+],
+[
+"Thorium Bar",
+6
+],
+[
+"Gold Power Core",
+1
+],
+[
+"Unstable Trigger",
+4
+]
+],
+"cd": null
+}
+],
+"leatherworking": [
+{
+"n": "Salt Shaker",
+"item": "Refined Deeprock Salt",
+"qty": 1,
+"mats": [
+[
+"Deeprock Salt",
+1
+]
+],
+"cd": 71,
+"note": "Use a Salt Shaker (needs Leatherworking 250)"
+},
+{
+"n": "Mongoose Boots",
+"item": "Mongoose Boots",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+12
+],
+[
+"Essence of Air",
+6
+],
+[
+"Black Diamond",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Rune Thread",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Warbear Woolies",
+"item": "Warbear Woolies",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+24
+],
+[
+"Warbear Leather",
+14
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Wicked Leather Pants",
+"item": "Wicked Leather Pants",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+16
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Black Dye",
+3
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Devilsaur Leggings",
+"item": "Devilsaur Leggings",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Devilsaur Leather",
+14
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Ironfeather Leggings",
+"item": "Ironfeather Leggings",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Ironfeather",
+120
+],
+[
+"Jade",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Rune Thread",
+4
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Rugged Armor Kit",
+"item": "Rugged Armor Kit",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+5
+]
+],
+"cd": null
+},
+{
+"n": "Forceful Rugged Armor Kit",
+"item": "Forceful Rugged Armor Kit",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Armor Kit",
+1
+],
+[
+"Dream Dust",
+2
+],
+[
+"Elixir of Greater Strength",
+2
+],
+[
+"Pristine Scale",
+1
+],
+[
+"Fel Hide",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Mystic Rugged Armor Kit",
+"item": "Mystic Rugged Armor Kit",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Armor Kit",
+1
+],
+[
+"Dream Dust",
+2
+],
+[
+"Major Mana Potion",
+2
+],
+[
+"Pristine Scale",
+1
+],
+[
+"Fel Hide",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Mystic Thick Armor Kit",
+"item": "Mystic Thick Armor Kit",
+"qty": 1.0,
+"mats": [
+[
+"Thick Armor Kit",
+1
+],
+[
+"Vision Dust",
+2
+],
+[
+"Mana Potion",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Chromatic Cloak",
+"item": "Chromatic Cloak",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Brilliant Chromatic Scale",
+12
+],
+[
+"Black Dragonscale",
+30
+],
+[
+"Red Dragonscale",
+30
+],
+[
+"Cured Rugged Hide",
+5
+],
+[
+"Rune Thread",
+8
+]
+],
+"cd": null
+},
+{
+"n": "Hide of the Wild",
+"item": "Hide of the Wild",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Living Essence",
+12
+],
+[
+"Essence of Water",
+10
+],
+[
+"Larval Acid",
+8
+],
+[
+"Cured Rugged Hide",
+3
+],
+[
+"Rune Thread",
+8
+]
+],
+"cd": null
+},
+{
+"n": "Shifting Cloak",
+"item": "Shifting Cloak",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Essence of Air",
+12
+],
+[
+"Skin of Shadow",
+4
+],
+[
+"Guardian Stone",
+8
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Rune Thread",
+8
+]
+],
+"cd": null
+},
+{
+"n": "Stormshroud Armor",
+"item": "Stormshroud Armor",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+16
+],
+[
+"Essence of Water",
+3
+],
+[
+"Essence of Air",
+3
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Ironfeather Breastplate",
+"item": "Ironfeather Breastplate",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+40
+],
+[
+"Ironfeather",
+120
+],
+[
+"Jade",
+1
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Might of the Timbermaw",
+"item": "Might of the Timbermaw",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Powerful Mojo",
+2
+],
+[
+"Living Essence",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Rune Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Timbermaw Tunic",
+"item": "Timbermaw Tunic",
+"qty": 1.0,
+"mats": [
+[
+"Enchanted Leather",
+6
+],
+[
+"Powerful Mojo",
+20
+],
+[
+"Living Essence",
+20
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Rune Thread",
+10
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Dawn Armor",
+"item": "Dawn Armor",
+"qty": 1.0,
+"mats": [
+[
+"Enchanted Leather",
+6
+],
+[
+"Guardian Stone",
+10
+],
+[
+"Essence of Water",
+20
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Rune Thread",
+10
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Devilsaur Gauntlets",
+"item": "Devilsaur Gauntlets",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Devilsaur Leather",
+8
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Timbermaw Brawlers",
+"item": "Timbermaw Brawlers",
+"qty": 1.0,
+"mats": [
+[
+"Enchanted Leather",
+8
+],
+[
+"Powerful Mojo",
+6
+],
+[
+"Living Essence",
+6
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Ironweb Spider Silk",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Stormshroud Gloves",
+"item": "Stormshroud Gloves",
+"qty": 1.0,
+"mats": [
+[
+"Enchanted Leather",
+6
+],
+[
+"Essence of Water",
+4
+],
+[
+"Essence of Air",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Ironweb Spider Silk",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Cured Rugged Hide",
+"item": "Cured Rugged Hide",
+"qty": 2.0,
+"mats": [
+[
+"Rugged Hide",
+1
+],
+[
+"Refined Deeprock Salt",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Rugged Leather",
+"item": "Rugged Leather",
+"qty": 1.0,
+"mats": [
+[
+"Thick Leather",
+6
+]
+],
+"cd": null
+},
+{
+"n": "Stormshroud Shoulders",
+"item": "Stormshroud Shoulders",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+12
+],
+[
+"Essence of Water",
+3
+],
+[
+"Essence of Air",
+3
+],
+[
+"Enchanted Leather",
+2
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Golden Mantle of the Dawn",
+"item": "Golden Mantle of the Dawn",
+"qty": 1.0,
+"mats": [
+[
+"Enchanted Leather",
+8
+],
+[
+"Living Essence",
+4
+],
+[
+"Guardian Stone",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Rune Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Warbear Helm",
+"item": "Warbear Helm",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Warbear Leather",
+20
+],
+[
+"Rune Thread",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Living Crown",
+"item": "Living Crown",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Living Essence",
+20
+],
+[
+"Essence of Water",
+20
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Rune Thread",
+10
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Storm Gauntlets",
+"item": "Storm Gauntlets",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Enchanted Leather",
+4
+],
+[
+"Essence of Water",
+4
+],
+[
+"Blue Sapphire",
+4
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Red Dragonscale Breastplate",
+"item": "Red Dragonscale Breastplate",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+40
+],
+[
+"Red Dragonscale",
+30
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Black Dragonscale Breastplate",
+"item": "Black Dragonscale Breastplate",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+40
+],
+[
+"Black Dragonscale",
+60
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Rune Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Black Dragonscale Helm",
+"item": "Black Dragonscale Helm",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Black Dragonscale",
+40
+],
+[
+"Enchanted Leather",
+12
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Rune Thread",
+2
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Blue Dragonscale Helm",
+"item": "Blue Dragonscale Helm",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Blue Dragonscale",
+40
+],
+[
+"Enchanted Leather",
+12
+],
+[
+"Cured Rugged Hide",
+6
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Rune Thread",
+2
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Black Dragonscale Leggings",
+"item": "Black Dragonscale Leggings",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+40
+],
+[
+"Black Dragonscale",
+60
+],
+[
+"Enchanted Leather",
+4
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Rune Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Pristine Scorpid Leggings",
+"item": "Pristine Scorpid Leggings",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Heavy Scorpid Scale",
+40
+],
+[
+"Enchanted Leather",
+12
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Rune Thread",
+2
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Red Dragonscale Leggings",
+"item": "Red Dragonscale Leggings",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+20
+],
+[
+"Red Dragonscale",
+40
+],
+[
+"Enchanted Leather",
+12
+],
+[
+"Cured Rugged Hide",
+4
+],
+[
+"Pristine Scale",
+10
+],
+[
+"Rune Thread",
+2
+],
+[
+"Fel Leather",
+20
+]
+],
+"cd": null
+},
+{
+"n": "Black Dragonscale Shoulders",
+"item": "Black Dragonscale Shoulders",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+44
+],
+[
+"Black Dragonscale",
+45
+],
+[
+"Enchanted Leather",
+2
+],
+[
+"Cured Rugged Hide",
+1
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Heavy Timbermaw Belt",
+"item": "Heavy Timbermaw Belt",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+12
+],
+[
+"Essence of Earth",
+3
+],
+[
+"Living Essence",
+3
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Sewing Machine",
+"item": "Sewing Machine",
+"qty": 1.0,
+"mats": [
+[
+"Undeath Engine",
+1
+],
+[
+"Rugged Leather",
+5
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+}
+],
+"tailoring": [
+{
+"n": "Bolt of Mageweave",
+"item": "Bolt of Mageweave",
+"qty": 1.0,
+"mats": [
+[
+"Mageweave Cloth",
+5
+]
+],
+"cd": null
+},
+{
+"n": "Bolt of Runecloth",
+"item": "Bolt of Runecloth",
+"qty": 1.0,
+"mats": [
+[
+"Runecloth",
+5
+]
+],
+"cd": null
+},
+{
+"n": "Mooncloth",
+"item": "Mooncloth",
+"qty": 1.0,
+"mats": [
+[
+"Felcloth",
+2
+]
+],
+"cd": 95
+},
+{
+"n": "Cloak of Warding",
+"item": "Cloak of Warding",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+12
+],
+[
+"Guardian Stone",
+4
+],
+[
+"Arcanite Bar",
+1
+],
+[
+"Rune Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Robe of Winter Night",
+"item": "Robe of Winter Night",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+10
+],
+[
+"Felcloth",
+12
+],
+[
+"Essence of Undeath",
+4
+],
+[
+"Essence of Water",
+4
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Gloves of Spell Mastery",
+"item": "Gloves of Spell Mastery",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+10
+],
+[
+"Mooncloth",
+8
+],
+[
+"Ghost Dye",
+8
+],
+[
+"Golden Pearl",
+4
+],
+[
+"Huge Emerald",
+4
+],
+[
+"Enchanted Leather",
+6
+],
+[
+"Rune Thread",
+2
+],
+[
+"Viridian Dye",
+10
+]
+],
+"cd": null
+},
+{
+"n": "Felcloth Gloves",
+"item": "Felcloth Gloves",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+12
+],
+[
+"Felcloth",
+20
+],
+[
+"Demonic Rune",
+6
+],
+[
+"Essence of Undeath",
+8
+],
+[
+"Rune Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Mooncloth Shoulders",
+"item": "Mooncloth Shoulders",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+5
+],
+[
+"Mooncloth",
+5
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Runecloth Shoulders",
+"item": "Runecloth Shoulders",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+7
+],
+[
+"Ironweb Spider Silk",
+2
+],
+[
+"Rugged Leather",
+4
+],
+[
+"Rune Thread",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Mantle of the Timbermaw",
+"item": "Mantle of the Timbermaw",
+"qty": 1.0,
+"mats": [
+[
+"Mooncloth",
+5
+],
+[
+"Essence of Earth",
+5
+],
+[
+"Living Essence",
+5
+],
+[
+"Ironweb Spider Silk",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Belt of the Archmage",
+"item": "Belt of the Archmage",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+16
+],
+[
+"Ghost Dye",
+8
+],
+[
+"Mooncloth",
+8
+],
+[
+"Essence of Water",
+10
+],
+[
+"Essence of Fire",
+10
+],
+[
+"Large Brilliant Shard",
+4
+],
+[
+"Rune Thread",
+6
+],
+[
+"Viridian Dye",
+10
+]
+],
+"cd": null
+},
+{
+"n": "Wisdom of the Timbermaw",
+"item": "Wisdom of the Timbermaw",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+8
+],
+[
+"Essence of Earth",
+3
+],
+[
+"Living Essence",
+3
+],
+[
+"Ironweb Spider Silk",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Red Mageweave Bag",
+"item": "Red Mageweave Bag",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Mageweave",
+5
+],
+[
+"Red Dye",
+2
+],
+[
+"Heavy Silken Thread",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Runecloth Bag",
+"item": "Runecloth Bag",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+5
+],
+[
+"Rugged Leather",
+2
+],
+[
+"Rune Thread",
+1
+],
+[
+"Magenta Dye",
+4
+],
+[
+"Cerulean Dye",
+2
+]
+],
+"cd": null
+},
+{
+"n": "Mooncloth Bag",
+"item": "Mooncloth Bag",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+4
+],
+[
+"Mooncloth",
+1
+],
+[
+"Rune Thread",
+1
+],
+[
+"Viridian Dye",
+10
+],
+[
+"Magenta Dye",
+2
+],
+[
+"Cerulean Dye",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Felcloth Bag",
+"item": "Felcloth Bag",
+"qty": 1.0,
+"mats": [
+[
+"Felcloth",
+12
+],
+[
+"Enchanted Leather",
+6
+],
+[
+"Dark Rune",
+2
+],
+[
+"Ironweb Spider Silk",
+4
+]
+],
+"cd": null
+},
+{
+"n": "Runecloth Reagent Bag",
+"item": "Runecloth Reagent Bag",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+5
+],
+[
+"Rugged Leather",
+2
+],
+[
+"Rune Thread",
+1
+],
+[
+"Viridian Dye",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Mooncloth Reagent Bag",
+"item": "Mooncloth Reagent Bag",
+"qty": 1.0,
+"mats": [
+[
+"Bolt of Runecloth",
+4
+],
+[
+"Mooncloth",
+1
+],
+[
+"Rune Thread",
+1
+],
+[
+"Viridian Dye",
+10
+],
+[
+"Magenta Dye",
+1
+],
+[
+"Cerulean Dye",
+1
+]
+],
+"cd": null
+},
+{
+"n": "Loom",
+"item": "Loom",
+"qty": 1.0,
+"mats": [
+[
+"Bottled Screams",
+1
+],
+[
+"Bolt of Runecloth",
+4
+],
+[
+"Simple Wood",
+4
+]
+],
+"cd": null
+}
+]
+}

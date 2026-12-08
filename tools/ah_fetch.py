@@ -20,6 +20,9 @@ once. Some of those are cancellations, so it's an estimate. Totals over the last
 "sold per day" once there are 6+ hours of snapshots. Runs hourly; the page is only rewritten every
 3 hours (AH_WRITE=0 in between) so the repository doesn't grow too fast.
 
+Crafting tab. data/items.json "craft" (from tools/craft_list.py) are the products and reagents of the
+endgame recipes: today's price in every market (D.mk), listed and sold counts, no daily history.
+
 Market tab. data/items.json "market" lists endgame goods per profession (herbs, ore, leather, salt,
 flasks, essences, shards). They get prices in every market (D.mk), listed and sold counts, and daily
 history in D.mh like the route materials.
@@ -181,7 +184,9 @@ def main():
     for grp in (ITEMS.get("market") or {}).values():
         MARKET.update(grp)
     names.update(MARKET)
-    commodity_like = set(ITEMS["materials"].values()) | set(MARKET.values())
+    CRAFT = dict(ITEMS.get("craft") or {})  # Crafting tab: recipe products and reagents (today's price only)
+    names.update(CRAFT)
+    commodity_like = set(ITEMS["materials"].values()) | set(MARKET.values()) | set(CRAFT.values())
     mk_out = {}
     markets = D.setdefault("markets", {})
     listed_out, sold_out, sold_hours = {}, {}, {}
@@ -226,7 +231,7 @@ def main():
                     if p:
                         got[nm] = p
                         listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
-                mk_out.setdefault(key, {})[fac] = {k: v for k, v in got.items() if k in MARKET}
+                mk_out.setdefault(key, {})[fac] = {k: v for k, v in got.items() if k in MARKET or k in CRAFT}
                 mats = {k: v for k, v in got.items() if k in ITEMS["materials"]}
                 prods = {k: v for k, v in got.items() if k in ITEMS["products"]}
                 if key == "US-PvE":
@@ -281,7 +286,7 @@ def main():
         for f, prices in fv.items():
             merged = dict((old_mk.get(k) or {}).get(f) or {})
             merged.update(prices)
-            old_mk.setdefault(k, {})[f] = {nm: p for nm, p in merged.items() if nm in MARKET}
+            old_mk.setdefault(k, {})[f] = {nm: p for nm, p in merged.items() if nm in MARKET or nm in CRAFT}
     D["mk"] = old_mk
     # Daily material prices per market (last HIST_DAYS days), aligned to D["mh"]["mix"]
     mix = sorted(set(ITEMS["materials"]) | set(MARKET))

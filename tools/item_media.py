@@ -14,7 +14,7 @@ from ah_fetch import api, token, ROOT
 def main():
     items = json.load(open(os.path.join(ROOT, "data", "items.json")))
     names = {}
-    for group in ("materials", "products", "vendor"):
+    for group in ("materials", "products", "vendor", "craft"):
         names.update(items.get(group, {}))
     for grp in (items.get("market") or {}).values():
         names.update(grp)
