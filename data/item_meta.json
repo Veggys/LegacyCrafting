@@ -1,7 +1,15 @@
 {
+"Alchemy Laboratory":{
+"id":279990,
+"q":"COMMON"
+},
 "Alterac Swiss":{
 "id":3927,
 "q":"COMMON"
+},
+"Annihilator":{
+"id":12798,
+"q":"RARE"
 },
 "Aquamarine":{
 "id":7909,
@@ -10,6 +18,10 @@
 "Arcane Crystal":{
 "id":12363,
 "q":"UNCOMMON"
+},
+"Arcane Forge":{
+"id":279987,
+"q":"COMMON"
 },
 "Arcanite Bar":{
 "id":12360,
@@ -51,6 +63,10 @@
 "id":5964,
 "q":"UNCOMMON"
 },
+"Belt of the Archmage":{
+"id":18405,
+"q":"EPIC"
+},
 "Big Bear Meat":{
 "id":3730,
 "q":"COMMON"
@@ -63,9 +79,29 @@
 "id":7945,
 "q":"UNCOMMON"
 },
+"Black Diamond":{
+"id":11754,
+"q":"UNCOMMON"
+},
 "Black Dragonscale":{
 "id":15416,
 "q":"COMMON"
+},
+"Black Dragonscale Breastplate":{
+"id":15050,
+"q":"RARE"
+},
+"Black Dragonscale Helm":{
+"id":252605,
+"q":"EPIC"
+},
+"Black Dragonscale Leggings":{
+"id":15052,
+"q":"RARE"
+},
+"Black Dragonscale Shoulders":{
+"id":15051,
+"q":"RARE"
 },
 "Black Dye":{
 "id":2325,
@@ -91,9 +127,25 @@
 "id":9262,
 "q":"COMMON"
 },
+"Blessed Plate Chest":{
+"id":250594,
+"q":"UNCOMMON"
+},
+"Blessed Plate Leggings":{
+"id":250591,
+"q":"UNCOMMON"
+},
 "Blindweed":{
 "id":8839,
 "q":"COMMON"
+},
+"Blue Dragonscale":{
+"id":15415,
+"q":"COMMON"
+},
+"Blue Dragonscale Helm":{
+"id":252604,
+"q":"EPIC"
 },
 "Blue Dye":{
 "id":6260,
@@ -123,9 +175,17 @@
 "id":2997,
 "q":"COMMON"
 },
+"Bottled Screams":{
+"id":273131,
+"q":"UNCOMMON"
+},
 "Briarthorn":{
 "id":2450,
 "q":"COMMON"
+},
+"Brilliant Chromatic Scale":{
+"id":12607,
+"q":"RARE"
 },
 "Brilliant Smallfish":{
 "id":6290,
@@ -151,13 +211,25 @@
 "id":2453,
 "q":"COMMON"
 },
+"Cerulean Dye":{
+"id":249409,
+"q":"UNCOMMON"
+},
 "Charred Wolf Meat":{
 "id":2679,
 "q":"COMMON"
 },
+"Chromatic Cloak":{
+"id":18509,
+"q":"EPIC"
+},
 "Citrine":{
 "id":3864,
 "q":"UNCOMMON"
+},
+"Cloak of Warding":{
+"id":18413,
+"q":"RARE"
 },
 "Coarse Blasting Powder":{
 "id":4364,
@@ -243,9 +315,25 @@
 "id":11370,
 "q":"COMMON"
 },
+"Dark Iron Pulverizer":{
+"id":11608,
+"q":"RARE"
+},
 "Dark Leather Belt":{
 "id":4249,
 "q":"UNCOMMON"
+},
+"Dark Rune":{
+"id":20520,
+"q":"UNCOMMON"
+},
+"Dawn Armor":{
+"id":252483,
+"q":"EPIC"
+},
+"Dawn's Edge":{
+"id":12774,
+"q":"RARE"
 },
 "Death Lotus":{
 "id":248822,
@@ -258,6 +346,14 @@
 "Delicate Arcanite Converter":{
 "id":16006,
 "q":"COMMON"
+},
+"Demon Forged Breastplate":{
+"id":12628,
+"q":"RARE"
+},
+"Demonic Rune":{
+"id":12662,
+"q":"UNCOMMON"
 },
 "Demonsage":{
 "id":248821,
@@ -279,8 +375,24 @@
 "id":12365,
 "q":"COMMON"
 },
+"Devilsaur Gauntlets":{
+"id":15063,
+"q":"RARE"
+},
 "Devilsaur Leather":{
 "id":15417,
+"q":"COMMON"
+},
+"Devilsaur Leggings":{
+"id":15062,
+"q":"RARE"
+},
+"Dimensional Transporter - Mt. Hyjal":{
+"id":260823,
+"q":"UNCOMMON"
+},
+"Distilled Firewater":{
+"id":246948,
 "q":"COMMON"
 },
 "Double-Stitched Woolen Shoulders":{
@@ -295,8 +407,36 @@
 "id":13463,
 "q":"COMMON"
 },
+"EZ and SAF Field Transporter: Mt. Hyjal":{
+"id":260821,
+"q":"UNCOMMON"
+},
+"EZ-Thro Field Transporter: Gadgetzan":{
+"id":260819,
+"q":"UNCOMMON"
+},
+"EZ-Thro Shell":{
+"id":260815,
+"q":"COMMON"
+},
 "Earthroot":{
 "id":2449,
+"q":"COMMON"
+},
+"Elemental Earth":{
+"id":7067,
+"q":"COMMON"
+},
+"Elemental Fire":{
+"id":7068,
+"q":"COMMON"
+},
+"Elemental Water":{
+"id":7070,
+"q":"COMMON"
+},
+"Elixir of Brute Force":{
+"id":13453,
 "q":"COMMON"
 },
 "Elixir of Ferocity":{
@@ -315,6 +455,14 @@
 "id":9179,
 "q":"COMMON"
 },
+"Elixir of Greater Strength":{
+"id":9206,
+"q":"COMMON"
+},
+"Elixir of Holy Power":{
+"id":21546,
+"q":"COMMON"
+},
 "Elixir of Minor Defense":{
 "id":5997,
 "q":"COMMON"
@@ -327,8 +475,24 @@
 "id":2458,
 "q":"COMMON"
 },
+"Elixir of Nature Power":{
+"id":250343,
+"q":"COMMON"
+},
+"Elixir of Sages":{
+"id":250338,
+"q":"COMMON"
+},
+"Elixir of Shadow Power":{
+"id":9264,
+"q":"COMMON"
+},
 "Elixir of Superior Defense":{
 "id":13445,
+"q":"COMMON"
+},
+"Elixir of Wicked Regeneration":{
+"id":250336,
 "q":"COMMON"
 },
 "Elixir of Wisdom":{
@@ -341,6 +505,14 @@
 },
 "Elixir of the Owl":{
 "id":250337,
+"q":"COMMON"
+},
+"Elixir of the Phalanx":{
+"id":250329,
+"q":"COMMON"
+},
+"Elixir of the Whale":{
+"id":250348,
 "q":"COMMON"
 },
 "Embossed Leather Gloves":{
@@ -358,6 +530,14 @@
 "Enchanted Leather":{
 "id":12810,
 "q":"COMMON"
+},
+"Enchanted Thorium Bar":{
+"id":12655,
+"q":"COMMON"
+},
+"Enchanted Thorium Helm":{
+"id":12620,
+"q":"RARE"
 },
 "Essence of Air":{
 "id":7082,
@@ -383,6 +563,10 @@
 "id":4384,
 "q":"COMMON"
 },
+"Fadeleaf":{
+"id":3818,
+"q":"COMMON"
+},
 "Fel Crystal":{
 "id":248819,
 "q":"UNCOMMON"
@@ -391,9 +575,21 @@
 "id":248824,
 "q":"COMMON"
 },
+"Fel Leather":{
+"id":248825,
+"q":"COMMON"
+},
 "Felcloth":{
 "id":14256,
 "q":"COMMON"
+},
+"Felcloth Bag":{
+"id":21341,
+"q":"RARE"
+},
+"Felcloth Gloves":{
+"id":18407,
+"q":"RARE"
 },
 "Fine Leather Belt":{
 "id":4246,
@@ -415,6 +611,10 @@
 "id":6359,
 "q":"COMMON"
 },
+"Flask of Chromatic Resistance":{
+"id":13513,
+"q":"COMMON"
+},
 "Flask of Distilled Wisdom":{
 "id":13511,
 "q":"COMMON"
@@ -431,6 +631,14 @@
 "id":252488,
 "q":"UNCOMMON"
 },
+"Frilled Lichen":{
+"id":249399,
+"q":"UNCOMMON"
+},
+"Ghost Dye":{
+"id":9210,
+"q":"COMMON"
+},
 "Ghost Mushroom":{
 "id":8845,
 "q":"COMMON"
@@ -439,6 +647,18 @@
 "id":12207,
 "q":"COMMON"
 },
+"Gift of Arthas":{
+"id":9088,
+"q":"COMMON"
+},
+"Gloves of Spell Mastery":{
+"id":14146,
+"q":"EPIC"
+},
+"Gloves of the Dawn":{
+"id":19057,
+"q":"RARE"
+},
 "Goblin Deviled Clams":{
 "id":5527,
 "q":"COMMON"
@@ -446,6 +666,18 @@
 "Goblin Sapper Charge":{
 "id":10646,
 "q":"COMMON"
+},
+"Gold Bar":{
+"id":3577,
+"q":"UNCOMMON"
+},
+"Gold Power Core":{
+"id":10558,
+"q":"COMMON"
+},
+"Golden Mantle of the Dawn":{
+"id":19058,
+"q":"RARE"
 },
 "Golden Pearl":{
 "id":13926,
@@ -471,13 +703,25 @@
 "id":10841,
 "q":"COMMON"
 },
+"Golem Heart":{
+"id":273127,
+"q":"UNCOMMON"
+},
 "Gray Dye":{
 "id":4340,
+"q":"COMMON"
+},
+"Greater Arcane Elixir":{
+"id":13454,
 "q":"COMMON"
 },
 "Greater Astral Essence":{
 "id":11082,
 "q":"UNCOMMON"
+},
+"Greater Cleric's Elixir":{
+"id":250333,
+"q":"COMMON"
 },
 "Greater Eternal Essence":{
 "id":16203,
@@ -487,9 +731,29 @@
 "id":13457,
 "q":"COMMON"
 },
+"Greater Frost Protection Potion":{
+"id":13456,
+"q":"COMMON"
+},
+"Greater Mageblood Elixir":{
+"id":250341,
+"q":"COMMON"
+},
 "Greater Mystic Essence":{
 "id":11135,
 "q":"UNCOMMON"
+},
+"Greater Nature Protection Potion":{
+"id":13458,
+"q":"COMMON"
+},
+"Greater Shadow Protection Potion":{
+"id":13459,
+"q":"COMMON"
+},
+"Greater Spellblasting Potion":{
+"id":250935,
+"q":"COMMON"
 },
 "Green Dye":{
 "id":2605,
@@ -507,6 +771,10 @@
 "id":5966,
 "q":"UNCOMMON"
 },
+"Guardian Stone":{
+"id":12809,
+"q":"UNCOMMON"
+},
 "Gyromatic Micro-Adjustor":{
 "id":10498,
 "q":"COMMON"
@@ -518,6 +786,14 @@
 "Healing Potion":{
 "id":929,
 "q":"COMMON"
+},
+"Heart of Fire":{
+"id":7077,
+"q":"COMMON"
+},
+"Heartseeker":{
+"id":12783,
+"q":"RARE"
 },
 "Heavy Grinding Stone":{
 "id":3486,
@@ -547,6 +823,10 @@
 "id":14530,
 "q":"COMMON"
 },
+"Heavy Scorpid Scale":{
+"id":15408,
+"q":"COMMON"
+},
 "Heavy Silk Bandage":{
 "id":6451,
 "q":"COMMON"
@@ -559,9 +839,17 @@
 "id":2838,
 "q":"COMMON"
 },
+"Heavy Thorium Bar":{
+"id":251291,
+"q":"UNCOMMON"
+},
 "Heavy Thorium Ore":{
 "id":248815,
 "q":"COMMON"
+},
+"Heavy Timbermaw Belt":{
+"id":19043,
+"q":"RARE"
 },
 "Heavy Wool Bandage":{
 "id":3531,
@@ -570,6 +858,10 @@
 "Hi-Explosive Bomb":{
 "id":10562,
 "q":"COMMON"
+},
+"Hide of the Wild":{
+"id":18510,
+"q":"EPIC"
 },
 "Hillman's Leather Gloves":{
 "id":4247,
@@ -589,6 +881,10 @@
 },
 "Illusion Dust":{
 "id":16204,
+"q":"COMMON"
+},
+"Imbued Vial":{
+"id":18256,
 "q":"COMMON"
 },
 "Imperial Plate Belt":{
@@ -623,9 +919,25 @@
 "id":4390,
 "q":"COMMON"
 },
+"Ironfeather":{
+"id":15420,
+"q":"COMMON"
+},
+"Ironfeather Breastplate":{
+"id":15066,
+"q":"RARE"
+},
+"Ironfeather Leggings":{
+"id":252486,
+"q":"EPIC"
+},
 "Ironweb Spider Silk":{
 "id":14227,
 "q":"COMMON"
+},
+"Jade":{
+"id":1529,
+"q":"UNCOMMON"
 },
 "Khadgar's Whisker":{
 "id":3358,
@@ -651,12 +963,20 @@
 "id":13893,
 "q":"COMMON"
 },
+"Larval Acid":{
+"id":18512,
+"q":"COMMON"
+},
 "Leaded Vial":{
 "id":3372,
 "q":"COMMON"
 },
 "Legionite Bar":{
 "id":251290,
+"q":"UNCOMMON"
+},
+"Lesser Eternal Essence":{
+"id":16202,
 "q":"UNCOMMON"
 },
 "Lesser Healing Potion":{
@@ -677,6 +997,14 @@
 },
 "Lesser Wizard Oil":{
 "id":20746,
+"q":"COMMON"
+},
+"Lich's Index Finger":{
+"id":273125,
+"q":"UNCOMMON"
+},
+"Lifelike Mechanical Toad":{
+"id":15996,
 "q":"COMMON"
 },
 "Liferoot":{
@@ -703,6 +1031,14 @@
 "id":2589,
 "q":"COMMON"
 },
+"Lionheart Helm":{
+"id":12640,
+"q":"EPIC"
+},
+"Living Crown":{
+"id":252561,
+"q":"EPIC"
+},
 "Living Essence":{
 "id":12803,
 "q":"UNCOMMON"
@@ -710,6 +1046,14 @@
 "Longjaw Mud Snapper":{
 "id":4592,
 "q":"COMMON"
+},
+"Loom":{
+"id":279959,
+"q":"COMMON"
+},
+"Magenta Dye":{
+"id":249430,
+"q":"UNCOMMON"
 },
 "Mageroyal":{
 "id":785,
@@ -723,6 +1067,10 @@
 "id":4338,
 "q":"COMMON"
 },
+"Major Frenzy Potion":{
+"id":250943,
+"q":"COMMON"
+},
 "Major Mana Potion":{
 "id":13444,
 "q":"COMMON"
@@ -731,13 +1079,33 @@
 "id":250937,
 "q":"COMMON"
 },
+"Maker's Spark":{
+"id":273128,
+"q":"UNCOMMON"
+},
 "Mana Potion":{
 "id":3827,
 "q":"COMMON"
 },
+"Mantle of the Timbermaw":{
+"id":19050,
+"q":"RARE"
+},
 "Maple Seed":{
 "id":17034,
 "q":"COMMON"
+},
+"Martyr's Legplates":{
+"id":250600,
+"q":"EPIC"
+},
+"Master Forge":{
+"id":279955,
+"q":"COMMON"
+},
+"Masterwork Stormhammer":{
+"id":12794,
+"q":"RARE"
 },
 "Medium Hide":{
 "id":4232,
@@ -747,8 +1115,16 @@
 "id":2319,
 "q":"COMMON"
 },
+"Might of the Timbermaw":{
+"id":19044,
+"q":"RARE"
+},
 "Mightfish Steak":{
 "id":13934,
+"q":"COMMON"
+},
+"Mighty Rage Potion":{
+"id":13442,
 "q":"COMMON"
 },
 "Mild Spices":{
@@ -787,6 +1163,10 @@
 "id":10559,
 "q":"COMMON"
 },
+"Mongoose Boots":{
+"id":18506,
+"q":"RARE"
+},
 "Mooncloth":{
 "id":14342,
 "q":"COMMON"
@@ -794,6 +1174,14 @@
 "Mooncloth Bag":{
 "id":14155,
 "q":"UNCOMMON"
+},
+"Mooncloth Reagent Bag":{
+"id":254133,
+"q":"COMMON"
+},
+"Mooncloth Shoulders":{
+"id":14139,
+"q":"RARE"
 },
 "Moss Agate":{
 "id":1206,
@@ -809,6 +1197,10 @@
 },
 "Mystic Rugged Armor Kit":{
 "id":252487,
+"q":"UNCOMMON"
+},
+"Mystic Thick Armor Kit":{
+"id":252462,
 "q":"UNCOMMON"
 },
 "Nature Protection Potion":{
@@ -835,6 +1227,10 @@
 "id":2447,
 "q":"COMMON"
 },
+"Persuader":{
+"id":22384,
+"q":"EPIC"
+},
 "Philosopher's Stone":{
 "id":9149,
 "q":"COMMON"
@@ -843,9 +1239,29 @@
 "id":13466,
 "q":"COMMON"
 },
+"Potion of Beast Slaying":{
+"id":250955,
+"q":"COMMON"
+},
+"Potion of Elemental Purging":{
+"id":250954,
+"q":"COMMON"
+},
+"Powerful Mojo":{
+"id":12804,
+"q":"COMMON"
+},
 "Pristine Scale":{
 "id":249429,
 "q":"UNCOMMON"
+},
+"Pristine Scorpid Leggings":{
+"id":252606,
+"q":"EPIC"
+},
+"Purple Dye":{
+"id":4342,
+"q":"COMMON"
 },
 "Purple Lotus":{
 "id":8831,
@@ -875,6 +1291,18 @@
 "id":4603,
 "q":"COMMON"
 },
+"Red Dragonscale":{
+"id":15414,
+"q":"COMMON"
+},
+"Red Dragonscale Breastplate":{
+"id":15047,
+"q":"RARE"
+},
+"Red Dragonscale Leggings":{
+"id":252603,
+"q":"EPIC"
+},
 "Red Dye":{
 "id":2604,
 "q":"COMMON"
@@ -898,6 +1326,14 @@
 "Roast Raptor":{
 "id":12210,
 "q":"COMMON"
+},
+"Robe of Winter Night":{
+"id":14136,
+"q":"RARE"
+},
+"Rosecap":{
+"id":249424,
+"q":"UNCOMMON"
 },
 "Rough Blasting Powder":{
 "id":4357,
@@ -967,6 +1403,10 @@
 "id":13863,
 "q":"UNCOMMON"
 },
+"Runecloth Reagent Bag":{
+"id":254079,
+"q":"COMMON"
+},
 "Runecloth Shoulders":{
 "id":13867,
 "q":"UNCOMMON"
@@ -999,6 +1439,14 @@
 "id":260814,
 "q":"COMMON"
 },
+"SAF-T Tube":{
+"id":260813,
+"q":"COMMON"
+},
+"Sageblade":{
+"id":22383,
+"q":"EPIC"
+},
 "Salt":{
 "id":4289,
 "q":"COMMON"
@@ -1007,9 +1455,21 @@
 "id":15846,
 "q":"COMMON"
 },
+"Sewing Machine":{
+"id":279945,
+"q":"COMMON"
+},
+"Shadow Oil":{
+"id":3824,
+"q":"COMMON"
+},
 "Shadowgem":{
 "id":1210,
 "q":"UNCOMMON"
+},
+"Shifting Cloak":{
+"id":18511,
+"q":"EPIC"
 },
 "Silk Bandage":{
 "id":6450,
@@ -1046,6 +1506,14 @@
 "Silverleaf":{
 "id":765,
 "q":"COMMON"
+},
+"Simple Wood":{
+"id":4470,
+"q":"COMMON"
+},
+"Skin of Shadow":{
+"id":12753,
+"q":"UNCOMMON"
 },
 "Small Brilliant Shard":{
 "id":14343,
@@ -1091,6 +1559,10 @@
 "id":6887,
 "q":"COMMON"
 },
+"Stalwart Helm":{
+"id":250599,
+"q":"EPIC"
+},
 "Standard Scope":{
 "id":4406,
 "q":"COMMON"
@@ -1111,6 +1583,22 @@
 "id":13423,
 "q":"COMMON"
 },
+"Storm Gauntlets":{
+"id":12632,
+"q":"RARE"
+},
+"Stormshroud Armor":{
+"id":15056,
+"q":"RARE"
+},
+"Stormshroud Gloves":{
+"id":21278,
+"q":"RARE"
+},
+"Stormshroud Shoulders":{
+"id":15058,
+"q":"RARE"
+},
 "Strange Dust":{
 "id":10940,
 "q":"COMMON"
@@ -1123,6 +1611,10 @@
 "id":17035,
 "q":"COMMON"
 },
+"Stranglevine":{
+"id":249274,
+"q":"UNCOMMON"
+},
 "Stringy Wolf Meat":{
 "id":2672,
 "q":"COMMON"
@@ -1133,6 +1625,10 @@
 },
 "Tangy Clam Meat":{
 "id":5504,
+"q":"COMMON"
+},
+"Thick Armor Kit":{
+"id":8173,
 "q":"COMMON"
 },
 "Thick Leather":{
@@ -1147,6 +1643,10 @@
 "id":10620,
 "q":"COMMON"
 },
+"Thorium Poleaxe":{
+"id":250615,
+"q":"RARE"
+},
 "Thorium Shield Spike":{
 "id":12645,
 "q":"UNCOMMON"
@@ -1159,21 +1659,57 @@
 "id":15994,
 "q":"COMMON"
 },
+"Timbermaw Brawlers":{
+"id":19049,
+"q":"RARE"
+},
+"Timbermaw Tunic":{
+"id":252484,
+"q":"EPIC"
+},
 "Torbernite":{
 "id":248820,
+"q":"UNCOMMON"
+},
+"Truesilver Bar":{
+"id":6037,
 "q":"UNCOMMON"
 },
 "Truesilver Rod":{
 "id":11144,
 "q":"COMMON"
 },
+"Ultrasafe Transporter: Gadgetzan":{
+"id":18986,
+"q":"UNCOMMON"
+},
+"Undeath Engine":{
+"id":273130,
+"q":"UNCOMMON"
+},
 "Unstable Trigger":{
 "id":10560,
 "q":"COMMON"
 },
+"Viridian Dye":{
+"id":249431,
+"q":"UNCOMMON"
+},
 "Vision Dust":{
 "id":11137,
 "q":"COMMON"
+},
+"Warbear Helm":{
+"id":252485,
+"q":"EPIC"
+},
+"Warbear Leather":{
+"id":15419,
+"q":"COMMON"
+},
+"Warbear Woolies":{
+"id":15065,
+"q":"RARE"
 },
 "Weak Flux":{
 "id":2880,
@@ -1187,9 +1723,29 @@
 "id":12205,
 "q":"COMMON"
 },
+"Whitesoul Helm":{
+"id":12633,
+"q":"RARE"
+},
+"Wicked Claw":{
+"id":8146,
+"q":"COMMON"
+},
 "Wicked Leather Gauntlets":{
 "id":15083,
 "q":"UNCOMMON"
+},
+"Wicked Leather Pants":{
+"id":15087,
+"q":"UNCOMMON"
+},
+"Wintersbite":{
+"id":3819,
+"q":"COMMON"
+},
+"Wisdom of the Timbermaw":{
+"id":19047,
+"q":"RARE"
 },
 "Wizard Oil":{
 "id":20750,
