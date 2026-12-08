@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add icons/items icons/prof data/item_meta.json
+          git add icons/items icons/prof data/item_meta.json data/item_tips.json
           git diff --cached --quiet && exit 0
           git commit -m "Item icons and rarity from Blizzard API"
           for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
