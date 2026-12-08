@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fetch item icons and rarity for every item the guide shows, from Blizzard's Game Data API.
 
+Also writes data/item_tips.json: each item's in-game tooltip lines (binding, slot, stats, effects,
+requirements, flavor text, vendor price), shown when you hover an item on the site.
 Writes icons/items/<item id>.jpg (56x56, as Blizzard serves them) and data/item_meta.json:
   { item name: {"id": item id, "q": "COMMON" | "UNCOMMON" | "RARE" | "EPIC" | "POOR" ...} }
 Only fetches what's missing, so reruns are cheap. Standard library only.
@@ -21,6 +23,8 @@ def main():
     names.update(json.load(open(os.path.join(ROOT, "data", "item_ids.json"))))
     meta_path = os.path.join(ROOT, "data", "item_meta.json")
     meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+    tips_path = os.path.join(ROOT, "data", "item_tips.json")
+    tips = json.load(open(tips_path)) if os.path.exists(tips_path) else {}
     icon_dir = os.path.join(ROOT, "icons", "items")
     os.makedirs(icon_dir, exist_ok=True)
     tok = token()
@@ -28,9 +32,14 @@ def main():
     for nm, iid in sorted(names.items()):
         path = os.path.join(icon_dir, f"{iid}.jpg")
         m = meta.get(nm) or {}
-        if m.get("q") and os.path.exists(path):
+        have_tip = str(iid) in tips
+        if m.get("q") and os.path.exists(path) and have_tip:
             continue
         js = api(tok, "us", f"/data/wow/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/item/{iid}", ns="static") or {}
+        if js and not have_tip:
+            tips[str(iid)] = tooltip(js)
+        if m.get("q") and os.path.exists(path):
+            continue
         q = (js.get("quality") or {}).get("type")
         api_name = js.get("name")
         if isinstance(api_name, dict):
@@ -52,8 +61,53 @@ def main():
             miss += 1
             print(f"  no data for {nm} ({iid})", file=sys.stderr)
     json.dump(dict(sorted(meta.items())), open(meta_path, "w"), indent=0, separators=(",", ":"))
+    json.dump(tips, open(tips_path, "w"), separators=(",", ":"), ensure_ascii=False)
     profession_icons(tok)
     print(f"fetched {got}, missing {miss}, total known {len(meta)}")
+
+def _s(x):
+    if isinstance(x, dict):
+        x = x.get("display_string") or x.get("en_US") or x.get("name") or ""
+    return x if isinstance(x, str) else ""
+
+def tooltip(js):
+    """The item's in-game tooltip, from Blizzard's preview_item: [name, quality, [[text, kind], ...]].
+    kind: '' plain, 'g' green (equip/use effects), 'y' yellow (flavor text), 'd' grey."""
+    pi = js.get("preview_item") or {}
+    nm = js.get("name")
+    nm = nm.get("en_US") if isinstance(nm, dict) else nm
+    q = (js.get("quality") or {}).get("type") or "COMMON"
+    L = []
+    add = lambda t, k="": t and L.append([t, k])
+    add(_s(pi.get("binding")))
+    add(_s(pi.get("unique_equipped")))
+    slot, sub = _s(pi.get("inventory_type")), _s(pi.get("item_subclass"))
+    if slot and slot not in ("Non-equippable",):
+        add(slot + ("\t" + sub if sub and sub not in ("Miscellaneous", "Junk") else ""))
+    w = pi.get("weapon") or {}
+    if w:
+        add(_s(w.get("damage")) + ("\t" + _s(w.get("attack_speed")) if w.get("attack_speed") else ""))
+        add(_s(w.get("dps")))
+    add(_s((pi.get("armor") or {}).get("display")))
+    for st in pi.get("stats") or []:
+        add(_s(st.get("display")), "g" if st.get("is_equip_bonus") else "")
+    for res in pi.get("resistances") or []:
+        add(_s(res.get("display")))
+    add(_s((pi.get("durability") or {})))
+    req = pi.get("requirements") or {}
+    add(_s(req.get("level")))
+    add(_s(req.get("skill")))
+    add(_s(req.get("playable_classes")))
+    for sp in pi.get("spells") or []:
+        add(sp.get("description") or "", "g")
+    if pi.get("description"):
+        add(f'"{pi["description"]}"', "y")
+    sp = (pi.get("sell_price") or {}).get("value")
+    if sp:
+        L.append([sp, "$"])  # vendor sell price in copper
+    if pi.get("is_subclass_hidden") is False and not L:
+        add(_s(js.get("item_class")), "d")
+    return [nm, q, L]
 
 # Profession icons: the icon of each profession's Apprentice spell, as shown in the game's spellbook.
 PROF_LINES = {"alchemy": 171, "blacksmithing": 164, "enchanting": 333, "engineering": 202,
