@@ -188,6 +188,11 @@ body .mktline{color:var(--ink2)}
 
 /* deals */
 body .nextpt{display:none!important}
+/* addon download buttons */
+body .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+body .dl2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:6px;color:var(--ink2);font:600 14px var(--fd);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+body .dl2:hover{border-color:var(--gold);color:var(--gold2)}
+body .dl2 span{font-family:var(--fm);font-size:11.5px;color:var(--muted);text-transform:none;letter-spacing:0}
 /* Market tab */
 body .crrows .crrow.extra{display:none}
 body .crrows.all .crrow.extra{display:block}

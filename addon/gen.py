@@ -897,6 +897,7 @@ import hashlib as _hl
 ADDON_PNG_V = _hl.md5(open('/home/claude/legacycrafting/addon.png','rb').read()).hexdigest()[:8]  # new screenshot = new URL, so browsers don't show a cached old one
 ADDON_VER = _re_v.search(r'## Version: (\S+)', open('/home/claude/addon/LegacyCrafting/LegacyCrafting.toc').read()).group(1)
 ADDON_ZIP = 'https://legacycraftingguide.com/downloads/LegacyCrafting.zip'
+ADDON_CF = 'https://www.curseforge.com/wow/addons/legacy-crafting-companion'
 def _addon_date():
     import subprocess, filecmp, datetime, zoneinfo
     src, repo = '/home/claude/addon/LegacyCrafting', '/home/claude/legacycrafting/addon/LegacyCrafting'
@@ -927,16 +928,17 @@ addon_section = f'''<section class="band addon" id="addon"><div class="wrap">
         <li><b>Optional leveling route.</b> The Level up tab follows this guide: the next recipe and how many, which trainer to visit (with a guide arrow and a Target &amp; mark button), and a shopping list that knows your bags.</li>
         <li><b>Step alerts.</b> When the route's recipe takes you to the end of its step, one alert names the next recipe. Crafting anything else never triggers it, and you can switch it off.</li>
       </ul>
-      <p><a class="dl" href="{ADDON_ZIP}" target="_blank" rel="noopener">Download the addon <span>v{ADDON_VER} · zip</span></a></p>
+      <p class="dlrow"><a class="dl" href="{ADDON_CF}" target="_blank" rel="noopener">Get it on CurseForge</a><a class="dl2" href="{ADDON_ZIP}" target="_blank" rel="noopener">Download the zip <span>v{ADDON_VER}</span></a></p>
       <p class="muted addon-upd">Last updated {ADDON_DATE}</p>
       <p class="muted">For WoW: Forever. No other addons needed; Auctionator is optional. English game client.</p>
       <h3>Install</h3>
+      <p>The easiest way is the CurseForge app: search for <b>Legacy Crafting Companion</b>, install it, and the app keeps it up to date. To install by hand instead:</p>
       <ol class="addon-steps">
-        <li>Unzip it so you have a <code>LegacyCrafting</code> folder.</li>
+        <li>Download the zip and unzip it so you have a <code>LegacyCrafting</code> folder.</li>
         <li>Put that folder in <code>World of Warcraft\\_forever_\\Interface\\AddOns</code>.</li>
         <li>Start the game, or type <code>/reload</code> if it's running. Open it with <code>/lc</code> or the minimap button.</li>
       </ol>
-      <p class="muted">Updating: replace the folder and type <code>/reload</code>. Source on <a href="https://github.com/Veggys/LegacyCrafting/tree/main/addon/LegacyCrafting">GitHub</a>.</p>
+      <p class="muted">Updating by hand: replace the folder and type <code>/reload</code>. CurseForge gets the bigger updates; the zip here always has the newest version, small fixes included. Source on <a href="https://github.com/Veggys/LegacyCrafting/tree/main/addon/LegacyCrafting">GitHub</a>.</p>
     </div>
     <figure class="addon-shot"><img src="addon.png?v={ADDON_PNG_V}" width="569" height="984" alt="The Legacy Crafting Companion window in game at Tailoring 150: the next step (reach level 20 for Expert Tailoring), the shopping list with auction and vendor prices, and the sell list comparing auction and vendor prices" loading="lazy"><figcaption>The window beside the game, at Tailoring 150.</figcaption></figure>
   </div>
