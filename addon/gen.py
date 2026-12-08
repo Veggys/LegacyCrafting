@@ -823,8 +823,15 @@ def _mkcard(g, items):
             f'<div class="mkhead" aria-hidden="true"><span>Item</span><span>Price today</span><span>Last 7 days</span><span></span></div>'
             f'<div class="mkrows" data-grp="{g}"></div></section>')
 market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-labelledby="t-market" hidden><div class="wrap">
-  <h2>Endgame market</h2>
+  <h2>Market</h2>
   <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours.</p>
+  <h3>Leveling materials</h3>
+  <p class="mkintro">Materials the profession leveling guides use, compared with their average over the last week.</p>
+  <div class="dash two">
+    <div class="dpanel deals" id="deals"><h3>Deals today</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+    <div class="dpanel" id="risers"><h3>Prices climbing</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+  </div>
+  <h3>Endgame goods</h3>
   <p class="mkintro">What raiders and crafters buy at level 60, by profession, most valuable first. Each item's price today is set against its last 7 days, so you can see when it's worth posting and when to hang on to it.</p>
   <ul class="mklegend">
     <li><span class="tt sell">Sell now</span> At least 15% above its 7-day average, and still selling.</li>
@@ -852,9 +859,9 @@ craft_panel = f'''<section class="band panel" id="crafting" role="tabpanel" aria
   <script type="application/json" id="crdata">{_jj.dumps(CRAFT_RECIPES, ensure_ascii=False, separators=(',', ':'))}</script>
 </div></section>'''
 
-tabs = [('costs','Overview')] + [(p['id'], p['name']) for p in order] + [(p['id'], p['name']) for p in SECONDARY]
-nav_tabs = tabs[:1] + [('market', 'Market'), ('crafting', 'Crafting')] + tabs[1:]
-nav = '<nav class="tabs" aria-label="Professions"><div class="scroll" role="tablist">' + ''.join(
+tabs = [('costs','All professions')] + [(p['id'], p['name']) for p in order] + [(p['id'], p['name']) for p in SECONDARY]
+nav_tabs = tabs
+nav = '<nav class="tabs" aria-label="Profession leveling"><div class="scroll" role="tablist">' + ''.join(
     f'<a href="#{i}" role="tab" id="t-{i}" aria-controls="{i}" aria-selected="{"true" if i=="costs" else "false"}">{n}</a>' for i,n in nav_tabs) + '</div></nav>'
 
 hero = f'''<header class="band hero photo">
@@ -875,11 +882,9 @@ overview = f'''<section class="band panel" id="costs" role="tabpanel" aria-label
   <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house. Playing somewhere else? Totals will differ; the <a href="#addon">in-game addon</a> uses your own market's prices.</p>
   <p>Only the six crafting professions give Legacy points: one each at skill 150, 225 and 300. Gathering professions, Cooking and First Aid don't count, though Cooking and First Aid have their own guides in the tabs. Each column is the materials for that range, so you can grab the cheap points first. Click a profession for its full guide.</p>
   <p class="nextpt" id="nextpt"></p>
-  <div class="dash">
-    <div class="dpanel deals" id="deals"><h3>Deals today</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
-    <div class="dpanel" id="risers"><h3>Prices climbing</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+  <div class="dash two">
     <div class="dpanel" id="nextpts"><h3>Next Legacy point</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
-    <div class="dpanel" id="sellers"><h3>Fastest-selling crafts</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
+    <div class="dpanel" id="sellers"><h3>Fastest-selling leftovers</h3><p class="muted dnote"></p><ul class="dlist"></ul></div>
   </div>
   <table class="stack ovw"><thead><tr><th>Profession</th><th class="n">To 150</th><th class="n">150–225</th><th class="n">225–300</th><th class="n">Materials total</th><th class="n" title="Materials minus what the crafts you don\'t need sell for">After selling</th><th class="n">Training &amp; recipes</th></tr></thead><tbody>{cost_rows}</tbody></table>
   <p class="muted">Auction house prices from the US Normal (PvE) <span class="facname">Alliance</span> auction house as of <b class="asof">December 3, 2026</b>, refreshed every 3 hours from Blizzard's own auction data. "Sells ~N/day" is an estimate from hourly snapshots: auctions that disappeared before expiring, some of which were cancelled rather than bought. Tap any auction house item in a guide for its live price. Prices move through the day, so check your own auction house before buying. Vendor items use Classic vendor prices. Materials columns don't include training. The last column adds up rank training (5s, 50s, 5g) and the recipe fees we could confirm for Forever on timesaver.gg; fees still unlisted there are counted as "not listed", not guessed. Tools like the Blacksmith Hammer aren't included. A few rare materials (pearls, shards, rods, some gems) had no price data, so their prices are estimates marked <i>est.</i> until the daily refresh finds real ones. Material counts follow the wow-professions.com Forever guides.</p>
@@ -1187,31 +1192,40 @@ cheap_ids = [p['id'] for p in profs]
 script = '''<script>
 {
   const ids=%s;
-  const TABS=[ids[0],'market','crafting',...ids.slice(1)];  // every tab; ids stays the Overview + professions
+  const TABS=[...ids,'market','crafting'];  // every page; ids = All professions + each profession guide
+  const SECT=id=>id==='market'||id==='crafting'?id:'leveling';
+  let lastLvl='costs';try{const v=localStorage.getItem('lc-lvl');if(v&&ids.includes(v))lastLvl=v}catch(err){}
   const IC=__ICONS__;
   const uri=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-28 -28 568 568'><path d='${IC[k]}' fill='#1b2333' stroke='#ffffff' stroke-width='40' stroke-linejoin='round' paint-order='stroke'/></svg>`);
   const PI=__PROFIMG__;  // professions with their in-game icon (from Blizzard's API)
-  for(const t of TABS){const a=document.getElementById('t-'+t);a.insertAdjacentHTML('afterbegin',PI.includes(t)?`<img class="ticon pimg" src="icons/prof/${t}.jpg" alt="" width="22" height="22">`:`<svg class="ticon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${IC[t]}"/></svg>`)}
+  for(const t of ids){const a=document.getElementById('t-'+t);a.insertAdjacentHTML('afterbegin',PI.includes(t)?`<img class="ticon pimg" src="icons/prof/${t}.jpg" alt="" width="22" height="22">`:`<svg class="ticon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${IC[t]}"/></svg>`)}
   const tabsEl=document.querySelector('.tabs');
   const show=id=>{
-    if(!TABS.includes(id))id='costs';
+    if(!TABS.includes(id))id=lastLvl;
+    const sec=SECT(id);
+    if(sec==='leveling'){lastLvl=id;try{localStorage.setItem('lc-lvl',id)}catch(err){}}
+    try{localStorage.setItem('lc-page',id)}catch(err){}
+    const hero=document.querySelector('header.hero');if(hero)hero.hidden=sec!=='leveling';
+    tabsEl.hidden=sec!=='leveling';
+    for(const a of document.querySelectorAll('.secnav a')){const on=a.dataset.sec===sec;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');if(a.dataset.sec==='leveling')a.setAttribute('href','#'+lastLvl)}
     const u=`url("${uri(id)}") 2 2`;
     document.documentElement.style.setProperty('--cur',u+', auto');
     document.documentElement.style.setProperty('--curp',u+', pointer');
     for(const t of TABS){
       document.getElementById(t).hidden=t!==id;
-      const a=document.getElementById('t-'+t);a.setAttribute('aria-selected',t===id?'true':'false');
+      const a=document.getElementById('t-'+t);if(!a)continue;a.setAttribute('aria-selected',t===id?'true':'false');
       if(t===id){const st=a.parentElement;if(st.scrollWidth>st.clientWidth){const l=a.offsetLeft-st.offsetLeft,r=l+a.offsetWidth;if(l<st.scrollLeft)st.scrollLeft=l-24;else if(r>st.scrollLeft+st.clientWidth)st.scrollLeft=r-st.clientWidth+24}}
     }
   };
   const go=id=>{show(id);try{history.replaceState(null,'','#'+id)}catch(err){location.hash=id}const top=tabsEl.offsetTop;if(scrollY>top)scrollTo(0,top)};
-  const route=()=>{const h=location.hash.slice(1);if(h==='addon'){const el=document.getElementById('addon');if(el)el.scrollIntoView({behavior:'smooth'});return}show(h==='ench-macros'?'enchanting':h);if(h==='ench-macros')document.getElementById('ench-macros').scrollIntoView()};
+  document.querySelector('.secnav').addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();const id=a.dataset.sec==='leveling'?lastLvl:a.dataset.sec;show(id);try{history.replaceState(null,'','#'+id)}catch(err){location.hash=id}scrollTo(0,0)});
+  const route=()=>{let h=location.hash.slice(1);if(!h){try{h=localStorage.getItem('lc-page')||''}catch(err){}}if(h==='addon'){const el=document.getElementById('addon');if(el)el.scrollIntoView({behavior:'smooth'});return}show(h==='ench-macros'?'enchanting':h);if(h==='ench-macros')document.getElementById('ench-macros').scrollIntoView()};
   tabsEl.addEventListener('click',e=>{const a=e.target.closest('a[role=tab]');if(!a)return;e.preventDefault();go(a.getAttribute('aria-controls'))});
   document.getElementById('costs').addEventListener('click',e=>{const a=e.target.closest('a.plink');if(!a)return;e.preventDefault();go(a.getAttribute('href').slice(1))});
   tabsEl.addEventListener('keydown',e=>{
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    const cur=TABS.findIndex(t=>!document.getElementById(t).hidden);
-    const next=TABS[(cur+(e.key==='ArrowRight'?1:TABS.length-1))%%TABS.length];
+    const cur=ids.findIndex(t=>!document.getElementById(t).hidden);
+    const next=ids[(cur+(e.key==='ArrowRight'?1:ids.length-1))%%ids.length];
     show(next);document.getElementById('t-'+next).focus();
   });
   addEventListener('hashchange',route);route();

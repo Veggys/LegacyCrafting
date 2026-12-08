@@ -33,7 +33,8 @@ FONTS = ('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=
          '&family=Inter:wght@400;500;600&display=swap')
 
 TOPBAR = '''<div class="topbar" role="banner"><div class="tb-in">
-  <a class="brand" href="#costs" aria-label="Legacy Crafting, overview"><span class="mark" aria-hidden="true"><span>LC</span></span><span class="wm1">Legacy</span><span class="wm2">Crafting</span></a>
+  <a class="brand" href="#costs" aria-label="Legacy Crafting, home"><span class="mark" aria-hidden="true"><span>LC</span></span><span class="wm1">Legacy</span><span class="wm2">Crafting</span></a>
+  <nav class="secnav" aria-label="Sections"><a href="#costs" data-sec="leveling">Profession leveling</a><a href="#market" data-sec="market">Market</a><a href="#crafting" data-sec="crafting">Crafting</a></nav>
   <button class="mktbtn locbtn" type="button" data-sheet="loc" aria-haspopup="dialog" aria-controls="mktsheet" aria-expanded="false" title="Region, faction and city"><span class="dot" aria-hidden="true"></span><span class="mktlbl">US</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <button class="mktbtn rulebtn" type="button" data-sheet="rule" aria-haspopup="dialog" aria-controls="mktsheet" aria-expanded="false" title="Ruleset"><span class="mktlbl">Normal</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <a class="tbaddon" href="#addon">Addon</a>
@@ -85,6 +86,16 @@ a.live:hover{text-decoration:underline}
 .mktbtn{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:var(--s1);color:var(--ink);font:700 15px var(--fd);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .mktbtn:hover,.mktbtn[aria-expanded=true]{border-color:var(--gold);box-shadow:var(--glow)}
 .locbtn{margin-left:auto}
+.secnav{display:flex;align-items:stretch;gap:2px;margin-left:18px;align-self:stretch}
+.secnav a{display:flex;align-items:center;padding:0 12px;font:600 15px var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-9px;white-space:nowrap}
+.secnav a:hover{color:var(--ink)}
+.secnav a[aria-current=page]{color:var(--gold2);border-bottom-color:var(--gold);text-shadow:0 0 12px rgba(166,107,255,.45)}
+.secnav a:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+@media(max-width:899px){
+  .tb-in{flex-wrap:wrap;row-gap:0}
+  .secnav{order:10;flex-basis:100%;margin:6px 0 0;border-top:1px solid var(--line)}
+  .secnav a{flex:1 1 auto;justify-content:center;min-height:42px;margin-bottom:-8px;padding:0 4px;font-size:13.5px;letter-spacing:.03em}
+}
 .mktbtn svg{width:11px;height:8px;color:var(--muted)}
 .mktbtn .dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
 .mktbtn.horde .dot{background:var(--red)}
@@ -143,7 +154,7 @@ body .herocredit{color:var(--muted)}
 body .pick:not(.sheet .pick){display:none}
 
 /* profession tabs */
-body .tabs{position:sticky;top:57px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body .tabs{position:sticky;top:var(--tbh,57px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 body .tabs{padding:0 max(4.5vw,16px)}
 body .tabs .scroll{max-width:var(--maxw);padding:0;gap:2px}
 body .tabs a{font:600 15px var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-height:48px;padding:0 12px;border-bottom:3px solid transparent}
@@ -268,6 +279,8 @@ body .mkt-tag .tt,body .mklegend .tt{font-size:11px;padding:2px 8px;white-space:
   body .mkrow .mkt-tag{grid-area:t}
 }
 body .dash{display:grid;gap:14px;margin:18px 0 26px}
+@media(min-width:760px){body .dash.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+body .tabs[hidden],body header.hero[hidden]{display:none!important}
 body .dash .dpanel{background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:0;min-width:0}
 body .dash .dpanel h3{margin:0 0 4px}
 body .dash .dnote{font-size:12.5px;margin:0 0 6px;min-height:2.6em}
@@ -413,11 +426,14 @@ body .addon,body #notes,body #ench-macros{background:var(--bg)!important}
 body .addon .wrap>*{color:var(--ink2)}
 body pre,body code{background:var(--code);color:var(--ink2)}
 body input,body select,body textarea{color-scheme:dark}
-@media(max-width:900px){body .tabs{top:57px;position:sticky}}
+@media(max-width:900px){body .tabs{top:var(--tbh,57px);position:sticky}}
 </style>'''
 
 JS = r'''<script>
 (function(){
+  // The top bar is taller on phones (sections get their own row): keep sticky things below it
+  const tbh=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};
+  addEventListener('resize',tbh);addEventListener('DOMContentLoaded',tbh);
   // Money: gold amounts in gold, silver in silver, copper in copper (like the addon), wherever prices are written.
   const SEL='.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
   const RX=/(\d+)([gsc])(?![a-z])/g;
