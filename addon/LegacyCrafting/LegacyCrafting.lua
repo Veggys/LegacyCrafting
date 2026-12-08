@@ -2871,6 +2871,10 @@ end)()
   local function charKey()
     return (UnitName and UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "")
   end
+  local function charLabel() -- for the text: name plus realm, if the game gives one
+    local realm = (GetNormalizedRealmName and GetNormalizedRealmName()) or (GetRealmName and GetRealmName()) or ""
+    return (UnitName and UnitName("player") or "?") .. (realm ~= "" and ("-" .. realm) or "")
+  end
   local function plainMoney(c)
     c = math.floor(c or 0)
     local g, s, k = math.floor(c / 10000), math.floor((c % 10000) / 100), c % 100
@@ -2954,7 +2958,7 @@ end)()
     local _, class = pcall(UnitClass, "player")
     add("Legacy Crafting Companion export, " .. date("%Y-%m-%d %H:%M"))
     add("Game: WoW Forever. Prices and crafting data: https://legacycraftingguide.com")
-    add("Character: " .. charKey() .. ", level " .. tostring(level) .. (type(class) == "string" and (" " .. class) or ""))
+    add("Character: " .. charLabel() .. ", level " .. tostring(level) .. (type(class) == "string" and (" " .. class) or ""))
     add("Professions: " .. professions())
     add("Gold: " .. plainMoney(GetMoney and GetMoney() or 0))
     add("")
