@@ -2862,6 +2862,170 @@ hookFrame(ContainerFrameCombinedBags)
 for i = 1, (NUM_CONTAINER_FRAMES or 13) do hookFrame(_G["ContainerFrame" .. i]) end
 end)()
 
+-- /lc export: a plain-text summary of this character (professions, gold, bags, bank, guild bank,
+-- known recipes) in a box you can copy, to paste into an AI assistant or share. Addons can't reach
+-- the internet or write files while you play, so copy-and-paste is the way to get it out.
+;(function() -- own function scope: the main chunk is at Lua's 200-local limit
+  local PROF_NAMES = { Alchemy = 1, Blacksmithing = 1, Enchanting = 1, Engineering = 1, Leatherworking = 1, Tailoring = 1,
+                       Herbalism = 1, Mining = 1, Skinning = 1, Fishing = 1, Cooking = 1, ["First Aid"] = 1 }
+  local function charKey()
+    return (UnitName and UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "")
+  end
+  local function plainMoney(c)
+    c = math.floor(c or 0)
+    local g, s, k = math.floor(c / 10000), math.floor((c % 10000) / 100), c % 100
+    if g > 0 then return string.format("%dg %ds %dc", g, s, k) end
+    if s > 0 then return string.format("%ds %dc", s, k) end
+    return k .. "c"
+  end
+  local function countBags(list)
+    local out = {}
+    local getSlots = C_Container and C_Container.GetContainerNumSlots
+    local getInfo = C_Container and C_Container.GetContainerItemInfo
+    if not (getSlots and getInfo) then return out end
+    for _, bag in ipairs(list) do
+      local ok, n = pcall(getSlots, bag)
+      for slot = 1, (ok and n or 0) do
+        local okI, info = pcall(getInfo, bag, slot)
+        local name = okI and info and info.hyperlink and info.hyperlink:match("%[(.-)%]")
+        if name then out[name] = (out[name] or 0) + (info.stackCount or 1) end
+      end
+    end
+    return out
+  end
+  -- The bank can only be read while it's open: remember it per character each time it's used.
+  local function saveBank()
+    if not DB then return end
+    DB.bankItems = DB.bankItems or {}
+    DB.bankItems[charKey()] = { counts = countBags(bankBags()), time = time() }
+  end
+  local ev = CreateFrame("Frame")
+  ev:RegisterEvent("BANKFRAME_OPENED")
+  ev:RegisterEvent("BANKFRAME_CLOSED")
+  ev:RegisterEvent("PLAYERBANKSLOTS_CHANGED")
+  local bankShown = false
+  ev:SetScript("OnEvent", function(_, e)
+    if e == "BANKFRAME_OPENED" then bankShown = true end
+    if bankShown then saveBank() end
+    if e == "BANKFRAME_CLOSED" then bankShown = false end
+  end)
+
+  local function listItems(counts)
+    local names = {}
+    for nm in pairs(counts or {}) do names[#names + 1] = nm end
+    table.sort(names)
+    local parts = {}
+    for _, nm in ipairs(names) do parts[#parts + 1] = nm .. " x" .. counts[nm] end
+    return #parts > 0 and table.concat(parts, ", ") or "(empty)"
+  end
+  local function ago(t)
+    if not t then return "" end
+    local d = time() - t
+    if d < 3600 then return " (seen " .. math.max(1, math.floor(d / 60)) .. " min ago)" end
+    if d < 86400 then return " (seen " .. math.floor(d / 3600) .. " h ago)" end
+    return " (seen " .. math.floor(d / 86400) .. " days ago)"
+  end
+  local function professions()
+    local out = {}
+    if GetProfessions and GetProfessionInfo then
+      local ids = { GetProfessions() }
+      for i = 1, 6 do
+        local idx = ids[i]
+        if idx then
+          local ok, name, _, rank, maxRank = pcall(GetProfessionInfo, idx)
+          if ok and name then out[#out + 1] = name .. " " .. (rank or 0) .. "/" .. (maxRank or 0) end
+        end
+      end
+    end
+    if #out == 0 and GetNumSkillLines and GetSkillLineInfo then
+      for i = 1, GetNumSkillLines() do
+        local name, isHeader, _, rank, _, _, maxRank = GetSkillLineInfo(i)
+        if name and not isHeader and PROF_NAMES[name] then out[#out + 1] = name .. " " .. (rank or 0) .. "/" .. (maxRank or 0) end
+      end
+    end
+    return #out > 0 and table.concat(out, ", ") or "none found"
+  end
+
+  local function build()
+    scanBags()
+    local L = {}
+    local function add(t) L[#L + 1] = t end
+    local level = UnitLevel and UnitLevel("player") or "?"
+    local _, class = pcall(UnitClass, "player")
+    add("Legacy Crafting Companion export, " .. date("%Y-%m-%d %H:%M"))
+    add("Game: WoW Forever. Prices and crafting data: https://legacycraftingguide.com")
+    add("Character: " .. charKey() .. ", level " .. tostring(level) .. (type(class) == "string" and (" " .. class) or ""))
+    add("Professions: " .. professions())
+    add("Gold: " .. plainMoney(GetMoney and GetMoney() or 0))
+    add("")
+    add("Bags: " .. listItems(bagCount))
+    local bank = DB.bankItems and DB.bankItems[charKey()]
+    add("Bank: " .. (bank and (listItems(bank.counts) .. ago(bank.time)) or "(not seen yet: open your bank once)"))
+    local gb = ns.H and ns.H.gbData and ns.H.gbData()
+    if gb and gb.counts then
+      local gname = GetGuildInfo and GetGuildInfo("player") or "guild"
+      add("Guild bank (" .. tostring(gname) .. "): " .. listItems(gb.counts) .. ago(gb.time))
+    end
+    local known = DB.known and DB.known[charKey()]
+    if known then
+      for pid, set in pairs(known) do
+        local names = {}
+        for nm in pairs(set) do names[#names + 1] = nm end
+        table.sort(names)
+        local label = (BY_ID and BY_ID[pid] and BY_ID[pid].name) or pid
+        if #names > 0 then add("Known " .. label .. " recipes (" .. #names .. "): " .. table.concat(names, ", ")) end
+      end
+    else
+      add("Known recipes: (open each profession window once so they're saved)")
+    end
+    return table.concat(L, "\n")
+  end
+
+  local box
+  local function show()
+    if not box then
+      box = CreateFrame("Frame", "LegacyCraftingExport", UIParent, "BackdropTemplate")
+      box:SetSize(520, 380)
+      box:SetPoint("CENTER")
+      box:SetFrameStrata("DIALOG")
+      box:SetMovable(true); box:EnableMouse(true); box:RegisterForDrag("LeftButton")
+      box:SetScript("OnDragStart", box.StartMoving); box:SetScript("OnDragStop", box.StopMovingOrSizing)
+      if box.SetBackdrop then
+        box:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+        box:SetBackdropColor(0.035, 0.035, 0.043, 0.97)
+        box:SetBackdropBorderColor(0.17, 0.17, 0.20, 1)
+      end
+      local top = box:CreateTexture(nil, "OVERLAY")
+      top:SetTexture("Interface\\Buttons\\WHITE8X8"); top:SetVertexColor(0.65, 0.42, 1.00, 0.9); top:SetHeight(2)
+      top:SetPoint("TOPLEFT", 1, -1); top:SetPoint("TOPRIGHT", -1, -1)
+      local title = box:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+      title:SetPoint("TOPLEFT", 14, -12); title:SetText("Export"); title:SetTextColor(0.91, 0.91, 0.94)
+      local hint = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+      hint:SetPoint("TOPLEFT", 14, -34); hint:SetPoint("RIGHT", -14, 0); hint:SetJustifyH("LEFT")
+      hint:SetText("The text is selected: press Ctrl+C to copy it, then paste it into Claude or another assistant and ask away.")
+      hint:SetTextColor(0.56, 0.55, 0.61)
+      local close = CreateFrame("Button", nil, box, "UIPanelCloseButton")
+      close:SetPoint("TOPRIGHT", 2, 2)
+      local sf = CreateFrame("ScrollFrame", "LegacyCraftingExportScroll", box, "UIPanelScrollFrameTemplate")
+      sf:SetPoint("TOPLEFT", 14, -62); sf:SetPoint("BOTTOMRIGHT", -32, 14)
+      local eb = CreateFrame("EditBox", nil, sf)
+      eb:SetMultiLine(true); eb:SetAutoFocus(false); eb:SetFontObject(ChatFontNormal or GameFontHighlightSmall)
+      eb:SetWidth(460); eb:SetMaxLetters(0)
+      eb:SetScript("OnEscapePressed", function() box:Hide() end)
+      eb:SetScript("OnTextChanged", function(self, user) if user then self:SetText(box.text or ""); self:HighlightText() end end)
+      sf:SetScrollChild(eb)
+      box.eb = eb
+      tinsert(UISpecialFrames, "LegacyCraftingExport")
+    end
+    box.text = build()
+    box:Show()
+    box.eb:SetText(box.text)
+    box.eb:SetFocus()
+    box.eb:HighlightText()
+  end
+  ns.export = show
+end)()
+
 SLASH_LEGACYCRAFTING1 = "/lc"
 SLASH_LEGACYCRAFTING2 = "/legacycrafting"
 SlashCmdList.LEGACYCRAFTING = function(input)
@@ -2881,6 +3045,8 @@ SlashCmdList.LEGACYCRAFTING = function(input)
   elseif cmd == "scandebug" then
     PR.SCAN.debug = not PR.SCAN.debug
     msg(PR.SCAN.debug and "Scan debug on: the next price scan prints what the auction house returns." or "Scan debug off.")
+  elseif cmd == "export" then
+    if ns.export then ns.export() end
   elseif cmd == "version" then
     msg("Legacy Crafting Companion v" .. (ns.version or "?"))
   elseif cmd == "bagtags" or cmd == "tags" then
@@ -2891,7 +3057,7 @@ SlashCmdList.LEGACYCRAFTING = function(input)
     DB.sellTips = (DB.sellTips == false)
     msg(DB.sellTips and "Sell notes on item tooltips are on." or "Sell notes on item tooltips are off. Type /lc tooltip to turn them back on.")
   elseif cmd == "help" then
-    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow. /lc tooltip turns the sell notes on item tooltips on or off. /lc bagtags turns the AH / V tags on bag items on or off.")
+    msg("/lc opens the window. /lc minimap toggles the minimap button. /lc reset moves the window back to the middle. /lc arrow hides the guide arrow. /lc tooltip turns the sell notes on item tooltips on or off. /lc bagtags turns the AH / V tags on bag items on or off. /lc export gives you a copyable summary of your character, bags, bank and recipes.")
   else
     Toggle()
   end

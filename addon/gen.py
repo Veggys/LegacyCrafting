@@ -932,6 +932,7 @@ addon_section = f'''<section class="band addon" id="addon"><div class="wrap">
         <li><b>Sell what you make.</b> What each craft brings at the auction house and at a vendor, the better one highlighted. You decide where to sell.</li>
         <li><b>Optional leveling route.</b> The Level up tab follows this guide: the next recipe and how many, which trainer to visit (with a guide arrow and a Target &amp; mark button), and a shopping list that knows your bags.</li>
         <li><b>Step alerts.</b> When the route's recipe takes you to the end of its step, one alert names the next recipe. Crafting anything else never triggers it, and you can switch it off.</li>
+        <li><b>Export for AI assistants.</b> Type <code>/lc export</code> for a copyable summary of your professions, gold, bags, bank and known recipes. Paste it into Claude or another assistant and ask what to craft or sell.</li>
       </ul>
       <p class="dlrow"><a class="dl" href="{ADDON_CF}" target="_blank" rel="noopener">Get it on CurseForge</a></p>
       <p class="muted addon-upd">Last updated {ADDON_DATE}</p>

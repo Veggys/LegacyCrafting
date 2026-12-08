@@ -2,6 +2,12 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.0
+
+- **New: `/lc export`.** Opens a box with a plain-text summary of your character: professions and skill, gold, bags, bank, guild bank and known recipes. It's already selected, so press Ctrl+C, paste it into Claude or another AI assistant, and ask things like "what should I craft with what I have?"
+- The bank is remembered each time you open it, so the export includes it even when you're away from the bank.
+- The addon now tells the CurseForge app which project it is, so the app recognizes it in your AddOns folder.
+
 ## 2.15.1
 
 - Crafted items in the sell list now show their icons too, and items are in their rarity color straight away instead of only after the game has loaded them.
