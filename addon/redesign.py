@@ -193,6 +193,17 @@ body .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 body .dl2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:6px;color:var(--ink2);font:600 14px var(--fd);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 body .dl2:hover{border-color:var(--gold);color:var(--gold2)}
 body .dl2 span{font-family:var(--fm);font-size:11.5px;color:var(--muted);text-transform:none;letter-spacing:0}
+body .crmode{display:inline-flex;margin:14px 0 4px;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+body .crmode button{background:none;border:0;color:var(--muted);font:600 14px var(--fd);letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;cursor:pointer;min-height:40px}
+body .crmode button+button{border-left:1px solid var(--line2)}
+body .crmode button[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}
+body .crmode button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+body .crmodenote{font-size:13.5px;max-width:80ch;margin:6px 0 0}
+body .crrow .crv{display:inline-block;margin-left:8px;vertical-align:2px;font-size:10px;padding:1px 6px}
+body .crrow .crs small{display:block;font-family:inherit;font-size:11px;color:var(--muted)}
+body .mkrow small.best{white-space:normal;overflow:visible}
+body .mkrow small.best.up{color:#d7b45a}
+body .mkrow small.best.dn{color:var(--muted)}
 /* Market tab */
 body .crrows .crrow.extra{display:none}
 body .crrows.all .crrow.extra{display:block}
@@ -440,7 +451,7 @@ JS = r'''<script>
   const tbh=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};
   addEventListener('resize',tbh);addEventListener('DOMContentLoaded',tbh);
   // Money: gold amounts in gold, silver in silver, copper in copper (like the addon), wherever prices are written.
-  const SEL='.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
+  const SEL='.mkrow small.best,.crmodenote,.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
   const RX=/(\d+)([gsc])(?![a-z])/g;
   let busy=false;
   function paint(root){

@@ -855,6 +855,11 @@ craft_panel = f'''<section class="band panel" id="crafting" role="tabpanel" aria
   <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours.</p>
   <p class="mkintro">Endgame crafts that sell on the auction house, best profit first. Materials are priced as if you buy them all at today's auction prices (vendor items at the vendor's price), and the sale is after the 5% auction cut. If you gather your own materials, you keep more. Tap a craft to see what goes into it.</p>
   <p class="mkintro">Crafts on a cooldown, like transmutes, Mooncloth and the Salt Shaker, also show their profit per day, since you can only make one each time the cooldown ends.</p>
+  <div class="crmode" role="group" aria-label="Where the materials come from">
+    <button type="button" data-mode="buy" aria-pressed="true">Buying materials</button>
+    <button type="button" data-mode="own" aria-pressed="false">Using my own materials</button>
+  </div>
+  <p class="muted crmodenote" id="crmodenote"></p>
   <div class="mkgrid crgrid">{''.join(_crcard(p) for p in CRAFT_NAMES if CRAFT_RECIPES.get(p))}</div>
   <script type="application/json" id="crdata">{_jj.dumps(CRAFT_RECIPES, ensure_ascii=False, separators=(',', ':'))}</script>
 </div></section>'''
@@ -1347,6 +1352,7 @@ script = '''<script>
     window.__mh=marketHist(D,mkey,facKey);renderTrends(D);renderDeals(D,P,m);
     try{renderMarket(D,mkey,facKey,m,ic,qc,LSTf,SOLDf)}catch(err){console.error(err)}
     try{renderCraft(D,mkey,facKey,m,ic,qc,SOLDf,P)}catch(err){console.error(err)}
+    try{renderBestUse(D,mkey,facKey,m)}catch(err){console.error(err)}
     const CRAFT=__CRAFTIDS__;  // only these give Legacy points
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
@@ -1400,9 +1406,19 @@ script = '''<script>
     return out;
   }
   // Crafting tab: buy the materials, craft, sell after the 5%% cut
-  const crOpen={};
+  const crOpen={};let crMode='buy';try{if(localStorage.getItem('lc-crmode')==='own')crMode='own'}catch(err){}
+  let crArgs=null;
+  document.addEventListener('click',e=>{const b=e.target.closest('.crmode button');if(!b)return;crMode=b.dataset.mode;try{localStorage.setItem('lc-crmode',crMode)}catch(err){}if(crArgs)renderCraft(...crArgs)});
   function renderCraft(D,mkey,fac,m,ic,qc,SOLDf,P){
+    crArgs=[D,mkey,fac,m,ic,qc,SOLDf,P];
     let R={};try{R=JSON.parse(document.getElementById('crdata').textContent)}catch(err){return}
+    const own=crMode==='own';
+    for(const b of document.querySelectorAll('.crmode button'))b.setAttribute('aria-pressed',b.dataset.mode===crMode?'true':'false');
+    for(const h of document.querySelectorAll('.crhead')){const sp=h.querySelectorAll('span');sp[1].textContent=own?'Materials, if sold':'Materials';sp[3].textContent=own?'Extra from crafting':'Profit'}
+    const note=document.getElementById('crmodenote');
+    if(note)note.textContent=own?'Your materials are valued at what you would get for selling them on the auction house, after the 5%% cut (vendor items still at the vendor\u2019s price). The last column is what crafting earns on top of that. Craft it means crafting pays more; Sell the materials means selling them as they are pays more.':'Materials at what they cost to buy today. The last column is what you make if you buy everything and sell the craft.';
+    const vbx=D.vendorBuy||{},nowx=((D.mk||{})[mkey]||{})[fac]||{};
+    const valOf=(k,p)=>(own&&!(k in vbx))?Math.floor(p*0.95):p;  // own materials: what selling them would bring
     const now=((D.mk||{})[mkey]||{})[fac]||{},vb=D.vendorBuy||{};
     const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     const price=k=>(k in vb)?vb[k]:(k in now)?now[k]:(mkey==='US-PvE'&&(k in P)&&!(k in (D.vendor||{})))?P[k]:(k in (D.vendor||{}))?D.vendor[k]:null;
@@ -1410,10 +1426,11 @@ script = '''<script>
     for(const pid in R){
       const box=document.querySelector('.crrows[data-prof="'+pid+'"]');if(!box)continue;
       const rows=R[pid].map(r=>{
-        let cost=0,miss=[];const parts=r.mats.map(([n,q])=>{const p=price(n);if(p==null)miss.push(n);else cost+=p*q;return {n,q,p}});
+        let cost=0,miss=[];const parts=r.mats.map(([n,q])=>{const p0=price(n),p=p0==null?null:valOf(n,p0);if(p==null)miss.push(n);else cost+=p*q;return {n,q,p}});
         const sp=price(r.item),sell=sp!=null?Math.floor(sp*0.95)*r.qty:null;
         const profit=(sell!=null&&!miss.length)?sell-cost:null;
-        return {r,parts,cost,miss,sell,profit,perDay:(profit!=null&&r.cd>=20)?profit*24/r.cd:null};
+        const be=(!miss.length&&r.qty)?Math.ceil(cost/(0.95*r.qty)):null;  // product price where crafting breaks even
+        return {r,parts,cost,miss,sell,profit,be,perDay:(profit!=null&&r.cd>=20)?profit*24/r.cd:null};
       });
       rows.sort((a,b)=>(b.profit==null?-1e15:b.profit)-(a.profit==null?-1e15:a.profit));
       const out=rows.map((x,i)=>{
@@ -1423,19 +1440,38 @@ script = '''<script>
         const meta=[];if(r.cd)meta.push(cdTxt(r.cd));if(sd!=null&&sd>=0)meta.push(sd===0?'rarely sells':'sells ~'+sd+'/day');if(r.note)meta.push(r.note);
         const pc=x.profit==null?'':x.profit>=0?'pos':'neg';
         return '<details class="crrow'+(i>=8?' extra':'')+'"><summary>'+ic(r.item)
-          +'<span class="nm '+qc(r.item)+'">'+(r.qty>1?r.qty+' × ':'')+esc(r.item)+(r.cd?'<span class="tt crcd" title="'+cdTxt(r.cd)+'">'+(r.cd>=1?r.cd+'h':Math.round(r.cd*60)+'m')+' cooldown</span>':'')+(r.n!==r.item?'<small class="rn">'+esc(r.n)+'</small>':'')+'<small>'+esc(matsLine)+'</small></span>'
+          +'<span class="nm '+qc(r.item)+'">'+(r.qty>1?r.qty+' × ':'')+esc(r.item)+((own&&x.profit!=null)?(x.profit>0?'<span class="tt sell crv">Craft it</span>':'<span class="tt hold crv">Sell the materials</span>'):'')+(r.cd?'<span class="tt crcd" title="'+cdTxt(r.cd)+'">'+(r.cd>=1?r.cd+'h':Math.round(r.cd*60)+'m')+' cooldown</span>':'')+(r.n!==r.item?'<small class="rn">'+esc(r.n)+'</small>':'')+'<small>'+esc(matsLine)+'</small></span>'
           +'<span class="crc">'+(x.miss.length?'<span class="muted">no price</span>':m(x.cost))+'</span>'
-          +'<span class="crs">'+(x.sell==null?'<span class="muted">no price</span>':m(x.sell))+'</span>'
+          +'<span class="crs">'+(x.sell==null?'<span class="muted">no price</span>':m(x.sell))+(x.be!=null?'<small title="The price the craft needs to sell for (each) before crafting pays">pays above '+m(x.be)+'</small>':'')+'</span>'
           +'<span class="crp '+pc+'">'+(x.profit==null?'—':(x.profit<0?'−':'+')+m(Math.abs(x.profit)))
           +(x.profit!=null&&x.cost>0&&x.profit/x.cost<10?'<small>'+Math.round(x.profit/x.cost*100)+'%% margin</small>':'')
           +(x.perDay!=null?'<small class="pd">'+(x.perDay<0?'−':'+')+m(Math.abs(x.perDay))+' a day</small>':'')+'</span>'
           +'</summary><div class="crdet"><ul>'+det+'</ul><p>'+(meta.length?esc(meta.join(' · '))+'. ':'')
-          +(x.sell!=null?'Sells for '+m(price(r.item))+(r.qty>1?' each':'')+' at auction; '+m(x.sell)+' after the 5%% cut.':'No auction price for it here right now.')+'</p></div></details>';
+          +(x.sell!=null?'Sells for '+m(price(r.item))+(r.qty>1?' each':'')+' at auction; '+m(x.sell)+' after the 5%% cut. ':'No auction price for it here right now. ')
+          +(x.be!=null?(own?'Crafting beats selling the materials while it sells for more than '+m(x.be)+(r.qty>1?' each':'')+'.':'Buying the materials pays while it sells for more than '+m(x.be)+(r.qty>1?' each':'')+'.'):'')+'</p></div></details>';
       });
       box.innerHTML=out.join('');
-      const more=document.querySelector('.crmore[data-prof="'+pid+'"]');
+      const more=document.querySelector('.crmore[data-prof="'+pid+'"]');void 0;
       if(more){const n=rows.length;more.hidden=n<=8;box.classList.toggle('all',!!crOpen[pid]);more.textContent=crOpen[pid]?'Show the top 8':'Show all '+n+' crafts';
         more.onclick=()=>{crOpen[pid]=!crOpen[pid];box.classList.toggle('all',crOpen[pid]);more.textContent=crOpen[pid]?'Show the top 8':'Show all '+n+' crafts'}}
+    }
+  }
+  // Market tab helper: for each material, the craft that turns it into the most extra gold (own materials, after the cut)
+  function renderBestUse(D,mkey,fac,m){
+    let R={};try{R=JSON.parse(document.getElementById('crdata').textContent)}catch(err){return}
+    const now=((D.mk||{})[mkey]||{})[fac]||{},vb=D.vendorBuy||{};
+    const pr=k=>(k in vb)?vb[k]:(k in now)?now[k]:null;
+    const best={};
+    for(const pid in R)for(const r of R[pid]){
+      const sp=pr(r.item);if(sp==null)continue;
+      let cost=0,ok=true;for(const [n,q] of r.mats){const p=pr(n);if(p==null){ok=false;break}cost+=((n in vb)?p:Math.floor(p*0.95))*q}
+      if(!ok)continue;const extra=Math.floor(sp*0.95)*(r.qty||1)-cost;
+      for(const [n,q] of r.mats){if(n in vb)continue;const per=extra/q;if(!best[n]||per>best[n].per)best[n]={per,extra,q,item:r.item,cd:r.cd}}
+    }
+    for(const el of document.querySelectorAll('.mkrow small.best')){
+      const b=best[el.dataset.k];if(!b){el.hidden=true;continue}
+      el.hidden=false;el.className='best '+(b.per>0?'up':'dn');
+      el.textContent=b.per>0?'Craft '+b.item+': +'+m(Math.floor(b.extra))+' extra'+(b.q>1?' (uses '+b.q+')':'')+(b.cd>=20?', cooldown':''):'Best sold as is';el.title=b.per>0?'Crafting '+b.item+' from your own materials earns this much more than selling those materials, after the 5%% auction cut':'No craft earns more than selling this as it is';
     }
   }
   // Market tab: endgame goods, today's price against the last 7 days in this market
@@ -1478,7 +1514,7 @@ script = '''<script>
           range='<span class="mkrange" title="Daily price over the last '+pts.length+' days; the dot is today">'
             +'<svg class="spark" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+d+'"/><circle class="'+tc+'" cx="'+lx+'" cy="'+ly+'" r="3.5"/></svg>'
             +'<small>'+m(mn)+' – '+m(mx)+'</small>'+(where?'<small class="wk '+(cur>=mx?'up':'dn')+'">'+where+'</small>':'')+'</span>'}
-        out.push('<div class="mkrow">'+ic(k)+'<span class="nm '+qc(k)+'">'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
+        out.push('<div class="mkrow">'+ic(k)+'<span class="nm '+qc(k)+'">'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small><small class="best" data-k="'+k.replace(/"/g,'&quot;')+'" hidden></small></span>'
           +'<span class="mkp">'+(cur?m(cur):'<span class="muted">No listings</span>')+(why?'<small>'+why+'</small>':'')+'</span>'
           +range+'<span class="mkt-tag">'+(tag?'<span class="tt '+tc+'">'+tag+'</span>':'')+'</span></div>');
       }
