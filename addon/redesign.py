@@ -178,6 +178,50 @@ body .mktline{color:var(--ink2)}
 /* deals */
 body .nextpt{display:none!important}
 /* Market tab */
+body .crrows .crrow.extra{display:none}
+body .crrows.all .crrow.extra{display:block}
+body .crhead,body .crrow>summary{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(76px,auto) minmax(76px,auto) minmax(96px,auto);gap:12px;align-items:center}
+body .crhead{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+body .crhead span:first-child{grid-column:1/3}
+body .crhead span:not(:first-child){text-align:right}
+body details.crrow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;overflow:visible}
+body .crrow>summary::after{content:none}
+body .crrow>summary{min-height:0;font-weight:400}
+body details.crrow[open]{background:color-mix(in srgb,var(--gold) 5%,transparent)}
+body .crrow:last-of-type{border-bottom:0}
+body .crrow>summary{padding:10px 0;cursor:pointer;list-style:none}
+body .crrow>summary::-webkit-details-marker{display:none}
+body .crrow>summary:hover .nm{color:var(--gold2)}
+body .crrow>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body .crrow .nm{font-weight:500;min-width:0}
+body .crrow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .crrow .nm small.rn{color:var(--ink2)}
+body .crrow .crc,body .crrow .crs,body .crrow .crp{text-align:right;font-family:var(--fm);font-size:14px;white-space:nowrap}
+body .crrow .crp{font-weight:500}
+body .crrow .crp small{display:block;font-family:var(--fb,inherit);font-weight:400;font-size:11.5px;color:var(--muted)}
+body .crrow .crp small.pd{color:var(--gold2)}
+body .crrow .crp.neg{color:#e2858b}
+body .crdet{padding:0 0 12px 40px;font-size:13px;color:var(--ink2)}
+body .crdet ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px;max-width:420px}
+body .crdet li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center}
+body .crdet li .ii{width:22px;height:22px}
+body .crdet li .v{font-family:var(--fm);font-size:12.5px}
+body .crdet p{margin:0;color:var(--muted)}
+body .crmore{margin:8px 0 6px;background:none;border:1px solid var(--line2);color:var(--ink2);font:500 13px inherit;padding:6px 12px;border-radius:3px;cursor:pointer}
+body .crmore:hover{border-color:var(--gold);color:var(--gold2)}
+@media(min-width:1280px){body .crgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  body .crhead{display:none}
+  body .crrow>summary{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"i n p" "i c s";row-gap:4px}
+  body .crrow>summary>.ii{grid-area:i;align-self:start}
+  body .crrow>summary>.nm{grid-area:n}
+  body .crrow>summary>.crp{grid-area:p}
+  body .crrow>summary>.crc{grid-area:c;text-align:left;font-size:12.5px;color:var(--muted)}
+  body .crrow>summary>.crc::before{content:"Cost "}
+  body .crrow>summary>.crs{grid-area:s;font-size:12.5px;color:var(--muted)}
+  body .crrow>summary>.crs::before{content:"Sells "}
+  body .crdet{padding-left:0}
+}
 body #market .mkintro{max-width:72ch}
 body .mklegend{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink2)}
 body .mklegend li{display:flex;align-items:center;gap:8px}
@@ -374,7 +418,7 @@ body input,body select,body textarea{color-scheme:dark}
 JS = r'''<script>
 (function(){
   // Money: gold amounts in gold, silver in silver, copper in copper (like the addon), wherever prices are written.
-  const SEL='.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
+  const SEL='.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
   const RX=/(\d+)([gsc])(?![a-z])/g;
   let busy=false;
   function paint(root){

@@ -836,8 +836,24 @@ market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-
   <script type="application/json" id="mkitems">{_jj.dumps(MK_GROUPS, ensure_ascii=False)}</script>
 </div></section>'''
 
+CRAFT_RECIPES = _jj.load(open('/home/claude/legacycrafting/data/craft.json'))
+CRAFT_NAMES = {'alchemy': 'Alchemy', 'blacksmithing': 'Blacksmithing', 'enchanting': 'Enchanting', 'engineering': 'Engineering',
+               'leatherworking': 'Leatherworking', 'tailoring': 'Tailoring'}
+def _crcard(pid):
+    return (f'<section class="mkcard crcard"><h3><img class="pimg" src="icons/prof/{pid}.jpg" alt="" width="30" height="30">{CRAFT_NAMES[pid]}</h3>'
+            f'<div class="crhead" aria-hidden="true"><span>Craft</span><span>Materials</span><span>Sells for</span><span>Profit</span></div>'
+            f'<div class="crrows" data-prof="{pid}"></div><button type="button" class="crmore" data-prof="{pid}" hidden></button></section>')
+craft_panel = f'''<section class="band panel" id="crafting" role="tabpanel" aria-labelledby="t-crafting" hidden><div class="wrap">
+  <h2>Crafting for profit</h2>
+  <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours.</p>
+  <p class="mkintro">Endgame crafts that sell on the auction house, best profit first. Materials are priced as if you buy them all at today's auction prices (vendor items at the vendor's price), and the sale is after the 5% auction cut. If you gather your own materials, you keep more. Tap a craft to see what goes into it.</p>
+  <p class="mkintro">Crafts on a cooldown, like transmutes, Mooncloth and the Salt Shaker, also show their profit per day, since you can only make one each time the cooldown ends.</p>
+  <div class="mkgrid crgrid">{''.join(_crcard(p) for p in CRAFT_NAMES if CRAFT_RECIPES.get(p))}</div>
+  <script type="application/json" id="crdata">{_jj.dumps(CRAFT_RECIPES, ensure_ascii=False, separators=(',', ':'))}</script>
+</div></section>'''
+
 tabs = [('costs','Overview')] + [(p['id'], p['name']) for p in order] + [(p['id'], p['name']) for p in SECONDARY]
-nav_tabs = tabs[:1] + [('market', 'Market')] + tabs[1:]
+nav_tabs = tabs[:1] + [('market', 'Market'), ('crafting', 'Crafting')] + tabs[1:]
 nav = '<nav class="tabs" aria-label="Professions"><div class="scroll" role="tablist">' + ''.join(
     f'<a href="#{i}" role="tab" id="t-{i}" aria-controls="{i}" aria-selected="{"true" if i=="costs" else "false"}">{n}</a>' for i,n in nav_tabs) + '</div></nav>'
 
@@ -1171,7 +1187,7 @@ cheap_ids = [p['id'] for p in profs]
 script = '''<script>
 {
   const ids=%s;
-  const TABS=[ids[0],'market',...ids.slice(1)];  // every tab; ids stays the Overview + professions
+  const TABS=[ids[0],'market','crafting',...ids.slice(1)];  // every tab; ids stays the Overview + professions
   const IC=__ICONS__;
   const uri=k=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-28 -28 568 568'><path d='${IC[k]}' fill='#1b2333' stroke='#ffffff' stroke-width='40' stroke-linejoin='round' paint-order='stroke'/></svg>`);
   const PI=__PROFIMG__;  // professions with their in-game icon (from Blizzard's API)
@@ -1314,6 +1330,7 @@ script = '''<script>
       el.innerHTML=out.join('')}
     window.__mh=marketHist(D,mkey,facKey);renderTrends(D);renderDeals(D,P,m);
     try{renderMarket(D,mkey,facKey,m,ic,qc,LSTf,SOLDf)}catch(err){console.error(err)}
+    try{renderCraft(D,mkey,facKey,m,ic,qc,SOLDf,P)}catch(err){console.error(err)}
     const CRAFT=__CRAFTIDS__;  // only these give Legacy points
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
@@ -1365,6 +1382,45 @@ script = '''<script>
     const out={};for(const d in (H[f]||{}))out[d]=Object.assign({},H[f][d]);
     for(const d in o)out[d]=Object.assign(out[d]||{},o[d]);
     return out;
+  }
+  // Crafting tab: buy the materials, craft, sell after the 5%% cut
+  const crOpen={};
+  function renderCraft(D,mkey,fac,m,ic,qc,SOLDf,P){
+    let R={};try{R=JSON.parse(document.getElementById('crdata').textContent)}catch(err){return}
+    const now=((D.mk||{})[mkey]||{})[fac]||{},vb=D.vendorBuy||{};
+    const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const price=k=>(k in vb)?vb[k]:(k in now)?now[k]:(mkey==='US-PvE'&&(k in P)&&!(k in (D.vendor||{})))?P[k]:(k in (D.vendor||{}))?D.vendor[k]:null;
+    const cdTxt=h=>h>=24?h+'-hour cooldown (about '+Math.round(h/24)+' days)':h>=1?h+'-hour cooldown':Math.round(h*60)+'-minute cooldown';
+    for(const pid in R){
+      const box=document.querySelector('.crrows[data-prof="'+pid+'"]');if(!box)continue;
+      const rows=R[pid].map(r=>{
+        let cost=0,miss=[];const parts=r.mats.map(([n,q])=>{const p=price(n);if(p==null)miss.push(n);else cost+=p*q;return {n,q,p}});
+        const sp=price(r.item),sell=sp!=null?Math.floor(sp*0.95)*r.qty:null;
+        const profit=(sell!=null&&!miss.length)?sell-cost:null;
+        return {r,parts,cost,miss,sell,profit,perDay:(profit!=null&&r.cd>=20)?profit*24/r.cd:null};
+      });
+      rows.sort((a,b)=>(b.profit==null?-1e15:b.profit)-(a.profit==null?-1e15:a.profit));
+      const out=rows.map((x,i)=>{
+        const r=x.r,sd=SOLDf(r.item);
+        const matsLine=x.parts.map(p=>(p.q>1?p.q+'× ':'')+p.n).join(', ');
+        const det=x.parts.map(p=>'<li>'+ic(p.n)+'<span class="nm '+qc(p.n)+'">'+(p.q>1?p.q+' × ':'')+esc(p.n)+'</span><span class="v">'+(p.p==null?'<span class="muted">no price</span>':m(p.p*p.q))+'</span></li>').join('');
+        const meta=[];if(r.cd)meta.push(cdTxt(r.cd));if(sd!=null&&sd>=0)meta.push(sd===0?'rarely sells':'sells ~'+sd+'/day');if(r.note)meta.push(r.note);
+        const pc=x.profit==null?'':x.profit>=0?'pos':'neg';
+        return '<details class="crrow'+(i>=8?' extra':'')+'"><summary>'+ic(r.item)
+          +'<span class="nm '+qc(r.item)+'">'+(r.qty>1?r.qty+' × ':'')+esc(r.item)+(r.n!==r.item?'<small class="rn">'+esc(r.n)+'</small>':'')+'<small>'+esc(matsLine)+'</small></span>'
+          +'<span class="crc">'+(x.miss.length?'<span class="muted">no price</span>':m(x.cost))+'</span>'
+          +'<span class="crs">'+(x.sell==null?'<span class="muted">no price</span>':m(x.sell))+'</span>'
+          +'<span class="crp '+pc+'">'+(x.profit==null?'—':(x.profit<0?'−':'+')+m(Math.abs(x.profit)))
+          +(x.profit!=null&&x.cost>0&&x.profit/x.cost<10?'<small>'+Math.round(x.profit/x.cost*100)+'%% margin</small>':'')
+          +(x.perDay!=null?'<small class="pd">'+(x.perDay<0?'−':'+')+m(Math.abs(x.perDay))+' a day</small>':'')+'</span>'
+          +'</summary><div class="crdet"><ul>'+det+'</ul><p>'+(meta.length?esc(meta.join(' · '))+'. ':'')
+          +(x.sell!=null?'Sells for '+m(price(r.item))+(r.qty>1?' each':'')+' at auction; '+m(x.sell)+' after the 5%% cut.':'No auction price for it here right now.')+'</p></div></details>';
+      });
+      box.innerHTML=out.join('');
+      const more=document.querySelector('.crmore[data-prof="'+pid+'"]');
+      if(more){const n=rows.length;more.hidden=n<=8;box.classList.toggle('all',!!crOpen[pid]);more.textContent=crOpen[pid]?'Show the top 8':'Show all '+n+' crafts';
+        more.onclick=()=>{crOpen[pid]=!crOpen[pid];box.classList.toggle('all',crOpen[pid]);more.textContent=crOpen[pid]?'Show the top 8':'Show all '+n+' crafts'}}
+    }
   }
   // Market tab: endgame goods, today's price against the last 7 days in this market
   function renderMarket(D,mkey,fac,m,ic,qc,LSTf,SOLDf){
@@ -1611,7 +1667,7 @@ script = '''<script>
 _PROFIMG = [p['id'] for p in profs if _os.path.exists(f"/home/claude/legacycrafting/icons/prof/{p['id']}.jpg")]
 script = script.replace('__PROFIMG__', json.dumps(_PROFIMG)).replace('__ICONS__', json.dumps(ICONS)).replace('__CRAFTIDS__', json.dumps([p['id'] for p in CRAFT]))
 
-page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + market_panel + '\n' + sec_css + '\n' + macro_css + '\n'
+page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + market_panel + '\n' + craft_panel + '\n' + sec_css + '\n' + macro_css + '\n'
         + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
 page = _re_v.sub(r'<title>[^<]*</title>', '<title>Legacy Crafting · WoW Forever crafting guide to 300</title>', page, count=1)
 open('/home/claude/guide/index.html', 'w').write(page)
