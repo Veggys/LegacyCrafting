@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.2
+
+- **Made materials now count in the shopping list.** Bolts of Runecloth (and other in-between materials like Bolts of Silk, blasting powder or Mithril Casings) that you've already made now count toward the raw materials the route set aside for them. Before, turning Runecloth into bolts made the list ask you to buy more Runecloth. Thanks to The Law for the report.
+
 ## 2.16.1
 
 - `/lc export` no longer shows a stray dash after your name when the game gives no realm name.

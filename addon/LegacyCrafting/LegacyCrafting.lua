@@ -251,6 +251,59 @@ local function shoppingList(p, v)
       end
     end
   end
+  -- Intermediates you've already made (Bolt of Runecloth, blasting powder, casings...) stand in
+  -- for the raw goods the route set aside to make them. The route expects you to still hold what
+  -- earlier steps made ("keep" items); anything beyond that is raw material already converted.
+  -- Example: Runecloth Belt needs 72 bolts; the plan keeps 23 from the Bolt step and lists 245
+  -- Runecloth for the other 49. Bolts made ahead now count instead of asking for more Runecloth.
+  do
+    local usedBy, firstUse = {}, {}
+    for idx, st in ipairs(p.steps) do
+      if not st.t and st.i then
+        for x in pairs(st.i) do
+          usedBy[x] = usedBy[x] or {}
+          usedBy[x][#usedBy[x] + 1] = st
+          firstUse[x] = firstUse[x] or idx
+        end
+      end
+    end
+    for x, users in pairs(usedBy) do
+      local per, cover = nil, 0
+      for idx, st in ipairs(p.steps) do
+        if not st.t and st.r == x and st.n > 0 and not (st.prod and next(st.prod)) then
+          if not per then per = {}; for raw, q in pairs(st.m or {}) do per[raw] = q / st.n end end
+          if idx < firstUse[x] then cover = cover + st.n end
+        end
+      end
+      if per and next(per) then
+        local cap, expect = {}, 0
+        for _, st in ipairs(users) do
+          local useAll = st.i[x] * st.n
+          local covered = math.min(cover, useAll)
+          cover = cover - covered
+          if band(st.s) == b then
+            local rem = remainingCrafts(st, v)
+            if rem > 0 then
+              expect = expect + math.max(0, covered - st.i[x] * (st.n - rem))
+              for raw, q in pairs(per) do
+                local inStep = math.min(st.m[raw] or 0, (useAll - covered) * q)
+                cap[raw] = (cap[raw] or 0) + scaled(inStep, rem, st.n)
+              end
+            end
+          end
+        end
+        if next(cap) then
+          local bagsX, bankX = have(x)
+          local extra = (bagsX + bankX) - expect
+          if extra > 0 then
+            for raw, c in pairs(cap) do
+              if need[raw] then need[raw] = need[raw] - math.min(c, math.floor(extra * per[raw])) end
+            end
+          end
+        end
+      end
+    end
+  end
   table.sort(order)
   local list = {}
   for _, k in ipairs(order) do
