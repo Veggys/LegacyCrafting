@@ -18,6 +18,8 @@ RULE_LABEL = {"PvE": "Normal (PvE)", "PvP": "PvP", "RP": "RP", "RPPvP": "RP-PvP"
 FLIP_SHARE = 0.75       # lowest buyout at or below 75% of the 7-day median
 FLIP_MIN_SOLD = 10      # "high volume": sells at least this many a day
 FLIP_MIN_DAYS = 3       # need this many days of history for a 7-day median
+FLIP_MIN_EACH = 100     # at least 1s profit per item after the cut
+FLIP_MIN_TOTAL = 50000  # at least 5g profit across what you could flip in a day
 AH_CUT = 0.95
 
 
@@ -116,8 +118,9 @@ def flips(h, hk, entries_by_name, sold):
             continue
         cheap = sum(q for u, q in ent if u <= line)
         profit = int(m7 * AH_CUT) - lo
-        if profit > 0:
-            out.append([nm, lo, m7, sd, cheap, profit])
+        if profit < FLIP_MIN_EACH or profit * min(cheap, sd) < FLIP_MIN_TOTAL:
+            continue
+        out.append([nm, lo, m7, sd, cheap, profit])
     out.sort(key=lambda r: -r[5] * min(r[4], r[3]))
     return out[:15]
 

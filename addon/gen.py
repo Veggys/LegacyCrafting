@@ -826,7 +826,7 @@ market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-
   <h2>Market</h2>
   <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours. Last update: <time class="updated">—</time>. Machine-readable prices for every auction house, in copper: <a href="data/prices.json">prices.json</a>.</p>
   <h3>Daily flips</h3>
-  <p class="mkintro">Items that sell at least 10 a day and whose cheapest listing is at or below 75% of their 7-day median price. Buy the cheap ones and relist near the median. Profit is per item after the 5% auction cut, before the deposit, and assumes the price returns to its median, which it may not.</p>
+  <p class="mkintro">Items that sell at least 10 a day and whose cheapest listing is at or below 75% of their 7-day median price, with at least 1s profit each and at least 5g in total. The total counts the cheap listings or a day's sales, whichever is smaller. Buy the cheap ones and relist near the median. Profit is per item after the 5% auction cut, before the deposit, and assumes the price returns to its median, which it may not.</p>
   <div class="flips" id="flips"><div class="flipsbody"></div><p class="flipbar"><button type="button" class="crmore" id="flipcopy" hidden>Copy Auctionator list</button> <span class="muted" id="flipmsg" role="status"></span></p></div>
   <h3>Leveling materials</h3>
   <p class="mkintro">Materials the profession leveling guides use, compared with their average over the last week.</p>
@@ -1468,7 +1468,7 @@ script = '''<script>
     const list=(((D.flips||{})[mkey]||{})[fac])||[];
     const btn=document.getElementById('flipcopy'),msg=document.getElementById('flipmsg');
     const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    if(!list.length){box.innerHTML='<p class="muted">Nothing meets the rule on this auction house right now. Each item needs at least 3 days of price history and 10 sales a day.</p>';if(btn)btn.hidden=true;return}
+    if(!list.length){box.innerHTML='<p class="muted">Nothing meets the rule on this auction house right now. Each item needs at least 3 days of price history, 10 sales a day, 1s profit each and 5g in total.</p>';if(btn)btn.hidden=true;return}
     box.innerHTML='<div class="fliphead" aria-hidden="true"><span>Item</span><span>Lowest now</span><span>7-day median</span><span>Profit each</span></div>'+list.map(([nm,lo,m7,sd,cheap,profit])=>
       '<div class="fliprow">'+ic(nm)+'<span class="nm '+qc(nm)+'">'+esc(nm)+'<small>sells ~'+Number(sd).toLocaleString('en-US')+'/day · '+Number(cheap).toLocaleString('en-US')+' listed at or below 75%%</small></span>'
       +'<span class="fl">'+m(lo)+'</span><span class="fl">'+m(m7)+'</span><span class="fl fp">+'+m(profit)+'<small>'+Math.round(profit/lo*100)+'%% return</small></span></div>').join('');
