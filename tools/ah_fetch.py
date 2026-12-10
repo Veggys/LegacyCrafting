@@ -31,6 +31,8 @@ Price: average of the cheapest 15% of listed units (at least 20 units for materi
 or everything listed if less), so a few lowball listings don't set the price.
 """
 import base64, datetime, gzip, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ah_history as HX
 
 HOUSES = {  # ruleset key -> (Alliance house id, Horde house id)
     "PvP": (110, 113),
@@ -212,6 +214,9 @@ def main():
     id_name = {iid: nm for nm, iid in names.items()}
     tracked = set(id_name)
     report = []
+    phist = HX.load()  # daily price history (90 days); 'hist' below is the page's 7-day block
+    HX.seed(phist, D)
+    pub, flips_out = {}, {}
     for region in ("us", "eu"):
         for rule, (ha, hh) in HOUSES.items():
             key = f"{region.upper()}-{rule}"
@@ -226,7 +231,8 @@ def main():
                 t = lm_time(lm, now)  # when Blizzard took this snapshot
                 if key == "US-PvE" and fac == "alliance":
                     D["blizzardLM"] = lm or "none"  # Blizzard's refresh time, to check the job keeps up
-                if prev and lm and prev.get("lm") == lm:
+                same = bool(prev and lm and prev.get("lm") == lm)
+                if same:
                     report.append(f"{key} {fac}: same snapshot as last time, sales not counted again")
                 else:
                     if prev and 0 < t - prev["t"] <= 6 * 3600:
@@ -251,6 +257,24 @@ def main():
                         got[nm] = p
                         listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
                 mk_out.setdefault(key, {})[fac] = {k: v for k, v in got.items() if k in MARKET or k in CRAFT}
+                # Daily history, medians, flips and the published JSON for this auction house
+                if not same:
+                    HX.record(phist, hk, HX.utc_day(t), got)
+                sold_here = (sold_out.get(key) or {}).get(fac) or {}
+                ents = {nm: (L.get(iid) or []) for nm, iid in names.items()}
+                items = {}
+                for nm in names:
+                    lo, med, units = HX.listing_stats(ents[nm])
+                    m7, n7 = HX.median_days(phist, hk, nm, 7)
+                    m30, n30 = HX.median_days(phist, hk, nm, 30)
+                    if not (got.get(nm) or lo or m7):
+                        continue
+                    items[nm] = {"price": got.get(nm), "min": lo, "median": med, "listed": units,
+                                 "median7": m7, "days7": n7, "median30": m30, "days30": n30,
+                                 "soldPerDay": sold_here.get(nm)}
+                fl = HX.flips(phist, hk, ents, sold_here)
+                pub[(key, fac)] = {"items": items, "flips": fl}
+                flips_out.setdefault(key, {})[fac] = fl
                 mats = {k: v for k, v in got.items() if k in ITEMS["materials"]}
                 prods = {k: v for k, v in got.items() if k in ITEMS["products"]}
                 if key == "US-PvE":
@@ -328,10 +352,15 @@ def main():
     D["mh"] = {"mix": mix, "d": {k: {f: {day: [days[day].get(nm, 0) for nm in mix] for day in sorted(days)[-HIST_DAYS:]}
                                      for f, days in fv.items()} for k, fv in hist.items()}}
     save_state(state)
+    HX.save(phist)
     if os.environ.get("AH_WRITE", "1") == "0":
         print("\n".join(report))
         print("Snapshot kept for sales tracking; page not rewritten this hour.")
         return
+    updated = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    D["updated"] = updated  # UTC time of this page update
+    D["flips"] = flips_out
+    HX.write_files(pub, updated, names)
     blk = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
     page = page[:m.start(2)] + blk + page[m.end(2):]
     open(PAGE, "w", encoding="utf-8").write(page)

@@ -824,7 +824,10 @@ def _mkcard(g, items):
             f'<div class="mkrows" data-grp="{g}"></div></section>')
 market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-labelledby="t-market" hidden><div class="wrap">
   <h2>Market</h2>
-  <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours.</p>
+  <p class="mktline">Prices from the <b class="mkt">US Normal · Alliance</b> auction house, refreshed every 3 hours. Last update: <time class="updated">—</time>. Machine-readable prices for every auction house, in copper: <a href="data/prices.json">prices.json</a>.</p>
+  <h3>Daily flips</h3>
+  <p class="mkintro">Items that sell at least 10 a day and whose cheapest listing is at or below 75% of their 7-day median price. Buy the cheap ones and relist near the median. Profit is per item after the 5% auction cut, before the deposit, and assumes the price returns to its median, which it may not.</p>
+  <div class="flips" id="flips"><div class="flipsbody"></div><p class="flipbar"><button type="button" class="crmore" id="flipcopy" hidden>Copy Auctionator list</button> <span class="muted" id="flipmsg" role="status"></span></p></div>
   <h3>Leveling materials</h3>
   <p class="mkintro">Materials the profession leveling guides use, compared with their average over the last week.</p>
   <div class="dash two">
@@ -1354,6 +1357,8 @@ script = '''<script>
     try{renderMarket(D,mkey,facKey,m,ic,qc,LSTf,SOLDf)}catch(err){console.error(err)}
     try{renderCraft(D,mkey,facKey,m,ic,qc,SOLDf,P)}catch(err){console.error(err)}
     try{renderBestUse(D,mkey,facKey,m)}catch(err){console.error(err)}
+    try{renderFlips(D,mkey,facKey,m,ic,qc)}catch(err){console.error(err)}
+    if(D.updated){const u=new Date(D.updated);for(const el of document.querySelectorAll('time.updated')){el.dateTime=D.updated;el.textContent=u.toLocaleString('en-US',{month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'UTC'})+' UTC'}}
     const CRAFT=__CRAFTIDS__;  // only these give Legacy points
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
     document.getElementById('f-cheap').textContent=mr(bt[o1[0]][1]);
@@ -1456,6 +1461,24 @@ script = '''<script>
       if(more){const n=rows.length;more.hidden=n<=8;box.classList.toggle('all',!!crOpen[pid]);more.textContent=crOpen[pid]?'Show the top 8':'Show all '+n+' crafts';
         more.onclick=()=>{crOpen[pid]=!crOpen[pid];box.classList.toggle('all',crOpen[pid]);more.textContent=crOpen[pid]?'Show the top 8':'Show all '+n+' crafts'}}
     }
+  }
+  // Daily flips: high-volume items listed at or below 75%% of their 7-day median (computed by the price job)
+  function renderFlips(D,mkey,fac,m,ic,qc){
+    const box=document.querySelector('#flips .flipsbody');if(!box)return;
+    const list=(((D.flips||{})[mkey]||{})[fac])||[];
+    const btn=document.getElementById('flipcopy'),msg=document.getElementById('flipmsg');
+    const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    if(!list.length){box.innerHTML='<p class="muted">Nothing meets the rule on this auction house right now. Each item needs at least 3 days of price history and 10 sales a day.</p>';if(btn)btn.hidden=true;return}
+    box.innerHTML='<div class="fliphead" aria-hidden="true"><span>Item</span><span>Lowest now</span><span>7-day median</span><span>Profit each</span></div>'+list.map(([nm,lo,m7,sd,cheap,profit])=>
+      '<div class="fliprow">'+ic(nm)+'<span class="nm '+qc(nm)+'">'+esc(nm)+'<small>sells ~'+Number(sd).toLocaleString('en-US')+'/day · '+Number(cheap).toLocaleString('en-US')+' listed at or below 75%%</small></span>'
+      +'<span class="fl">'+m(lo)+'</span><span class="fl">'+m(m7)+'</span><span class="fl fp">+'+m(profit)+'<small>'+Math.round(profit/lo*100)+'%% return</small></span></div>').join('');
+    if(btn){btn.hidden=false;btn.onclick=async()=>{
+      // Auctionator shopping list import: list name, then exact-match search terms, separated by ^
+      const txt='Daily Flips^'+list.map(r=>'"'+r[0]+'"').join('^');
+      let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){}
+      if(!ok){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(err){}ta.remove()}
+      if(msg)msg.textContent=ok?'Copied. In Auctionator, open Shopping, choose Import and paste.':'Copy failed. Here it is to copy by hand: '+txt;
+    }}
   }
   // Market tab helper: for each material, the craft that turns it into the most extra gold (own materials, after the cut)
   function renderBestUse(D,mkey,fac,m){
@@ -1722,6 +1745,6 @@ script = script.replace('__PROFIMG__', json.dumps(_PROFIMG)).replace('__ICONS__'
 
 page = (head + SPRITE + RD.TOPBAR + hero + '\n' + RD.SHEET_OPEN + picker + RD.SHEET_CLOSE + '\n' + tab_css + '\n' + nav + '\n' + table_css + '\n' + extra_css + '\n' + overview + '\n' + market_panel + '\n' + craft_panel + '\n' + sec_css + '\n' + macro_css + '\n'
         + '\n'.join(panels) + '\n' + addon_section + '\n' + notes + '\n' + RD.CSS + '\n<script type="application/json" id="imap">' + json.dumps(RD.icon_map(), separators=(',',':')) + '</script>\n' + price_block + '\n' + sell_block + '\n' + script + '\n' + RD.JS + '\n<script data-goatcounter="https://extranet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>\n</html>\n')
-page = _re_v.sub(r'<title>[^<]*</title>', '<title>Legacy Crafting · WoW Forever crafting guide to 300</title>', page, count=1)
+page = _re_v.sub(r'<title>[^<]*</title>', '<title>Legacy Crafting · WoW Forever crafting guide to 300</title>\n<link rel="alternate" type="application/json" href="data/prices.json" title="Auction house prices (JSON, copper)">', page, count=1)
 open('/home/claude/guide/index.html', 'w').write(page)
 print('ok', len(page))

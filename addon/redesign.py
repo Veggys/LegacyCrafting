@@ -212,6 +212,18 @@ body .mkrow small.best.dn{color:var(--muted)}
 .itip .g{color:#1eff00}.itip .y{color:#ffd100}.itip .d{color:#9d9d9d}
 .itip .sp{color:#fff;margin-top:2px}
 @media(prefers-reduced-motion:no-preference){.itip{transition:opacity .08s}}
+body .flips{margin:6px 0 22px}
+body .fliphead,body .fliprow{display:grid;grid-template-columns:28px minmax(0,1.4fr) minmax(80px,auto) minmax(90px,auto) minmax(96px,auto);gap:12px;align-items:center}
+body .fliphead{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+body .fliphead span:first-child{grid-column:1/3}
+body .fliphead span:not(:first-child){text-align:right}
+body .fliprow{padding:9px 0;border-bottom:1px solid var(--line)}
+body .fliprow .nm{font-weight:500;min-width:0}
+body .fliprow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+body .fliprow .fl{text-align:right;font-family:var(--fm);font-size:14px;white-space:nowrap}
+body .fliprow .fp small{display:block;font-family:inherit;font-size:11.5px;color:var(--muted)}
+body .flipbar{margin:10px 0 0}
+@media(max-width:640px){body .fliphead{display:none}body .fliprow{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"i n p" "i a b"}body .fliprow>.ii{grid-area:i;align-self:start}body .fliprow .nm{grid-area:n}body .fliprow .fp{grid-area:p}body .fliprow .fl:nth-of-type(2){grid-area:a;text-align:left}body .fliprow .fl:nth-of-type(3){grid-area:b}}
 /* Market tab */
 body .crrows .crrow.extra{display:none}
 body .crrows.all .crrow.extra{display:block}
@@ -502,7 +514,7 @@ JS = r'''<script>
   const tbh=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};
   addEventListener('resize',tbh);addEventListener('DOMContentLoaded',tbh);
   // Money: gold amounts in gold, silver in silver, copper in copper (like the addon), wherever prices are written.
-  const SEL='.mkrow small.best,.crmodenote,.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
+  const SEL='.fliprow .fl,.mkrow small.best,.crmodenote,.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
   const RX=/(\d+)([gsc])(?![a-z])/g;
   let busy=false;
   function paint(root){

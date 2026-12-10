@@ -16,7 +16,7 @@ on:
         default: '5'
   push:
     branches: [main]
-    paths: ['tools/ah_fetch.py', '.github/workflows/ah-prices.yml']
+    paths: ['tools/ah_fetch.py', 'tools/ah_history.py', 'tools/prerender.py', '.github/workflows/ah-prices.yml']
 permissions:
   contents: write
   actions: write
@@ -37,6 +37,16 @@ jobs:
           path: .ahstate
           key: ah-state-${{ github.run_id }}
           restore-keys: ah-state-
+      - name: Restore the daily price history if the cache lost it
+        run: |
+          mkdir -p .ahstate
+          if [ ! -f .ahstate/history.json.gz ] && git fetch -q origin price-history 2>/dev/null; then
+            git show origin/price-history:history.json.gz > .ahstate/history.json.gz && echo "history restored from the price-history branch"
+          fi
+      - name: Install headless Chromium (fills the page's HTML with the rendered prices)
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
       - name: Snapshot after every Blizzard refresh
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
@@ -65,7 +75,8 @@ jobs:
                 last="$lm"
                 if [ "$write" = 1 ]; then
                   lastw=$(date +%s)
-                  git add index.html
+                  python3 tools/prerender.py || echo "prerender failed; the page keeps its data block and renders in browsers as before"
+                  git add index.html data/prices.json data/prices
                   if ! git diff --cached --quiet; then
                     git commit -q -m "Prices from Blizzard API $(date -u +%Y-%m-%dT%H:%MZ)"
                     for i in 1 2 3; do
@@ -74,6 +85,11 @@ jobs:
                       sleep 10
                     done
                   fi
+                  # Mirror the daily history to the price-history branch: one commit, replaced each time
+                  blob=$(git hash-object -w .ahstate/history.json.gz)
+                  tree=$(printf '100644 blob %s\thistory.json.gz\n' "$blob" | git mktree)
+                  commit=$(git commit-tree "$tree" -m "Daily auction house price history, 90 days (replaced on each update)")
+                  git push -q -f origin "$commit:refs/heads/price-history" || echo "history mirror push failed"
                 fi
               else
                 echo "fetch failed; trying again at the next check"
