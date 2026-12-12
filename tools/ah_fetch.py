@@ -222,6 +222,8 @@ def main():
     id_name.update({i: nm for i, nm in pat_id.items() if i not in id_name})
     tracked = set(id_name)
     psold_out = {}
+    if PAT:
+        state.setdefault("pat_since", now)
     report = []
     phist = HX.load()  # daily price history (90 days); 'hist' below is the page's 7-day block
     HX.seed(phist, D)
@@ -256,7 +258,9 @@ def main():
                         for nm, n in b[2].items():
                             tot[nm] = tot.get(nm, 0) + n
                     sold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / hours) for nm in names}
-                    psold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / hours) for nm in PAT}
+                    ph = min(hours, (now - state.setdefault("pat_since", now)) / 3600)  # patterns tracked since then
+                    if PAT and ph >= MIN_HOURS:
+                        psold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / ph) for nm in PAT}
                     sold_hours.setdefault(key, {})[fac] = round(min(hours, 24), 1)
                 got = {}
                 for nm, iid in names.items():
