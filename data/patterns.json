@@ -1,0 +1,6414 @@
+{
+"updated": "2026-12-12T00:30:54Z",
+"note": "Profession recipe items seen on WoW: Forever auction houses. ids: item ids (a few names have more than one). teaches: the item or enchant the recipe makes.",
+"items": {
+"Blueprint: Alchemy Laboratory": {
+"ids": [
+273112
+],
+"profession": "alchemy",
+"teaches": "Alchemy Laboratory",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (300)"
+},
+"Blueprint: Anarchist's Workbench": {
+"ids": [
+273117
+],
+"profession": "engineering",
+"teaches": "Anarchist's Workbench",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (300)"
+},
+"Blueprint: Anvil": {
+"ids": [
+273086
+],
+"profession": "blacksmithing",
+"teaches": "Anvil",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (140)"
+},
+"Blueprint: Arcane Forge": {
+"ids": [
+273116
+],
+"profession": "enchanting",
+"teaches": "Arcane Forge",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Blueprint: Arcane Salvager": {
+"ids": [
+273103
+],
+"profession": "enchanting",
+"teaches": "Arcane Salvager",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (140)"
+},
+"Blueprint: Cookie's Feast": {
+"ids": [
+273102
+],
+"profession": "cooking",
+"teaches": "Cookie's Feast",
+"quality": "UNCOMMON",
+"skill": "Requires Cooking (140)"
+},
+"Blueprint: Expert Campfire": {
+"ids": [
+273101
+],
+"profession": "cooking",
+"teaches": "Expert Campfire",
+"quality": "UNCOMMON",
+"skill": "Requires Cooking (200)"
+},
+"Blueprint: Fermenter": {
+"ids": [
+273085
+],
+"profession": "alchemy",
+"teaches": "Fermenter",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (140)"
+},
+"Blueprint: Iron Oven": {
+"ids": [
+273115
+],
+"profession": "cooking",
+"teaches": "Iron Oven",
+"quality": "UNCOMMON",
+"skill": "Requires Cooking (300)"
+},
+"Blueprint: Journeyman Campfire": {
+"ids": [
+273087
+],
+"profession": "cooking",
+"teaches": "Journeyman Campfire",
+"quality": "UNCOMMON",
+"skill": "Requires Cooking (90)"
+},
+"Blueprint: Loom": {
+"ids": [
+273124
+],
+"profession": "tailoring",
+"teaches": "Loom",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (300)"
+},
+"Blueprint: Master Forge": {
+"ids": [
+273113
+],
+"profession": "blacksmithing",
+"teaches": "Master Forge",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (300)"
+},
+"Blueprint: Plague Doctor's Laboratory": {
+"ids": [
+273118
+],
+"profession": "firstaid",
+"teaches": "Plague Doctor's Laboratory",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (300)"
+},
+"Blueprint: Repair Bot": {
+"ids": [
+273092
+],
+"profession": "engineering",
+"teaches": "Repair Bot",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (140)"
+},
+"Blueprint: Sewing Machine": {
+"ids": [
+273121
+],
+"profession": "leatherworking",
+"teaches": "Sewing Machine",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (300)"
+},
+"Blueprint: Spinning Wheel": {
+"ids": [
+273099
+],
+"profession": "tailoring",
+"teaches": "Spinning Wheel",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Blueprint: Tanning Rack": {
+"ids": [
+273096
+],
+"profession": "leatherworking",
+"teaches": "Tanning Rack",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (125)"
+},
+"Blueprint: Toxin Study": {
+"ids": [
+273105
+],
+"profession": "firstaid",
+"teaches": "Toxin Study",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (140)"
+},
+"Expert Cookbook": {
+"ids": [
+16072
+],
+"profession": "cooking",
+"teaches": "Expert Cookbook",
+"quality": "COMMON",
+"skill": "Requires Cooking (125)"
+},
+"Expert First Aid - Under Wraps": {
+"ids": [
+16084
+],
+"profession": "firstaid",
+"teaches": "Expert First Aid - Under Wraps",
+"quality": "COMMON",
+"skill": "Requires First Aid (125)"
+},
+"Formula: Enchant 2H Weapon - Lesser Intellect": {
+"ids": [
+6349
+],
+"profession": "enchanting",
+"teaches": "Enchant 2H Weapon - Lesser Intellect",
+"quality": "COMMON",
+"skill": "Requires Enchanting (100)"
+},
+"Formula: Enchant 2H Weapon - Lesser Spirit": {
+"ids": [
+11038
+],
+"profession": "enchanting",
+"teaches": "Enchant 2H Weapon - Lesser Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (110)"
+},
+"Formula: Enchant 2H Weapon - Major Intellect": {
+"ids": [
+16249
+],
+"profession": "enchanting",
+"teaches": "Enchant 2H Weapon - Major Intellect",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant 2H Weapon - Major Spirit": {
+"ids": [
+16255
+],
+"profession": "enchanting",
+"teaches": "Enchant 2H Weapon - Major Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant 2H Weapon - Superior Impact": {
+"ids": [
+16247
+],
+"profession": "enchanting",
+"teaches": "Enchant 2H Weapon - Superior Impact",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (295)"
+},
+"Formula: Enchant Boots - Greater Agility": {
+"ids": [
+16245
+],
+"profession": "enchanting",
+"teaches": "Enchant Boots - Greater Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (295)"
+},
+"Formula: Enchant Boots - Greater Stamina": {
+"ids": [
+16215
+],
+"profession": "enchanting",
+"teaches": "Enchant Boots - Greater Stamina",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (260)"
+},
+"Formula: Enchant Boots - Lesser Spirit": {
+"ids": [
+11167
+],
+"profession": "enchanting",
+"teaches": "Enchant Boots - Lesser Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (190)"
+},
+"Formula: Enchant Boots - Minor Agility": {
+"ids": [
+6377
+],
+"profession": "enchanting",
+"teaches": "Enchant Boots - Minor Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (125)"
+},
+"Formula: Enchant Boots - Spirit": {
+"ids": [
+16220
+],
+"profession": "enchanting",
+"teaches": "Enchant Boots - Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (275)"
+},
+"Formula: Enchant Bracer - Deflection": {
+"ids": [
+11223
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Deflection",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (235)"
+},
+"Formula: Enchant Bracer - Greater Intellect": {
+"ids": [
+16214
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Greater Intellect",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (255)"
+},
+"Formula: Enchant Bracer - Greater Spirit": {
+"ids": [
+11204
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Greater Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (220)"
+},
+"Formula: Enchant Bracer - Greater Stamina": {
+"ids": [
+11225
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Greater Stamina",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (245)"
+},
+"Formula: Enchant Bracer - Lesser Spirit": {
+"ids": [
+6375
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Lesser Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (120)"
+},
+"Formula: Enchant Bracer - Lesser Strength": {
+"ids": [
+11101
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Lesser Strength",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (140)"
+},
+"Formula: Enchant Bracer - Minor Spirit": {
+"ids": [
+6344
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Minor Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (60)"
+},
+"Formula: Enchant Bracer - Minor Strength": {
+"ids": [
+6347
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Minor Strength",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (80)"
+},
+"Formula: Enchant Bracer - Superior Spirit": {
+"ids": [
+16218
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Superior Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (270)"
+},
+"Formula: Enchant Bracer - Superior Stamina": {
+"ids": [
+16251
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Superior Stamina",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant Bracer - Superior Strength": {
+"ids": [
+16246
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Superior Strength",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (295)"
+},
+"Formula: Enchant Chest - Greater Stats": {
+"ids": [
+16253
+],
+"profession": "enchanting",
+"teaches": "Enchant Chest - Greater Stats",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant Chest - Lesser Intellect": {
+"ids": [
+6346
+],
+"profession": "enchanting",
+"teaches": "Enchant Chest - Lesser Intellect",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (80)"
+},
+"Formula: Enchant Chest - Major Intellect": {
+"ids": [
+16242
+],
+"profession": "enchanting",
+"teaches": "Enchant Chest - Major Intellect",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (290)"
+},
+"Formula: Enchant Chest - Major Stamina": {
+"ids": [
+16221
+],
+"profession": "enchanting",
+"teaches": "Enchant Chest - Major Stamina",
+"quality": "COMMON",
+"skill": "Requires Enchanting (275)"
+},
+"Formula: Enchant Chest - Minor Intellect": {
+"ids": [
+6342
+],
+"profession": "enchanting",
+"teaches": "Enchant Chest - Minor Intellect",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (20)"
+},
+"Formula: Enchant Cloak - Greater Resistance": {
+"ids": [
+16216
+],
+"profession": "enchanting",
+"teaches": "Enchant Cloak - Greater Resistance",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (265)"
+},
+"Formula: Enchant Cloak - Lesser Agility": {
+"ids": [
+11206
+],
+"profession": "enchanting",
+"teaches": "Enchant Cloak - Lesser Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (225)"
+},
+"Formula: Enchant Cloak - Lesser Shadow Resistance": {
+"ids": [
+11098
+],
+"profession": "enchanting",
+"teaches": "Enchant Cloak - Lesser Shadow Resistance",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (135)"
+},
+"Formula: Enchant Cloak - Superior Defense": {
+"ids": [
+16224
+],
+"profession": "enchanting",
+"teaches": "Enchant Cloak - Superior Defense",
+"quality": "COMMON",
+"skill": "Requires Enchanting (285)"
+},
+"Formula: Enchant Gloves - Advanced Herbalism": {
+"ids": [
+11205
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Advanced Herbalism",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (225)"
+},
+"Formula: Enchant Gloves - Advanced Mining": {
+"ids": [
+11203
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Advanced Mining",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (215)"
+},
+"Formula: Enchant Gloves - Fishing": {
+"ids": [
+11152
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Fishing",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (145)"
+},
+"Formula: Enchant Gloves - Greater Agility": {
+"ids": [
+16219
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Greater Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (270)"
+},
+"Formula: Enchant Gloves - Greater Strength": {
+"ids": [
+16244
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Greater Strength",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (295)"
+},
+"Formula: Enchant Gloves - Herbalism": {
+"ids": [
+11151
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Herbalism",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (145)"
+},
+"Formula: Enchant Gloves - Mining": {
+"ids": [
+11150
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Mining",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (145)"
+},
+"Formula: Enchant Gloves - Riding Skill": {
+"ids": [
+11226
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Riding Skill",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (250)"
+},
+"Formula: Enchant Gloves - Skinning": {
+"ids": [
+11166
+],
+"profession": "enchanting",
+"teaches": "Enchant Gloves - Skinning",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (200)"
+},
+"Formula: Enchant Shield - Frost Resistance": {
+"ids": [
+11224
+],
+"profession": "enchanting",
+"teaches": "Enchant Shield - Frost Resistance",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (235)"
+},
+"Formula: Enchant Shield - Lesser Block": {
+"ids": [
+11168
+],
+"profession": "enchanting",
+"teaches": "Enchant Shield - Lesser Block",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (195)"
+},
+"Formula: Enchant Shield - Lesser Protection": {
+"ids": [
+11081
+],
+"profession": "enchanting",
+"teaches": "Enchant Shield - Lesser Protection",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (115)"
+},
+"Formula: Enchant Shield - Stamina": {
+"ids": [
+11202
+],
+"profession": "enchanting",
+"teaches": "Enchant Shield - Stamina",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (210)"
+},
+"Formula: Enchant Shield - Superior Spirit": {
+"ids": [
+16222
+],
+"profession": "enchanting",
+"teaches": "Enchant Shield - Superior Spirit",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (280)"
+},
+"Formula: Enchant Weapon - Crusader": {
+"ids": [
+16252
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Crusader",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant Weapon - Demonslaying": {
+"ids": [
+11208
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Demonslaying",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (230)"
+},
+"Formula: Enchant Weapon - Fiery Weapon": {
+"ids": [
+11207
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Fiery Weapon",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (265)"
+},
+"Formula: Enchant Weapon - Icy Chill": {
+"ids": [
+16223
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Icy Chill",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (285)"
+},
+"Formula: Enchant Weapon - Lesser Beastslayer": {
+"ids": [
+11164
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Lesser Beastslayer",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (175)"
+},
+"Formula: Enchant Weapon - Lesser Elemental Slayer": {
+"ids": [
+11165
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Lesser Elemental Slayer",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (175)"
+},
+"Formula: Enchant Weapon - Lifestealing": {
+"ids": [
+16254
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Lifestealing",
+"quality": "RARE",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant Weapon - Minor Beastslayer": {
+"ids": [
+6348
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Minor Beastslayer",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (90)"
+},
+"Formula: Enchant Weapon - Superior Striking": {
+"ids": [
+16250
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Superior Striking",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (300)"
+},
+"Formula: Enchant Weapon - Unholy Weapon": {
+"ids": [
+16248
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Unholy Weapon",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (295)"
+},
+"Formula: Lesser Mana Oil": {
+"ids": [
+20754
+],
+"profession": "enchanting",
+"teaches": "Lesser Mana Oil",
+"quality": "COMMON",
+"skill": "Requires Enchanting (250)"
+},
+"Formula: Lesser Wizard Oil": {
+"ids": [
+20753
+],
+"profession": "enchanting",
+"teaches": "Lesser Wizard Oil",
+"quality": "COMMON",
+"skill": "Requires Enchanting (200)"
+},
+"Formula: Minor Mana Oil": {
+"ids": [
+20752
+],
+"profession": "enchanting",
+"teaches": "Minor Mana Oil",
+"quality": "COMMON",
+"skill": "Requires Enchanting (150)"
+},
+"Formula: Minor Wizard Oil": {
+"ids": [
+20758
+],
+"profession": "enchanting",
+"teaches": "Minor Wizard Oil",
+"quality": "COMMON",
+"skill": "Requires Enchanting (5)"
+},
+"Formula: Smoking Heart of the Mountain": {
+"ids": [
+11813
+],
+"profession": "enchanting",
+"teaches": "Smoking Heart of the Mountain",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (265)"
+},
+"Formula: Wizard Oil": {
+"ids": [
+20755
+],
+"profession": "enchanting",
+"teaches": "Wizard Oil",
+"quality": "COMMON",
+"skill": "Requires Enchanting (275)"
+},
+"Manual: Clever Poultice": {
+"ids": [
+255724
+],
+"profession": "firstaid",
+"teaches": "Clever Poultice",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (140)"
+},
+"Manual: Greater Healing Potion": {
+"ids": [
+255723
+],
+"profession": "firstaid",
+"teaches": "Greater Healing Potion",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (155)"
+},
+"Manual: Heavy Silk Bandage": {
+"ids": [
+16112
+],
+"profession": "firstaid",
+"teaches": "Heavy Silk Bandage",
+"quality": "COMMON",
+"skill": "Requires First Aid (180)"
+},
+"Manual: Leather Tourniquet": {
+"ids": [
+255726
+],
+"profession": "firstaid",
+"teaches": "Leather Tourniquet",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (200)"
+},
+"Manual: Mageweave Bandage": {
+"ids": [
+16113
+],
+"profession": "firstaid",
+"teaches": "Mageweave Bandage",
+"quality": "COMMON",
+"skill": "Requires First Aid (210)"
+},
+"Manual: Major Healing Potion": {
+"ids": [
+255729
+],
+"profession": "firstaid",
+"teaches": "Major Healing Potion",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (275)"
+},
+"Manual: Potent Anti-Venom": {
+"ids": [
+255728
+],
+"profession": "firstaid",
+"teaches": "Potent Anti-Venom",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (215)"
+},
+"Manual: Powerful Poultice": {
+"ids": [
+255731
+],
+"profession": "firstaid",
+"teaches": "Powerful Poultice",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (280)"
+},
+"Manual: Strong Anti-Venom": {
+"ids": [
+6454
+],
+"profession": "firstaid",
+"teaches": "Strong Anti-Venom",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (130)"
+},
+"Manual: Superior Healing Potion": {
+"ids": [
+255725
+],
+"profession": "firstaid",
+"teaches": "Superior Healing Potion",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (215)"
+},
+"Manual: Superior Poultice": {
+"ids": [
+255727
+],
+"profession": "firstaid",
+"teaches": "Superior Poultice",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (210)"
+},
+"Manual: Surgical Tourniquet": {
+"ids": [
+255730
+],
+"profession": "firstaid",
+"teaches": "Surgical Tourniquet",
+"quality": "UNCOMMON",
+"skill": "Requires First Aid (265)"
+},
+"Pattern: Admiral's Hat": {
+"ids": [
+10318
+],
+"profession": "tailoring",
+"teaches": "Admiral's Hat",
+"quality": "COMMON",
+"skill": "Requires Tailoring (200)"
+},
+"Pattern: Azure Shoulders": {
+"ids": [
+7085
+],
+"profession": "tailoring",
+"teaches": "Azure Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (155)"
+},
+"Pattern: Barbaric Belt": {
+"ids": [
+4301
+],
+"profession": "leatherworking",
+"teaches": "Barbaric Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (175)"
+},
+"Pattern: Barbaric Bracers": {
+"ids": [
+18949
+],
+"profession": "leatherworking",
+"teaches": "Barbaric Bracers",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (130)"
+},
+"Pattern: Barbaric Gloves": {
+"ids": [
+4297
+],
+"profession": "leatherworking",
+"teaches": "Barbaric Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Belt of the Archmage": {
+"ids": [
+18414
+],
+"profession": "tailoring",
+"teaches": "Belt of the Archmage",
+"quality": "EPIC",
+"skill": "Requires Tailoring (295)"
+},
+"Pattern: Big Bag of Enchantment": {
+"ids": [
+22309
+],
+"profession": "tailoring",
+"teaches": "Big Bag of Enchantment",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (255)"
+},
+"Pattern: Big Voodoo Cloak": {
+"ids": [
+8390
+],
+"profession": "leatherworking",
+"teaches": "Big Voodoo Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (215)"
+},
+"Pattern: Big Voodoo Mask": {
+"ids": [
+8387
+],
+"profession": "leatherworking",
+"teaches": "Big Voodoo Mask",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (195)"
+},
+"Pattern: Big Voodoo Pants": {
+"ids": [
+8389
+],
+"profession": "leatherworking",
+"teaches": "Big Voodoo Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (215)"
+},
+"Pattern: Big Voodoo Robe": {
+"ids": [
+8386
+],
+"profession": "leatherworking",
+"teaches": "Big Voodoo Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (190)"
+},
+"Pattern: Black Cord": {
+"ids": [
+254044
+],
+"profession": "tailoring",
+"teaches": "Black Cord",
+"quality": "RARE",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Black Dragonscale Breastplate": {
+"ids": [
+15759
+],
+"profession": "leatherworking",
+"teaches": "Black Dragonscale Breastplate",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (265)"
+},
+"Pattern: Black Dragonscale Helm": {
+"ids": [
+252939
+],
+"profession": "leatherworking",
+"teaches": "Black Dragonscale Helm",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Black Dragonscale Leggings": {
+"ids": [
+15781
+],
+"profession": "leatherworking",
+"teaches": "Black Dragonscale Leggings",
+"quality": "RARE",
+"skill": "Requires Leatherworking (290)"
+},
+"Pattern: Black Dragonscale Shoulders": {
+"ids": [
+15770
+],
+"profession": "leatherworking",
+"teaches": "Black Dragonscale Shoulders",
+"quality": "RARE",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Black Gloves": {
+"ids": [
+254102
+],
+"profession": "tailoring",
+"teaches": "Black Gloves",
+"quality": "RARE",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Black Silk Pack": {
+"ids": [
+5775
+],
+"profession": "tailoring",
+"teaches": "Black Silk Pack",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (150)"
+},
+"Pattern: Black Whelp Cloak": {
+"ids": [
+7289
+],
+"profession": "leatherworking",
+"teaches": "Black Whelp Cloak",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Black Whelp Slippers": {
+"ids": [
+252761
+],
+"profession": "leatherworking",
+"teaches": "Black Whelp Slippers",
+"quality": "RARE",
+"skill": "Requires Leatherworking (35)"
+},
+"Pattern: Black Whelp Tunic": {
+"ids": [
+20576
+],
+"profession": "leatherworking",
+"teaches": "Black Whelp Tunic",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Blue Dragonscale Breastplate": {
+"ids": [
+15751
+],
+"profession": "leatherworking",
+"teaches": "Blue Dragonscale Breastplate",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Blue Dragonscale Helm": {
+"ids": [
+252938
+],
+"profession": "leatherworking",
+"teaches": "Blue Dragonscale Helm",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Blue Dragonscale Shoulders": {
+"ids": [
+15763
+],
+"profession": "leatherworking",
+"teaches": "Blue Dragonscale Shoulders",
+"quality": "RARE",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Blue Linen Robe": {
+"ids": [
+6272
+],
+"profession": "tailoring",
+"teaches": "Blue Linen Robe",
+"quality": "COMMON",
+"skill": "Requires Tailoring (45)"
+},
+"Pattern: Blue Linen Vest": {
+"ids": [
+6270
+],
+"profession": "tailoring",
+"teaches": "Blue Linen Vest",
+"quality": "COMMON",
+"skill": "Requires Tailoring (35)"
+},
+"Pattern: Blue Overalls": {
+"ids": [
+6274
+],
+"profession": "tailoring",
+"teaches": "Blue Overalls",
+"quality": "COMMON",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Blue Suede Belt": {
+"ids": [
+252886
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Blue Suede Bracers": {
+"ids": [
+252888
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (275)"
+},
+"Pattern: Blue Suede Gloves": {
+"ids": [
+252866
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (240)"
+},
+"Pattern: Blue Suede Hat": {
+"ids": [
+252890
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Hat",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Blue Suede Pants": {
+"ids": [
+252878
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Blue Suede Shoes": {
+"ids": [
+252859
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Shoes",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (235)"
+},
+"Pattern: Blue Suede Shoulders": {
+"ids": [
+252881
+],
+"profession": "leatherworking",
+"teaches": "Blue Suede Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Boots of the Enchanter": {
+"ids": [
+4352
+],
+"profession": "tailoring",
+"teaches": "Boots of the Enchanter",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Pattern: Bottomless Bag": {
+"ids": [
+14510
+],
+"profession": "tailoring",
+"teaches": "Bottomless Bag",
+"quality": "RARE",
+"skill": "Requires Tailoring (300)"
+},
+"Pattern: Bottomless Reagent Bag": {
+"ids": [
+254140
+],
+"profession": "tailoring",
+"teaches": "Bottomless Reagent Bag",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (300)"
+},
+"Pattern: Brawler's Leather Armor": {
+"ids": [
+252771
+],
+"profession": "leatherworking",
+"teaches": "Brawler's Leather Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Brawler's Leather Helm": {
+"ids": [
+252814
+],
+"profession": "leatherworking",
+"teaches": "Brawler's Leather Helm",
+"quality": "RARE",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Brawler's Leather Pants": {
+"ids": [
+252792
+],
+"profession": "leatherworking",
+"teaches": "Brawler's Leather Pants",
+"quality": "RARE",
+"skill": "Requires Leatherworking (100)"
+},
+"Pattern: Brightcloth Cloak": {
+"ids": [
+14484
+],
+"profession": "tailoring",
+"teaches": "Brightcloth Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (230)"
+},
+"Pattern: Brightcloth Gloves": {
+"ids": [
+14479
+],
+"profession": "tailoring",
+"teaches": "Brightcloth Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (225)"
+},
+"Pattern: Brightcloth Pants": {
+"ids": [
+14494
+],
+"profession": "tailoring",
+"teaches": "Brightcloth Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (245)"
+},
+"Pattern: Brightcloth Robe": {
+"ids": [
+14478
+],
+"profession": "tailoring",
+"teaches": "Brightcloth Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (225)"
+},
+"Pattern: Charged Scorpid Belt": {
+"ids": [
+252909
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (230)"
+},
+"Pattern: Charged Scorpid Boots": {
+"ids": [
+252936
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Charged Scorpid Bracers": {
+"ids": [
+252927
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Charged Scorpid Gauntlets": {
+"ids": [
+252930
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Gauntlets",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Charged Scorpid Helm": {
+"ids": [
+252915
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Helm",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (240)"
+},
+"Pattern: Charged Scorpid Leggings": {
+"ids": [
+252934
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Charged Scorpid Shoulders": {
+"ids": [
+252917
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Charged Scorpid Vest": {
+"ids": [
+252932
+],
+"profession": "leatherworking",
+"teaches": "Charged Scorpid Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Chimeric Boots": {
+"ids": [
+15737
+],
+"profession": "leatherworking",
+"teaches": "Chimeric Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Chimeric Leggings": {
+"ids": [
+15746
+],
+"profession": "leatherworking",
+"teaches": "Chimeric Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Chimeric Vest": {
+"ids": [
+15755
+],
+"profession": "leatherworking",
+"teaches": "Chimeric Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (265)"
+},
+"Pattern: Chromatic Cloak": {
+"ids": [
+18517
+],
+"profession": "leatherworking",
+"teaches": "Chromatic Cloak",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Cindercloth Cloak": {
+"ids": [
+14482
+],
+"profession": "tailoring",
+"teaches": "Cindercloth Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (230)"
+},
+"Pattern: Cindercloth Gloves": {
+"ids": [
+14476
+],
+"profession": "tailoring",
+"teaches": "Cindercloth Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (225)"
+},
+"Pattern: Cindercloth Pants": {
+"ids": [
+14490
+],
+"profession": "tailoring",
+"teaches": "Cindercloth Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Cindercloth Vest": {
+"ids": [
+14471
+],
+"profession": "tailoring",
+"teaches": "Cindercloth Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Colorful Kilt": {
+"ids": [
+10316
+],
+"profession": "tailoring",
+"teaches": "Colorful Kilt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (70)"
+},
+"Pattern: Comfortable Leather Hat": {
+"ids": [
+8384
+],
+"profession": "leatherworking",
+"teaches": "Comfortable Leather Hat",
+"quality": "RARE",
+"skill": "Requires Leatherworking (175)"
+},
+"Pattern: Crimson Silk Shoulders": {
+"ids": [
+7084
+],
+"profession": "tailoring",
+"teaches": "Crimson Silk Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (155)"
+},
+"Pattern: Dark Leather Boots": {
+"ids": [
+252762
+],
+"profession": "leatherworking",
+"teaches": "Dark Leather Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (35)"
+},
+"Pattern: Dark Leather Gloves": {
+"ids": [
+7360
+],
+"profession": "leatherworking",
+"teaches": "Dark Leather Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (95)"
+},
+"Pattern: Dark Leather Shoulders": {
+"ids": [
+4296
+],
+"profession": "leatherworking",
+"teaches": "Dark Leather Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (115)"
+},
+"Pattern: Dark Leather Tunic": {
+"ids": [
+2409
+],
+"profession": "leatherworking",
+"teaches": "Dark Leather Tunic",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Dawn Armor": {
+"ids": [
+252892
+],
+"profession": "leatherworking",
+"teaches": "Dawn Armor",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Defender's Leather Armor": {
+"ids": [
+252773
+],
+"profession": "leatherworking",
+"teaches": "Defender's Leather Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Defender's Leather Helm": {
+"ids": [
+252816
+],
+"profession": "leatherworking",
+"teaches": "Defender's Leather Helm",
+"quality": "RARE",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Defender's Leather Pants": {
+"ids": [
+252794
+],
+"profession": "leatherworking",
+"teaches": "Defender's Leather Pants",
+"quality": "RARE",
+"skill": "Requires Leatherworking (100)"
+},
+"Pattern: Deviate Scale Belt": {
+"ids": [
+6476
+],
+"profession": "leatherworking",
+"teaches": "Deviate Scale Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (90)"
+},
+"Pattern: Deviate Scale Cloak": {
+"ids": [
+6474
+],
+"profession": "leatherworking",
+"teaches": "Deviate Scale Cloak",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (65)"
+},
+"Pattern: Deviate Scale Gloves": {
+"ids": [
+6475
+],
+"profession": "leatherworking",
+"teaches": "Deviate Scale Gloves",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (80)"
+},
+"Pattern: Devilsaur Gauntlets": {
+"ids": [
+15758
+],
+"profession": "leatherworking",
+"teaches": "Devilsaur Gauntlets",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (265)"
+},
+"Pattern: Devilsaur Leggings": {
+"ids": [
+15772
+],
+"profession": "leatherworking",
+"teaches": "Devilsaur Leggings",
+"quality": "RARE",
+"skill": "Requires Leatherworking (290)"
+},
+"Pattern: Dusky Boots": {
+"ids": [
+7452
+],
+"profession": "leatherworking",
+"teaches": "Dusky Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (175)"
+},
+"Pattern: Dusky Leather Leggings": {
+"ids": [
+7449
+],
+"profession": "leatherworking",
+"teaches": "Dusky Leather Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (140)"
+},
+"Pattern: Earthen Leggings": {
+"ids": [
+254000
+],
+"profession": "tailoring",
+"teaches": "Earthen Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Pattern: Earthen Silk Belt": {
+"ids": [
+7086
+],
+"profession": "tailoring",
+"teaches": "Earthen Silk Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (160)"
+},
+"Pattern: Earthen Silk Cuffs": {
+"ids": [
+254020
+],
+"profession": "tailoring",
+"teaches": "Earthen Silk Cuffs",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (165)"
+},
+"Pattern: Earthen Silk Gloves": {
+"ids": [
+254018
+],
+"profession": "tailoring",
+"teaches": "Earthen Silk Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (160)"
+},
+"Pattern: Earthen Silk Hood": {
+"ids": [
+254016
+],
+"profession": "tailoring",
+"teaches": "Earthen Silk Hood",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (150)"
+},
+"Pattern: Earthen Silk Shoulders": {
+"ids": [
+254034
+],
+"profession": "tailoring",
+"teaches": "Earthen Silk Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (170)"
+},
+"Pattern: Earthen Silk Slippers": {
+"ids": [
+254014
+],
+"profession": "tailoring",
+"teaches": "Earthen Silk Slippers",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (145)"
+},
+"Pattern: Earthenweave Boots": {
+"ids": [
+254094
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (225)"
+},
+"Pattern: Earthenweave Cord": {
+"ids": [
+254078
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Cord",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Earthenweave Crown": {
+"ids": [
+254138
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Crown",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (260)"
+},
+"Pattern: Earthenweave Cuffs": {
+"ids": [
+254132
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Cuffs",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (255)"
+},
+"Pattern: Earthenweave Gloves": {
+"ids": [
+254076
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Earthenweave Leggings": {
+"ids": [
+254126
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (245)"
+},
+"Pattern: Earthenweave Mantle": {
+"ids": [
+254120
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Mantle",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (240)"
+},
+"Pattern: Earthenweave Vest": {
+"ids": [
+254122
+],
+"profession": "tailoring",
+"teaches": "Earthenweave Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (250)"
+},
+"Pattern: Enchanted Mageweave Pouch": {
+"ids": [
+22307
+],
+"profession": "tailoring",
+"teaches": "Enchanted Mageweave Pouch",
+"quality": "COMMON",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Enchanted Runecloth Bag": {
+"ids": [
+22308
+],
+"profession": "tailoring",
+"teaches": "Enchanted Runecloth Bag",
+"quality": "COMMON",
+"skill": "Requires Tailoring (230)"
+},
+"Pattern: Felcloth Boots": {
+"ids": [
+14492
+],
+"profession": "tailoring",
+"teaches": "Felcloth Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (240)"
+},
+"Pattern: Felcloth Hood": {
+"ids": [
+14496
+],
+"profession": "tailoring",
+"teaches": "Felcloth Hood",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (245)"
+},
+"Pattern: Felcloth Robe": {
+"ids": [
+14506
+],
+"profession": "tailoring",
+"teaches": "Felcloth Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (260)"
+},
+"Pattern: Felcloth Shoulders": {
+"ids": [
+14508
+],
+"profession": "tailoring",
+"teaches": "Felcloth Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (265)"
+},
+"Pattern: Fiery Cord": {
+"ids": [
+254042
+],
+"profession": "tailoring",
+"teaches": "Fiery Cord",
+"quality": "RARE",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Fiery Gloves": {
+"ids": [
+254100
+],
+"profession": "tailoring",
+"teaches": "Fiery Gloves",
+"quality": "RARE",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Filigreed Flame Circlet": {
+"ids": [
+253980
+],
+"profession": "tailoring",
+"teaches": "Filigreed Flame Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Filigreed Flame Gown": {
+"ids": [
+253906
+],
+"profession": "tailoring",
+"teaches": "Filigreed Flame Gown",
+"quality": "RARE",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Filigreed Flame Leggings": {
+"ids": [
+253942
+],
+"profession": "tailoring",
+"teaches": "Filigreed Flame Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Filigreed Pearly Circlet": {
+"ids": [
+253984
+],
+"profession": "tailoring",
+"teaches": "Filigreed Pearly Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Filigreed Pearly Gown": {
+"ids": [
+253910
+],
+"profession": "tailoring",
+"teaches": "Filigreed Pearly Gown",
+"quality": "RARE",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Filigreed Pearly Leggings": {
+"ids": [
+253946
+],
+"profession": "tailoring",
+"teaches": "Filigreed Pearly Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Filigreed Pristine Circlet": {
+"ids": [
+253976
+],
+"profession": "tailoring",
+"teaches": "Filigreed Pristine Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Filigreed Pristine Gown": {
+"ids": [
+253902
+],
+"profession": "tailoring",
+"teaches": "Filigreed Pristine Gown",
+"quality": "RARE",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Filigreed Pristine Leggings": {
+"ids": [
+253938
+],
+"profession": "tailoring",
+"teaches": "Filigreed Pristine Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Filigreed Shadow Circlet": {
+"ids": [
+253982
+],
+"profession": "tailoring",
+"teaches": "Filigreed Shadow Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Filigreed Shadow Gown": {
+"ids": [
+253908
+],
+"profession": "tailoring",
+"teaches": "Filigreed Shadow Gown",
+"quality": "RARE",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Filigreed Shadow Leggings": {
+"ids": [
+253944
+],
+"profession": "tailoring",
+"teaches": "Filigreed Shadow Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Filigreed Shining Circlet": {
+"ids": [
+253986
+],
+"profession": "tailoring",
+"teaches": "Filigreed Shining Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Filigreed Shining Gown": {
+"ids": [
+253912
+],
+"profession": "tailoring",
+"teaches": "Filigreed Shining Gown",
+"quality": "RARE",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Filigreed Shining Leggings": {
+"ids": [
+253948
+],
+"profession": "tailoring",
+"teaches": "Filigreed Shining Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Filigreed Silky Circlet": {
+"ids": [
+253978
+],
+"profession": "tailoring",
+"teaches": "Filigreed Silky Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Filigreed Silky Gown": {
+"ids": [
+253904
+],
+"profession": "tailoring",
+"teaches": "Filigreed Silky Gown",
+"quality": "RARE",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Filigreed Silky Leggings": {
+"ids": [
+253940
+],
+"profession": "tailoring",
+"teaches": "Filigreed Silky Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Fine Leather Boots": {
+"ids": [
+2406
+],
+"profession": "leatherworking",
+"teaches": "Fine Leather Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (65)"
+},
+"Pattern: Fine Leather Gloves": {
+"ids": [
+2408
+],
+"profession": "leatherworking",
+"teaches": "Fine Leather Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (50)"
+},
+"Pattern: Fine Leather Pants": {
+"ids": [
+5972
+],
+"profession": "leatherworking",
+"teaches": "Fine Leather Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (80)"
+},
+"Pattern: Forceful Heavy Armor Kit": {
+"ids": [
+252812
+],
+"profession": "leatherworking",
+"teaches": "Forceful Heavy Armor Kit",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (135)"
+},
+"Pattern: Forceful Medium Armor Kit": {
+"ids": [
+252784
+],
+"profession": "leatherworking",
+"teaches": "Forceful Medium Armor Kit",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (80)"
+},
+"Pattern: Forceful Rugged Armor Kit": {
+"ids": [
+252942
+],
+"profession": "leatherworking",
+"teaches": "Forceful Rugged Armor Kit",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (235)"
+},
+"Pattern: Frostsaber Gloves": {
+"ids": [
+15761
+],
+"profession": "leatherworking",
+"teaches": "Frostsaber Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Frostsaber Leggings": {
+"ids": [
+15747
+],
+"profession": "leatherworking",
+"teaches": "Frostsaber Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Frostsaber Tunic": {
+"ids": [
+15779
+],
+"profession": "leatherworking",
+"teaches": "Frostsaber Tunic",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (290)"
+},
+"Pattern: Frostweave Gloves": {
+"ids": [
+14474
+],
+"profession": "tailoring",
+"teaches": "Frostweave Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Frostweave Pants": {
+"ids": [
+14489
+],
+"profession": "tailoring",
+"teaches": "Frostweave Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Frostweave Robe": {
+"ids": [
+14467
+],
+"profession": "tailoring",
+"teaches": "Frostweave Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (210)"
+},
+"Pattern: Frostweave Tunic": {
+"ids": [
+14466
+],
+"profession": "tailoring",
+"teaches": "Frostweave Tunic",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (210)"
+},
+"Pattern: Frothing Cord": {
+"ids": [
+254040
+],
+"profession": "tailoring",
+"teaches": "Frothing Cord",
+"quality": "RARE",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Frothing Gloves": {
+"ids": [
+254098
+],
+"profession": "tailoring",
+"teaches": "Frothing Gloves",
+"quality": "RARE",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Gem-studded Leather Belt": {
+"ids": [
+14635
+],
+"profession": "leatherworking",
+"teaches": "Gem-studded Leather Belt",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (160)"
+},
+"Pattern: Ghostweave Belt": {
+"ids": [
+14473
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (220)"
+},
+"Pattern: Ghostweave Boots": {
+"ids": [
+254130
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (255)"
+},
+"Pattern: Ghostweave Cord": {
+"ids": [
+254074
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Cord",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Ghostweave Gloves": {
+"ids": [
+14477
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (225)"
+},
+"Pattern: Ghostweave Hood": {
+"ids": [
+254136
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Hood",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (260)"
+},
+"Pattern: Ghostweave Mantle": {
+"ids": [
+254128
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Mantle",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (250)"
+},
+"Pattern: Ghostweave Pants": {
+"ids": [
+14495
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (245)"
+},
+"Pattern: Ghostweave Vest": {
+"ids": [
+14480
+],
+"profession": "tailoring",
+"teaches": "Ghostweave Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (225)"
+},
+"Pattern: Gilded Cord": {
+"ids": [
+254038
+],
+"profession": "tailoring",
+"teaches": "Gilded Cord",
+"quality": "RARE",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Gilded Gloves": {
+"ids": [
+254096
+],
+"profession": "tailoring",
+"teaches": "Gilded Gloves",
+"quality": "RARE",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Gilded Handwraps": {
+"ids": [
+254022
+],
+"profession": "tailoring",
+"teaches": "Gilded Handwraps",
+"quality": "RARE",
+"skill": "Requires Tailoring (165)"
+},
+"Pattern: Gloves of Spell Mastery": {
+"ids": [
+14511
+],
+"profession": "tailoring",
+"teaches": "Gloves of Spell Mastery",
+"quality": "EPIC",
+"skill": "Requires Tailoring (295)"
+},
+"Pattern: Golden Cord": {
+"ids": [
+254046
+],
+"profession": "tailoring",
+"teaches": "Golden Cord",
+"quality": "RARE",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Golden Gloves": {
+"ids": [
+254104
+],
+"profession": "tailoring",
+"teaches": "Golden Gloves",
+"quality": "RARE",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Gray Woolen Robe": {
+"ids": [
+2601
+],
+"profession": "tailoring",
+"teaches": "Gray Woolen Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (80)"
+},
+"Pattern: Greater Adept's Robe": {
+"ids": [
+6275
+],
+"profession": "tailoring",
+"teaches": "Greater Adept's Robe",
+"quality": "COMMON",
+"skill": "Requires Tailoring (90)"
+},
+"Pattern: Green Dragonscale Breastplate": {
+"ids": [
+15726
+],
+"profession": "leatherworking",
+"teaches": "Green Dragonscale Breastplate",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (235)"
+},
+"Pattern: Green Dragonscale Leggings": {
+"ids": [
+15733
+],
+"profession": "leatherworking",
+"teaches": "Green Dragonscale Leggings",
+"quality": "RARE",
+"skill": "Requires Leatherworking (245)"
+},
+"Pattern: Green Silk Armor": {
+"ids": [
+7090
+],
+"profession": "tailoring",
+"teaches": "Green Silk Armor",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (130)"
+},
+"Pattern: Green Silk Pack": {
+"ids": [
+5774
+],
+"profession": "tailoring",
+"teaches": "Green Silk Pack",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Pattern: Green Whelp Armor": {
+"ids": [
+7450
+],
+"profession": "leatherworking",
+"teaches": "Green Whelp Armor",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Green Woolen Bag": {
+"ids": [
+4292
+],
+"profession": "tailoring",
+"teaches": "Green Woolen Bag",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Guardian Armor": {
+"ids": [
+4299
+],
+"profession": "leatherworking",
+"teaches": "Guardian Armor",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Guardian Belt": {
+"ids": [
+4298
+],
+"profession": "leatherworking",
+"teaches": "Guardian Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (145)"
+},
+"Pattern: Guardian Cloak": {
+"ids": [
+5974
+],
+"profession": "leatherworking",
+"teaches": "Guardian Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (160)"
+},
+"Pattern: Guardian Leather Bracers": {
+"ids": [
+4300
+],
+"profession": "leatherworking",
+"teaches": "Guardian Leather Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (170)"
+},
+"Pattern: Hands of Darkness": {
+"ids": [
+7092
+],
+"profession": "tailoring",
+"teaches": "Hands of Darkness",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (120)"
+},
+"Pattern: Heavy Earthen Gloves": {
+"ids": [
+7364
+],
+"profession": "leatherworking",
+"teaches": "Heavy Earthen Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (120)"
+},
+"Pattern: Heavy Leather Ball": {
+"ids": [
+18731
+],
+"profession": "leatherworking",
+"teaches": "Heavy Leather Ball",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Heavy Scorpid Belt": {
+"ids": [
+15743
+],
+"profession": "leatherworking",
+"teaches": "Heavy Scorpid Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Heavy Scorpid Boots": {
+"ids": [
+252928
+],
+"profession": "leatherworking",
+"teaches": "Heavy Scorpid Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Heavy Scorpid Gauntlets": {
+"ids": [
+15738
+],
+"profession": "leatherworking",
+"teaches": "Heavy Scorpid Gauntlet",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Heavy Scorpid Leggings": {
+"ids": [
+15748
+],
+"profession": "leatherworking",
+"teaches": "Heavy Scorpid Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Heavy Scorpid Shoulders": {
+"ids": [
+15774
+],
+"profession": "leatherworking",
+"teaches": "Heavy Scorpid Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Heavy Scorpid Vest": {
+"ids": [
+15727
+],
+"profession": "leatherworking",
+"teaches": "Heavy Scorpid Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (240)"
+},
+"Pattern: Heavy Woolen Cloak": {
+"ids": [
+4346
+],
+"profession": "tailoring",
+"teaches": "Heavy Woolen Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (80)"
+},
+"Pattern: Helm of the Great Chief": {
+"ids": [
+12716
+],
+"profession": "leatherworking",
+"teaches": "Helm of the Great Chief",
+"quality": "RARE",
+"skill": "Requires Leatherworking (290)"
+},
+"Pattern: Herbalist's Gloves": {
+"ids": [
+7361
+],
+"profession": "leatherworking",
+"teaches": "Herbalist's Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (110)"
+},
+"Pattern: Hide of the Wild": {
+"ids": [
+18518
+],
+"profession": "leatherworking",
+"teaches": "Hide of the Wild",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Hillman's Belt": {
+"ids": [
+4294
+],
+"profession": "leatherworking",
+"teaches": "Hillman's Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (95)"
+},
+"Pattern: Hillman's Leather Boots": {
+"ids": [
+252804
+],
+"profession": "leatherworking",
+"teaches": "Hillman's Leather Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (110)"
+},
+"Pattern: Hillman's Leather Vest": {
+"ids": [
+4293
+],
+"profession": "leatherworking",
+"teaches": "Hillman's Leather Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Icy Cloak": {
+"ids": [
+4355
+],
+"profession": "tailoring",
+"teaches": "Icy Cloak",
+"quality": "COMMON",
+"skill": "Requires Tailoring (165)"
+},
+"Pattern: Invoker's Cord": {
+"ids": [
+215369
+],
+"profession": "tailoring",
+"teaches": "Invoker's Cord",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (150)"
+},
+"Pattern: Invoker's Mantle": {
+"ids": [
+215370
+],
+"profession": "tailoring",
+"teaches": "Invoker's Mantle",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (150)"
+},
+"Pattern: Invulnerable Mail": {
+"ids": [
+12728
+],
+"profession": "leatherworking",
+"teaches": "Invulnerable Mail",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (295)"
+},
+"Pattern: Ironfeather Breastplate": {
+"ids": [
+15760
+],
+"profession": "leatherworking",
+"teaches": "Ironfeather Breastplate",
+"quality": "RARE",
+"skill": "Requires Leatherworking (265)"
+},
+"Pattern: Ironfeather Leggings": {
+"ids": [
+252895
+],
+"profession": "leatherworking",
+"teaches": "Ironfeather Leggings",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Ironfeather Shoulders": {
+"ids": [
+15735
+],
+"profession": "leatherworking",
+"teaches": "Ironfeather Shoulders",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (245)"
+},
+"Pattern: Kodo Hide Bag": {
+"ids": [
+5083
+],
+"profession": "leatherworking",
+"teaches": "Kodo Hide Bag",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (35)"
+},
+"Pattern: Lavender Mageweave Shirt": {
+"ids": [
+10314
+],
+"profession": "tailoring",
+"teaches": "Lavender Mageweave Shirt",
+"quality": "COMMON",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Linen Reagent Bag": {
+"ids": [
+253665
+],
+"profession": "tailoring",
+"teaches": "Linen Reagent Bag",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (5)"
+},
+"Pattern: Living Breastplate": {
+"ids": [
+15771
+],
+"profession": "leatherworking",
+"teaches": "Living Breastplate",
+"quality": "RARE",
+"skill": "Requires Leatherworking (290)"
+},
+"Pattern: Living Crown": {
+"ids": [
+252891
+],
+"profession": "leatherworking",
+"teaches": "Living Crown",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Living Leggings": {
+"ids": [
+15752
+],
+"profession": "leatherworking",
+"teaches": "Living Leggings",
+"quality": "RARE",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Living Shoulders": {
+"ids": [
+15734
+],
+"profession": "leatherworking",
+"teaches": "Living Shoulders",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (245)"
+},
+"Pattern: Mender's Leather Belt": {
+"ids": [
+252832
+],
+"profession": "leatherworking",
+"teaches": "Mender's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Mender's Leather Gauntlets": {
+"ids": [
+252871
+],
+"profession": "leatherworking",
+"teaches": "Mender's Leather Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Mender's Leather Shoes": {
+"ids": [
+252847
+],
+"profession": "leatherworking",
+"teaches": "Mender's Leather Shoes",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Mender's Mail Boots": {
+"ids": [
+252899
+],
+"profession": "leatherworking",
+"teaches": "Mender's Mail Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Mender's Mail Gauntlets": {
+"ids": [
+252921
+],
+"profession": "leatherworking",
+"teaches": "Mender's Mail Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Mooncloth Bag": {
+"ids": [
+14499
+],
+"profession": "tailoring",
+"teaches": "Mooncloth Bag",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (255)"
+},
+"Pattern: Mooncloth Circlet": {
+"ids": [
+14509
+],
+"profession": "tailoring",
+"teaches": "Mooncloth Circlet",
+"quality": "RARE",
+"skill": "Requires Tailoring (280)"
+},
+"Pattern: Mooncloth Leggings": {
+"ids": [
+14497
+],
+"profession": "tailoring",
+"teaches": "Mooncloth Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (245)"
+},
+"Pattern: Mooncloth Robe": {
+"ids": [
+18487
+],
+"profession": "tailoring",
+"teaches": "Mooncloth Robe",
+"quality": "COMMON",
+"skill": "Requires Tailoring (275)"
+},
+"Pattern: Mooncloth Shoulders": {
+"ids": [
+14507
+],
+"profession": "tailoring",
+"teaches": "Mooncloth Shoulders",
+"quality": "RARE",
+"skill": "Requires Tailoring (275)"
+},
+"Pattern: Mooncloth Vest": {
+"ids": [
+14501
+],
+"profession": "tailoring",
+"teaches": "Mooncloth Vest",
+"quality": "RARE",
+"skill": "Requires Tailoring (270)"
+},
+"Pattern: Moonglow Boots": {
+"ids": [
+252764
+],
+"profession": "leatherworking",
+"teaches": "Moonglow Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (35)"
+},
+"Pattern: Moonglow Vest": {
+"ids": [
+6710
+],
+"profession": "leatherworking",
+"teaches": "Moonglow Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (65)"
+},
+"Pattern: Murloc Scale Shoes": {
+"ids": [
+252763
+],
+"profession": "leatherworking",
+"teaches": "Murloc Scale Shoes",
+"quality": "RARE",
+"skill": "Requires Leatherworking (35)"
+},
+"Pattern: Mystic Heavy Armor Kit": {
+"ids": [
+252811
+],
+"profession": "leatherworking",
+"teaches": "Mystic Heavy Armor Kit",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (135)"
+},
+"Pattern: Mystic Medium Armor Kit": {
+"ids": [
+252783
+],
+"profession": "leatherworking",
+"teaches": "Mystic Medium Armor Kit",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (80)"
+},
+"Pattern: Nightscape Cloak": {
+"ids": [
+8388
+],
+"profession": "leatherworking",
+"teaches": "Nightscape Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (205)"
+},
+"Pattern: Orange Martial Shirt": {
+"ids": [
+10311
+],
+"profession": "tailoring",
+"teaches": "Orange Martial Shirt",
+"quality": "COMMON",
+"skill": "Requires Tailoring (185)"
+},
+"Pattern: Phoenix Gloves": {
+"ids": [
+4348
+],
+"profession": "tailoring",
+"teaches": "Phoenix Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Phoenix Pants": {
+"ids": [
+4349
+],
+"profession": "tailoring",
+"teaches": "Phoenix Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (100)"
+},
+"Pattern: Pilferer's Gloves": {
+"ids": [
+7363
+],
+"profession": "leatherworking",
+"teaches": "Pilferer's Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (115)"
+},
+"Pattern: Pink Mageweave Shirt": {
+"ids": [
+10317
+],
+"profession": "tailoring",
+"teaches": "Pink Mageweave Shirt",
+"quality": "COMMON",
+"skill": "Requires Tailoring (195)"
+},
+"Pattern: Pristine Scorpid Leggings": {
+"ids": [
+252940
+],
+"profession": "leatherworking",
+"teaches": "Pristine Scorpid Leggings",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Prowler's Leather Belt": {
+"ids": [
+252826
+],
+"profession": "leatherworking",
+"teaches": "Prowler's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Prowler's Leather Gauntlets": {
+"ids": [
+252867
+],
+"profession": "leatherworking",
+"teaches": "Prowler's Leather Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Prowler's Leather Shoes": {
+"ids": [
+252843
+],
+"profession": "leatherworking",
+"teaches": "Prowler's Leather Shoes",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Radiant Cord": {
+"ids": [
+254048
+],
+"profession": "tailoring",
+"teaches": "Radiant Cord",
+"quality": "RARE",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Radiant Gloves": {
+"ids": [
+254106
+],
+"profession": "tailoring",
+"teaches": "Radiant Gloves",
+"quality": "RARE",
+"skill": "Requires Tailoring (235)"
+},
+"Pattern: Raptor Hide Belt": {
+"ids": [
+13288
+],
+"profession": "leatherworking",
+"teaches": "Raptor Hide Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (140)"
+},
+"Pattern: Raptor Hide Harness": {
+"ids": [
+13287
+],
+"profession": "leatherworking",
+"teaches": "Raptor Hide Harness",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (140)"
+},
+"Pattern: Red Dragonscale Leggings": {
+"ids": [
+252937
+],
+"profession": "leatherworking",
+"teaches": "Red Dragonscale Leggings",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Red Linen Bag": {
+"ids": [
+5771
+],
+"profession": "tailoring",
+"teaches": "Red Linen Bag",
+"quality": "COMMON",
+"skill": "Requires Tailoring (50)"
+},
+"Pattern: Red Linen Robe": {
+"ids": [
+2598
+],
+"profession": "tailoring",
+"teaches": "Red Linen Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (25)"
+},
+"Pattern: Red Linen Vest": {
+"ids": [
+6271
+],
+"profession": "tailoring",
+"teaches": "Red Linen Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (35)"
+},
+"Pattern: Red Mageweave Gloves": {
+"ids": [
+10312
+],
+"profession": "tailoring",
+"teaches": "Red Mageweave Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (190)"
+},
+"Pattern: Red Mageweave Headband": {
+"ids": [
+10320
+],
+"profession": "tailoring",
+"teaches": "Red Mageweave Headband",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (200)"
+},
+"Pattern: Red Mageweave Pants": {
+"ids": [
+10302
+],
+"profession": "tailoring",
+"teaches": "Red Mageweave Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (180)"
+},
+"Pattern: Red Mageweave Shoulders": {
+"ids": [
+10315
+],
+"profession": "tailoring",
+"teaches": "Red Mageweave Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (195)"
+},
+"Pattern: Red Mageweave Vest": {
+"ids": [
+10300
+],
+"profession": "tailoring",
+"teaches": "Red Mageweave Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (180)"
+},
+"Pattern: Red Whelp Gloves": {
+"ids": [
+7290
+],
+"profession": "leatherworking",
+"teaches": "Red Whelp Gloves",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (95)"
+},
+"Pattern: Red Woolen Bag": {
+"ids": [
+5772
+],
+"profession": "tailoring",
+"teaches": "Red Woolen Bag",
+"quality": "COMMON",
+"skill": "Requires Tailoring (90)"
+},
+"Pattern: Red Woolen Boots": {
+"ids": [
+4345
+],
+"profession": "tailoring",
+"teaches": "Red Woolen Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (75)"
+},
+"Pattern: Reinforced Woolen Shoulders": {
+"ids": [
+4347
+],
+"profession": "tailoring",
+"teaches": "Reinforced Woolen Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (95)"
+},
+"Pattern: Rich Purple Silk Shirt": {
+"ids": [
+4354
+],
+"profession": "tailoring",
+"teaches": "Rich Purple Silk Shirt",
+"quality": "RARE",
+"skill": "Requires Tailoring (150)"
+},
+"Pattern: Robe of the Archmage": {
+"ids": [
+14513
+],
+"profession": "tailoring",
+"teaches": "Robe of the Archmage",
+"quality": "EPIC",
+"skill": "Requires Tailoring (295)"
+},
+"Pattern: Robe of the Void": {
+"ids": [
+14514
+],
+"profession": "tailoring",
+"teaches": "Robe of the Void",
+"quality": "EPIC",
+"skill": "Requires Tailoring (295)"
+},
+"Pattern: Robes of Arcana": {
+"ids": [
+5773
+],
+"profession": "tailoring",
+"teaches": "Robes of Arcana",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Rugged Leather Pants": {
+"ids": [
+7288
+],
+"profession": "leatherworking",
+"teaches": "Rugged Leather Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (30)"
+},
+"Pattern: Runecloth Bag": {
+"ids": [
+14468
+],
+"profession": "tailoring",
+"teaches": "Runecloth Bag",
+"quality": "COMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Runecloth Headband": {
+"ids": [
+14498
+],
+"profession": "tailoring",
+"teaches": "Runecloth Headband",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (250)"
+},
+"Pattern: Runecloth Pants": {
+"ids": [
+14491
+],
+"profession": "tailoring",
+"teaches": "Runecloth Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (240)"
+},
+"Pattern: Runecloth Shoulders": {
+"ids": [
+14504
+],
+"profession": "tailoring",
+"teaches": "Runecloth Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (260)"
+},
+"Pattern: Runecloth Tunic": {
+"ids": [
+14470
+],
+"profession": "tailoring",
+"teaches": "Runecloth Tunic",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Runed Stygian Belt": {
+"ids": [
+20548
+],
+"profession": "tailoring",
+"teaches": "Runed Stygian Belt",
+"quality": "RARE",
+"skill": "Requires Tailoring (285)"
+},
+"Pattern: Runed Stygian Boots": {
+"ids": [
+20547
+],
+"profession": "tailoring",
+"teaches": "Runed Stygian Boots",
+"quality": "RARE",
+"skill": "Requires Tailoring (285)"
+},
+"Pattern: Runed Stygian Leggings": {
+"ids": [
+20546
+],
+"profession": "tailoring",
+"teaches": "Runed Stygian Leggings",
+"quality": "RARE",
+"skill": "Requires Tailoring (285)"
+},
+"Pattern: Runic Leather Armor": {
+"ids": [
+15776
+],
+"profession": "leatherworking",
+"teaches": "Runic Leather Armor",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (285)"
+},
+"Pattern: Runic Leather Belt": {
+"ids": [
+15745
+],
+"profession": "leatherworking",
+"teaches": "Runic Leather Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Runic Leather Bracers": {
+"ids": [
+15739
+],
+"profession": "leatherworking",
+"teaches": "Runic Leather Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Runic Leather Gauntlets": {
+"ids": [
+15731
+],
+"profession": "leatherworking",
+"teaches": "Runic Leather Gauntlets",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (245)"
+},
+"Pattern: Runic Leather Pants": {
+"ids": [
+15765
+],
+"profession": "leatherworking",
+"teaches": "Runic Leather Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (275)"
+},
+"Pattern: Runic Leather Shoulders": {
+"ids": [
+15777
+],
+"profession": "leatherworking",
+"teaches": "Runic Leather Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (285)"
+},
+"Pattern: Shadow Hood": {
+"ids": [
+4351
+],
+"profession": "tailoring",
+"teaches": "Shadow Hood",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (135)"
+},
+"Pattern: Shadoweave Mask": {
+"ids": [
+10463
+],
+"profession": "tailoring",
+"teaches": "Shadoweave Mask",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (200)"
+},
+"Pattern: Shadowskin Gloves": {
+"ids": [
+18239
+],
+"profession": "leatherworking",
+"teaches": "Shadowskin Gloves",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (175)"
+},
+"Pattern: Shifting Cloak": {
+"ids": [
+18519
+],
+"profession": "leatherworking",
+"teaches": "Shifting Cloak",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Skirmisher's Leather Belt": {
+"ids": [
+252830
+],
+"profession": "leatherworking",
+"teaches": "Skirmisher's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Skirmisher's Mail Boots": {
+"ids": [
+252898
+],
+"profession": "leatherworking",
+"teaches": "Skirmisher's Mail Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Skirmisher's Mail Gauntlets": {
+"ids": [
+252920
+],
+"profession": "leatherworking",
+"teaches": "Skirmisher's Mail Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Skulker's Leather Belt": {
+"ids": [
+252827
+],
+"profession": "leatherworking",
+"teaches": "Skulker's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Skulker's Leather Gauntlets": {
+"ids": [
+252868
+],
+"profession": "leatherworking",
+"teaches": "Skulker's Leather Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Skulker's Leather Shoes": {
+"ids": [
+252844
+],
+"profession": "leatherworking",
+"teaches": "Skulker's Leather Shoes",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Skycaller's Leather Belt": {
+"ids": [
+252831
+],
+"profession": "leatherworking",
+"teaches": "Skycaller's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Skycaller's Leather Gauntlets": {
+"ids": [
+252870
+],
+"profession": "leatherworking",
+"teaches": "Skycaller's Leather Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Skycaller's Leather Shoes": {
+"ids": [
+252846
+],
+"profession": "leatherworking",
+"teaches": "Skycaller's Leather Shoes",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Skycaller's Mail Boots": {
+"ids": [
+252897
+],
+"profession": "leatherworking",
+"teaches": "Skycaller's Mail Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Skycaller's Mail Gauntlets": {
+"ids": [
+252919
+],
+"profession": "leatherworking",
+"teaches": "Skycaller's Mail Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Soul Pouch": {
+"ids": [
+21358
+],
+"profession": "tailoring",
+"teaches": "Soul Pouch",
+"quality": "COMMON",
+"skill": "Requires Tailoring (215)"
+},
+"Pattern: Spider Belt": {
+"ids": [
+4353
+],
+"profession": "tailoring",
+"teaches": "Spider Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (145)"
+},
+"Pattern: Spider Silk Slippers": {
+"ids": [
+4350
+],
+"profession": "tailoring",
+"teaches": "Spider Silk Slippers",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (115)"
+},
+"Pattern: Stalker's Leather Belt": {
+"ids": [
+252828
+],
+"profession": "leatherworking",
+"teaches": "Stalker's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Stalker's Mail Boots": {
+"ids": [
+252896
+],
+"profession": "leatherworking",
+"teaches": "Stalker's Mail Boots",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Stalker's Mail Gauntlets": {
+"ids": [
+252918
+],
+"profession": "leatherworking",
+"teaches": "Stalker's Mail Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Star Belt": {
+"ids": [
+4356
+],
+"profession": "tailoring",
+"teaches": "Star Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (165)"
+},
+"Pattern: Storm Gauntlets": {
+"ids": [
+12703
+],
+"profession": "leatherworking",
+"teaches": "Storm Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Stormcloth Boots": {
+"ids": [
+254686
+],
+"profession": "tailoring",
+"teaches": "Stormcloth Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (205)"
+},
+"Pattern: Stormcloth Headband": {
+"ids": [
+254684
+],
+"profession": "tailoring",
+"teaches": "Stormcloth Headband",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (200)"
+},
+"Pattern: Stormcloth Pants": {
+"ids": [
+254681
+],
+"profession": "tailoring",
+"teaches": "Stormcloth Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (185)"
+},
+"Pattern: Stormcloth Shoulders": {
+"ids": [
+254685
+],
+"profession": "tailoring",
+"teaches": "Stormcloth Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (200)"
+},
+"Pattern: Stormrider's Leather Armor": {
+"ids": [
+252775
+],
+"profession": "leatherworking",
+"teaches": "Stormrider's Leather Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Stormrider's Leather Helm": {
+"ids": [
+252818
+],
+"profession": "leatherworking",
+"teaches": "Stormrider's Leather Helm",
+"quality": "RARE",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Stormrider's Leather Pants": {
+"ids": [
+252796
+],
+"profession": "leatherworking",
+"teaches": "Stormrider's Leather Pants",
+"quality": "RARE",
+"skill": "Requires Leatherworking (100)"
+},
+"Pattern: Stormshroud Armor": {
+"ids": [
+15753
+],
+"profession": "leatherworking",
+"teaches": "Stormshroud Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Stormshroud Gloves": {
+"ids": [
+21548
+],
+"profession": "leatherworking",
+"teaches": "Stormshroud Gloves",
+"quality": "RARE",
+"skill": "Requires Leatherworking (290)"
+},
+"Pattern: Stormshroud Shoulders": {
+"ids": [
+15764
+],
+"profession": "leatherworking",
+"teaches": "Stormshroud Shoulders",
+"quality": "RARE",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Stylish Blue Shirt": {
+"ids": [
+6390
+],
+"profession": "tailoring",
+"teaches": "Stylish Blue Shirt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (95)"
+},
+"Pattern: Stylish Green Shirt": {
+"ids": [
+6391
+],
+"profession": "tailoring",
+"teaches": "Stylish Green Shirt",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (95)"
+},
+"Pattern: Supple Scorpid Belt": {
+"ids": [
+252929
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Supple Scorpid Boots": {
+"ids": [
+252908
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (230)"
+},
+"Pattern: Supple Scorpid Bracers": {
+"ids": [
+252916
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Supple Scorpid Helm": {
+"ids": [
+252931
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Helm",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Supple Scorpid Leggings": {
+"ids": [
+252914
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (240)"
+},
+"Pattern: Supple Scorpid Sabatons": {
+"ids": [
+252935
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Sabatons",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Supple Scorpid Shoulders": {
+"ids": [
+252926
+],
+"profession": "leatherworking",
+"teaches": "Supple Scorpid Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Swift Boots": {
+"ids": [
+7453
+],
+"profession": "leatherworking",
+"teaches": "Swift Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (175)"
+},
+"Pattern: Timbermaw Tunic": {
+"ids": [
+252893
+],
+"profession": "leatherworking",
+"teaches": "Timbermaw Tunic",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Tooled Leather Belt": {
+"ids": [
+252858
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (235)"
+},
+"Pattern: Tooled Leather Boots": {
+"ids": [
+252865
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (240)"
+},
+"Pattern: Tooled Leather Bracers": {
+"ids": [
+252885
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Tooled Leather Crown": {
+"ids": [
+252882
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Crown",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (265)"
+},
+"Pattern: Tooled Leather Epaulets": {
+"ids": [
+252887
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Epaulets",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (275)"
+},
+"Pattern: Tooled Leather Gauntlets": {
+"ids": [
+252880
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Gauntlets",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Tooled Leather Pants": {
+"ids": [
+252889
+],
+"profession": "leatherworking",
+"teaches": "Tooled Leather Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Totemic Leather Armor": {
+"ids": [
+252774
+],
+"profession": "leatherworking",
+"teaches": "Totemic Leather Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Totemic Leather Helm": {
+"ids": [
+252817
+],
+"profession": "leatherworking",
+"teaches": "Totemic Leather Helm",
+"quality": "RARE",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Totemic Leather Pants": {
+"ids": [
+252795
+],
+"profession": "leatherworking",
+"teaches": "Totemic Leather Pants",
+"quality": "RARE",
+"skill": "Requires Leatherworking (100)"
+},
+"Pattern: Tough Scorpid Boots": {
+"ids": [
+8399
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (210)"
+},
+"Pattern: Tough Scorpid Bracers": {
+"ids": [
+8397
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (195)"
+},
+"Pattern: Tough Scorpid Breastplate": {
+"ids": [
+8395
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (195)"
+},
+"Pattern: Tough Scorpid Gloves": {
+"ids": [
+8398
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: Tough Scorpid Helm": {
+"ids": [
+8402
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Helm",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (225)"
+},
+"Pattern: Tough Scorpid Leggings": {
+"ids": [
+8401
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (220)"
+},
+"Pattern: Tough Scorpid Shoulders": {
+"ids": [
+8400
+],
+"profession": "leatherworking",
+"teaches": "Tough Scorpid Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (215)"
+},
+"Pattern: Trapper's Leather Armor": {
+"ids": [
+252772
+],
+"profession": "leatherworking",
+"teaches": "Trapper's Leather Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Trapper's Leather Helm": {
+"ids": [
+252815
+],
+"profession": "leatherworking",
+"teaches": "Trapper's Leather Helm",
+"quality": "RARE",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Trapper's Leather Pants": {
+"ids": [
+252793
+],
+"profession": "leatherworking",
+"teaches": "Trapper's Leather Pants",
+"quality": "RARE",
+"skill": "Requires Leatherworking (100)"
+},
+"Pattern: Truefaith Gloves": {
+"ids": [
+7091
+],
+"profession": "tailoring",
+"teaches": "Truefaith Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (125)"
+},
+"Pattern: Truefaith Vestments": {
+"ids": [
+14512
+],
+"profession": "tailoring",
+"teaches": "Truefaith Vestments",
+"quality": "EPIC",
+"skill": "Requires Tailoring (295)"
+},
+"Pattern: Tuxedo Jacket": {
+"ids": [
+10326
+],
+"profession": "tailoring",
+"teaches": "Tuxedo Jacket",
+"quality": "COMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Pattern: Tuxedo Pants": {
+"ids": [
+10323
+],
+"profession": "tailoring",
+"teaches": "Tuxedo Pants",
+"quality": "COMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Pattern: Tuxedo Shirt": {
+"ids": [
+10321
+],
+"profession": "tailoring",
+"teaches": "Tuxedo Shirt",
+"quality": "COMMON",
+"skill": "Requires Tailoring (200)"
+},
+"Pattern: Volcanic Breastplate": {
+"ids": [
+15749
+],
+"profession": "leatherworking",
+"teaches": "Volcanic Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Volcanic Leggings": {
+"ids": [
+15732
+],
+"profession": "leatherworking",
+"teaches": "Volcanic Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (245)"
+},
+"Pattern: Volcanic Shoulders": {
+"ids": [
+15775
+],
+"profession": "leatherworking",
+"teaches": "Volcanic Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Warbear Harness": {
+"ids": [
+15742
+],
+"profession": "leatherworking",
+"teaches": "Warbear Harness",
+"quality": "COMMON",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Warbear Helm": {
+"ids": [
+252894
+],
+"profession": "leatherworking",
+"teaches": "Warbear Helm",
+"quality": "EPIC",
+"skill": "Requires Leatherworking (300)"
+},
+"Pattern: Warden's Leather Belt": {
+"ids": [
+252829
+],
+"profession": "leatherworking",
+"teaches": "Warden's Leather Belt",
+"quality": "RARE",
+"skill": "Requires Leatherworking (150)"
+},
+"Pattern: Warden's Leather Gauntlets": {
+"ids": [
+252869
+],
+"profession": "leatherworking",
+"teaches": "Warden's Leather Gauntlets",
+"quality": "RARE",
+"skill": "Requires Leatherworking (250)"
+},
+"Pattern: Warden's Leather Shoes": {
+"ids": [
+252845
+],
+"profession": "leatherworking",
+"teaches": "Warden's Leather Shoes",
+"quality": "RARE",
+"skill": "Requires Leatherworking (200)"
+},
+"Pattern: White Bandit Mask": {
+"ids": [
+10301
+],
+"profession": "tailoring",
+"teaches": "White Bandit Mask",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (180)"
+},
+"Pattern: White Leather Jerkin": {
+"ids": [
+2407
+],
+"profession": "leatherworking",
+"teaches": "White Leather Jerkin",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (40)"
+},
+"Pattern: White Wedding Dress": {
+"ids": [
+10325
+],
+"profession": "tailoring",
+"teaches": "White Wedding Dress",
+"quality": "COMMON",
+"skill": "Requires Tailoring (140)"
+},
+"Pattern: Wicked Leather Armor": {
+"ids": [
+15773
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Armor",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (280)"
+},
+"Pattern: Wicked Leather Belt": {
+"ids": [
+15768
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (275)"
+},
+"Pattern: Wicked Leather Boots": {
+"ids": [
+252879
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (260)"
+},
+"Pattern: Wicked Leather Bracers": {
+"ids": [
+15728
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (240)"
+},
+"Pattern: Wicked Leather Headband": {
+"ids": [
+15744
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Headband",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (255)"
+},
+"Pattern: Wicked Leather Pants": {
+"ids": [
+15757
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (265)"
+},
+"Pattern: Wicked Leather Shoulders": {
+"ids": [
+252884
+],
+"profession": "leatherworking",
+"teaches": "Wicked Leather Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (270)"
+},
+"Pattern: Wildthorn Mail": {
+"ids": [
+12691
+],
+"profession": "leatherworking",
+"teaches": "Wildthorn Mail",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (245)"
+},
+"Pattern: Wisdom's Leather Armor": {
+"ids": [
+252776
+],
+"profession": "leatherworking",
+"teaches": "Wisdom's Leather Armor",
+"quality": "RARE",
+"skill": "Requires Leatherworking (75)"
+},
+"Pattern: Wisdom's Leather Helm": {
+"ids": [
+252819
+],
+"profession": "leatherworking",
+"teaches": "Wisdom's Leather Helm",
+"quality": "RARE",
+"skill": "Requires Leatherworking (125)"
+},
+"Pattern: Wisdom's Leather Pants": {
+"ids": [
+252797
+],
+"profession": "leatherworking",
+"teaches": "Wisdom's Leather Pants",
+"quality": "RARE",
+"skill": "Requires Leatherworking (100)"
+},
+"Pattern: Wizardweave Leggings": {
+"ids": [
+14485
+],
+"profession": "tailoring",
+"teaches": "Wizardweave Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (230)"
+},
+"Pattern: Wizardweave Robe": {
+"ids": [
+14500
+],
+"profession": "tailoring",
+"teaches": "Wizardweave Robe",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (255)"
+},
+"Pattern: Wizardweave Turban": {
+"ids": [
+14505
+],
+"profession": "tailoring",
+"teaches": "Wizardweave Turban",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (260)"
+},
+"Pattern: Woolen Reagent Bag": {
+"ids": [
+253668
+],
+"profession": "tailoring",
+"teaches": "Woolen Reagent Bag",
+"quality": "UNCOMMON",
+"skill": "Requires Tailoring (70)"
+},
+"Plans: Annihilator": {
+"ids": [
+12835
+],
+"profession": "blacksmithing",
+"teaches": "Annihilator",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Arcanite Champion": {
+"ids": [
+12834
+],
+"profession": "blacksmithing",
+"teaches": "Arcanite Champion",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Arcanite Reaper": {
+"ids": [
+12838
+],
+"profession": "blacksmithing",
+"teaches": "Arcanite Reaper",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Barbaric Iron Boots": {
+"ids": [
+7981
+],
+"profession": "blacksmithing",
+"teaches": "Barbaric Iron Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (155)"
+},
+"Plans: Barbaric Iron Breastplate": {
+"ids": [
+7979
+],
+"profession": "blacksmithing",
+"teaches": "Barbaric Iron Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (135)"
+},
+"Plans: Barbaric Iron Gloves": {
+"ids": [
+7982
+],
+"profession": "blacksmithing",
+"teaches": "Barbaric Iron Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (160)"
+},
+"Plans: Barbaric Iron Helm": {
+"ids": [
+7980
+],
+"profession": "blacksmithing",
+"teaches": "Barbaric Iron Helm",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (150)"
+},
+"Plans: Barbaric Iron Shoulders": {
+"ids": [
+7978
+],
+"profession": "blacksmithing",
+"teaches": "Barbaric Iron Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (135)"
+},
+"Plans: Blazing Rapier": {
+"ids": [
+12825
+],
+"profession": "blacksmithing",
+"teaches": "Blazing Rapier",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (255)"
+},
+"Plans: Blue Glittering Axe": {
+"ids": [
+7992
+],
+"profession": "blacksmithing",
+"teaches": "Blue Glittering Axe",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (195)"
+},
+"Plans: Copper Chain Vest": {
+"ids": [
+3609
+],
+"profession": "blacksmithing",
+"teaches": "Copper Chain Vest",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (30)"
+},
+"Plans: Corruption": {
+"ids": [
+12830
+],
+"profession": "blacksmithing",
+"teaches": "Corruption",
+"quality": "COMMON",
+"skill": "Requires Blacksmithing (265)"
+},
+"Plans: Dark Iron Plate": {
+"ids": [
+11612
+],
+"profession": "blacksmithing",
+"teaches": "Dark Iron Plate",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (260)"
+},
+"Plans: Dark Iron Pulverizer": {
+"ids": [
+11610
+],
+"profession": "blacksmithing",
+"teaches": "Dark Iron Pulverizer",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (240)"
+},
+"Plans: Dark Iron Sunderer": {
+"ids": [
+11611
+],
+"profession": "blacksmithing",
+"teaches": "Dark Iron Sunderer",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (250)"
+},
+"Plans: Darkrune Breastplate": {
+"ids": [
+20554
+],
+"profession": "blacksmithing",
+"teaches": "Darkrune Breastplate",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Darkrune Gauntlets": {
+"ids": [
+20553
+],
+"profession": "blacksmithing",
+"teaches": "Darkrune Gauntlets",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Darkrune Helm": {
+"ids": [
+20555
+],
+"profession": "blacksmithing",
+"teaches": "Darkrune Helm",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Dawn's Edge": {
+"ids": [
+12821
+],
+"profession": "blacksmithing",
+"teaches": "Dawn's Edge",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (250)"
+},
+"Plans: Dazzling Mithril Rapier": {
+"ids": [
+7993
+],
+"profession": "blacksmithing",
+"teaches": "Dazzling Mithril Rapier",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (215)"
+},
+"Plans: Deadly Bronze Poniard": {
+"ids": [
+2883
+],
+"profession": "blacksmithing",
+"teaches": "Deadly Bronze Poniard",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (100)"
+},
+"Plans: Enchanted Battlehammer": {
+"ids": [
+12824
+],
+"profession": "blacksmithing",
+"teaches": "Enchanted Battlehammer",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (255)"
+},
+"Plans: Frost Tiger Blade": {
+"ids": [
+3868
+],
+"profession": "blacksmithing",
+"teaches": "Frost Tiger Blade",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (175)"
+},
+"Plans: Frostguard": {
+"ids": [
+12836
+],
+"profession": "blacksmithing",
+"teaches": "Frostguard",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Gemmed Copper Gauntlets": {
+"ids": [
+3610
+],
+"profession": "blacksmithing",
+"teaches": "Gemmed Copper Gauntlets",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (35)"
+},
+"Plans: Golden Iron Destroyer": {
+"ids": [
+3867
+],
+"profession": "blacksmithing",
+"teaches": "Golden Iron Destroyer",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (145)"
+},
+"Plans: Golden Scale Boots": {
+"ids": [
+3875
+],
+"profession": "blacksmithing",
+"teaches": "Golden Scale Boots",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (175)"
+},
+"Plans: Golden Scale Cuirass": {
+"ids": [
+3873
+],
+"profession": "blacksmithing",
+"teaches": "Golden Scale Cuirass",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (170)"
+},
+"Plans: Golden Scale Gauntlets": {
+"ids": [
+9367
+],
+"profession": "blacksmithing",
+"teaches": "Golden Scale Gauntlets",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (180)"
+},
+"Plans: Golden Scale Leggings": {
+"ids": [
+3872
+],
+"profession": "blacksmithing",
+"teaches": "Golden Scale Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (145)"
+},
+"Plans: Golden Scale Shoulders": {
+"ids": [
+3871
+],
+"profession": "blacksmithing",
+"teaches": "Golden Scale Shoulders",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (150)"
+},
+"Plans: Green Iron Boots": {
+"ids": [
+3611
+],
+"profession": "blacksmithing",
+"teaches": "Green Iron Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (120)"
+},
+"Plans: Green Iron Gauntlets": {
+"ids": [
+3612
+],
+"profession": "blacksmithing",
+"teaches": "Green Iron Gauntlets",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (125)"
+},
+"Plans: Green Iron Shoulders": {
+"ids": [
+3870
+],
+"profession": "blacksmithing",
+"teaches": "Green Iron Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (135)"
+},
+"Plans: Hammer of the Titans": {
+"ids": [
+12833
+],
+"profession": "blacksmithing",
+"teaches": "Hammer of the Titans",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Hardened Iron Shortsword": {
+"ids": [
+12162
+],
+"profession": "blacksmithing",
+"teaches": "Hardened Iron Shortsword",
+"quality": "COMMON",
+"skill": "Requires Blacksmithing (135)"
+},
+"Plans: Heartseeker": {
+"ids": [
+12839
+],
+"profession": "blacksmithing",
+"teaches": "Heartseeker",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Heavy Mithril Helm": {
+"ids": [
+7990
+],
+"profession": "blacksmithing",
+"teaches": "Heavy Mithril Helm",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (220)"
+},
+"Plans: Heavy Mithril Pants": {
+"ids": [
+7975
+],
+"profession": "blacksmithing",
+"teaches": "Heavy Mithril Pants",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (185)"
+},
+"Plans: Inlaid Mithril Cylinder": {
+"ids": [
+10713
+],
+"profession": "blacksmithing",
+"teaches": "Inlaid Mithril Cylinder",
+"quality": "COMMON",
+"skill": "Requires Blacksmithing (200)"
+},
+"Plans: Iridescent Hammer": {
+"ids": [
+5543
+],
+"profession": "blacksmithing",
+"teaches": "Iridescent Hammer",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (115)"
+},
+"Plans: Iron Counterweight": {
+"ids": [
+6045
+],
+"profession": "blacksmithing",
+"teaches": "Iron Counterweight",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (140)"
+},
+"Plans: Iron Shield Spike": {
+"ids": [
+6044
+],
+"profession": "blacksmithing",
+"teaches": "Iron Shield Spike",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (125)"
+},
+"Plans: Ironforge Breastplate": {
+"ids": [
+6735
+],
+"profession": "blacksmithing",
+"teaches": "Ironforge Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (100)"
+},
+"Plans: Jade Serpentblade": {
+"ids": [
+3866
+],
+"profession": "blacksmithing",
+"teaches": "Jade Serpentblade",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (150)"
+},
+"Plans: Lionheart Helm": {
+"ids": [
+12717
+],
+"profession": "blacksmithing",
+"teaches": "Lionheart Helm",
+"quality": "EPIC",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Masterwork Stormhammer": {
+"ids": [
+12837
+],
+"profession": "blacksmithing",
+"teaches": "Masterwork Stormhammer",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Mighty Iron Hammer": {
+"ids": [
+3608
+],
+"profession": "blacksmithing",
+"teaches": "Mighty Iron Hammer",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (120)"
+},
+"Plans: Mithril Plate Shoulders": {
+"ids": [
+7991
+],
+"profession": "blacksmithing",
+"teaches": "Mithril Plate Shoulders",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (210)"
+},
+"Plans: Mithril Shield Spike": {
+"ids": [
+7976
+],
+"profession": "blacksmithing",
+"teaches": "Mithril Shield Spike",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (190)"
+},
+"Plans: Mithril Spurs": {
+"ids": [
+7989
+],
+"profession": "blacksmithing",
+"teaches": "Mithril Spurs",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (210)"
+},
+"Plans: Persuader": {
+"ids": [
+22390
+],
+"profession": "blacksmithing",
+"teaches": "Persuader",
+"quality": "EPIC",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Polished Steel Boots": {
+"ids": [
+3874
+],
+"profession": "blacksmithing",
+"teaches": "Polished Steel Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (160)"
+},
+"Plans: Radiant Belt": {
+"ids": [
+12685
+],
+"profession": "blacksmithing",
+"teaches": "Radiant Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (235)"
+},
+"Plans: Radiant Boots": {
+"ids": [
+12697
+],
+"profession": "blacksmithing",
+"teaches": "Radiant Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (265)"
+},
+"Plans: Radiant Breastplate": {
+"ids": [
+12689
+],
+"profession": "blacksmithing",
+"teaches": "Radiant Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (245)"
+},
+"Plans: Radiant Circlet": {
+"ids": [
+12702
+],
+"profession": "blacksmithing",
+"teaches": "Radiant Circlet",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (270)"
+},
+"Plans: Radiant Gloves": {
+"ids": [
+12695
+],
+"profession": "blacksmithing",
+"teaches": "Radiant Gloves",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (260)"
+},
+"Plans: Radiant Leggings": {
+"ids": [
+12713
+],
+"profession": "blacksmithing",
+"teaches": "Radiant Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (280)"
+},
+"Plans: Runed Copper Breastplate": {
+"ids": [
+2881
+],
+"profession": "blacksmithing",
+"teaches": "Runed Copper Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (55)"
+},
+"Plans: Runed Mithril Hammer": {
+"ids": [
+8028
+],
+"profession": "blacksmithing",
+"teaches": "Runed Mithril Hammer",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (220)"
+},
+"Plans: Sageblade": {
+"ids": [
+22389
+],
+"profession": "blacksmithing",
+"teaches": "Sageblade",
+"quality": "EPIC",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Searing Golden Blade": {
+"ids": [
+12261
+],
+"profession": "blacksmithing",
+"teaches": "Searing Golden Blade",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (165)"
+},
+"Plans: Serenity": {
+"ids": [
+12827
+],
+"profession": "blacksmithing",
+"teaches": "Serenity",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (260)"
+},
+"Plans: Shadow Crescent Axe": {
+"ids": [
+3869
+],
+"profession": "blacksmithing",
+"teaches": "Shadow Crescent Axe",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (175)"
+},
+"Plans: Silvered Bronze Breastplate": {
+"ids": [
+5578
+],
+"profession": "blacksmithing",
+"teaches": "Silvered Bronze Breastplate",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (105)"
+},
+"Plans: Silvered Bronze Leggings": {
+"ids": [
+10424
+],
+"profession": "blacksmithing",
+"teaches": "Silvered Bronze Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (130)"
+},
+"Plans: Silvered Bronze Shoulders": {
+"ids": [
+2882
+],
+"profession": "blacksmithing",
+"teaches": "Silvered Bronze Shoulders",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (100)"
+},
+"Plans: Steel Weapon Chain": {
+"ids": [
+6046
+],
+"profession": "blacksmithing",
+"teaches": "Steel Weapon Chain",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (165)"
+},
+"Plans: Stronghold Gauntlets": {
+"ids": [
+12720
+],
+"profession": "blacksmithing",
+"teaches": "Stronghold Gauntlets",
+"quality": "EPIC",
+"skill": "Requires Blacksmithing (300)"
+},
+"Plans: Thorium Armor": {
+"ids": [
+12682
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Armor",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (225)"
+},
+"Plans: Thorium Belt": {
+"ids": [
+12683
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Belt",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (225)"
+},
+"Plans: Thorium Boots": {
+"ids": [
+12693
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Boots",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (255)"
+},
+"Plans: Thorium Bracers": {
+"ids": [
+12684
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Bracers",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (230)"
+},
+"Plans: Thorium Helm": {
+"ids": [
+12694
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Helm",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (255)"
+},
+"Plans: Thorium Leggings": {
+"ids": [
+12704
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Leggings",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (275)"
+},
+"Plans: Thorium Shield Spike": {
+"ids": [
+12692
+],
+"profession": "blacksmithing",
+"teaches": "Thorium Shield Spike",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (250)"
+},
+"Plans: Volcanic Hammer": {
+"ids": [
+12828
+],
+"profession": "blacksmithing",
+"teaches": "Volcanic Hammer",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (265)"
+},
+"Plans: Whitesoul Helm": {
+"ids": [
+12711
+],
+"profession": "blacksmithing",
+"teaches": "Whitesoul Helm",
+"quality": "RARE",
+"skill": "Requires Blacksmithing (290)"
+},
+"Recipe: Baked Salmon": {
+"ids": [
+13949
+],
+"profession": "cooking",
+"teaches": "Baked Salmon",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
+},
+"Recipe: Beer Basted Boar Ribs": {
+"ids": [
+2889
+],
+"profession": "cooking",
+"teaches": "Beer Basted Boar Ribs",
+"quality": "COMMON",
+"skill": "Requires Cooking (25)"
+},
+"Recipe: Blood Sausage": {
+"ids": [
+3679
+],
+"profession": "cooking",
+"teaches": "Blood Sausage",
+"quality": "COMMON",
+"skill": "Requires Cooking (60)"
+},
+"Recipe: Brilliant Smallfish": {
+"ids": [
+6325
+],
+"profession": "cooking",
+"teaches": "Brilliant Smallfish",
+"quality": "COMMON",
+"skill": "Requires Cooking (1)"
+},
+"Recipe: Bristle Whisker Catfish": {
+"ids": [
+6330
+],
+"profession": "cooking",
+"teaches": "Bristle Whisker Catfish",
+"quality": "COMMON",
+"skill": "Requires Cooking (100)"
+},
+"Recipe: Clam Chowder": {
+"ids": [
+5528
+],
+"profession": "cooking",
+"teaches": "Clam Chowder",
+"quality": "COMMON",
+"skill": "Requires Cooking (90)"
+},
+"Recipe: Cleric's Elixir": {
+"ids": [
+250368
+],
+"profession": "alchemy",
+"teaches": "Cleric's Elixir",
+"quality": "COMMON",
+"skill": "Requires Alchemy (145)"
+},
+"Recipe: Cooked Crab Claw": {
+"ids": [
+2698
+],
+"profession": "cooking",
+"teaches": "Cooked Crab Claw",
+"quality": "COMMON",
+"skill": "Requires Cooking (85)"
+},
+"Recipe: Cooked Glossy Mightfish": {
+"ids": [
+13940
+],
+"profession": "cooking",
+"teaches": "Cooked Glossy Mightfish",
+"quality": "COMMON",
+"skill": "Requires Cooking (225)"
+},
+"Recipe: Crispy Bat Wing": {
+"ids": [
+12226
+],
+"profession": "cooking",
+"teaches": "Crispy Bat Wing",
+"quality": "COMMON",
+"skill": "Requires Cooking (1)"
+},
+"Recipe: Crispy Lizard Tail": {
+"ids": [
+5488
+],
+"profession": "cooking",
+"teaches": "Crispy Lizard Tail",
+"quality": "COMMON",
+"skill": "Requires Cooking (100)"
+},
+"Recipe: Crocolisk Gumbo": {
+"ids": [
+3681
+],
+"profession": "cooking",
+"teaches": "Crocolisk Gumbo",
+"quality": "COMMON",
+"skill": "Requires Cooking (120)"
+},
+"Recipe: Crocolisk Steak": {
+"ids": [
+3678
+],
+"profession": "cooking",
+"teaches": "Crocolisk Steak",
+"quality": "COMMON",
+"skill": "Requires Cooking (80)"
+},
+"Recipe: Curiously Tasty Omelet": {
+"ids": [
+3682
+],
+"profession": "cooking",
+"teaches": "Curiously Tasty Omelet",
+"quality": "COMMON",
+"skill": "Requires Cooking (130)"
+},
+"Recipe: Dig Rat Stew": {
+"ids": [
+5487
+],
+"profession": "cooking",
+"teaches": "Dig Rat Stew",
+"quality": "COMMON",
+"skill": "Requires Cooking (90)"
+},
+"Recipe: Dragonbreath Chili": {
+"ids": [
+12239
+],
+"profession": "cooking",
+"teaches": "Dragonbreath Chili",
+"quality": "COMMON",
+"skill": "Requires Cooking (200)"
+},
+"Recipe: Draught of Dream Vision": {
+"ids": [
+9297
+],
+"profession": "alchemy",
+"teaches": "Draught of Dream Vision",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (240)"
+},
+"Recipe: Elixir of Brute Force": {
+"ids": [
+13481
+],
+"profession": "alchemy",
+"teaches": "Elixir of Brute Force",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Elixir of Detect Lesser Invisibility": {
+"ids": [
+3832
+],
+"profession": "alchemy",
+"teaches": "Elixir of Detect Lesser Invisibility",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (195)"
+},
+"Recipe: Elixir of Fortitude": {
+"ids": [
+250370
+],
+"profession": "alchemy",
+"teaches": "Elixir of Fortitude",
+"quality": "COMMON",
+"skill": "Requires Alchemy (150)"
+},
+"Recipe: Elixir of Giant Growth": {
+"ids": [
+6663
+],
+"profession": "alchemy",
+"teaches": "Elixir of Giant Growth",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (90)"
+},
+"Recipe: Elixir of Giants": {
+"ids": [
+9298
+],
+"profession": "alchemy",
+"teaches": "Elixir of Giants",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (245)"
+},
+"Recipe: Elixir of Holy Power": {
+"ids": [
+21547
+],
+"profession": "alchemy",
+"teaches": "Elixir of Holy Power",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (250)"
+},
+"Recipe: Elixir of Intellect": {
+"ids": [
+250389
+],
+"profession": "alchemy",
+"teaches": "Elixir of Intellect",
+"quality": "COMMON",
+"skill": "Requires Alchemy (135)"
+},
+"Recipe: Elixir of Lesser Agility": {
+"ids": [
+3396
+],
+"profession": "alchemy",
+"teaches": "Elixir of Lesser Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (140)"
+},
+"Recipe: Elixir of Lesser Fortitude": {
+"ids": [
+3830
+],
+"profession": "alchemy",
+"teaches": "Elixir of Lesser Fortitude",
+"quality": "COMMON",
+"skill": "Requires Alchemy (175)"
+},
+"Recipe: Elixir of Minor Agility": {
+"ids": [
+2553
+],
+"profession": "alchemy",
+"teaches": "Elixir of Minor Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (50)"
+},
+"Recipe: Elixir of Minor Spirit": {
+"ids": [
+250380
+],
+"profession": "alchemy",
+"teaches": "Elixir of Minor Spirit",
+"quality": "COMMON",
+"skill": "Requires Alchemy (15)"
+},
+"Recipe: Elixir of Ogre's Strength": {
+"ids": [
+6211
+],
+"profession": "alchemy",
+"teaches": "Elixir of Ogre's Strength",
+"quality": "COMMON",
+"skill": "Requires Alchemy (150)"
+},
+"Recipe: Elixir of Shadow Power": {
+"ids": [
+9301
+],
+"profession": "alchemy",
+"teaches": "Elixir of Shadow Power",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (250)"
+},
+"Recipe: Elixir of Spirit": {
+"ids": [
+250382
+],
+"profession": "alchemy",
+"teaches": "Elixir of Spirit",
+"quality": "COMMON",
+"skill": "Requires Alchemy (115)"
+},
+"Recipe: Elixir of Strength": {
+"ids": [
+250385
+],
+"profession": "alchemy",
+"teaches": "Elixir of Strength",
+"quality": "COMMON",
+"skill": "Requires Alchemy (150)"
+},
+"Recipe: Elixir of Superior Defense": {
+"ids": [
+13478
+],
+"profession": "alchemy",
+"teaches": "Elixir of Superior Defense",
+"quality": "COMMON",
+"skill": "Requires Alchemy (265)"
+},
+"Recipe: Elixir of the Mongoose": {
+"ids": [
+13491
+],
+"profession": "alchemy",
+"teaches": "Elixir of the Mongoose",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (280)"
+},
+"Recipe: Elixir of the Sages": {
+"ids": [
+13479
+],
+"profession": "alchemy",
+"teaches": "Elixir of the Sages",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (270)"
+},
+"Recipe: Filet of Redgill": {
+"ids": [
+13941
+],
+"profession": "cooking",
+"teaches": "Filet of Redgill",
+"quality": "COMMON",
+"skill": "Requires Cooking (225)"
+},
+"Recipe: Fillet of Frenzy": {
+"ids": [
+5485
+],
+"profession": "cooking",
+"teaches": "Fillet of Frenzy",
+"quality": "COMMON",
+"skill": "Requires Cooking (50)"
+},
+"Recipe: Flask of Chromatic Resistance": {
+"ids": [
+13522
+],
+"profession": "alchemy",
+"teaches": "Flask of Chromatic Resistance",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (300)"
+},
+"Recipe: Flask of Distilled Wisdom": {
+"ids": [
+13520
+],
+"profession": "alchemy",
+"teaches": "Flask of Distilled Wisdom",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (300)"
+},
+"Recipe: Flask of Petrification": {
+"ids": [
+13518
+],
+"profession": "alchemy",
+"teaches": "Flask of Petrification",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (300)"
+},
+"Recipe: Flask of Supreme Power": {
+"ids": [
+13521
+],
+"profession": "alchemy",
+"teaches": "Flask of Supreme Power",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (300)"
+},
+"Recipe: Flask of the Titans": {
+"ids": [
+13519
+],
+"profession": "alchemy",
+"teaches": "Flask of the Titans",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (300)"
+},
+"Recipe: Free Action Potion": {
+"ids": [
+5642
+],
+"profession": "alchemy",
+"teaches": "Free Action Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (150)"
+},
+"Recipe: Giant Clam Scorcho": {
+"ids": [
+6039
+],
+"profession": "cooking",
+"teaches": "Giant Clam Scorcho",
+"quality": "COMMON",
+"skill": "Requires Cooking (175)"
+},
+"Recipe: Gift of Arthas": {
+"ids": [
+9296
+],
+"profession": "alchemy",
+"teaches": "Gift of Arthas",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (240)"
+},
+"Recipe: Goblin Rocket Fuel": {
+"ids": [
+10644
+],
+"profession": "alchemy",
+"teaches": "Goblin Rocket Fuel",
+"quality": "COMMON",
+"skill": "Requires Alchemy (210)"
+},
+"Recipe: Gooey Spider Cake": {
+"ids": [
+3683
+],
+"profession": "cooking",
+"teaches": "Gooey Spider Cake",
+"quality": "COMMON",
+"skill": "Requires Cooking (110)"
+},
+"Recipe: Goretusk Liver Pie": {
+"ids": [
+2697
+],
+"profession": "cooking",
+"teaches": "Goretusk Liver Pie",
+"quality": "COMMON",
+"skill": "Requires Cooking (50)"
+},
+"Recipe: Great Rage Potion": {
+"ids": [
+5643
+],
+"profession": "alchemy",
+"teaches": "Great Rage Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (175)"
+},
+"Recipe: Greater Arcane Elixir": {
+"ids": [
+13493
+],
+"profession": "alchemy",
+"teaches": "Greater Arcane Elixir",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (285)"
+},
+"Recipe: Greater Arcane Protection Potion": {
+"ids": [
+13497
+],
+"profession": "alchemy",
+"teaches": "Greater Arcane Protection Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (290)"
+},
+"Recipe: Greater Fire Protection Potion": {
+"ids": [
+13494
+],
+"profession": "alchemy",
+"teaches": "Greater Fire Protection Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (290)"
+},
+"Recipe: Greater Frost Protection Potion": {
+"ids": [
+13495
+],
+"profession": "alchemy",
+"teaches": "Greater Frost Protection Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (290)"
+},
+"Recipe: Greater Nature Protection Potion": {
+"ids": [
+13496
+],
+"profession": "alchemy",
+"teaches": "Greater Nature Protection Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (290)"
+},
+"Recipe: Greater Shadow Protection Potion": {
+"ids": [
+13499
+],
+"profession": "alchemy",
+"teaches": "Greater Shadow Protection Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (290)"
+},
+"Recipe: Greater Stoneshield Potion": {
+"ids": [
+13490
+],
+"profession": "alchemy",
+"teaches": "Greater Stoneshield Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (280)"
+},
+"Recipe: Grilled Squid": {
+"ids": [
+13942
+],
+"profession": "cooking",
+"teaches": "Grilled Squid",
+"quality": "COMMON",
+"skill": "Requires Cooking (240)"
+},
+"Recipe: Heavy Crocolisk Stew": {
+"ids": [
+20075
+],
+"profession": "cooking",
+"teaches": "Heavy Crocolisk Stew",
+"quality": "COMMON",
+"skill": "Requires Cooking (150)"
+},
+"Recipe: Hot Smoked Bass": {
+"ids": [
+13943
+],
+"profession": "cooking",
+"teaches": "Hot Smoked Bass",
+"quality": "COMMON",
+"skill": "Requires Cooking (240)"
+},
+"Recipe: Invisibility Potion": {
+"ids": [
+9295
+],
+"profession": "alchemy",
+"teaches": "Invisibility Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (235)"
+},
+"Recipe: Kaldorei Spider Kabob": {
+"ids": [
+5482
+],
+"profession": "cooking",
+"teaches": "Kaldorei Spider Kabob",
+"quality": "COMMON",
+"skill": "Requires Cooking (10)"
+},
+"Recipe: Lesser Frenzy Potion": {
+"ids": [
+250983
+],
+"profession": "alchemy",
+"teaches": "Lesser Frenzy Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (90)"
+},
+"Recipe: Lesser Mender's Potion": {
+"ids": [
+250989
+],
+"profession": "alchemy",
+"teaches": "Lesser Mender's Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (80)"
+},
+"Recipe: Lesser Spellblasting Potion": {
+"ids": [
+250977
+],
+"profession": "alchemy",
+"teaches": "Lesser Spellblasting Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (85)"
+},
+"Recipe: Lesser Stoneshield Potion": {
+"ids": [
+4624
+],
+"profession": "alchemy",
+"teaches": "Lesser Stoneshield Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (215)"
+},
+"Recipe: Limited Invulnerability Potion": {
+"ids": [
+3395
+],
+"profession": "alchemy",
+"teaches": "Limited Invulnerability Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (250)"
+},
+"Recipe: Lobster Stew": {
+"ids": [
+13947
+],
+"profession": "cooking",
+"teaches": "Lobster Stew",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
+},
+"Recipe: Loch Frenzy Delight": {
+"ids": [
+6329
+],
+"profession": "cooking",
+"teaches": "Loch Frenzy Delight",
+"quality": "COMMON",
+"skill": "Requires Cooking (50)"
+},
+"Recipe: Longjaw Mud Snapper": {
+"ids": [
+6328
+],
+"profession": "cooking",
+"teaches": "Longjaw Mud Snapper",
+"quality": "COMMON",
+"skill": "Requires Cooking (50)"
+},
+"Recipe: Magic Resistance Potion": {
+"ids": [
+9293
+],
+"profession": "alchemy",
+"teaches": "Magic Resistance Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (210)"
+},
+"Recipe: Major Rejuvenation Potion": {
+"ids": [
+18257
+],
+"profession": "alchemy",
+"teaches": "Major Rejuvenation Potion",
+"quality": "RARE",
+"skill": "Requires Alchemy (300)"
+},
+"Recipe: Mightfish Steak": {
+"ids": [
+13948
+],
+"profession": "cooking",
+"teaches": "Mightfish Steak",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
+},
+"Recipe: Mighty Rage Potion": {
+"ids": [
+13476
+],
+"profession": "alchemy",
+"teaches": "Mighty Rage Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (255)"
+},
+"Recipe: Minor Cleric's Elixir": {
+"ids": [
+250366
+],
+"profession": "alchemy",
+"teaches": "Minor Cleric's Elixir",
+"quality": "COMMON",
+"skill": "Requires Alchemy (45)"
+},
+"Recipe: Minor Frenzy Potion": {
+"ids": [
+250982
+],
+"profession": "alchemy",
+"teaches": "Minor Frenzy Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (40)"
+},
+"Recipe: Minor Mageblood Elixir": {
+"ids": [
+250375
+],
+"profession": "alchemy",
+"teaches": "Minor Mageblood Elixir",
+"quality": "COMMON",
+"skill": "Requires Alchemy (25)"
+},
+"Recipe: Minor Magic Resistance Potion": {
+"ids": [
+3393
+],
+"profession": "alchemy",
+"teaches": "Minor Magic Resistance Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (110)"
+},
+"Recipe: Minor Mender's Potion": {
+"ids": [
+250988
+],
+"profession": "alchemy",
+"teaches": "Minor Mender's Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (30)"
+},
+"Recipe: Minor Spellblasting Potion": {
+"ids": [
+250976
+],
+"profession": "alchemy",
+"teaches": "Minor Spellblasting Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (35)"
+},
+"Recipe: Mithril Head Trout": {
+"ids": [
+17062
+],
+"profession": "cooking",
+"teaches": "Mithril Head Trout",
+"quality": "COMMON",
+"skill": "Requires Cooking (175)"
+},
+"Recipe: Monster Omelet": {
+"ids": [
+16110
+],
+"profession": "cooking",
+"teaches": "Monster Omelet",
+"quality": "COMMON",
+"skill": "Requires Cooking (225)"
+},
+"Recipe: Murloc Fin Soup": {
+"ids": [
+3680
+],
+"profession": "cooking",
+"teaches": "Murloc Fin Soup",
+"quality": "COMMON",
+"skill": "Requires Cooking (90)"
+},
+"Recipe: Nightfin Soup": {
+"ids": [
+13945
+],
+"profession": "cooking",
+"teaches": "Nightfin Soup",
+"quality": "COMMON",
+"skill": "Requires Cooking (250)"
+},
+"Recipe: Philosopher's Stone": {
+"ids": [
+9303
+],
+"profession": "alchemy",
+"teaches": "Philosopher's Stone",
+"quality": "COMMON",
+"skill": "Requires Alchemy (225)"
+},
+"Recipe: Pincer Bites": {
+"ids": [
+263513
+],
+"profession": "cooking",
+"teaches": "Pincer Bites",
+"quality": "COMMON",
+"skill": "Requires Cooking (35)"
+},
+"Recipe: Poached Sunscale Salmon": {
+"ids": [
+13946
+],
+"profession": "cooking",
+"teaches": "Poached Sunscale Salmon",
+"quality": "COMMON",
+"skill": "Requires Cooking (250)"
+},
+"Recipe: Potion of Predatory Senses": {
+"ids": [
+250363
+],
+"profession": "alchemy",
+"teaches": "Potion of Predatory Senses",
+"quality": "COMMON",
+"skill": "Requires Alchemy (195)"
+},
+"Recipe: Rage Potion": {
+"ids": [
+5640
+],
+"profession": "alchemy",
+"teaches": "Rage Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (60)"
+},
+"Recipe: Rainbow Fin Albacore": {
+"ids": [
+6368
+],
+"profession": "cooking",
+"teaches": "Rainbow Fin Albacore",
+"quality": "COMMON",
+"skill": "Requires Cooking (50)"
+},
+"Recipe: Redridge Goulash": {
+"ids": [
+2699
+],
+"profession": "cooking",
+"teaches": "Redridge Goulash",
+"quality": "COMMON",
+"skill": "Requires Cooking (100)"
+},
+"Recipe: Roasted Kodo Meat": {
+"ids": [
+5484
+],
+"profession": "cooking",
+"teaches": "Roasted Kodo Meat",
+"quality": "COMMON",
+"skill": "Requires Cooking (35)"
+},
+"Recipe: Rockscale Cod": {
+"ids": [
+6369
+],
+"profession": "cooking",
+"teaches": "Rockscale Cod",
+"quality": "COMMON",
+"skill": "Requires Cooking (175)"
+},
+"Recipe: Sagefish Delight": {
+"ids": [
+21219
+],
+"profession": "cooking",
+"teaches": "Sagefish Delight",
+"quality": "COMMON",
+"skill": "Requires Cooking (175)"
+},
+"Recipe: Savory Deviate Delight": {
+"ids": [
+6661
+],
+"profession": "cooking",
+"teaches": "Savory Deviate Delight",
+"quality": "UNCOMMON",
+"skill": "Requires Cooking (85)"
+},
+"Recipe: Savory Whimsyfin Delight": {
+"ids": [
+251526
+],
+"profession": "cooking",
+"teaches": "Savory Whimsyfin Delight",
+"quality": "UNCOMMON",
+"skill": "Requires Cooking (85)"
+},
+"Recipe: Scorpid Surprise": {
+"ids": [
+5483
+],
+"profession": "cooking",
+"teaches": "Scorpid Surprise",
+"quality": "COMMON",
+"skill": "Requires Cooking (20)"
+},
+"Recipe: Seasoned Wolf Kabob": {
+"ids": [
+2701
+],
+"profession": "cooking",
+"teaches": "Seasoned Wolf Kabob",
+"quality": "COMMON",
+"skill": "Requires Cooking (100)"
+},
+"Recipe: Skywall Souffle": {
+"ids": [
+263511
+],
+"profession": "cooking",
+"teaches": "Skywall Souffle",
+"quality": "COMMON",
+"skill": "Requires Cooking (25)"
+},
+"Recipe: Slitherskin Mackerel": {
+"ids": [
+6326
+],
+"profession": "cooking",
+"teaches": "Slitherskin Mackerel",
+"quality": "COMMON",
+"skill": "Requires Cooking (1)"
+},
+"Recipe: Smoked Bear Meat": {
+"ids": [
+6892
+],
+"profession": "cooking",
+"teaches": "Smoked Bear Meat",
+"quality": "COMMON",
+"skill": "Requires Cooking (40)"
+},
+"Recipe: Smoked Sagefish": {
+"ids": [
+21099
+],
+"profession": "cooking",
+"teaches": "Smoked Sagefish",
+"quality": "COMMON",
+"skill": "Requires Cooking (80)"
+},
+"Recipe: Soothing Turtle Bisque": {
+"ids": [
+3737
+],
+"profession": "cooking",
+"teaches": "Soothing Turtle Bisque",
+"quality": "COMMON",
+"skill": "Requires Cooking (175)"
+},
+"Recipe: Spiced Chili Crab": {
+"ids": [
+16111
+],
+"profession": "cooking",
+"teaches": "Spiced Chili Crab",
+"quality": "COMMON",
+"skill": "Requires Cooking (225)"
+},
+"Recipe: Spotted Yellowtail": {
+"ids": [
+13939
+],
+"profession": "cooking",
+"teaches": "Spotted Yellowtail",
+"quality": "COMMON",
+"skill": "Requires Cooking (225)"
+},
+"Recipe: Strider Stew": {
+"ids": [
+5486
+],
+"profession": "cooking",
+"teaches": "Strider Stew",
+"quality": "COMMON",
+"skill": "Requires Cooking (50)"
+},
+"Recipe: Succulent Pork Ribs": {
+"ids": [
+2700
+],
+"profession": "cooking",
+"teaches": "Succulent Pork Ribs",
+"quality": "COMMON",
+"skill": "Requires Cooking (110)"
+},
+"Recipe: Superior Frenzy Potion": {
+"ids": [
+250986
+],
+"profession": "alchemy",
+"teaches": "Superior Frenzy Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (240)"
+},
+"Recipe: Superior Mana Potion": {
+"ids": [
+13477
+],
+"profession": "alchemy",
+"teaches": "Superior Mana Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (260)"
+},
+"Recipe: Superior Mender's Potion": {
+"ids": [
+250992
+],
+"profession": "alchemy",
+"teaches": "Superior Mender's Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (230)"
+},
+"Recipe: Superior Spellblasting Potion": {
+"ids": [
+250980
+],
+"profession": "alchemy",
+"teaches": "Superior Spellblasting Potion",
+"quality": "COMMON",
+"skill": "Requires Alchemy (235)"
+},
+"Recipe: Swiftness Potion": {
+"ids": [
+2555
+],
+"profession": "alchemy",
+"teaches": "Swiftness Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (60)"
+},
+"Recipe: Tasty Lion Steak": {
+"ids": [
+3736
+],
+"profession": "cooking",
+"teaches": "Tasty Lion Steak",
+"quality": "COMMON",
+"skill": "Requires Cooking (150)"
+},
+"Recipe: Tender Wolf Steak": {
+"ids": [
+18046
+],
+"profession": "cooking",
+"teaches": "Tender Wolf Steak",
+"quality": "COMMON",
+"skill": "Requires Cooking (225)"
+},
+"Recipe: Transmute Arcanite": {
+"ids": [
+12958
+],
+"profession": "alchemy",
+"teaches": "Transmute Arcanite",
+"quality": "COMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Transmute Earth to Life": {
+"ids": [
+13489
+],
+"profession": "alchemy",
+"teaches": "Transmute Earth to Life",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Transmute Iron to Gold": {
+"ids": [
+9304
+],
+"profession": "alchemy",
+"teaches": "Transmute Iron to Gold",
+"quality": "COMMON",
+"skill": "Requires Alchemy (225)"
+},
+"Recipe: Transmute Legionite": {
+"ids": [
+284871
+],
+"profession": "alchemy",
+"teaches": "Transmute Legionite",
+"quality": "COMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Transmute Life to Earth": {
+"ids": [
+13488
+],
+"profession": "alchemy",
+"teaches": "Transmute Life to Earth",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Transmute Undeath to Water": {
+"ids": [
+13486
+],
+"profession": "alchemy",
+"teaches": "Transmute Undeath to Water",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Transmute Water to Undeath": {
+"ids": [
+13487
+],
+"profession": "alchemy",
+"teaches": "Transmute Water to Undeath",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (275)"
+},
+"Recipe: Troll's Blood Elixir": {
+"ids": [
+3831
+],
+"profession": "alchemy",
+"teaches": "Troll's Blood Elixir",
+"quality": "COMMON",
+"skill": "Requires Alchemy (180)"
+},
+"Recipe: Westfall Stew": {
+"ids": [
+728
+],
+"profession": "cooking",
+"teaches": "Westfall Stew",
+"quality": "COMMON",
+"skill": "Requires Cooking (75)"
+},
+"Recipe: Wildvine Potion": {
+"ids": [
+9294
+],
+"profession": "alchemy",
+"teaches": "Wildvine Potion",
+"quality": "UNCOMMON",
+"skill": "Requires Alchemy (225)"
+},
+"Schematic: Arcane Bomb": {
+"ids": [
+16055
+],
+"profession": "engineering",
+"teaches": "Arcane Bomb",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: Arcanite Dragonling": {
+"ids": [
+16054
+],
+"profession": "engineering",
+"teaches": "Arcanite Dragonling",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: Blue Firework": {
+"ids": [
+18649
+],
+"profession": "engineering",
+"teaches": "Blue Firework",
+"quality": "COMMON",
+"skill": "Requires Engineering (150)"
+},
+"Schematic: Bright-Eye Goggles": {
+"ids": [
+10601
+],
+"profession": "engineering",
+"teaches": "Bright-Eye Goggles",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (175)"
+},
+"Schematic: Catseye Ultra Goggles": {
+"ids": [
+10603
+],
+"profession": "engineering",
+"teaches": "Catseye Ultra Goggles",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (220)"
+},
+"Schematic: Craftsman's Monocle": {
+"ids": [
+4415
+],
+"profession": "engineering",
+"teaches": "Craftsman's Monocle",
+"quality": "RARE",
+"skill": "Requires Engineering (185)"
+},
+"Schematic: Dark Iron Bomb": {
+"ids": [
+16049
+],
+"profession": "engineering",
+"teaches": "Dark Iron Bomb",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (285)"
+},
+"Schematic: Dark Iron Rifle": {
+"ids": [
+16048
+],
+"profession": "engineering",
+"teaches": "Dark Iron Rifle",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (275)"
+},
+"Schematic: Discombobulator Ray": {
+"ids": [
+4413
+],
+"profession": "engineering",
+"teaches": "Discombobulator Ray",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (160)"
+},
+"Schematic: EZ and SAF Field Transporter: Mt. Hyjal": {
+"ids": [
+264231
+],
+"profession": "engineering",
+"teaches": "EZ and SAF Field Transporter: Mt. Hyjal",
+"quality": "COMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: EZ-Thro Bronze Mortar": {
+"ids": [
+264212
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Bronze Mortar",
+"quality": "COMMON",
+"skill": "Requires Engineering (190)"
+},
+"Schematic: EZ-Thro Copper Bomb XL": {
+"ids": [
+264205
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Copper Bomb XL",
+"quality": "COMMON",
+"skill": "Requires Engineering (130)"
+},
+"Schematic: EZ-Thro Dark Bomb": {
+"ids": [
+264227
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Dark Bomb",
+"quality": "COMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: EZ-Thro Dynamite": {
+"ids": [
+6716
+],
+"profession": "engineering",
+"teaches": "Ez-Thro Dynamite",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (100)"
+},
+"Schematic: EZ-Thro Field Transporter: Gadgetzan": {
+"ids": [
+264229
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Field Transporter: Gadgetzan",
+"quality": "COMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: EZ-Thro Fireproof Fuse": {
+"ids": [
+264211
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Fireproof Fuse",
+"quality": "COMMON",
+"skill": "Requires Engineering (190)"
+},
+"Schematic: EZ-Thro Grenade": {
+"ids": [
+264213
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Grenade",
+"quality": "COMMON",
+"skill": "Requires Engineering (200)"
+},
+"Schematic: EZ-Thro Mana Bomb": {
+"ids": [
+264228
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Mana Bomb",
+"quality": "COMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: EZ-Thro Shell": {
+"ids": [
+264225
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Shell",
+"quality": "COMMON",
+"skill": "Requires Engineering (285)"
+},
+"Schematic: EZ-Thro Thorium Grenade": {
+"ids": [
+264226
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Thorium Grenade",
+"quality": "COMMON",
+"skill": "Requires Engineering (285)"
+},
+"Schematic: EZ-Thro Tru-Trigger": {
+"ids": [
+264218
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Tru-Trigger",
+"quality": "COMMON",
+"skill": "Requires Engineering (240)"
+},
+"Schematic: EZ-Thro Wrap": {
+"ids": [
+264204
+],
+"profession": "engineering",
+"teaches": "EZ-Thro Wrap",
+"quality": "COMMON",
+"skill": "Requires Engineering (100)"
+},
+"Schematic: Flame Deflector": {
+"ids": [
+4411
+],
+"profession": "engineering",
+"teaches": "Flame Deflector",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (125)"
+},
+"Schematic: Flash Bomb": {
+"ids": [
+6672
+],
+"profession": "engineering",
+"teaches": "Flash Bomb",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (185)"
+},
+"Schematic: Flawless Arcanite Rifle": {
+"ids": [
+16056
+],
+"profession": "engineering",
+"teaches": "Flawless Arcanite Rifle",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: Gnomish Alarm-O-Bot": {
+"ids": [
+18654
+],
+"profession": "engineering",
+"teaches": "Gnomish Alarm-O-Bot",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (265)"
+},
+"Schematic: Goblin Jumper Cables XL": {
+"ids": [
+18653
+],
+"profession": "engineering",
+"teaches": "Goblin Jumper Cables XL",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (265)"
+},
+"Schematic: Goblin Land Mine": {
+"ids": [
+4416
+],
+"profession": "engineering",
+"teaches": "Goblin Land Mine",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (195)"
+},
+"Schematic: Hyper-Radiant Flame Reflector": {
+"ids": [
+18657
+],
+"profession": "engineering",
+"teaches": "Hyper-Radiant Flame Reflector",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (290)"
+},
+"Schematic: Large Seaforium Charge": {
+"ids": [
+4417
+],
+"profession": "engineering",
+"teaches": "Large Seaforium Charge",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (200)"
+},
+"Schematic: Lifelike Mechanical Toad": {
+"ids": [
+16044
+],
+"profession": "engineering",
+"teaches": "Lifelike Mechanical Toad",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (265)"
+},
+"Schematic: Major Recombobulator": {
+"ids": [
+18655
+],
+"profession": "engineering",
+"teaches": "Major Recombobulator",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (275)"
+},
+"Schematic: Master Engineer's Goggles": {
+"ids": [
+16053
+],
+"profession": "engineering",
+"teaches": "Master Engineer's Goggles",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (290)"
+},
+"Schematic: Mechanical Dragonling": {
+"ids": [
+13311
+],
+"profession": "engineering",
+"teaches": "Mechanical Dragonling",
+"quality": "COMMON",
+"skill": "Requires Engineering (200)"
+},
+"Schematic: Mechanical Squirrel": {
+"ids": [
+4408
+],
+"profession": "engineering",
+"teaches": "Mechanical Squirrel Box",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (75)"
+},
+"Schematic: Minor Recombobulator": {
+"ids": [
+14639
+],
+"profession": "engineering",
+"teaches": "Minor Recombobulator",
+"quality": "COMMON",
+"skill": "Requires Engineering (140)"
+},
+"Schematic: Mithril Heavy-bore Rifle": {
+"ids": [
+10604
+],
+"profession": "engineering",
+"teaches": "Mithril Heavy-bore Rifle",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (220)"
+},
+"Schematic: Mithril Mechanical Dragonling": {
+"ids": [
+10609
+],
+"profession": "engineering",
+"teaches": "Mithril Mechanical Dragonling",
+"quality": "COMMON",
+"skill": "Requires Engineering (250)"
+},
+"Schematic: Moonsight Rifle": {
+"ids": [
+4412
+],
+"profession": "engineering",
+"teaches": "Moonsight Rifle",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (145)"
+},
+"Schematic: No Slip SAF-T Padding": {
+"ids": [
+264206
+],
+"profession": "engineering",
+"teaches": "No Slip SAF-T Padding",
+"quality": "COMMON",
+"skill": "Requires Engineering (145)"
+},
+"Schematic: Parachute Cloak": {
+"ids": [
+10606
+],
+"profession": "engineering",
+"teaches": "Parachute Cloak",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (225)"
+},
+"Schematic: Portable Bronze Mortar": {
+"ids": [
+4414
+],
+"profession": "engineering",
+"teaches": "Portable Bronze Mortar",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (165)"
+},
+"Schematic: Powerful Seaforium Charge": {
+"ids": [
+18656
+],
+"profession": "engineering",
+"teaches": "Powerful Seaforium Charge",
+"quality": "COMMON",
+"skill": "Requires Engineering (275)"
+},
+"Schematic: Red Firework": {
+"ids": [
+18647
+],
+"profession": "engineering",
+"teaches": "Red Firework",
+"quality": "COMMON",
+"skill": "Requires Engineering (150)"
+},
+"Schematic: SAF-T Bell": {
+"ids": [
+264209
+],
+"profession": "engineering",
+"teaches": "SAF-T Bell",
+"quality": "COMMON",
+"skill": "Requires Engineering (175)"
+},
+"Schematic: SAF-T Bomb": {
+"ids": [
+264215
+],
+"profession": "engineering",
+"teaches": "SAF-T Bomb",
+"quality": "COMMON",
+"skill": "Requires Engineering (215)"
+},
+"Schematic: SAF-T Bronze Bomb": {
+"ids": [
+264207
+],
+"profession": "engineering",
+"teaches": "SAF-T Bronze Bomb",
+"quality": "COMMON",
+"skill": "Requires Engineering (145)"
+},
+"Schematic: SAF-T Casing": {
+"ids": [
+264214
+],
+"profession": "engineering",
+"teaches": "SAF-T Casing",
+"quality": "COMMON",
+"skill": "Requires Engineering (215)"
+},
+"Schematic: SAF-T Clever Dynamite": {
+"ids": [
+264224
+],
+"profession": "engineering",
+"teaches": "SAF-T Clever Dynamite",
+"quality": "COMMON",
+"skill": "Requires Engineering (275)"
+},
+"Schematic: SAF-T Copper Bomb": {
+"ids": [
+264203
+],
+"profession": "engineering",
+"teaches": "SAF-T Copper Bomb",
+"quality": "COMMON",
+"skill": "Requires Engineering (55)"
+},
+"Schematic: SAF-T Dynamite": {
+"ids": [
+264202
+],
+"profession": "engineering",
+"teaches": "SAF-T Dynamite",
+"quality": "COMMON",
+"skill": "Requires Engineering (25)"
+},
+"Schematic: SAF-T Emergency Ripper: Everlook": {
+"ids": [
+264230
+],
+"profession": "engineering",
+"teaches": "SAF-T Emergency Ripper: Everlook",
+"quality": "COMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: SAF-T Jumbo Dynamite": {
+"ids": [
+264208
+],
+"profession": "engineering",
+"teaches": "SAF-T Jumbo Dynamite",
+"quality": "COMMON",
+"skill": "Requires Engineering (150)"
+},
+"Schematic: SAF-T Tabs": {
+"ids": [
+264201
+],
+"profession": "engineering",
+"teaches": "SAF-T Tabs",
+"quality": "COMMON",
+"skill": "Requires Engineering (25)"
+},
+"Schematic: SAF-T Tube": {
+"ids": [
+264223
+],
+"profession": "engineering",
+"teaches": "SAF-T Tube",
+"quality": "COMMON",
+"skill": "Requires Engineering (275)"
+},
+"Schematic: Shadow Goggles": {
+"ids": [
+4410
+],
+"profession": "engineering",
+"teaches": "Shadow Goggles",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (120)"
+},
+"Schematic: Shafety Sheep": {
+"ids": [
+264210
+],
+"profession": "engineering",
+"teaches": "Shafety Sheep",
+"quality": "COMMON",
+"skill": "Requires Engineering (175)"
+},
+"Schematic: Small Seaforium Charge": {
+"ids": [
+4409
+],
+"profession": "engineering",
+"teaches": "Small Seaforium Charge",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (100)"
+},
+"Schematic: Sniper Scope": {
+"ids": [
+10608
+],
+"profession": "engineering",
+"teaches": "Sniper Scope",
+"quality": "RARE",
+"skill": "Requires Engineering (240)"
+},
+"Schematic: Spellpower Goggles Xtreme": {
+"ids": [
+10605
+],
+"profession": "engineering",
+"teaches": "Spellpower Goggles Xtreme",
+"quality": "RARE",
+"skill": "Requires Engineering (225)"
+},
+"Schematic: Spellpower Goggles Xtreme Plus": {
+"ids": [
+16045
+],
+"profession": "engineering",
+"teaches": "Spellpower Goggles Xtreme Plus",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (270)"
+},
+"Schematic: Thorium Grenade": {
+"ids": [
+16041
+],
+"profession": "engineering",
+"teaches": "Thorium Grenade",
+"quality": "COMMON",
+"skill": "Requires Engineering (260)"
+},
+"Schematic: Thorium Rifle": {
+"ids": [
+16043
+],
+"profession": "engineering",
+"teaches": "Thorium Rifle",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (260)"
+},
+"Schematic: Thorium Shells": {
+"ids": [
+16051
+],
+"profession": "engineering",
+"teaches": "Thorium Shells",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (285)"
+},
+"Schematic: Thorium Widget": {
+"ids": [
+16042
+],
+"profession": "engineering",
+"teaches": "Thorium Widget",
+"quality": "COMMON",
+"skill": "Requires Engineering (260)"
+},
+"Schematic: Tru-Trigger Frag Bomb": {
+"ids": [
+264219
+],
+"profession": "engineering",
+"teaches": "Tru-Trigger Frag Bomb",
+"quality": "COMMON",
+"skill": "Requires Engineering (240)"
+},
+"Schematic: Ultra-Flash Shadow Reflector": {
+"ids": [
+18658
+],
+"profession": "engineering",
+"teaches": "Ultra-Flash Shadow Reflector",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (300)"
+},
+"Schematic: Unsanctified Grenade": {
+"ids": [
+284870
+],
+"profession": "engineering",
+"teaches": "Unsanctified Grenade",
+"quality": "COMMON",
+"skill": "Requires Engineering (260)"
+},
+"Schematic: Voice Amplification Modulator": {
+"ids": [
+16052
+],
+"profession": "engineering",
+"teaches": "Voice Amplification Modulator",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (290)"
+},
+"Schematic: World Enlarger": {
+"ids": [
+18661
+],
+"profession": "engineering",
+"teaches": "World Enlarger",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (260)"
+}
+}
+}
