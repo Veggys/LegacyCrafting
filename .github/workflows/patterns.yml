@@ -1,0 +1,32 @@
+name: Pattern list
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 9 * * 1'   # weekly: pick up newly listed patterns
+  push:
+    branches: [main]
+    paths: ['tools/patterns_fetch.py', '.github/workflows/patterns.yml']
+permissions:
+  contents: write
+concurrency:
+  group: patterns
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find recipe items on the auction houses
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: python3 tools/patterns_fetch.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/patterns.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Pattern list from Blizzard API"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
