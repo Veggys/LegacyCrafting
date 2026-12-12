@@ -393,6 +393,19 @@ def main():
     updated = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     D["updated"] = updated  # UTC time of this page update
     D["flips"] = flips_out
+    # Each pattern's lowest price on the other auction houses, to spot listings priced far above the norm
+    mins = {}
+    for hk2, v in pub.items():
+        for nm, pr in (v.get("patterns") or {}).items():
+            if pr.get("min"):
+                mins.setdefault(nm, []).append((hk2, pr["min"]))
+    for hk2, v in pub.items():
+        for nm, pr in (v.get("patterns") or {}).items():
+            others = sorted(m for h, m in mins.get(nm, []) if h != hk2)
+            if others:
+                k = len(others)
+                pr["otherMarketsMedian"] = others[k // 2] if k % 2 else (others[k // 2 - 1] + others[k // 2]) // 2
+                pr["otherMarkets"] = k
     HX.write_files(pub, updated, names)
     blk = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
     page = page[:m.start(2)] + blk + page[m.end(2):]

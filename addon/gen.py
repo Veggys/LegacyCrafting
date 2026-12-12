@@ -829,7 +829,7 @@ market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-
   <p class="mkintro">Items that sell at least 10 a day and whose cheapest listing is at or below 75% of their 7-day median price, with at least 1s profit each and at least 5g in total. The total counts the cheap listings or a day's sales, whichever is smaller. Buy the cheap ones and relist near the median. Profit is per item after the 5% auction cut, before the deposit, and assumes the price returns to its median, which it may not.</p>
   <div class="flips" id="flips"><div class="flipsbody"></div><p class="flipbar"><button type="button" class="crmore" id="flipcopy" hidden>Copy Auctionator list</button> <span class="muted" id="flipmsg" role="status"></span></p></div>
   <h3>Patterns and plans</h3>
-  <p class="mkintro">Recipe items for sale on this auction house, most expensive first, with their price over the last 30 days. The percentage compares the lowest listing with the 30-day median. Where the Crafting tab knows the craft, the last column shows how many crafts it takes for the profit to cover the pattern, buying materials at today's prices.</p>
+  <p class="mkintro">Recipe items for sale on this auction house, most valuable first, with their price over the last 30 days. Most valuable means the 30-day median, or while history builds, the lower of the lowest listing and its usual price on the other auction houses. The percentage compares the lowest listing with the 30-day median, and a red note marks a listing at three or more times what the pattern costs elsewhere. Where the Crafting tab knows the craft, the last column shows how many crafts it takes for the profit to cover the pattern, buying materials at today's prices.</p>
   <div class="patterns" id="patterns"><div class="crmode patprof" id="patprof" role="group" aria-label="Profession"></div><div class="patbody"></div><p class="flipbar"><button type="button" class="crmore" id="patmore" hidden>Show all</button></p></div>
   <h3>Leveling materials</h3>
   <p class="mkintro">Materials the profession leveling guides use, compared with their average over the last week.</p>
@@ -1484,6 +1484,9 @@ script = '''<script>
     fetch(url).then(r=>r.ok?r.json():Promise.reject(r.status)).then(doc=>{patCache[url]=doc;go(doc)})
       .catch(()=>{box.innerHTML='<p class="muted">Pattern prices didn’t load. Refresh the page to try again.</p>';box.dataset.ready='1'});
   }
+  // Typical price: the 30-day median once there are 3 days of history; until then the lower of the lowest
+  // listing and the other auction houses' price, so one hopeful listing doesn't top the list
+  function patTypical(p){const cur=p.min||p.price;if(p.median30&&p.days30>=3)return p.median30;return p.otherMarketsMedian?Math.min(cur,p.otherMarketsMedian):cur}
   function drawPatterns(doc,m){
     const box=document.querySelector('#patterns .patbody'),chips=document.getElementById('patprof'),more=document.getElementById('patmore');
     const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -1491,7 +1494,7 @@ script = '''<script>
     const profs=Object.keys(PATN).filter(k=>all.some(p=>p.profession===k));
     if(patProf!=='all'&&!profs.includes(patProf))patProf='all';
     chips.innerHTML=all.length?['all'].concat(profs).map(k=>'<button type="button" data-prof="'+k+'" aria-pressed="'+(k===patProf)+'">'+(k==='all'?'All':PATN[k])+'</button>').join(''):'';
-    const list=all.filter(p=>patProf==='all'||p.profession===patProf).sort((a,b)=>(b.min||b.price)-(a.min||a.price));
+    const list=all.filter(p=>patProf==='all'||p.profession===patProf).sort((a,b)=>patTypical(b)-patTypical(a));
     if(!list.length){box.innerHTML='<p class="muted">'+((doc.patterns||[]).length?'No patterns listed for this profession right now.':'Pattern tracking starts with the next price update.')+'</p>';more.hidden=true;box.dataset.ready='1';return}
     const mg=c=>c>=1000000?Math.round(c/10000).toLocaleString('en-US')+'g':m(c);  // 100g and up: whole gold, so the range fits
     const CRP=window.__crp||{},QL={EPIC:'e',RARE:'r',UNCOMMON:'u',COMMON:'c',POOR:'p',LEGENDARY:'l'};
@@ -1501,6 +1504,8 @@ script = '''<script>
       const short=p.name.includes(': ')?p.name.split(': ').slice(1).join(': '):p.name;
       const sub=[];if(p.teaches&&p.teaches.toLowerCase()!==short.toLowerCase())sub.push('Makes '+esc(p.teaches));if(p.listed)sub.push(p.listed+' listed');if(p.soldPerDay!=null)sub.push(p.soldPerDay?'~'+p.soldPerDay+' sold/day':'rarely sells');
       let rel='';if(med&&p.days30>=3){const pct=Math.round((cur-med)/med*100);rel=(pct>0?'+':'')+pct+'%% vs 30-day'}
+      const om=p.otherMarketsMedian,high=om&&p.otherMarkets>=2&&cur>=om*3;
+      if(high)rel='<span class="neg" title="The lowest listing on '+p.otherMarkets+' other auction houses is typically '+mg(om)+'">'+Math.round(cur/om)+'× other markets</span>'+(rel?'<br>'+rel:'');
       // one point per day; the dot is the lowest listing now
       let tr='<span class="mkrange none">Building history</span>';
       const pts=hist.slice(-29).concat([cur]);

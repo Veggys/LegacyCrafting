@@ -213,7 +213,7 @@ body .mkrow small.best.dn{color:var(--muted)}
 .itip .sp{color:#fff;margin-top:2px}
 @media(prefers-reduced-motion:no-preference){.itip{transition:opacity .08s}}
 body .flips{margin:6px 0 22px}
-body .pathead,body .patrow{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(84px,auto) 132px minmax(118px,auto);gap:12px;align-items:center}
+body .pathead,body .patrow{display:grid;grid-template-columns:28px minmax(0,1fr) 120px 132px 200px;gap:12px;align-items:center}
 body .pathead{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 body .pathead span:first-child{grid-column:1/3}
 body .pathead span:nth-child(n+2){text-align:right}
@@ -224,7 +224,7 @@ body .patrow .nm small{display:block;font-weight:400;font-size:12px;color:var(--
 body .patrow .pp,body .patrow .pb{text-align:right;font-family:var(--fm);font-size:14px;white-space:nowrap}
 body .patrow .pb{font-family:var(--fb,inherit)}
 body .patrow .pp small,body .patrow .pb small{display:block;font-family:inherit;font-size:11.5px;color:var(--muted);white-space:normal}
-body .patrow .pb .neg{color:var(--red)}
+body .patrow .pb .neg,body .patrow .pp .neg{color:var(--red)}
 body .patprof{flex-wrap:wrap;margin:6px 0 10px}
 @media(max-width:640px){body .pathead{display:none}body .patrow{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"i n p" "i t b"}body .patrow>.ii{grid-area:i;align-self:start}body .patrow .nm{grid-area:n}body .patrow .pp{grid-area:p}body .patrow .mkrange{grid-area:t}body .patrow .pb{grid-area:b}}
 body .fliphead,body .fliprow{display:grid;grid-template-columns:28px minmax(0,1.4fr) minmax(80px,auto) minmax(90px,auto) minmax(96px,auto);gap:12px;align-items:center}

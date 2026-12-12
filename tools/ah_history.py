@@ -151,7 +151,7 @@ def write_files(pub, updated_iso, ids, default=("US-PvE", "alliance")):
             "(each day's value is the median of that day's hourly prices) over 7 / 30 days, with the number of days "
             "available. soldPerDay: estimated from hourly snapshots (listings bought, not cancelled), over the last "
             "24 hours. patterns: profession recipe items, priced from the cheapest 15% of listings (at least 1), with "
-            "history: the daily price for up to 30 days. Source: Blizzard Game Data API for WoW: Forever.")
+            "history: the daily price for up to 30 days. otherMarketsMedian: the median lowest listing for that pattern on the other auction houses that list it (otherMarkets: how many). Source: Blizzard Game Data API for WoW: Forever.")
     for (key, fac), v in sorted(pub.items()):
         rows = []
         for nm in sorted(v["items"]):
