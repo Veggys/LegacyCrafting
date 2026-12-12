@@ -1517,7 +1517,7 @@ script = '''<script>
       const cp=CRP[p.teaches];let pay='<span class="muted">—</span><small>Not in the Crafting tab</small>';
       if(cp!=null){const n=Math.max(1,Math.ceil(cur/cp));pay=cp>0?'After '+n+' craft'+(n>1?'s':'')+'<small>~'+m(cp)+' profit each</small>':'<span class="neg">Not yet</span><small>The craft loses money at today’s prices</small>'}
       const ql=QL[p.quality]||'c';
-      return '<div class="patrow"><img class="ii q-'+ql+'" src="icons/prof/'+p.profession+'.jpg" alt="" loading="lazy" width="28" height="28"><span class="nm q-'+ql+'">'+esc(p.name)+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
+      return '<div class="patrow"><img class="ii q-'+ql+'" src="icons/items/'+(p.ids&&p.ids[0])+'.jpg" onerror="this.onerror=null;this.src=\\'icons/prof/'+p.profession+'.jpg\\'" alt="" loading="lazy" width="28" height="28"><span class="nm q-'+ql+'">'+esc(p.name)+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
         +'<span class="pp">'+m(cur)+(rel?'<small>'+rel+'</small>':'')+'</span>'+tr+'<span class="pb">'+pay+'</span></div>'}).join('');
     more.hidden=list.length<=20;more.textContent=patAll?'Show fewer':'Show all '+list.length;
     box.dataset.ready='1';

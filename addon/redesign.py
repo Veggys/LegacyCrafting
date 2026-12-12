@@ -211,6 +211,8 @@ body .mkrow small.best.dn{color:var(--muted)}
 .itip .two{display:flex;justify-content:space-between;gap:16px}
 .itip .g{color:#1eff00}.itip .y{color:#ffd100}.itip .d{color:#9d9d9d}
 .itip .sp{color:#fff;margin-top:2px}
+.itip .mk{margin-top:8px;padding-top:7px;border-top:1px solid #3a3a48}
+.itip .rg{margin-top:6px;color:#fff}
 @media(prefers-reduced-motion:no-preference){.itip{transition:opacity .08s}}
 body .flips{margin:6px 0 22px}
 body .pathead,body .patrow{display:grid;grid-template-columns:28px minmax(0,1fr) 120px 132px 200px;gap:12px;align-items:center}
@@ -503,11 +505,14 @@ JS = r'''<script>
       load().then(()=>{
         if(cur!==id)return;const d=tips&&tips[id];if(!d)return hide();
         if(!box){box=document.createElement('div');box.className='itip';box.setAttribute('role','tooltip');document.body.appendChild(box)}
-        const [nm,q,L]=d;
-        box.innerHTML='<b class="'+(qcol[q]||'q-c')+'">'+esc(nm)+'</b>'+L.map(([t,k])=>{
-          if(k==='$')return '<div class="sp">Sell price: <span class="mv-g">'+coin(t)+'</span></div>';
+        const block=([nm,q,L],sell)=>'<b class="'+(qcol[q]||'q-c')+'">'+esc(nm)+'</b>'+L.map(([t,k])=>{
+          if(k==='$')return sell?'<div class="sp">Sell price: <span class="mv-g">'+coin(t)+'</span></div>':'';
           const parts=String(t).split('\t');
           return '<div class="'+(k==='g'?'g':k==='y'?'y':k==='d'?'d':'')+(parts.length>1?' two':'')+'">'+parts.map(esc).map(x=>'<span>'+x+'</span>').join('')+'</div>'}).join('');
+        // patterns: the item it makes and its materials, below the pattern's own lines, as in the game
+        const x=d[3]||{},made=x.makes&&tips[x.makes];
+        box.innerHTML=block(d,true)+(made?'<div class="mk">'+block(made,false)+'</div>':'')
+          +(x.reagents&&x.reagents.length?'<div class="rg">Requires '+x.reagents.map(([n,c])=>esc(n)+(c>1?' ('+c+')':'')).join(', ')+'</div>':'');
         box.hidden=false;place(x,y);
       });
     };
