@@ -86,6 +86,12 @@ def median_days(h, hk, name, n):
     return (int(statistics.median(vals)) if vals else None), len(vals)
 
 
+def series(h, hk, name, n):
+    """[[date, price], ...] for the last n days that have a price."""
+    days = h["days"].get(hk) or {}
+    return [[d, days[d][name]] for d in sorted(days)[-n:] if name in days[d]]
+
+
 def listing_stats(entries):
     """(lowest unit buyout, quantity-weighted median unit buyout, units listed) from (unit, qty) pairs."""
     ent = sorted((u, q) for u, q in (entries or []) if q > 0)
@@ -144,7 +150,8 @@ def write_files(pub, updated_iso, ids, default=("US-PvE", "alliance")):
             "buyout. median: median unit buyout of everything listed. median7 / median30: median of daily prices "
             "(each day's value is the median of that day's hourly prices) over 7 / 30 days, with the number of days "
             "available. soldPerDay: estimated from hourly snapshots (listings bought, not cancelled), over the last "
-            "24 hours. Source: Blizzard Game Data API for WoW: Forever.")
+            "24 hours. patterns: profession recipe items, priced from the cheapest 15% of listings (at least 1), with "
+            "history: the daily price for up to 30 days. Source: Blizzard Game Data API for WoW: Forever.")
     for (key, fac), v in sorted(pub.items()):
         rows = []
         for nm in sorted(v["items"]):
@@ -153,17 +160,19 @@ def write_files(pub, updated_iso, ids, default=("US-PvE", "alliance")):
         doc = {"market": market_label(key, fac), "region": key.split("-")[0], "ruleset": key.split("-", 1)[1],
                "faction": fac, "updated": updated_iso, "units": "copper", "note": note,
                "flips": [dict(zip(("name", "min", "median7", "soldPerDay", "unitsAtOrBelow75pct", "profitEach"), f)) for f in v["flips"]],
-               "items": rows}
+               "items": rows,
+               "patterns": [dict(name=nm, **v["patterns"][nm]) for nm in sorted(v.get("patterns") or {})]}
         fn = file_name(key, fac)
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         index.append({"market": doc["market"], "region": doc["region"], "ruleset": doc["ruleset"],
-                      "faction": fac, "file": f"data/prices/{fn}", "items": len(rows)})
+                      "faction": fac, "file": f"data/prices/{fn}", "items": len(rows), "patterns": len(doc["patterns"])})
         if (key, fac) == default:
             default_doc = doc
     top = {"site": "https://legacycraftingguide.com", "updated": updated_iso, "units": "copper",
            "default": market_label(*default), "markets": index}
     if "default_doc" in locals():
-        top.update({"note": default_doc["note"], "flips": default_doc["flips"], "items": default_doc["items"]})
+        top.update({"note": default_doc["note"], "flips": default_doc["flips"], "items": default_doc["items"],
+                    "patterns": [{k: v for k, v in p.items() if k != "history"} for p in default_doc["patterns"]]})
     with open(os.path.join(ROOT, "data", "prices.json"), "w", encoding="utf-8") as f:
         json.dump(top, f, ensure_ascii=False, separators=(",", ":"))

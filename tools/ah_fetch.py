@@ -211,8 +211,17 @@ def main():
     mk_out = {}
     markets = D.setdefault("markets", {})
     listed_out, sold_out, sold_hours = {}, {}, {}
+    # Profession recipe items (plans, patterns...) from tools/patterns_fetch.py: tracked separately so
+    # they don't enter the page's price blocks; published with daily history in data/prices/*.json
+    try:
+        PAT = json.load(open(os.path.join(ROOT, "data", "patterns.json"), encoding="utf-8")).get("items") or {}
+    except Exception:
+        PAT = {}
+    pat_id = {i: nm for nm, v in PAT.items() for i in v.get("ids") or []}
     id_name = {iid: nm for nm, iid in names.items()}
+    id_name.update({i: nm for i, nm in pat_id.items() if i not in id_name})
     tracked = set(id_name)
+    psold_out = {}
     report = []
     phist = HX.load()  # daily price history (90 days); 'hist' below is the page's 7-day block
     HX.seed(phist, D)
@@ -247,6 +256,7 @@ def main():
                         for nm, n in b[2].items():
                             tot[nm] = tot.get(nm, 0) + n
                     sold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / hours) for nm in names}
+                    psold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / hours) for nm in PAT}
                     sold_hours.setdefault(key, {})[fac] = round(min(hours, 24), 1)
                 got = {}
                 for nm, iid in names.items():
@@ -258,8 +268,15 @@ def main():
                         listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
                 mk_out.setdefault(key, {})[fac] = {k: v for k, v in got.items() if k in MARKET or k in CRAFT}
                 # Daily history, medians, flips and the published JSON for this auction house
+                pent, pgot = {}, {}
+                for nm, v in PAT.items():
+                    ent = [e for i in v.get("ids") or [] for e in (L.get(i) or [])]
+                    pent[nm] = ent
+                    p, _ = price_of(list(ent), 1)
+                    if p:
+                        pgot[nm] = p
                 if not same:
-                    HX.record(phist, hk, HX.utc_day(t), got)
+                    HX.record(phist, hk, HX.utc_day(t), {**got, **pgot})
                 sold_here = (sold_out.get(key) or {}).get(fac) or {}
                 ents = {nm: (L.get(iid) or []) for nm, iid in names.items()}
                 items = {}
@@ -273,7 +290,19 @@ def main():
                                  "median7": m7, "days7": n7, "median30": m30, "days30": n30,
                                  "soldPerDay": sold_here.get(nm)}
                 fl = HX.flips(phist, hk, ents, sold_here)
-                pub[(key, fac)] = {"items": items, "flips": fl}
+                psold = (psold_out.get(key) or {}).get(fac) or {}
+                pats = {}
+                for nm, v in PAT.items():
+                    lo, med, units = HX.listing_stats(pent[nm])
+                    m7, n7 = HX.median_days(phist, hk, nm, 7)
+                    m30, n30 = HX.median_days(phist, hk, nm, 30)
+                    if not (pgot.get(nm) or m30):
+                        continue
+                    pats[nm] = {"ids": v.get("ids"), "profession": v.get("profession"), "teaches": v.get("teaches"),
+                                "quality": v.get("quality"), "price": pgot.get(nm), "min": lo, "median": med,
+                                "listed": units, "median7": m7, "days7": n7, "median30": m30, "days30": n30,
+                                "soldPerDay": psold.get(nm), "history": HX.series(phist, hk, nm, 30)}
+                pub[(key, fac)] = {"items": items, "flips": fl, "patterns": pats}
                 flips_out.setdefault(key, {})[fac] = fl
                 mats = {k: v for k, v in got.items() if k in ITEMS["materials"]}
                 prods = {k: v for k, v in got.items() if k in ITEMS["products"]}

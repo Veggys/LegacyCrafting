@@ -828,6 +828,9 @@ market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-
   <h3>Daily flips</h3>
   <p class="mkintro">Items that sell at least 10 a day and whose cheapest listing is at or below 75% of their 7-day median price, with at least 1s profit each and at least 5g in total. The total counts the cheap listings or a day's sales, whichever is smaller. Buy the cheap ones and relist near the median. Profit is per item after the 5% auction cut, before the deposit, and assumes the price returns to its median, which it may not.</p>
   <div class="flips" id="flips"><div class="flipsbody"></div><p class="flipbar"><button type="button" class="crmore" id="flipcopy" hidden>Copy Auctionator list</button> <span class="muted" id="flipmsg" role="status"></span></p></div>
+  <h3>Patterns and plans</h3>
+  <p class="mkintro">Recipe items for sale on this auction house, most expensive first, with their price over the last 30 days. The percentage compares the lowest listing with the 30-day median. Where the Crafting tab knows the craft, the last column shows how many crafts it takes for the profit to cover the pattern, buying materials at today's prices.</p>
+  <div class="patterns" id="patterns"><div class="crmode patprof" id="patprof" role="group" aria-label="Profession"></div><div class="patbody"></div><p class="flipbar"><button type="button" class="crmore" id="patmore" hidden>Show all</button></p></div>
   <h3>Leveling materials</h3>
   <p class="mkintro">Materials the profession leveling guides use, compared with their average over the last week.</p>
   <div class="dash two">
@@ -1358,6 +1361,7 @@ script = '''<script>
     try{renderCraft(D,mkey,facKey,m,ic,qc,SOLDf,P)}catch(err){console.error(err)}
     try{renderBestUse(D,mkey,facKey,m)}catch(err){console.error(err)}
     try{renderFlips(D,mkey,facKey,m,ic,qc)}catch(err){console.error(err)}
+    try{renderPatterns(D,mkey,facKey,m)}catch(err){console.error(err)}
     if(D.updated){const u=new Date(D.updated);for(const el of document.querySelectorAll('time.updated')){el.dateTime=D.updated;el.textContent=u.toLocaleString('en-US',{month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'UTC'})+' UTC'}}
     const CRAFT=__CRAFTIDS__;  // only these give Legacy points
     const o1=Object.keys(bt).filter(id=>CRAFT.includes(id)).sort((x,y)=>bt[x][1]-bt[y][1]);
@@ -1436,6 +1440,7 @@ script = '''<script>
         const sp=price(r.item),sell=sp!=null?Math.floor(sp*0.95)*r.qty:null;
         const profit=(sell!=null&&!miss.length)?sell-cost:null;
         const be=(!miss.length&&r.qty)?Math.ceil(cost/(0.95*r.qty)):null;  // product price where crafting breaks even
+        {let bc=0,bm=0;for(const[n,q]of r.mats){const p=price(n);if(p==null)bm=1;else bc+=p*q}if(!bm&&sell!=null)(window.__crp=window.__crp||{})[r.item]=sell-bc}  // buy-mode profit, for pattern payback
         return {r,parts,cost,miss,sell,profit,be,perDay:(profit!=null&&r.cd>=20)?profit*24/r.cd:null};
       });
       rows.sort((a,b)=>(b.profit==null?-1e15:b.profit)-(a.profit==null?-1e15:a.profit));
@@ -1463,6 +1468,55 @@ script = '''<script>
     }
   }
   // Daily flips: high-volume items listed at or below 75%% of their 7-day median (computed by the price job)
+  // Patterns and plans: prices with 30-day history, loaded from this market's JSON file
+  const patCache={};let patArgs=null,patProf='all',patAll=false;try{patProf=localStorage.getItem('lc-patprof')||'all'}catch(err){}
+  const PATN={alchemy:'Alchemy',blacksmithing:'Blacksmithing',enchanting:'Enchanting',engineering:'Engineering',leatherworking:'Leatherworking',tailoring:'Tailoring',cooking:'Cooking',firstaid:'First Aid'};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('#patprof button');
+    if(b){patProf=b.dataset.prof;patAll=false;try{localStorage.setItem('lc-patprof',patProf)}catch(err){}if(patArgs)drawPatterns(...patArgs);return}
+    if(e.target.closest('#patmore')){patAll=!patAll;if(patArgs)drawPatterns(...patArgs)}
+  });
+  function renderPatterns(D,mkey,fac,m){
+    const box=document.querySelector('#patterns .patbody');if(!box)return;
+    const url='data/prices/'+mkey.toLowerCase()+'-'+fac+'.json?v='+encodeURIComponent(D.updated||'');
+    const go=doc=>{patArgs=[doc,m];drawPatterns(doc,m)};
+    if(patCache[url])return go(patCache[url]);
+    fetch(url).then(r=>r.ok?r.json():Promise.reject(r.status)).then(doc=>{patCache[url]=doc;go(doc)})
+      .catch(()=>{box.innerHTML='<p class="muted">Pattern prices didn’t load. Refresh the page to try again.</p>';box.dataset.ready='1'});
+  }
+  function drawPatterns(doc,m){
+    const box=document.querySelector('#patterns .patbody'),chips=document.getElementById('patprof'),more=document.getElementById('patmore');
+    const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const all=(doc.patterns||[]).filter(p=>p.min||p.price);
+    const profs=Object.keys(PATN).filter(k=>all.some(p=>p.profession===k));
+    if(patProf!=='all'&&!profs.includes(patProf))patProf='all';
+    chips.innerHTML=all.length?['all'].concat(profs).map(k=>'<button type="button" data-prof="'+k+'" aria-pressed="'+(k===patProf)+'">'+(k==='all'?'All':PATN[k])+'</button>').join(''):'';
+    const list=all.filter(p=>patProf==='all'||p.profession===patProf).sort((a,b)=>(b.min||b.price)-(a.min||a.price));
+    if(!list.length){box.innerHTML='<p class="muted">'+((doc.patterns||[]).length?'No patterns listed for this profession right now.':'Pattern tracking starts with the next price update.')+'</p>';more.hidden=true;box.dataset.ready='1';return}
+    const mg=c=>c>=1000000?Math.round(c/10000).toLocaleString('en-US')+'g':m(c);  // 100g and up: whole gold, so the range fits
+    const CRP=window.__crp||{},QL={EPIC:'e',RARE:'r',UNCOMMON:'u',COMMON:'c',POOR:'p',LEGENDARY:'l'};
+    const shown=patAll?list:list.slice(0,20);
+    box.innerHTML='<div class="pathead" aria-hidden="true"><span>Pattern</span><span>Lowest now</span><span>Last 30 days</span><span>Pays for itself</span></div>'+shown.map(p=>{
+      const cur=p.min||p.price,med=p.median30,hist=(p.history||[]).map(x=>x[1]);
+      const short=p.name.includes(': ')?p.name.split(': ').slice(1).join(': '):p.name;
+      const sub=[];if(p.teaches&&p.teaches.toLowerCase()!==short.toLowerCase())sub.push('Makes '+esc(p.teaches));if(p.listed)sub.push(p.listed+' listed');if(p.soldPerDay!=null)sub.push(p.soldPerDay?'~'+p.soldPerDay+' sold/day':'rarely sells');
+      let rel='';if(med&&p.days30>=3){const pct=Math.round((cur-med)/med*100);rel=(pct>0?'+':'')+pct+'%% vs 30-day'}
+      // one point per day; the dot is the lowest listing now
+      let tr='<span class="mkrange none">Building history</span>';
+      const pts=hist.slice(-29).concat([cur]);
+      if(pts.length>=3){const W=120,H=26,pad=4,mn=Math.min(...pts),mx=Math.max(...pts),span=mx-mn||1;
+        const X=i=>(pad+i*(W-2*pad)/(pts.length-1)).toFixed(1),Y=v=>(mx===mn?H/2:pad+(mx-v)/span*(H-2*pad)).toFixed(1);
+        const d=pts.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+        const tc=med&&cur<=med*0.85?'hold':med&&cur>=med*1.15?'sell':'mid';
+        tr='<span class="mkrange" title="Daily price over the last '+pts.length+' days; the dot is the lowest listing now"><svg class="spark" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+d+'"/><circle class="'+tc+'" cx="'+X(pts.length-1)+'" cy="'+Y(cur)+'" r="3.5"/></svg><small>'+mg(mn)+' – '+mg(mx)+'</small></span>'}
+      const cp=CRP[p.teaches];let pay='<span class="muted">—</span><small>Not in the Crafting tab</small>';
+      if(cp!=null){const n=Math.max(1,Math.ceil(cur/cp));pay=cp>0?'After '+n+' craft'+(n>1?'s':'')+'<small>~'+m(cp)+' profit each</small>':'<span class="neg">Not yet</span><small>The craft loses money at today’s prices</small>'}
+      const ql=QL[p.quality]||'c';
+      return '<div class="patrow"><img class="ii q-'+ql+'" src="icons/prof/'+p.profession+'.jpg" alt="" loading="lazy" width="28" height="28"><span class="nm q-'+ql+'">'+esc(p.name)+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
+        +'<span class="pp">'+m(cur)+(rel?'<small>'+rel+'</small>':'')+'</span>'+tr+'<span class="pb">'+pay+'</span></div>'}).join('');
+    more.hidden=list.length<=20;more.textContent=patAll?'Show fewer':'Show all '+list.length;
+    box.dataset.ready='1';
+  }
   function renderFlips(D,mkey,fac,m,ic,qc){
     const box=document.querySelector('#flips .flipsbody');if(!box)return;
     const list=(((D.flips||{})[mkey]||{})[fac])||[];

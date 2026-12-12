@@ -20,7 +20,7 @@ PAGE = os.path.join(ROOT, "index.html")
 # Regions the JavaScript fills from the price data. Containers first; their contents are copied
 # whole. Each selector is copied only if the original and rendered page have the same number of
 # matches, so a layout change can't misplace content.
-SELECTORS = [
+SELECTORS = ["#patterns .patbody", "#patprof", "#patmore", 
     "#flips .flipsbody", ".mkrows", ".crrows", ".sellwhere", ".netline", ".dlist", ".dnote",
     "#mknote", "#crmodenote", "#pnote", "#nextpt", ".crhead",
     ".asof", ".mkt", ".facname", "time.updated", "#f-cheap", "#f-cheapname", "#f-all",
@@ -68,6 +68,10 @@ def main():
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.goto(url, wait_until="load", timeout=60000)
             pg.wait_for_function("document.querySelectorAll('.mkrows .mkrow').length > 0", timeout=30000)
+            try:  # the pattern table loads its market's JSON file
+                pg.wait_for_function("document.querySelector('#patterns .patbody[data-ready]')", timeout=15000)
+            except Exception:
+                print("prerender: pattern table not ready, left for the browser")
             pg.wait_for_timeout(1500)  # let the money colouring finish
             out = pg.evaluate(MERGE_JS, [SELECTORS, ATTRS])
             b.close()

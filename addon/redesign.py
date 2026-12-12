@@ -213,6 +213,20 @@ body .mkrow small.best.dn{color:var(--muted)}
 .itip .sp{color:#fff;margin-top:2px}
 @media(prefers-reduced-motion:no-preference){.itip{transition:opacity .08s}}
 body .flips{margin:6px 0 22px}
+body .pathead,body .patrow{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(84px,auto) 132px minmax(118px,auto);gap:12px;align-items:center}
+body .pathead{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+body .pathead span:first-child{grid-column:1/3}
+body .pathead span:nth-child(n+2){text-align:right}
+body .pathead span:nth-child(3){text-align:left}
+body .patrow{padding:9px 0;border-bottom:1px solid var(--line)}
+body .patrow .nm{font-weight:500;min-width:0}
+body .patrow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+body .patrow .pp,body .patrow .pb{text-align:right;font-family:var(--fm);font-size:14px;white-space:nowrap}
+body .patrow .pb{font-family:var(--fb,inherit)}
+body .patrow .pp small,body .patrow .pb small{display:block;font-family:inherit;font-size:11.5px;color:var(--muted);white-space:normal}
+body .patrow .pb .neg{color:var(--red)}
+body .patprof{flex-wrap:wrap;margin:6px 0 10px}
+@media(max-width:640px){body .pathead{display:none}body .patrow{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"i n p" "i t b"}body .patrow>.ii{grid-area:i;align-self:start}body .patrow .nm{grid-area:n}body .patrow .pp{grid-area:p}body .patrow .mkrange{grid-area:t}body .patrow .pb{grid-area:b}}
 body .fliphead,body .fliprow{display:grid;grid-template-columns:28px minmax(0,1.4fr) minmax(80px,auto) minmax(90px,auto) minmax(96px,auto);gap:12px;align-items:center}
 body .fliphead{padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 body .fliphead span:first-child{grid-column:1/3}
@@ -514,7 +528,7 @@ JS = r'''<script>
   const tbh=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};
   addEventListener('resize',tbh);addEventListener('DOMContentLoaded',tbh);
   // Money: gold amounts in gold, silver in silver, copper in copper (like the addon), wherever prices are written.
-  const SEL='.fliprow .fl,.mkrow small.best,.crmodenote,.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
+  const SEL='.patrow .pp,.patrow .pb,.fliprow .fl,.mkrow small.best,.crmodenote,.crc,.crs,.crp,.crdet,.mkp,.mkrange,.dlist .du,table.ovw td,[data-bt],[data-all],[data-total],[data-alltotal],[data-mainall],td[data-item],.sellwhere,.dp,#f-cheap,#f-all,[data-net],.netline,.feeline,.nextpt,.vend td.n';
   const RX=/(\d+)([gsc])(?![a-z])/g;
   let busy=false;
   function paint(root){
