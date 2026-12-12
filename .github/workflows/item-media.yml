@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/item_media.py', 'data/items.json', 'data/item_ids.json', '.github/workflows/item-media.yml']
+    paths: ['tools/item_media.py', 'data/items.json', 'data/item_ids.json', 'data/patterns.json', '.github/workflows/item-media.yml']
 permissions:
   contents: write
 concurrency:
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Fetch icons and rarity from Blizzard

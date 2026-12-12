@@ -60,10 +60,67 @@ def main():
         else:
             miss += 1
             print(f"  no data for {nm} ({iid})", file=sys.stderr)
+    patterns_media(tok, tips, icon_dir)
     json.dump(dict(sorted(meta.items())), open(meta_path, "w"), indent=0, separators=(",", ":"))
     json.dump(tips, open(tips_path, "w"), separators=(",", ":"), ensure_ascii=False)
     profession_icons(tok)
     print(f"fetched {got}, missing {miss}, total known {len(meta)}")
+
+def patterns_media(tok, tips, icon_dir):
+    """Icons and tooltips for the recipe items in data/patterns.json. A pattern's tooltip gets a 4th entry,
+    {"makes": crafted item id, "reagents": [[name, count], ...]}, from data/recipes.json, and the crafted
+    item's own tooltip is fetched too, so the site can show both, as the game does."""
+    import concurrent.futures as cf
+    try:
+        P = json.load(open(os.path.join(ROOT, "data", "patterns.json"), encoding="utf-8")).get("items") or {}
+        R = json.load(open(os.path.join(ROOT, "data", "recipes.json"), encoding="utf-8"))
+    except Exception:
+        return
+    rec = {}
+    for prof, recs in R.items():
+        for r in recs:
+            for k in (r.get("item"), r.get("name")):
+                if k:
+                    rec.setdefault((prof, k.lower()), r)
+    def item_js(iid):
+        return api(tok, "us", f"/data/wow/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/item/{iid}", ns="static") or {}
+    def one(nm, v):
+        out = {}
+        r = rec.get((v.get("profession"), (v.get("teaches") or "").lower()))
+        extra = {}
+        if r:
+            if r.get("itemId"):
+                extra["makes"] = r["itemId"]
+            extra["reagents"] = [[a[0], a[2]] for a in r.get("reagents") or []]
+        for pid in v.get("ids") or []:
+            path = os.path.join(icon_dir, f"{pid}.jpg")
+            if str(pid) not in tips:
+                js = item_js(pid)
+                if js:
+                    out[str(pid)] = tooltip(js) + ([extra] if extra else [])
+            elif extra and len(tips[str(pid)]) < 4:
+                out[str(pid)] = tips[str(pid)] + [extra]
+            if not os.path.exists(path):
+                md = api(tok, "us", f"/data/wow/media/item/{pid}", ns="static-forever") or api(tok, "us", f"/data/wow/media/item/{pid}", ns="static") or {}
+                url = next((a.get("value") for a in md.get("assets", []) if a.get("key") == "icon"), None)
+                if url:
+                    try:
+                        with urllib.request.urlopen(url, timeout=60) as resp:
+                            open(path, "wb").write(resp.read())
+                    except Exception as e:
+                        print(f"  icon failed for {nm}: {e}", file=sys.stderr)
+        mk = extra.get("makes")
+        if mk and str(mk) not in tips:
+            js = item_js(mk)
+            if js:
+                out[str(mk)] = tooltip(js)
+        return out
+    n = 0
+    with cf.ThreadPoolExecutor(6) as ex:
+        for out in ex.map(lambda kv: one(*kv), sorted(P.items())):
+            tips.update(out)
+            n += len(out)
+    print(f"patterns: {len(P)} known, {n} tooltips added or updated")
 
 def _s(x):
     if isinstance(x, dict):
