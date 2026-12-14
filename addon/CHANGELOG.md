@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.3
+
+- **First Aid and Cooking levels are detected again.** On WoW: Forever the game's profession list only reports your two main professions, so the addon missed First Aid and Cooking (and `/lc export` left them out) whenever you had a main profession. It now also reads them from your skills list.
+
 ## 2.16.2
 
 - **Made materials now count in the shopping list.** Bolts of Runecloth (and other in-between materials like Bolts of Silk, blasting powder or Mithril Casings) that you've already made now count toward the raw materials the route set aside for them. Before, turning Runecloth into bolts made the list ask you to buy more Runecloth. Thanks to The Law for the report.

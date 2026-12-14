@@ -72,11 +72,13 @@ local function readProfessions()
       end
     end
   end
-  if not next(found) and GetNumSkillLines and GetSkillLineInfo then
+  -- Also read the skills list: on some clients GetProfessions() only reports the two primary
+  -- professions, and First Aid and Cooking appear only there (under Secondary Skills).
+  if GetNumSkillLines and GetSkillLineInfo then
     for i = 1, GetNumSkillLines() do
       local name, isHeader, _, rank, _, _, maxRank = GetSkillLineInfo(i)
       local p = name and not isHeader and BY_NAME[name]
-      if p then found[p.id] = { skill = rank or 0, max = maxRank or 0 } end
+      if p and not found[p.id] then found[p.id] = { skill = rank or 0, max = maxRank or 0 } end
     end
   end
   return found
@@ -2983,21 +2985,28 @@ end)()
     return " (seen " .. math.floor(d / 86400) .. " days ago)"
   end
   local function professions()
-    local out = {}
+    local out, seen = {}, {}
     if GetProfessions and GetProfessionInfo then
       local ids = { GetProfessions() }
       for i = 1, 6 do
         local idx = ids[i]
         if idx then
           local ok, name, _, rank, maxRank = pcall(GetProfessionInfo, idx)
-          if ok and name then out[#out + 1] = name .. " " .. (rank or 0) .. "/" .. (maxRank or 0) end
+          if ok and name and not seen[name] then
+            seen[name] = true
+            out[#out + 1] = name .. " " .. (rank or 0) .. "/" .. (maxRank or 0)
+          end
         end
       end
     end
-    if #out == 0 and GetNumSkillLines and GetSkillLineInfo then
+    -- the skills list too: First Aid and Cooking may only be there
+    if GetNumSkillLines and GetSkillLineInfo then
       for i = 1, GetNumSkillLines() do
         local name, isHeader, _, rank, _, _, maxRank = GetSkillLineInfo(i)
-        if name and not isHeader and PROF_NAMES[name] then out[#out + 1] = name .. " " .. (rank or 0) .. "/" .. (maxRank or 0) end
+        if name and not isHeader and PROF_NAMES[name] and not seen[name] then
+          seen[name] = true
+          out[#out + 1] = name .. " " .. (rank or 0) .. "/" .. (maxRank or 0)
+        end
       end
     end
     return #out > 0 and table.concat(out, ", ") or "none found"
