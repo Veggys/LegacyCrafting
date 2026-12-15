@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-12T00:30:54Z",
+"updated": "2026-12-15T07:16:20Z",
 "note": "Profession recipe items seen on WoW: Forever auction houses. ids: item ids (a few names have more than one). teaches: the item or enchant the recipe makes.",
 "items": {
 "Blueprint: Alchemy Laboratory": {
@@ -667,6 +667,15 @@
 "teaches": "Enchant Weapon - Unholy Weapon",
 "quality": "UNCOMMON",
 "skill": "Requires Enchanting (295)"
+},
+"Formula: Enchant Weapon - Winter's Might": {
+"ids": [
+17725
+],
+"profession": "enchanting",
+"teaches": "Enchant Weapon - Winter's Might",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (190)"
 },
 "Formula: Lesser Mana Oil": {
 "ids": [
@@ -2153,6 +2162,15 @@
 "quality": "EPIC",
 "skill": "Requires Tailoring (295)"
 },
+"Pattern: Gloves of the Greatfather": {
+"ids": [
+17722
+],
+"profession": "leatherworking",
+"teaches": "Gloves of the Greatfather",
+"quality": "UNCOMMON",
+"skill": "Requires Leatherworking (165)"
+},
 "Pattern: Golden Cord": {
 "ids": [
 254046
@@ -2206,6 +2224,15 @@
 "teaches": "Green Dragonscale Leggings",
 "quality": "RARE",
 "skill": "Requires Leatherworking (245)"
+},
+"Pattern: Green Holiday Shirt": {
+"ids": [
+17724
+],
+"profession": "tailoring",
+"teaches": "Green Holiday Shirt",
+"quality": "COMMON",
+"skill": "Requires Tailoring (155)"
 },
 "Pattern: Green Silk Armor": {
 "ids": [
@@ -4151,6 +4178,15 @@
 "quality": "UNCOMMON",
 "skill": "Requires Blacksmithing (100)"
 },
+"Plans: Edge of Winter": {
+"ids": [
+17706
+],
+"profession": "blacksmithing",
+"teaches": "Edge of Winter",
+"quality": "UNCOMMON",
+"skill": "Requires Blacksmithing (165)"
+},
 "Plans: Enchanted Battlehammer": {
 "ids": [
 12824
@@ -4826,6 +4862,15 @@
 "quality": "UNCOMMON",
 "skill": "Requires Alchemy (240)"
 },
+"Recipe: Egg Nog": {
+"ids": [
+17201
+],
+"profession": "cooking",
+"teaches": "Egg Nog",
+"quality": "COMMON",
+"skill": "Requires Cooking (35)"
+},
 "Recipe: Elixir of Brute Force": {
 "ids": [
 13481
@@ -4852,6 +4897,15 @@
 "teaches": "Elixir of Fortitude",
 "quality": "COMMON",
 "skill": "Requires Alchemy (150)"
+},
+"Recipe: Elixir of Frost Power": {
+"ids": [
+17709
+],
+"profession": "alchemy",
+"teaches": "Elixir of Frost Power",
+"quality": "COMMON",
+"skill": "Requires Alchemy (190)"
 },
 "Recipe: Elixir of Giant Growth": {
 "ids": [
@@ -5077,6 +5131,15 @@
 "teaches": "Gift of Arthas",
 "quality": "UNCOMMON",
 "skill": "Requires Alchemy (240)"
+},
+"Recipe: Gingerbread Cookie": {
+"ids": [
+17200
+],
+"profession": "cooking",
+"teaches": "Gingerbread Cookie",
+"quality": "COMMON",
+"skill": "Requires Cooking (1)"
 },
 "Recipe: Goblin Rocket Fuel": {
 "ids": [
@@ -6310,6 +6373,15 @@
 "teaches": "Sniper Scope",
 "quality": "RARE",
 "skill": "Requires Engineering (240)"
+},
+"Schematic: Snowmaster 9000": {
+"ids": [
+17720
+],
+"profession": "engineering",
+"teaches": "Snowmaster 9000",
+"quality": "UNCOMMON",
+"skill": "Requires Engineering (190)"
 },
 "Schematic: Spellpower Goggles Xtreme": {
 "ids": [
