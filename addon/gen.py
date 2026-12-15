@@ -354,6 +354,7 @@ profs.append(dict(
  head=('Steps','Recipe','Crafts','Materials'),
  tips=[],
 ))
+CK_QUEST_MATS = {'Giant Egg':12,'Zesty Clam Meat':10,'Alterac Swiss':20}  # Clamlette Surprise, counted in the first 225 step
 CK_BOOK = ("<b>Read The Expert Cookbook</b> (1g). Alliance buy it from Shandrina (Mystral Lake, Ashenvale), Horde from Wulan "
            "(Shadowprey Village, Desolace). You can read it from skill 125 and character level 20, and you stay at 150 until you do.")
 CK_QUEST = ("<b>Complete the quest Clamlette Surprise</b> (level 35+) from Dirge Quikcleave in the Gadgetzan inn (Tanaris). "
@@ -373,7 +374,7 @@ profs.append(dict(
   ('150–175','Bristle Whisker Catfish','~65','65 Raw Bristle Whisker Catfish'),
   ('175–225','Mithril Headed Trout','51','51 Raw Mithril Head Trout'),
   ('T','225',CK_QUEST,{'head':'Complete the quest Clamlette Surprise','note':'Level 35+. Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss. Raises your cap to 300.','kicker':'Next: Artisan quest'}),
-  ('225–275','Spotted Yellowtail','51','51 Raw Spotted Yellowtail'),
+  ('225–275','Spotted Yellowtail','51','51 Raw Spotted Yellowtail, plus 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss for the Artisan quest (counted here)',{'Raw Spotted Yellowtail':51,'Giant Egg':12,'Zesty Clam Meat':10,'Alterac Swiss':20}),
   ('275–300','Mightfish Steak','25','25 Large Raw Mightfish, 25 Hot Spices, 25 Soothing Spices'),
  ],
  alt=dict(name='Meat route', why='Uses meat that drops from beasts and mostly trainer recipes, so you can farm it while leveling. No meat recipe we could confirm in WoW: Forever covers 260–300, so the last two steps use fish.',
@@ -390,7 +391,7 @@ profs.append(dict(
    ('185–215','Roast Raptor','30','30 Raptor Flesh, 30 Hot Spices'),
    ('215–225','Goldthorn Tea','~14','14 Goldthorn, 14 Refreshing Spring Water'),
    ('T','225',CK_QUEST,{'head':'Complete the quest Clamlette Surprise','note':'Level 35+. Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss. Raises your cap to 300.','kicker':'Next: Artisan quest'}),
-   ('225–240','Goldthorn Tea','~26','26 Goldthorn, 26 Refreshing Spring Water'),
+   ('225–240','Goldthorn Tea','~26','26 Goldthorn, 26 Refreshing Spring Water, plus 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss for the Artisan quest (counted here)',{'Goldthorn':26,'Refreshing Spring Water':26,'Giant Egg':12,'Zesty Clam Meat':10,'Alterac Swiss':20}),
    ('240–260','Spider Sausage','30','60 White Spider Meat'),
    ('260–275','Spotted Yellowtail','~20','20 Raw Spotted Yellowtail'),
    ('275–300','Mightfish Steak','25','25 Large Raw Mightfish, 25 Hot Spices, 25 Soothing Spices'),

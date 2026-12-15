@@ -251,6 +251,13 @@ local function shoppingList(p, v)
         end
         for k, q in pairs(st.prod or {}) do made[k] = (made[k] or 0) + scaled(q, rem, st.n) end
       end
+      -- a rank quest's ingredients (Cooking's Clamlette Surprise): all of them until the step starts
+      if st.q and v <= st.s then
+        for k, q in pairs(st.q) do
+          if not need[k] then order[#order + 1] = k end
+          need[k] = (need[k] or 0) + q
+        end
+      end
     end
   end
   -- Intermediates you've already made (Bolt of Runecloth, blasting powder, casings...) stand in

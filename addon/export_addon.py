@@ -66,6 +66,9 @@ def export_steps(p, step_list):
         a, b = G['rng'](st[0])
         n = int(re.sub(r'[^0-9]', '', st[2]) or 0)
         d = {'s': a, 'e': b, 'r': st[1], 'n': n, 'm': step_mats(p, st)}
+        if pid == 'cooking' and a == 225:  # the Artisan quest's ingredients: needed once, before this step
+            q = {k: d['m'].pop(k) for k in list(d['m']) if k in G['CK_QUEST_MATS']}
+            if q: d['q'] = q
         prod = PRODUCES.get((pid, st[1]))
         if prod: d['prod'] = prod
         if st[1] in KEEP.get(pid, {}): d['keep'] = KEEP[pid][st[1]]

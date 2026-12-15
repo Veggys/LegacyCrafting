@@ -2,6 +2,11 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.4
+
+- **The Artisan Cooking quest is now in the shopping list.** At Cooking 225 the list includes the 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss that Clamlette Surprise asks for, and drops them once you're past 225.
+- Vendor prices for a few dyes, vials and threads updated to match the website.
+
 ## 2.16.3
 
 - **First Aid and Cooking levels are detected again.** On WoW: Forever the game's profession list only reports your two main professions, so the addon missed First Aid and Cooking (and `/lc export` left them out) whenever you had a main profession. It now also reads them from your skills list.
