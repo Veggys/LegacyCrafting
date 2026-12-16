@@ -865,6 +865,60 @@ local function recipeIDFor(name)
   return found, learned
 end
 
+-- What a recipe needs nearby (Cooking Fire, Anvil, Forge...): a list of { name, met }. met is
+-- true/false when the profession window is open and the game can tell, nil otherwise. Names the
+-- game reports are remembered per recipe, so the line still shows with the window closed.
+local toolsFor
+do
+  local function fromGame(name)
+    local id, learned = recipeIDFor(name)
+    if id and learned and C_TradeSkillUI and C_TradeSkillUI.GetRecipeRequirements then
+      local ok, reqs = pcall(C_TradeSkillUI.GetRecipeRequirements, id)
+      if ok and type(reqs) == "table" then
+        local out = {}
+        for _, r in ipairs(reqs) do if r.name then out[#out + 1] = { name = r.name, met = r.met and true or false } end end
+        return out
+      end
+    end
+    if GetNumTradeSkills and GetTradeSkillInfo and GetTradeSkillTools then
+      local okN, n = pcall(GetNumTradeSkills)
+      for i = 1, (okN and n or 0) do
+        local okI, nm = pcall(GetTradeSkillInfo, i)
+        if okI and nm == name then
+          local t = { pcall(GetTradeSkillTools, i) }
+          if not t[1] then return end
+          local out = {}
+          for k = 2, #t, 2 do if t[k] then out[#out + 1] = { name = t[k], met = t[k + 1] and true or false } end end
+          return out
+        end
+      end
+    end
+  end
+  function toolsFor(p, cur)
+    if tradeWindowOpen() then
+      local got = fromGame(cur.r)
+      if got then
+        if DB then
+          DB.tools = DB.tools or {}
+          local names = {}
+          for _, t in ipairs(got) do names[#names + 1] = t.name end
+          DB.tools[cur.r] = names
+        end
+        return got
+      end
+    end
+    local names = DB and DB.tools and DB.tools[cur.r]
+    if not names then
+      if p.id == "cooking" then names = { "Cooking Fire" }
+      elseif cur.anvil then names = { "Anvil" } end
+    end
+    if not names then return {} end
+    local out = {}
+    for _, nm in ipairs(names) do out[#out + 1] = { name = nm } end
+    return out
+  end
+end
+
 local function confirmReplaceEnchant()
   local dlg = StaticPopup_FindVisible and StaticPopup_FindVisible("REPLACE_ENCHANT")
   if not dlg then return false end
@@ -2120,7 +2174,7 @@ function ui.drawSmelt(list, y, n)
   end
   local fs = ui.smeltFS
   local parts = {}
-  if #ok > 0 then parts[#parts + 1] = "|cffd7b45aSmelt first:|r " .. table.concat(ok, ", ") .. "." end
+  if #ok > 0 then parts[#parts + 1] = "|cffd7b45aSmelt first:|r " .. table.concat(ok, ", ") .. " |cff8e8b9b(at a forge)|r." end
   if #no > 0 then parts[#parts + 1] = "|cff8e8b9bYour ore could also cover bars, with the Mining skill shown: " .. table.concat(no, ", ") .. ".|r" end
   fs:SetWidth(ui.dim.cw - 8)
   fs:ClearAllPoints()
@@ -2252,6 +2306,7 @@ Render = function()
   local cur, after = currentStep(p, v)
   local bodyLines = {}
   local nBtn = 0
+  ui.toolSig, ui.toolCtx = nil, nil
   if not st then
     ui.accent:SetVertexColor(0.45, 0.70, 1.00)
     ui.cardKicker:SetText("Not learned yet")
@@ -2420,7 +2475,21 @@ Render = function()
       local bankTxt = (inBank > 0) and string.format(" · |cffb8c0c6%d in bank|r", inBank) or ""
       bodyLines[#bodyLines + 1] = string.format("%s%d %s  |cff8e8b9b(%d in bags%s|cff8e8b9b)|r", mark, q, k, h, bankTxt)
     end
-    if cur.anvil then bodyLines[#bodyLines + 1] = "|cff8e8b9bCraft next to an anvil.|r" end
+    do
+      -- Green when you're close enough, red when not, plain when the window is closed.
+      local parts, sig, miss = {}, {}, false
+      for _, t in ipairs(toolsFor(p, cur)) do
+        local col = (t.met == true and "7cc47a") or (t.met == false and "e2858b") or "e9e7f0"
+        parts[#parts + 1] = "|cff" .. col .. t.name .. "|r"
+        sig[#sig + 1] = t.name .. tostring(t.met)
+        if t.met == false then miss = true end
+      end
+      if #parts > 0 then
+        bodyLines[#bodyLines + 1] = "|cff8e8b9bRequires:|r " .. table.concat(parts, ", ")
+          .. (miss and "  |cff8e8b9b(not close enough)|r" or "")
+      end
+      ui.toolSig, ui.toolCtx = table.concat(sig, ","), { p = p, cur = cur }
+    end
     if cur.sell then
       local nm = next(cur.sell)
       if nm then
@@ -2755,6 +2824,22 @@ Refresh = function()
 end
 
 frame:SetScript("OnShow", function() scanBags(); Render() end)
+
+-- Walking up to (or away from) a fire, anvil or forge doesn't fire an event we can rely on, so
+-- while the card shows a requirement and the profession window is open, check twice a second.
+local toolWatch, toolWait = CreateFrame("Frame"), 0
+toolWatch:SetScript("OnUpdate", function(_, elapsed)
+  toolWait = toolWait + (elapsed or 0)
+  if toolWait < 0.5 then return end
+  toolWait = 0
+  local ctx = ui.toolCtx
+  if not (ctx and frame:IsShown() and tradeWindowOpen()) then return end
+  local sig = {}
+  local ok, list = pcall(toolsFor, ctx.p, ctx.cur)
+  if not ok then return end
+  for _, t in ipairs(list) do sig[#sig + 1] = t.name .. tostring(t.met) end
+  if table.concat(sig, ",") ~= ui.toolSig then Refresh() end
+end)
 
 -- Step alerts: when you craft the route's current recipe and that craft takes your skill to the end
 -- of its step, say so once and name the next recipe. Crafting anything else never triggers this.

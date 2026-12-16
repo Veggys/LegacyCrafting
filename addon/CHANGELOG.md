@@ -2,6 +2,11 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.10
+
+- **Shows what a craft needs nearby.** Craft cards list the recipe's requirements, like Cooking Fire, Anvil or Forge: green when you're close enough, red when you're not, updating as you move while your profession window is open. With the window closed they show without a color.
+- The "Smelt first" note says to smelt at a forge.
+
 ## 2.16.9
 
 - **Less clutter on craft cards.** The "Recipe:" line is hidden once you know the recipe. If the addon can't tell yet whether you know it, the line stays and gets a "Guide me here" button.
