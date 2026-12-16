@@ -106,6 +106,14 @@
 "y": 73.7,
 "zone": "Stormwind City"
 },
+"Brek Stonehoof": {
+"fac": "horde",
+"id": 3001,
+"src": "cmangos",
+"x": 34.4,
+"y": 57.9,
+"zone": "Thunder Bluff"
+},
 "Brikk Keencraft": {
 "fac": null,
 "id": 2836,
@@ -113,6 +121,22 @@
 "x": 29.0,
 "y": 75.6,
 "zone": "Stranglethorn Vale"
+},
+"Brock Stoneseeker": {
+"fac": "alliance",
+"id": 1681,
+"src": "cmangos",
+"x": 37.0,
+"y": 47.8,
+"zone": "Loch Modan"
+},
+"Brom Killian": {
+"fac": "horde",
+"id": 4598,
+"src": "cmangos",
+"x": 56.0,
+"y": 37.5,
+"zone": "Undercity"
 },
 "Bronk": {
 "fac": "horde",
@@ -330,6 +354,22 @@
 "y": 42.5,
 "zone": "Ironforge"
 },
+"Gelman Stonehand": {
+"fac": "alliance",
+"id": 5513,
+"src": "cmangos",
+"x": 59.3,
+"y": 37.8,
+"zone": "Stormwind City"
+},
+"Geofram Bouldertoe": {
+"fac": "alliance",
+"id": 4254,
+"src": "cmangos",
+"x": 50.0,
+"y": 26.3,
+"zone": "Ironforge"
+},
 "Georgio Bolero": {
 "fac": "alliance",
 "id": 1346,
@@ -482,6 +522,14 @@
 "y": 38.6,
 "zone": "Orgrimmar"
 },
+"Johan Focht": {
+"fac": "horde",
+"id": 3555,
+"src": "cmangos",
+"x": 43.4,
+"y": 40.5,
+"zone": "Silverpine Forest"
+},
 "Jormund Stonebrow": {
 "fac": "alliance",
 "id": 5153,
@@ -609,6 +657,22 @@
 "x": 46.7,
 "y": 34.4,
 "zone": "Thunder Bluff"
+},
+"Krunn": {
+"fac": "horde",
+"id": 3175,
+"src": "cmangos",
+"x": 51.8,
+"y": 40.9,
+"zone": "Durotar"
+},
+"Kurdram Stonehammer": {
+"fac": "alliance",
+"id": 6297,
+"src": "cmangos",
+"x": 38.2,
+"y": 41.0,
+"zone": "Darkshore"
 },
 "Kylanna Windwhisper": {
 "fac": "alliance",
@@ -738,6 +802,14 @@
 "y": 43.5,
 "zone": "Thunder Bluff"
 },
+"Makaru": {
+"fac": "horde",
+"id": 3357,
+"src": "cmangos",
+"x": 73.1,
+"y": 26.1,
+"zone": "Orgrimmar"
+},
 "Malcomb Wynn": {
 "fac": "horde",
 "id": 11067,
@@ -769,6 +841,14 @@
 "x": 51.5,
 "y": 81.9,
 "zone": "Felwood"
+},
+"Matt Johnson": {
+"fac": "alliance",
+"id": 3137,
+"src": "cmangos",
+"x": 74.1,
+"y": 49.6,
+"zone": "Duskwood"
 },
 "Me'lynn": {
 "fac": "alliance",
@@ -873,6 +953,14 @@
 "x": 29.7,
 "y": 21.2,
 "zone": "Thunder Bluff"
+},
+"Pikkle": {
+"fac": null,
+"id": 8128,
+"src": "cmangos",
+"x": 51.1,
+"y": 28.1,
+"zone": "Tanaris"
 },
 "Randal Worth": {
 "fac": "alliance",
@@ -1313,6 +1401,14 @@
 "x": 60.8,
 "y": 38.6,
 "zone": "Winterspring"
+},
+"Yarr Hammerstone": {
+"fac": "alliance",
+"id": 5392,
+"src": "cmangos",
+"x": 50.0,
+"y": 50.3,
+"zone": "Dun Morogh"
 },
 "Yelmak": {
 "fac": "horde",
