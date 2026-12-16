@@ -237,8 +237,55 @@ local function primaryCount()
   return (p1 and 1 or 0) + (p2 and 1 or 0)
 end
 
+-- Where to get a step's recipe, for this character's faction. Where several NPCs sell or teach it,
+-- names the nearest: one in the player's zone, else one on the same continent, else the first listed.
+-- Returns the text and, for those, the full list as tooltip lines.
+local recipeWhere
+do
+local CONTINENT = {
+  ["Stormwind City"] = "EK", ["Elwynn Forest"] = "EK", ["Dun Morogh"] = "EK", ["Ironforge"] = "EK", ["Loch Modan"] = "EK",
+  ["Undercity"] = "EK", ["Tirisfal Glades"] = "EK", ["Silverpine Forest"] = "EK", ["Alterac Mountains"] = "EK",
+  ["Hillsbrad Foothills"] = "EK", ["Arathi Highlands"] = "EK", ["Stranglethorn Vale"] = "EK", ["The Hinterlands"] = "EK",
+  ["Teldrassil"] = "K", ["Darnassus"] = "K", ["Thunder Bluff"] = "K", ["Mulgore"] = "K", ["Orgrimmar"] = "K",
+  ["Durotar"] = "K", ["The Barrens"] = "K", ["Feralas"] = "K", ["Tanaris"] = "K", ["Dustwallow Marsh"] = "K",
+  ["Desolace"] = "K", ["Ashenvale"] = "K", ["Silithus"] = "K", ["Winterspring"] = "K", ["Moonglade"] = "K",
+  ["Mount Hyjal"] = "K",
+}
+local function playerContinent(zone)
+  if CONTINENT[zone] then return CONTINENT[zone] end
+  if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetMapInfo) then return end
+  local id = C_Map.GetBestMapForUnit("player")
+  for _ = 1, 8 do
+    local info = id and C_Map.GetMapInfo(id)
+    if not info then return end
+    if info.mapType == 2 then
+      return (info.name == "Eastern Kingdoms" and "EK") or (info.name == "Kalimdor" and "K") or nil
+    end
+    id = info.parentMapID
+  end
+end
+function recipeWhere(st)
+  local fac = (UnitFactionGroup and UnitFactionGroup("player") == "Horde") and "h" or "a"
+  local r = st.recipe
+  if type(r) == "table" then r = r[fac] end
+  local rv, list = st.rv, st.rv and st.rv[fac]
+  if not (list and #list > 1) then return r end
+  local zone = (GetRealZoneText and GetRealZoneText()) or ""
+  local cont, pick = playerContinent(zone), nil
+  for _, e in ipairs(list) do if e.z == zone then pick = e; break end end
+  if not pick and cont then for _, e in ipairs(list) do if CONTINENT[e.z] == cont then pick = e; break end end end
+  pick = pick or list[1]
+  local tip = {}
+  for _, e in ipairs(list) do tip[#tip + 1] = e.n .. " - " .. e.p end
+  local text = rv.pre .. " " .. pick.n .. " (" .. pick.p .. ")" .. rv.post
+  return text, tip, #list
+end
+end
+
 -- Bars you can smelt from ore you hold (Mining). per: ore per bar. Bronze: 1 Copper + 1 Tin bar make 2.
 -- Steel: an Iron Bar plus a Coal (sold by vendors) makes 1. skill: Mining needed to smelt it.
+local shoppingList
+do
 local SMELT = {
   ["Copper Bar"] = { ore = "Copper Ore", per = 1, skill = 1 },
   ["Tin Bar"] = { ore = "Tin Ore", per = 1, skill = 65 },
@@ -270,7 +317,7 @@ local function miningSkill()
 end
 
 -- Materials still needed for the rest of the current range.
-local function shoppingList(p, v)
+function shoppingList(p, v)
   local b = band(v)
   local need, order, made = {}, {}, {}
   for _, st in ipairs(p.steps) do
@@ -386,6 +433,7 @@ local function shoppingList(p, v)
     end
   end
   return list, b
+end
 end
 
 ------------------------------------------------------------------------
@@ -820,7 +868,7 @@ function LegacyCrafting_CraftNext()
   if not cur then msg("You've finished the route to 300!"); return end
   local id, learned = recipeIDFor(cur.r)
   if not id then msg("Couldn't find " .. cur.r .. " in your " .. p.name .. " window."); return end
-  if not learned then msg("You haven't learned " .. cur.r .. " yet." .. (cur.recipe and (" " .. cur.recipe) or "")); return end
+  if not learned then local w = cur.recipe and recipeWhere(cur); msg("You haven't learned " .. cur.r .. " yet." .. (w and (" " .. w) or "")); return end
   local mp = ns.PR and ns.PR.matsPlan and ns.PR.matsPlan(p, cur, st.skill)
   if mp then
     local mid, mlearned = recipeIDFor(mp.r)
@@ -1660,6 +1708,16 @@ scroll:SetScrollChild(body)
 
 -- Task card
 local card = CreateFrame("Frame", nil, body, "BackdropTemplate")
+-- Hovering the card lists every place to get the step's recipe, when there are several (card.tip).
+card:EnableMouse(true)
+card:SetScript("OnEnter", function(self)
+  if not self.tip then return end
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:SetText(self.tipTitle or "")
+  for _, l in ipairs(self.tip) do GameTooltip:AddLine(l, 0.91, 0.91, 0.94) end
+  GameTooltip:Show()
+end)
+card:SetScript("OnLeave", function() GameTooltip:Hide() end)
 backdrop(card, C.card)
 card:SetPoint("TOPLEFT")
 card:SetWidth(CW)
@@ -2135,6 +2193,7 @@ Render = function()
     ui.autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
     return
   end
+  ui.card.tip = nil
   ui.card:Show()
   -- Two-route professions: a switch above the card
   local top = 0
@@ -2266,7 +2325,12 @@ Render = function()
     ui.cardKicker:SetText(string.format("Next: learn the recipe  ·  skill %d-%d", cur.s, cur.e))
     ui.cardTitle:SetText("Learn " .. cur.r)
     if cur.recipe then
-      bodyLines[#bodyLines + 1] = "|cffc39bffWhere:|r " .. cur.recipe
+      local w, tip, n = recipeWhere(cur)
+      bodyLines[#bodyLines + 1] = "|cffc39bffWhere:|r " .. w
+      if tip then
+        bodyLines[#bodyLines + 1] = string.format("|cff8e8b9bNearest of %d. Hover here for all of them.|r", n)
+        ui.card.tipTitle, ui.card.tip = "Sold or taught by", tip
+      end
     else
       local cost = PR.trainCost(cur.r)
       bodyLines[#bodyLines + 1] = "Your " .. p.name .. " trainer teaches it" .. (cost and (" for " .. money(cost)) or "") .. "."
@@ -2336,7 +2400,14 @@ Render = function()
         end
       end
     end
-    if cur.recipe then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffRecipe:|r " .. cur.recipe end
+    if cur.recipe then
+      local w, tip, n = recipeWhere(cur)
+      bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffRecipe:|r " .. w
+      if tip then
+        bodyLines[#bodyLines + 1] = string.format("|cff8e8b9bNearest of %d. Hover here for all of them.|r", n)
+        ui.card.tipTitle, ui.card.tip = "Sold or taught by", tip
+      end
+    end
     if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffKeep:|r " .. cur.keep end
     if st then
       local slot = enchantSlot(cur.r)

@@ -72,7 +72,16 @@ def export_steps(p, step_list):
         prod = PRODUCES.get((pid, st[1]))
         if prod: d['prod'] = prod
         if st[1] in KEEP.get(pid, {}): d['keep'] = KEEP[pid][st[1]]
-        if st[1] in RECIPE.get(pid, {}): d['recipe'] = RECIPE[pid][st[1]]
+        if st[1] in RECIPE.get(pid, {}):
+            f = G['RECIPE_F'].get(pid, {}).get(st[1])
+            d['recipe'] = {'a': f[0], 'h': f[1]} if f else RECIPE[pid][st[1]]
+            v = G['VENDORS'].get(pid, {}).get(st[1])
+            if v:   # several sellers or trainers: the addon shows the nearest and lists the rest on hover
+                pre, post, al, hl = v
+                post = post + G['_rest'](RECIPE[pid][st[1]])
+                d['rv'] = {'pre': pre, 'post': post,
+                           'a': [{'n': n, 'p': pl, 'z': z} for n, pl, z in al],
+                           'h': [{'n': n, 'p': pl, 'z': z} for n, pl, z in hl]}
         if st[1] in ANVIL.get(pid, set()): d['anvil'] = True
         if plan.get(si):
             d['sell'] = { PRODUCTS[st[1]]['name']: plan[si] }

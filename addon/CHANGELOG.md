@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.7
+
+- **Recipe locations are shorter and only show your faction.** Where several vendors or trainers have a recipe, the card names the nearest one (in your zone, else on your continent) and says how many there are; hover over the card for the full list. Horde characters no longer see Alliance vendors, and the other way round.
+
 ## 2.16.6
 
 - **More places to buy recipes.** Recipe locations now list every vendor we could confirm for WoW: Forever. Brilliant Smallfish and Longjaw Mud Snapper are sold by cooking vendors in every capital and starting area (including Catherine Leland in Stormwind), and Roast Raptor, Bristle Whisker Catfish and the enchanting oils list more vendors too. Limited-stock recipes are marked.

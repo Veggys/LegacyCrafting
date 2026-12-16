@@ -601,7 +601,9 @@ def steps_table(p, steps=None, cls='step'):
         badge = f' <span class="anvil" title="Needs an anvil nearby">{ANVIL_SVG}Anvil</span>' if st[1] in ANVIL.get(p['id'],()) else ''
         rc = RECIPE.get(p['id'],{}).get(st[1])
         a_,b_=rng(st[0]); b=bk(a_)
-        if rc: badge += f' <span class="rcp" title="{E(rc)}">{gicon("recipe")}Recipe</span>'
+        if rc:
+            ra, rh = recipe_for(p['id'], st[1], 'alliance'), recipe_for(p['id'], st[1], 'horde')
+            badge += f' <span class="rcp" title="{E(ra)}" data-ra="{E(ra)}" data-rh="{E(rh)}">{gicon("recipe")}Recipe</span>'
         kr = KEEP.get(p['id'],{}).get(st[1])
         if kr: badge += f' <span class="keep" title="{E(kr)}">{gicon("keep")}Keep</span>'
         mj=_j.dumps(step_mats(p,st),ensure_ascii=False); pj=_j.dumps(PRODUCES.get((p['id'],st[1]),{}))
@@ -623,6 +625,138 @@ SW,IF,DN,OG,UC,TB = 'Stormwind City','Ironforge','Darnassus','Orgrimmar','Underc
 CITIES = {'alliance':[SW,IF,DN],'horde':[OG,UC,TB]}
 def side(z):
     return 'alliance' if z in (SW,IF,DN,'Elwynn Forest') else 'horde'
+# Recipe sources by faction: (Alliance text, Horde text). The addon shows the player's own; the site
+# follows the faction switch. Recipes missing here read the same for both (RECIPE).
+def _rest(t):
+    i = t.find(' You don')
+    return t[i:] if i >= 0 else ''
+RECIPE_F = {
+ 'alchemy': {
+  'Nature Protection Potion': ("Recipe from Logannas (Feathermoon, Feralas), Glyx Brewright (Booty Bay) or Alchemist Pestlezugg (Gadgetzan), 20s. Limited stock",
+                               "Recipe from Bronk (Camp Mojache, Feralas), Glyx Brewright (Booty Bay) or Alchemist Pestlezugg (Gadgetzan), 20s. Limited stock"),
+  'Elixir of Superior Defense': ("Recipe from Soolie Berryfizz (Ironforge), 1g 30s. Limited stock",
+                                 "Recipe from Kor'geld (Orgrimmar), 1g 30s. Limited stock")},
+ 'enchanting': {
+  'Minor Mana Oil': ("Formula from the Enchanting Supplies vendors: Jessara Cordell (Stormwind), Tilli Thistlefuzz (Ironforge), Vaean (Darnassus) or Kania (Cenarion Hold, Silithus)",
+                     "Formula from the Enchanting Supplies vendors: Kithas (Orgrimmar), Thaddeus Webb (Undercity), Nata Dawnstrider (Thunder Bluff) or Kania (Cenarion Hold, Silithus)"),
+  'Enchant Shield - Greater Stamina': ("Formula from Mythrin'dir (Darnassus), about 1g 20s. Limited stock",
+                                       "Formula from Daniel Bartlett (Undercity), about 1g 20s. Limited stock")},
+ 'engineering': {
+  'Thorium Widget': ("Schematic from Gearcutter Cogspinner (Ironforge), about 1g 20s. Limited stock",
+                     "Schematic from Sovik (Orgrimmar), about 1g 20s. Limited stock"),
+  'Unstable Trigger': ("Taught by Springspindle Fizzlegear (Ironforge), or the Artisan trainers Buzzek Bracketswing (Gadgetzan) and Kaylaena Springwhisper (Mount Hyjal).",
+                       "Taught by Roxxik (Orgrimmar), or the Artisan trainers Buzzek Bracketswing (Gadgetzan) and Kaylaena Springwhisper (Mount Hyjal).")},
+ 'leatherworking': {
+  'Wicked Leather Gauntlets': ("Pattern from Leonard Porter (Western Plaguelands), about 1g 20s. Limited stock",
+                               "Pattern from Werg Thickblade (Tirisfal Glades), about 1g 20s. Limited stock"),
+  'Nightscape Pants': ("Taught by the Artisan leatherworking trainer Drakk Stonehand (Aerie Peak, The Hinterlands).",
+                       "Taught by the Artisan leatherworking trainer Hahrana Ironhide (Camp Mojache, Feralas).")},
+ 'blacksmithing': {
+  'Green Iron Bracers': ("Taught only by Expert trainers: Bengus Deepforge (Ironforge) or Alard Schmied (Dalaran, Alterac Mountains).",
+                         "Taught only by the Expert trainer Saru Steelfury (Orgrimmar)."),
+  'Heavy Mithril Axe': ("Taught by the Expert trainers Bengus Deepforge (Ironforge) or Alard Schmied (Dalaran, Alterac Mountains), or Brikk Keencraft in Booty Bay.",
+                        "Taught by the Expert trainer Saru Steelfury (Orgrimmar), or Brikk Keencraft in Booty Bay.")},
+ 'tailoring': {
+  'Bolt of Mageweave': ("Taught only by Expert trainers: Georgio Bolero (Stormwind) or Charles Worth (Dalaran, Alterac Mountains).",
+                        "Taught only by the Expert trainer Josef Gregorian (Undercity)."),
+  'Black Mageweave Shoulders': ("Taught by the Artisan tailoring trainer Timothy Worthington (Theramore Isle, Dustwallow Marsh).",
+                                "Taught by the Artisan tailoring trainer Daryl Stack (Tarren Mill, Hillsbrad Foothills).")},
+ 'firstaid': {
+  'Heavy Silk Bandage': ("Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands), the same vendor as the Expert book",
+                         "Manual from Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh), the same vendor as the Expert book"),
+  'Mageweave Bandage': ("Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands)",
+                        "Manual from Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh)")},
+ 'cooking': {
+  'Brilliant Smallfish': ("Recipe from a cooking supplies vendor, 40c: Catherine Leland (the Canals, Stormwind), Tharynn Bouden (Elwynn Forest), Gretta Ganter (Dun Morogh), Khara Deepwater (Loch Modan), Nyoma (Teldrassil) or Nyalah Brightfire (Zephras Isle)",
+                          "Recipe from a cooking supplies vendor, 40c: Sewa Mistrunner (Thunder Bluff), Harn Longcast (Mulgore), Lizbeth Cromwell (Undercity), Martine Tramblay (Tirisfal Glades) or Nyalah Brightfire (Zephras Isle)"),
+  'Longjaw Mud Snapper': ("Recipe from a cooking supplies vendor, 4s: Tansy Puddlefizz (Ironforge), Tharynn Bouden (Elwynn Forest), Khara Deepwater (Loch Modan), Nyoma (Teldrassil) or Nyalah Brightfire (Zephras Isle)",
+                          "Recipe from a cooking supplies vendor, 4s: Naal Mistrunner (Thunder Bluff), Harn Longcast (Mulgore), Lizbeth Cromwell (Undercity), Killian Sanatha (Silverpine Forest) or Nyalah Brightfire (Zephras Isle)"),
+  'Bristle Whisker Catfish': ("Recipe from Catherine Leland (the Canals, Stormwind), Lindea Rabonne (Southshore) or Kilxx (Ratchet), 12s",
+                              "Recipe from Naal or Sewa Mistrunner (Thunder Bluff), Ronald Burch (Undercity), Derak Nightfall or Kilxx (Ratchet), 12s"),
+  'Mithril Headed Trout': ("Recipe from Tansy Puddlefizz (Ironforge) or Kelsey Yance (Booty Bay)",
+                           "Recipe from Shankys (Orgrimmar) or Kelsey Yance (Booty Bay)"),
+  'Mightfish Steak': ("Recipe from Vivianna (Feathermoon Stronghold, Feralas), 2g",
+                      "Recipe from Sheendra Tallgrass (Camp Mojache, Feralas), 2g"),
+  'Big Bear Steak': ("Recipe from Ulthaan (Ashenvale) or Super-Seller 680 (Desolace, limited stock)",
+                     "Recipe from Super-Seller 680 (Desolace, limited stock)"),
+  'Roast Raptor': ("Recipe from Corporal Bluth (Rebel Camp, Stranglethorn Vale), Hammon Karwn (Refuge Pointe, Arathi Highlands), Helenia Olden (Dustwallow Marsh) or Vendor-Tron 1000 (Desolace, limited stock)",
+                   "Recipe from Nerrist (Grom'gol, Stranglethorn Vale), Keena (Hammerfall, Arathi Highlands), Ogg'marr (Brackenwall Village, Dustwallow Marsh) or Vendor-Tron 1000 (Desolace, limited stock)")},
+}
+# Recipes sold by (or taught by) several NPCs per faction: who, where, and the zone the addon uses to
+# pick the one nearest the player. pre/post wrap the list; the faction texts above are built from these.
+SW_, IF_, DN_, OG_, UC_, TB_ = 'Stormwind City', 'Ironforge', 'Darnassus', 'Orgrimmar', 'Undercity', 'Thunder Bluff'
+_ZEPH = ('Nyalah Brightfire', 'Zephras Isle', 'Zephras Isle')
+VENDORS = {
+ 'cooking': {
+  'Brilliant Smallfish': ('Recipe from', ', 40c', [
+      ('Catherine Leland', 'the Canals, Stormwind', SW_), ('Tharynn Bouden', 'Elwynn Forest', 'Elwynn Forest'),
+      ('Gretta Ganter', 'Dun Morogh', 'Dun Morogh'), ('Khara Deepwater', 'Loch Modan', 'Loch Modan'),
+      ('Nyoma', 'Teldrassil', 'Teldrassil'), _ZEPH], [
+      ('Sewa Mistrunner', 'Thunder Bluff', TB_), ('Harn Longcast', 'Mulgore', 'Mulgore'),
+      ('Lizbeth Cromwell', 'Undercity', UC_), ('Martine Tramblay', 'Tirisfal Glades', 'Tirisfal Glades'), _ZEPH]),
+  'Longjaw Mud Snapper': ('Recipe from', ', 4s', [
+      ('Tansy Puddlefizz', 'Ironforge', IF_), ('Tharynn Bouden', 'Elwynn Forest', 'Elwynn Forest'),
+      ('Khara Deepwater', 'Loch Modan', 'Loch Modan'), ('Nyoma', 'Teldrassil', 'Teldrassil'), _ZEPH], [
+      ('Naal Mistrunner', 'Thunder Bluff', TB_), ('Harn Longcast', 'Mulgore', 'Mulgore'),
+      ('Lizbeth Cromwell', 'Undercity', UC_), ('Killian Sanatha', 'Silverpine Forest', 'Silverpine Forest'), _ZEPH]),
+  'Bristle Whisker Catfish': ('Recipe from', ', 12s', [
+      ('Catherine Leland', 'the Canals, Stormwind', SW_), ('Lindea Rabonne', 'Southshore', 'Hillsbrad Foothills'),
+      ('Kilxx', 'Ratchet', 'The Barrens')], [
+      ('Naal Mistrunner', 'Thunder Bluff', TB_), ('Sewa Mistrunner', 'Thunder Bluff', TB_), ('Ronald Burch', 'Undercity', UC_),
+      ('Kilxx', 'Ratchet', 'The Barrens'), ('Derak Nightfall', 'Hillsbrad Foothills', 'Hillsbrad Foothills')]),
+  'Mithril Headed Trout': ('Recipe from', '', [('Tansy Puddlefizz', 'Ironforge', IF_), ('Kelsey Yance', 'Booty Bay', 'Stranglethorn Vale')],
+                                             [('Shankys', 'Orgrimmar', OG_), ('Kelsey Yance', 'Booty Bay', 'Stranglethorn Vale')]),
+  'Big Bear Steak': ('Recipe from', '', [('Ulthaan', 'Ashenvale', 'Ashenvale'), ('Super-Seller 680', 'Desolace, limited stock', 'Desolace')],
+                                       [('Super-Seller 680', 'Desolace, limited stock', 'Desolace')]),
+  'Roast Raptor': ('Recipe from', '', [
+      ('Corporal Bluth', 'Rebel Camp, Stranglethorn Vale', 'Stranglethorn Vale'), ('Hammon Karwn', 'Refuge Pointe, Arathi Highlands', 'Arathi Highlands'),
+      ('Helenia Olden', 'Dustwallow Marsh', 'Dustwallow Marsh'), ('Vendor-Tron 1000', 'Desolace, limited stock', 'Desolace')], [
+      ("Nerrist", "Grom'gol, Stranglethorn Vale", 'Stranglethorn Vale'), ('Keena', 'Hammerfall, Arathi Highlands', 'Arathi Highlands'),
+      ("Ogg'marr", 'Brackenwall Village, Dustwallow Marsh', 'Dustwallow Marsh'), ('Vendor-Tron 1000', 'Desolace, limited stock', 'Desolace')])},
+ 'alchemy': {
+  'Nature Protection Potion': ('Recipe from', ', 20s. Limited stock', [
+      ('Logannas', 'Feathermoon, Feralas', 'Feralas'), ('Glyx Brewright', 'Booty Bay', 'Stranglethorn Vale'), ('Alchemist Pestlezugg', 'Gadgetzan', 'Tanaris')], [
+      ('Bronk', 'Camp Mojache, Feralas', 'Feralas'), ('Glyx Brewright', 'Booty Bay', 'Stranglethorn Vale'), ('Alchemist Pestlezugg', 'Gadgetzan', 'Tanaris')])},
+ 'enchanting': {
+  'Minor Mana Oil': ('Formula from', '', [
+      ('Jessara Cordell', 'Stormwind', SW_), ('Tilli Thistlefuzz', 'Ironforge', IF_), ('Vaean', 'Darnassus', DN_), ('Kania', 'Cenarion Hold, Silithus', 'Silithus')], [
+      ('Kithas', 'Orgrimmar', OG_), ('Thaddeus Webb', 'Undercity', UC_), ('Nata Dawnstrider', 'Thunder Bluff', TB_), ('Kania', 'Cenarion Hold, Silithus', 'Silithus')])},
+ 'engineering': {
+  'Unstable Trigger': ('Taught by', '.', [
+      ('Springspindle Fizzlegear', 'Ironforge', IF_), ('Buzzek Bracketswing', 'Gadgetzan', 'Tanaris'), ('Kaylaena Springwhisper', 'Mount Hyjal', 'Mount Hyjal')], [
+      ('Roxxik', 'Orgrimmar', OG_), ('Buzzek Bracketswing', 'Gadgetzan', 'Tanaris'), ('Kaylaena Springwhisper', 'Mount Hyjal', 'Mount Hyjal')])},
+ 'blacksmithing': {
+  'Green Iron Bracers': ('Taught only by', '.', [('Bengus Deepforge', 'Ironforge', IF_), ('Alard Schmied', 'Dalaran, Alterac Mountains', 'Alterac Mountains')],
+                                                [('Saru Steelfury', 'Orgrimmar', OG_)]),
+  'Heavy Mithril Axe': ('Taught by', '.', [('Bengus Deepforge', 'Ironforge', IF_), ('Alard Schmied', 'Dalaran, Alterac Mountains', 'Alterac Mountains'),
+                                          ('Brikk Keencraft', 'Booty Bay', 'Stranglethorn Vale')],
+                                         [('Saru Steelfury', 'Orgrimmar', OG_), ('Brikk Keencraft', 'Booty Bay', 'Stranglethorn Vale')])},
+ 'tailoring': {
+  'Bolt of Mageweave': ('Taught only by', '.', [('Georgio Bolero', 'Stormwind', SW_), ('Charles Worth', 'Dalaran, Alterac Mountains', 'Alterac Mountains')],
+                                              [('Josef Gregorian', 'Undercity', UC_)])},
+}
+VENDORS['enchanting']['Lesser Wizard Oil'] = VENDORS['enchanting']['Minor Mana Oil']
+VENDORS['engineering']['Mithril Casing'] = VENDORS['engineering']['Unstable Trigger']
+def _who(lst):
+    xs = [f'{n} ({pl})' for n, pl, _ in lst]
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' or ' + xs[-1]
+for _pid, _d in VENDORS.items():
+    for _r, (_pre, _post, _a, _h) in _d.items():
+        RECIPE_F.setdefault(_pid, {})[_r] = (f'{_pre} {_who(_a)}{_post}', f'{_pre} {_who(_h)}{_post}')
+RECIPE_F['enchanting']['Lesser Wizard Oil'] = RECIPE_F['enchanting']['Minor Mana Oil']
+RECIPE_F['engineering']['Mithril Casing'] = RECIPE_F['engineering']['Unstable Trigger']
+for _r in ('Bolt of Runecloth', 'Red Mageweave Bag'):
+    RECIPE_F['tailoring'][_r] = RECIPE_F['tailoring']['Black Mageweave Shoulders']
+# trainer-taught ones keep the shared note ("You don't need Artisan ... for it ...")
+for _pid, _d in RECIPE_F.items():
+    for _r, (_a, _h) in list(_d.items()):
+        _x = _rest(RECIPE.get(_pid, {}).get(_r, ''))
+        if _x and not _a.endswith(_x):
+            _d[_r] = (_a + _x, _h + _x)
+def recipe_for(pid, r, fac):
+    f = RECIPE_F.get(pid, {}).get(r)
+    return (f[0] if fac == 'alliance' else f[1]) if f else RECIPE.get(pid, {}).get(r)
+
 TR = {
  'alchemy':[(A,"Tel'Athir",SW,'Mage Quarter','55.5','85.4'),(A,'Vosur Brakthel',IF,'Tinker Town','67.0','54.2'),
             (J,'Lilyssia Nightbreeze',SW,'Mage Quarter','55.5','85.4'),(J,'Tally Berryfizz',IF,'Tinker Town','67.2','54.2'),
@@ -1701,6 +1835,7 @@ script = '''<script>
     for(const t of document.querySelectorAll('.tip[data-city]'))t.hidden=!(st.city===t.dataset.city||(st.city==='any'&&CITIES[st.fac].includes(t.dataset.city)));
     for(const a of document.querySelectorAll('a.pricelink[data-wowfah]'))a.href=`https://wowfah.com/us/normal/${st.fac}/item/${a.dataset.slug}`;
     for(const el of document.querySelectorAll('.facname'))el.textContent=fname;
+    for(const el of document.querySelectorAll('.rcp[data-ra]'))el.title=st.fac==='horde'?el.dataset.rh:el.dataset.ra;
     const D=window.__D;
     const pn=document.getElementById('pnote');
     pn.textContent=(st.fac==='horde'&&D&&!D.hordeAsOf)?'Horde auction prices arrive with the next morning refresh. Until then, totals use Alliance prices. Live-price links already point to the Horde auction house.':'Prices, trainer lists and training stops below follow your choices.';
