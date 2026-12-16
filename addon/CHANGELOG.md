@@ -4,7 +4,7 @@ Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patc
 
 ## 2.16.7
 
-- **Recipe locations are shorter and only show your faction.** Where several vendors or trainers have a recipe, the card names the nearest one (in your zone, else on your continent) and says how many there are; hover over the card for the full list. Horde characters no longer see Alliance vendors, and the other way round.
+- **Recipe locations are shorter and only show your faction.** Where several vendors or trainers have a recipe, the card names the one closest to where you're standing and says how many there are; hover over the card for the full list. Horde characters no longer see Alliance vendors, and the other way round.
 
 ## 2.16.6
 

@@ -238,7 +238,8 @@ local function primaryCount()
 end
 
 -- Where to get a step's recipe, for this character's faction. Where several NPCs sell or teach it,
--- names the nearest: one in the player's zone, else one on the same continent, else the first listed.
+-- names the nearest: one in the player's zone, else the closest by distance (to the middle of each
+-- vendor's zone), else one on the same continent, else the first listed.
 -- Returns the text and, for those, the full list as tooltip lines.
 local recipeWhere
 do
@@ -273,6 +274,24 @@ function recipeWhere(st)
   local zone = (GetRealZoneText and GetRealZoneText()) or ""
   local cont, pick = playerContinent(zone), nil
   for _, e in ipairs(list) do if e.z == zone then pick = e; break end end
+  local g = ns.geo
+  if not pick and g then
+    local pmap, px, py = g.playerPos()
+    local pc, wx, wy
+    if pmap then pc, wx, wy = g.worldPos(pmap, px, py) end
+    if pc then
+      local best
+      for _, e in ipairs(list) do
+        local m = g.findMap(e.z)
+        local c, ex, ey
+        if m then c, ex, ey = g.worldPos(m, 0.5, 0.5) end
+        if c == pc then
+          local d = (ex - wx) ^ 2 + (ey - wy) ^ 2
+          if not best or d < best then best, pick = d, e end
+        end
+      end
+    end
+  end
   if not pick and cont then for _, e in ipairs(list) do if CONTINENT[e.z] == cont then pick = e; break end end end
   pick = pick or list[1]
   local tip = {}
@@ -498,6 +517,7 @@ local function playerPos()
   if not okXY or type(x) ~= "number" or (x == 0 and y == 0) then return end
   return map, x, y
 end
+ns.geo = { findMap = findMap, worldPos = worldPos, playerPos = playerPos }  -- for recipeWhere, defined earlier
 
 -- Returns distance in yards and the angle to turn (radians, + = left), or nil.
 local function heading()
