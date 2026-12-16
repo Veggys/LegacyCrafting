@@ -66,24 +66,10 @@ def export_steps(p, step_list):
         a, b = G['rng'](st[0])
         n = int(re.sub(r'[^0-9]', '', st[2]) or 0)
         d = {'s': a, 'e': b, 'r': st[1], 'n': n, 'm': step_mats(p, st)}
-        if pid == 'cooking' and a == 225:  # the Artisan quest's ingredients: needed once, before this step
-            q = {k: d['m'].pop(k) for k in list(d['m']) if k in G['CK_QUEST_MATS']}
-            if q: d['q'] = q
         prod = PRODUCES.get((pid, st[1]))
         if prod: d['prod'] = prod
         if st[1] in KEEP.get(pid, {}): d['keep'] = KEEP[pid][st[1]]
-        if st[1] in RECIPE.get(pid, {}):
-            f = G['RECIPE_F'].get(pid, {}).get(st[1])
-            d['recipe'] = {'a': f[0], 'h': f[1]} if f else RECIPE[pid][st[1]]
-            v = G['VENDORS'].get(pid, {}).get(st[1])
-            if v:   # several sellers or trainers: the addon names the nearest and lists the rest on hover
-                d['rv'] = {'pre': v[0], 'post': v[1] + G['_rest'](RECIPE[pid][st[1]])}
-            # the NPCs named, per faction, with map positions (from build/npcs.json) for distance and the arrow
-            rn = {}
-            for fk, fac in (('a', 'alliance'), ('h', 'horde')):
-                rn[fk] = [dict(n=n, p=pl, z=z, **({'x': x, 'y': y} if x is not None else {}))
-                          for n, pl, z, x, y in G['recipe_npcs'](pid, st[1], fac)]
-            if rn['a'] or rn['h']: d['rn'] = rn
+        if st[1] in RECIPE.get(pid, {}): d['recipe'] = RECIPE[pid][st[1]]
         if st[1] in ANVIL.get(pid, set()): d['anvil'] = True
         if plan.get(si):
             d['sell'] = { PRODUCTS[st[1]]['name']: plan[si] }
@@ -117,6 +103,14 @@ for pid, ts in TR.items():
                       'x': float(t[4]) if t[4] else None, 'y': float(t[5]) if t[5] else None,
                       'fac': fac_of(t)} for t in ts]
 
+# Mining (a gathering profession): skill bands with zones, vein colors and smelting skill-ups, from the site's tables.
+MINING = {
+    'bands': [{'s': a, 'e': b, 'ore': o, 'a': za, 'h': zh or za, 'note': n} for a, b, o, za, zh, n in G['MINE_BANDS']],
+    'veins': [{'n': n, 'o': a, 'y': b, 'g': c, 'x': d} for n, a, b, c, d in G['MINE_ORES']],
+    'smelt': [dict({'bar': bar, 'at': at, 'use': use}, **({'to': to} if to else {}),
+                   **({'ore': use[2:]} if use.startswith('1 ') and use.endswith(' Ore') else {}))
+              for bar, at, to, use in G['MINE_SMELT']],
+}
 vendor = sorted(VENDOR_ITEMS)
 import json as _json
 ITEM_IDS = _json.load(open('/home/claude/build/item_ids.json'))  # from GearQuestForever + NeedRoll data on the Forever client
@@ -128,6 +122,7 @@ lua = ['-- Generated from the Crafting to 300 Guide data. Do not edit by hand.',
        ' url="https://legacycraftingguide.com/",',
        ' profs=' + L(out_profs) + ',',
        ' trainers=' + L(trainers) + ',',
+       ' mining=' + L(MINING) + ',',
        ' vendor=' + L({k: int(G['P'].get(k) or 1) for k in vendor}) + ',',
        ' ids=' + L(ITEM_IDS) + ',',
        ' pids=' + L({v['name']: v['id'] for k, v in PRODUCTS.items() if not k.startswith('Enchant ')}) + ',',

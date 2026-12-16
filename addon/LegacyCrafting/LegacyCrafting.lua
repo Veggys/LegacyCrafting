@@ -19,6 +19,9 @@ local CITYLIST = {
 local LEGACY = { 150, 225, 300 }
 local BAND_NAME = { "1-150", "150-225", "225-300" }
 
+-- Mining is a gathering profession: no recipes or shopping list, its own card (ui.renderMining).
+if D.mining then D.profs[#D.profs + 1] = { id = "mining", name = "Mining", skillLine = 186, gather = true, steps = {} } end
+
 local BY_LINE, BY_NAME, BY_ID = {}, {}, {}
 for _, p in ipairs(D.profs) do
   BY_LINE[p.skillLine] = p
@@ -936,6 +939,7 @@ function LegacyCrafting_CraftNext()
   if confirmReplaceEnchant() then return end
   if InCombatLockdown and InCombatLockdown() then msg("Can't craft during combat."); return end
   local p = openProfession()
+  if p and p.gather then return end
   if not p or not tradeWindowOpen() then msg("Open your profession window first (the step's recipe must be learned)."); return end
   local st = readProfessions()[p.id]
   if not st then return end
@@ -1499,6 +1503,7 @@ local ICON = {
   tailoring = "Interface\\Icons\\Trade_Tailoring",
   cooking = "Interface\\Icons\\INV_Misc_Food_15",
   firstaid = "Interface\\Icons\\Spell_Holy_SealOfSacrifice",
+  mining = "Interface\\Icons\\Trade_Mining",
 }
 
 local FLAT = "Interface\\Buttons\\WHITE8X8"
@@ -2215,6 +2220,156 @@ function ui.resetList()
   ui.shopTotal:SetText("")
 end
 
+-- Mining card: which veins still give points at your skill and where they are, when to train, and
+-- ore in your bags that still gives skill when smelted. No shopping list or profit view.
+do
+  local RANKS = {  -- cap now -> next rank: learn from skill, character level, cost
+    [75] = { name = "Journeyman", at = 50, lvl = 10, cost = "5s", cap = 150 },
+    [150] = { name = "Expert", at = 125, lvl = 20, cost = "45s", cap = 225 },
+    [225] = { name = "Artisan", at = 200, lvl = 35, cost = "5g", cap = 300 },
+  }
+  -- Mining trainers of your faction, nearest first (your city's first when we can't measure).
+  local function nearest(n)
+    local fac, list = faction(), {}
+    local city = ns.cityNow()
+    local g, pc, wx, wy = ns.geo, nil, nil, nil
+    if g then
+      local m, x, y = g.playerPos()
+      if m then pc, wx, wy = g.worldPos(m, x, y) end
+    end
+    for i, t in ipairs(D.trainers.mining or {}) do
+      if t.fac == fac or t.fac == "both" then
+        local d = 1e12 + i
+        if city and t.zone == city then d = 1e11 + i end
+        if pc and t.x then
+          local mid = g.findMap(t.zone)
+          if mid then
+            local c, ex, ey = g.worldPos(mid, t.x / 100, t.y / 100)
+            if c == pc then d = (ex - wx) ^ 2 + (ey - wy) ^ 2 end
+          end
+        end
+        list[#list + 1] = { t = t, d = d }
+      end
+    end
+    table.sort(list, function(a, b) return a.d < b.d end)
+    local out = {}
+    for i = 1, math.min(n, #list) do out[i] = list[i].t end
+    return out
+  end
+
+  function ui.renderMining(p, st, v, max)
+    local M = D.mining
+    local fac = faction()
+    ui.tabs[1]:Hide(); ui.tabs[2]:Hide(); ui.routeBtn:Hide(); ui.craftBtn:Hide()
+    for _, b in ipairs(ui.cardBtns) do b:Hide() end
+    ui.card.tip = nil; ui.toolSig, ui.toolCtx = nil, nil
+    ui.legacyFS:SetText(v >= 300 and "Maxed out. Mining doesn't give Legacy points." or "Mining doesn't give Legacy points.")
+    ui.card:ClearAllPoints(); ui.card:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 0, 0); ui.card:Show()
+    local lines, btns, after = {}, {}, ""
+    local rank = st and RANKS[max]
+    if not st then
+      ui.accent:SetVertexColor(0.45, 0.70, 1.00)
+      ui.cardKicker:SetText("Not learned yet")
+      ui.cardTitle:SetText("Learn Mining")
+      lines[#lines + 1] = "Any Mining trainer teaches it, and every rank after it. You also need a Mining Pick in your bags, sold by Mining suppliers and trade goods vendors."
+      if primaryCount() >= 2 then
+        lines[#lines + 1] = " "
+        lines[#lines + 1] = "|cffff9a6bYou already have two professions. You'd need to unlearn one first (in your Professions window).|r"
+      end
+      btns = nearest(2)
+    elseif rank and v >= rank.at then
+      local lvl = UnitLevel and UnitLevel("player") or 0
+      ui.accent:SetVertexColor(unpack(C.train))
+      ui.cardKicker:SetText(string.format("Next: train  ·  skill cap %d", max))
+      ui.cardTitle:SetText("Train " .. rank.name .. " Mining")
+      lines[#lines + 1] = string.format("Raises your cap to %d. Costs %s and needs character level %d.", rank.cap, rank.cost, rank.lvl)
+      if lvl < rank.lvl then
+        lines[#lines + 1] = string.format("|cffe2858bYou're level %d.|r You can keep mining until %d meanwhile.", lvl, max)
+      else
+        lines[#lines + 1] = "|cff8e8b9bAny Mining trainer teaches it. Learn the new Smelt recipes there too.|r"
+      end
+      btns = nearest(2)
+    elseif v < 300 then
+      local bnd
+      for _, b in ipairs(M.bands) do if v >= b.s and v < b.e then bnd = b end end
+      bnd = bnd or M.bands[#M.bands]
+      ui.accent:SetVertexColor(unpack(C.craft))
+      ui.cardKicker:SetText(string.format("Next: mine  ·  skill %d-%d", bnd.s, bnd.e))
+      ui.cardTitle:SetText(bnd.ore)
+      lines[#lines + 1] = "|cffc39bffWhere:|r " .. (fac == "horde" and bnd.h or bnd.a)
+      lines[#lines + 1] = " "
+      local shown = 0
+      for i = #M.veins, 1, -1 do
+        local vn = M.veins[i]
+        if v >= vn.o and v < vn.x and shown < 3 then
+          shown = shown + 1
+          local how, col, upto
+          if v < vn.y then how, col, upto = "every time", "7cc47a", vn.y
+          elseif v < vn.g then how, col, upto = "usually", "d7b45a", vn.g
+          else how, col, upto = "sometimes", "8e8b9b", vn.x end
+          lines[#lines + 1] = string.format("%s veins: |cff%sa point %s|r |cff8e8b9buntil %d|r", vn.n, col, how, upto)
+        end
+      end
+      for _, vn in ipairs(M.veins) do
+        if vn.o > v and vn.o <= bnd.e then
+          lines[#lines + 1] = string.format("|cff8e8b9b%s veins from %d|r", vn.n, vn.o); break
+        end
+      end
+      -- Training notes are left to the training card
+      if bnd.note and bnd.note ~= "" and not bnd.note:find("^Learn ") then lines[#lines + 1] = " "; lines[#lines + 1] = "|cff8e8b9b" .. bnd.note .. "|r" end
+      -- Ore in your bags that still gives skill when smelted
+      local sm = {}
+      for _, e in ipairs(M.smelt) do
+        if e.to and v >= e.at and v < e.to then
+          local n = 0
+          if e.ore then n = have(e.ore)
+          elseif e.bar == "Bronze Bar" then n = math.min(have("Copper Bar"), have("Tin Bar")) end
+          if n > 0 then sm[#sm + 1] = string.format("%d %s (until %d)", n, e.ore or "Copper and Tin Bar pairs", e.to) end
+        end
+      end
+      if #sm > 0 then
+        lines[#lines + 1] = " "
+        lines[#lines + 1] = "|cffd7b45aSmelt for skill:|r " .. table.concat(sm, ", ") .. " |cff8e8b9b(at a forge)|r"
+      end
+      local nr = RANKS[max]
+      if nr then after = string.format("Train %s from %d (level %d)", nr.name, nr.at, nr.lvl) end
+    else
+      ui.accent:SetVertexColor(0.84, 0.71, 0.35)
+      ui.cardKicker:SetText("Done")
+      ui.cardTitle:SetText("You've reached 300")
+      lines[#lines + 1] = "Heavy Thorium veins in Mount Hyjal need 300. They give no more skill, and smelt into Heavy Thorium Bars."
+    end
+    ui.cardBody:SetText(table.concat(lines, "\n"))
+    ui.cardBody:ClearAllPoints()
+    ui.cardBody:SetPoint("TOPLEFT", ui.cardTitle, "BOTTOMLEFT", 0, -6)
+    local ch = 26 + ui.cardTitle:GetStringHeight() + 6 + ui.cardBody:GetStringHeight() + 12
+    for i, t in ipairs(btns) do
+      if i > #ui.cardBtns then break end
+      local b = ui.cardBtns[i]
+      b:SetTrainer(t, (t.area ~= t.zone and (t.area .. ", ") or "") .. t.zone:gsub(" City", "") .. (t.x and string.format("  (%.1f, %.1f)", t.x, t.y) or ""))
+      b:ClearAllPoints()
+      b:SetPoint("TOPLEFT", ui.card, "TOPLEFT", 14, -ch)
+      b:Show()
+      ch = ch + 44
+    end
+    ui.card:SetHeight(ch + 8)
+    local y = ch + 16
+    ui.resetList()
+    ui.layoutPinned(false, false)
+    ui.afterFS:SetText(after)
+    ui.afterFS:ClearAllPoints()
+    ui.afterFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+    if after ~= "" then y = y + ui.afterFS:GetStringHeight() + 14 end
+    ui.hintFS:SetText("Mining is leveled by mining veins, so there's no shopping list. The guide's Mining tab has the full table, smelting levels and ore prices.")
+    ui.hintFS:ClearAllPoints()
+    ui.hintFS:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 2, -y)
+    y = y + ui.hintFS:GetStringHeight() + 8
+    ui.body:SetHeight(y + 6)
+    ui.cityBtn:SetLabel(ns.cityLabel())
+    ui.autoBtn:SetLabel(DB.autoShow and "Auto-open: on" or "Auto-open: off")
+  end
+end
+
 Render = function()
   ui.relayout()
   if not ui.frame:IsShown() then return end
@@ -2243,6 +2398,8 @@ Render = function()
   for i, pt in ipairs(LEGACY) do
     if v >= pt then ui.marks[i]:SetVertexColor(0.84, 0.71, 0.35) else ui.marks[i]:SetVertexColor(0.36, 0.35, 0.42) end
   end
+  ui.tabs[1]:Show(); ui.tabs[2]:Show()
+  if p.gather then ui.renderMining(p, st, v, max); return end
   local pt = nextLegacy(v)
   if not st then ui.legacyFS:SetText("Showing the route from skill 1.")
   elseif p.secondary then ui.legacyFS:SetText(v >= 300 and "Maxed out. " .. p.name .. " doesn't give Legacy points." or (p.name .. " doesn't give Legacy points."))

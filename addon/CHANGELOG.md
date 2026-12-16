@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.11
+
+- **Mining.** Mining now has its own card. It names the veins that still give you points at your skill (every time, usually or sometimes), where to find them for your faction, and when to train the next rank, with "Guide me here" buttons for the nearest Mining trainers. If you carry ore that still gives skill when smelted, it says so. There's no shopping list, since Mining is leveled by mining veins.
+
 ## 2.16.10
 
 - **Shows what a craft needs nearby.** Craft cards list the recipe's requirements, like Cooking Fire, Anvil or Forge: green when you're close enough, red when you're not, updating as you move while your profession window is open. With the window closed they show without a color.
