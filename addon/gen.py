@@ -509,16 +509,16 @@ KEEP={
 ANVIL={'engineering':{'Handful of Copper Bolts','Rough Copper Bomb','Bronze Tube','Whirring Bronze Gizmo'},
        'blacksmithing':{'Rough Bronze Leggings','Patterned Bronze Bracers','Silvered Bronze Boots','Silvered Bronze Gauntlets','Green Iron Bracers','Golden Scale Bracers','Mithril Plate Pants','Heavy Mithril Axe','Mithril Coif','Big Black Mace','Imperial Plate Belt','Imperial Plate Bracers','Imperial Plate Boots','Imperial Plate Leggings'}}
 RECIPE={
- 'alchemy':{'Nature Protection Potion':'Recipe from a vendor: Logannas (Feathermoon, Feralas) for Alliance, Bronk (Camp Mojache, Feralas) for Horde, or Glyx Brewright (Booty Bay) and Alchemist Pestlezugg (Gadgetzan) for both, 20s',
+ 'alchemy':{'Nature Protection Potion':'Recipe from a vendor: Logannas (Feathermoon, Feralas) for Alliance, Bronk (Camp Mojache, Feralas) for Horde, or Glyx Brewright (Booty Bay) and Alchemist Pestlezugg (Gadgetzan) for both, 20s. Limited stock',
             "Philosopher's Stone":'Recipe from Alchemist Pestlezugg in Gadgetzan (Tanaris), 80s',
             'Elixir of Superior Defense':"Recipe from a vendor: Soolie Berryfizz (Ironforge) or Kor'geld (Orgrimmar), 1g 30s. Limited stock"},
- 'enchanting':{'Minor Mana Oil':'Formula from the Enchanting Supplies vendor in the capitals','Lesser Wizard Oil':'Formula from the Enchanting Supplies vendor in the capitals',
+ 'enchanting':{'Minor Mana Oil':'Formula from the Enchanting Supplies vendors: Jessara Cordell (Stormwind), Tilli Thistlefuzz (Ironforge) or Vaean (Darnassus) for Alliance, Kithas (Orgrimmar), Thaddeus Webb (Undercity) or Nata Dawnstrider (Thunder Bluff) for Horde, or Kania (Cenarion Hold, Silithus) for both','Lesser Wizard Oil':'Formula from the Enchanting Supplies vendors: Jessara Cordell (Stormwind), Tilli Thistlefuzz (Ironforge) or Vaean (Darnassus) for Alliance, Kithas (Orgrimmar), Thaddeus Webb (Undercity) or Nata Dawnstrider (Thunder Bluff) for Horde, or Kania (Cenarion Hold, Silithus) for both',
                'Lesser Mana Oil':'Formula from Kania in Cenarion Hold (Silithus)','Wizard Oil':'Formula from Kania in Cenarion Hold (Silithus)',
-               'Enchant Shield - Greater Stamina':"Formula from Mythrin'dir (Darnassus) or Daniel Bartlett (Undercity). Price not confirmed for Forever yet",
-               'Runed Arcanite Rod':'Formula from Lorelae Wintersong in Moonglade, about 2g 20s'},
- 'engineering':{'Thorium Widget':'Schematic from Gearcutter Cogspinner (Ironforge) or Sovik (Orgrimmar), about 1g 20s',
-                'Thorium Tube':"Schematic from Xizzer Fizzbolt (Winterspring) or Kor'gar (Riverglades), about 1g 60s"},
- 'leatherworking':{'Wicked Leather Gauntlets':'Pattern from Leonard Porter (Western Plaguelands) for Alliance or Werg Thickblade (Tirisfal Glades) for Horde, about 1g 20s',
+               'Enchant Shield - Greater Stamina':"Formula from Mythrin'dir (Darnassus) for Alliance or Daniel Bartlett (Undercity) for Horde, about 1g 20s. Limited stock",
+               'Runed Arcanite Rod':'Formula from Lorelae Wintersong in Moonglade, about 2g 20s. Limited stock'},
+ 'engineering':{'Thorium Widget':'Schematic from Gearcutter Cogspinner (Ironforge) for Alliance or Sovik (Orgrimmar) for Horde, about 1g 20s. Limited stock',
+                'Thorium Tube':"Schematic from Xizzer Fizzbolt (Everlook, Winterspring) or Kor'gar (Riverglades), about 1g 60s. Limited stock"},
+ 'leatherworking':{'Wicked Leather Gauntlets':'Pattern from Leonard Porter (Western Plaguelands) for Alliance or Werg Thickblade (Tirisfal Glades) for Horde, about 1g 20s. Limited stock',
                    'Runic Leather Headband':"Pattern from Jase Farlane at Light's Hope Chapel (Eastern Plaguelands), about 2g 20s"},
  'blacksmithing':{'Imperial Plate Belt':'Plans from a quest: Derotain Mudsipper in Gadgetzan (Tanaris). The quest takes 20 Thorium Bar, already counted in the materials',
                   'Imperial Plate Bracers':'Plans from a quest: Derotain Mudsipper in Gadgetzan. The quest takes 20 Thorium Bar, already counted',
@@ -528,27 +528,27 @@ RECIPE={
               'Runecloth Shoulders':'Pattern from the auction house or a world drop, about 1g 23s on the auction house recently. Not in the training total because auction prices move'},
 }
 # Taught only by Expert trainers, but they teach it from skill 140 at any level: you don't need Expert yet.
-RECIPE['tailoring']['Bolt of Mageweave'] = "Taught only by Expert trainers: Georgio Bolero (Stormwind) or Josef Gregorian (Undercity). You don't need Expert Tailoring for it: they teach it from skill 140 at any character level"
-RECIPE['blacksmithing']['Green Iron Bracers'] = "Taught only by Expert trainers: Bengus Deepforge (Ironforge) or Saru Steelfury (Orgrimmar). You don't need Expert Blacksmithing for it: they teach it from skill 140 at any character level"
+RECIPE['tailoring']['Bolt of Mageweave'] = "Taught only by Expert trainers: Georgio Bolero (Stormwind) or Charles Worth (Dalaran, Alterac Mountains) for Alliance, or Josef Gregorian (Undercity) for Horde. You don't need Expert Tailoring for it: they teach it from skill 140 at any character level"
+RECIPE['blacksmithing']['Green Iron Bracers'] = "Taught only by Expert trainers: Bengus Deepforge (Ironforge) or Alard Schmied (Dalaran, Alterac Mountains) for Alliance, or Saru Steelfury (Orgrimmar) for Horde. You don't need Expert Blacksmithing for it: they teach it from skill 140 at any character level"
 # Recipes past 200 taught by Expert or Artisan trainers by skill alone: no Artisan rank (or level 35) needed.
 _NOART = " You don't need Artisan {p} for it: the trainer teaches it from your skill alone, at any character level"
 for _r in ('Black Mageweave Shoulders','Bolt of Runecloth','Red Mageweave Bag'):
     RECIPE['tailoring'][_r] = "Taught by the Artisan tailoring trainers: Timothy Worthington (Theramore Isle, Dustwallow Marsh) for Alliance or Daryl Stack (Tarren Mill, Hillsbrad Foothills) for Horde." + _NOART.format(p='Tailoring')
 for _r in ('Unstable Trigger','Mithril Casing'):
-    RECIPE['engineering'][_r] = "Taught by the Expert engineering trainers: Springspindle Fizzlegear (Ironforge) or Roxxik (Orgrimmar), or Buzzek Bracketswing in Gadgetzan." + _NOART.format(p='Engineering')
+    RECIPE['engineering'][_r] = "Taught by the Expert engineering trainers: Springspindle Fizzlegear (Ironforge) for Alliance or Roxxik (Orgrimmar) for Horde, or the Artisan trainers Buzzek Bracketswing (Gadgetzan) and Kaylaena Springwhisper (Mount Hyjal) for both." + _NOART.format(p='Engineering')
 RECIPE['leatherworking']['Nightscape Pants'] = "Taught by the Artisan leatherworking trainers: Drakk Stonehand (Aerie Peak, The Hinterlands) for Alliance or Hahrana Ironhide (Camp Mojache, Feralas) for Horde." + _NOART.format(p='Leatherworking')
-RECIPE['blacksmithing']['Heavy Mithril Axe'] = "Taught by the Expert blacksmithing trainers: Bengus Deepforge (Ironforge) or Saru Steelfury (Orgrimmar), or Brikk Keencraft in Booty Bay." + _NOART.format(p='Blacksmithing')
+RECIPE['blacksmithing']['Heavy Mithril Axe'] = "Taught by the Expert blacksmithing trainers: Bengus Deepforge (Ironforge) or Alard Schmied (Dalaran, Alterac Mountains) for Alliance, Saru Steelfury (Orgrimmar) for Horde, or Brikk Keencraft in Booty Bay for both." + _NOART.format(p='Blacksmithing')
 RECIPE['blacksmithing']['Mithril Coif'] = "Taught only by Brikk Keencraft in Booty Bay (Stranglethorn Vale)." + _NOART.format(p='Blacksmithing')
 RECIPE['firstaid']={'Heavy Silk Bandage':"Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands) for Alliance or Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh) for Horde, the same vendors as the Expert book",
  'Mageweave Bandage':"Manual from Deneb Walker (Stromgarde Keep, Arathi Highlands) for Alliance or Balai Lok'Wein (Brackenwall Village, Dustwallow Marsh) for Horde"}
-RECIPE['cooking']={'Brilliant Smallfish':'Recipe from Tharynn Bouden (Goldshire, Elwynn Forest) for Alliance or Sewa Mistrunner (Thunder Bluff) for Horde, 40c',
- 'Longjaw Mud Snapper':'Recipe from Tharynn Bouden (Goldshire, Elwynn Forest) for Alliance or Naal Mistrunner (Thunder Bluff) for Horde, 4s',
- 'Bristle Whisker Catfish':'Recipe from Catherine Leland (the Canals, Stormwind) or Lindea Rabonne (Southshore) for Alliance, Naal or Sewa Mistrunner (Thunder Bluff) for Horde, or Kilxx in Ratchet for both, 12s',
+RECIPE['cooking']={'Brilliant Smallfish':'Recipe from a cooking supplies vendor, 40c. Alliance: Catherine Leland (the Canals, Stormwind), Tharynn Bouden (Elwynn Forest), Gretta Ganter (Dun Morogh), Khara Deepwater (Loch Modan) or Nyoma (Teldrassil). Horde: Sewa Mistrunner (Thunder Bluff), Harn Longcast (Mulgore), Lizbeth Cromwell (Undercity) or Martine Tramblay (Tirisfal Glades). Also Nyalah Brightfire (Zephras Isle)',
+ 'Longjaw Mud Snapper':'Recipe from a cooking supplies vendor, 4s. Alliance: Tansy Puddlefizz (Ironforge), Tharynn Bouden (Elwynn Forest), Khara Deepwater (Loch Modan) or Nyoma (Teldrassil). Horde: Naal Mistrunner (Thunder Bluff), Harn Longcast (Mulgore), Lizbeth Cromwell (Undercity) or Killian Sanatha (Silverpine Forest). Also Nyalah Brightfire (Zephras Isle)',
+ 'Bristle Whisker Catfish':'Recipe from Catherine Leland (the Canals, Stormwind) or Lindea Rabonne (Southshore) for Alliance, Naal or Sewa Mistrunner (Thunder Bluff), Ronald Burch (Undercity) or Derak Nightfall for Horde, or Kilxx in Ratchet for both, 12s',
  'Mithril Headed Trout':'Recipe from Tansy Puddlefizz (Ironforge) for Alliance, Shankys (Orgrimmar) for Horde, or Kelsey Yance in Booty Bay for both',
  'Spotted Yellowtail':'Recipe from Gikkix (Tanaris coast), both factions',
  'Mightfish Steak':'Recipe from Vivianna (Feathermoon Stronghold, Feralas) for Alliance or Sheendra Tallgrass (Camp Mojache, Feralas) for Horde, 2g',
- 'Big Bear Steak':'Recipe from Ulthaan (Ashenvale) for Alliance or Super-Seller 680 (Desolace) for both',
- 'Roast Raptor':"Recipe from Corporal Bluth (Rebel Camp, Stranglethorn Vale) for Alliance or Nerrist (Grom'gol, Stranglethorn Vale) for Horde"}
+ 'Big Bear Steak':'Recipe from Ulthaan (Ashenvale) for Alliance or Super-Seller 680 (Desolace, limited stock) for both',
+ 'Roast Raptor':"Recipe, Alliance: Corporal Bluth (Rebel Camp, Stranglethorn Vale), Hammon Karwn (Refuge Pointe, Arathi Highlands) or Helenia Olden (Dustwallow Marsh). Horde: Nerrist (Grom'gol, Stranglethorn Vale), Keena (Hammerfall, Arathi Highlands) or Ogg'marr (Brackenwall Village, Dustwallow Marsh). Also Vendor-Tron 1000 (Desolace, limited stock) for both"}
 import json as _jj
 ICONS = _jj.load(open('/home/claude/build/icons.json'))
 def gicon(k, cls='gi'): return f'<svg class="{cls}" viewBox="0 0 512 512" aria-hidden="true"><use href="#gi-{k}"/></svg>'
@@ -653,13 +653,15 @@ TR = {
             (X,'Bengus Deepforge',IF,'The Great Forge','51.6','42.4'),
             (A,'Ug\'thok',OG,'Valley of Honor','80.6','23.8'),(A,'Basil Frye',UC,'The War Quarter','61.0','28.4'),(A,'Thrag Stonehoof',TB,'Middle Rise','39.9','56.5'),
             (J,'Snarl',OG,'Valley of Honor','79.8','23.4'),(J,'James Van Brunt',UC,'The War Quarter','61.6','30.2'),(J,'Karn Stonehoof',TB,'Middle Rise','39.7','55.5'),
-            (X,'Saru Steelfury',OG,'Valley of Honor','82.4','23.5')],
+            (X,'Saru Steelfury',OG,'Valley of Honor','82.4','23.5'),
+            (X,'Alard Schmied','Alterac Mountains','Dalaran','19.6','63.3','alliance')],
  'tailoring':[(A,'Uthrar Threx',IF,'The Great Forge','43.9','28.9'),
             (J,'Sellandus',SW,'Mage Quarter','52.3','83.4'),(J,'Jormund Stonebrow',IF,'The Great Forge','44.0','30.4'),(J,"Me'lynn",DN,"Craftsmen's Terrace",'62.6','22.6'),
             (X,'Georgio Bolero',SW,'Mage Quarter','53.3','81.7'),(X,'Lawrence Schneider',SW,'Mage Quarter','53.5','81.8'),
             (A,'Snang',OG,'The Drag','62.8','49.5'),(A,'Victor Ward',UC,'The Magic Quarter','70.7','29.6'),(A,'Vhan',TB,'Middle Rise','44.0','44.6'),
             (J,'Magar',OG,'The Drag','63.7','50.0'),(J,'Rhiannon Davis',UC,'The Magic Quarter','70.4','29.6'),(J,'Tepa',TB,'Middle Rise','43.9','44.8'),
-            (X,'Josef Gregorian',UC,'The Magic Quarter','70.8','30.6')],
+            (X,'Josef Gregorian',UC,'The Magic Quarter','70.8','30.6'),
+            (X,'Charles Worth','Alterac Mountains','Dalaran','17.8','60.6','alliance')],
 }
 # City trainers by rank, from wow-professions.com's WoW: Forever trainer pages (trainers_wp.json).
 # A trainer's rank matters: e.g. Stormwind Tailoring is Lawrence Schneider (Apprentice), Sellandus

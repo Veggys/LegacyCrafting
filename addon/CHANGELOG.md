@@ -2,6 +2,11 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.6
+
+- **More places to buy recipes.** Recipe locations now list every vendor we could confirm for WoW: Forever. Brilliant Smallfish and Longjaw Mud Snapper are sold by cooking vendors in every capital and starting area (including Catherine Leland in Stormwind), and Roast Raptor, Bristle Whisker Catfish and the enchanting oils list more vendors too. Limited-stock recipes are marked.
+- **Dalaran trainers.** Alard Schmied (Blacksmithing) and Charles Worth (Tailoring) in Dalaran teach Expert for the Alliance, and Kaylaena Springwhisper in Mount Hyjal teaches Artisan Engineering.
+
 ## 2.16.5
 
 - **Ore counts toward the bars you need.** Blacksmithing and Engineering shopping lists now take ore in your bags and bank into account: a miner with 120 Mithril Ore is asked to buy 244 Mithril Bars instead of 364, and a line under the list says what to smelt first (Bronze from Copper and Tin Ore, Steel from Iron Ore plus Coal). Without enough Mining the counts stay the same and the line says what skill smelting needs.
