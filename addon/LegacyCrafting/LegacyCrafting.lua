@@ -2431,12 +2431,18 @@ Render = function()
         end
       end
     end
-    if cur.recipe then
-      local w, tip, n = recipeWhere(cur)
+    -- Only say where to get the recipe when we can't tell you already know it.
+    if cur.recipe and PR.isKnown(p, cur.r) ~= true then
+      local w, tip, n, pick = recipeWhere(cur)
       bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffRecipe:|r " .. w
       if tip then
         bodyLines[#bodyLines + 1] = string.format("|cff8e8b9bNearest of %d. Hover here for all of them.|r", n)
         ui.card.tipTitle, ui.card.tip = "Sold or taught by", tip
+      end
+      if pick and pick.x and nBtn < #ui.cardBtns then
+        nBtn = nBtn + 1
+        ui.cardBtns[nBtn]:SetTrainer({ name = pick.n, zone = pick.z, x = pick.x, y = pick.y },
+          pick.p .. string.format("  (%.1f, %.1f)", pick.x, pick.y))
       end
     end
     if cur.keep then bodyLines[#bodyLines + 1] = " "; bodyLines[#bodyLines + 1] = "|cffc39bffKeep:|r " .. cur.keep end

@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.9
+
+- **Less clutter on craft cards.** The "Recipe:" line is hidden once you know the recipe. If the addon can't tell yet whether you know it, the line stays and gets a "Guide me here" button.
+
 ## 2.16.8
 
 - **Exact vendor positions.** The addon now knows where the vendors and trainers it names actually stand (about 160 of them, from the CMaNGOS Classic database plus Forever-only NPCs), so "nearest" is measured to the NPC, not the middle of its zone.
