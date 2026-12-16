@@ -255,6 +255,10 @@
 "id":2840,
 "q":"COMMON"
 },
+"Copper Ore":{
+"id":2770,
+"q":"COMMON"
+},
 "Copper Rod":{
 "id":6217,
 "q":"COMMON"
@@ -671,6 +675,10 @@
 "id":3577,
 "q":"UNCOMMON"
 },
+"Gold Ore":{
+"id":2776,
+"q":"UNCOMMON"
+},
 "Gold Power Core":{
 "id":10558,
 "q":"COMMON"
@@ -919,6 +927,10 @@
 "id":4390,
 "q":"COMMON"
 },
+"Iron Ore":{
+"id":2772,
+"q":"COMMON"
+},
 "Ironfeather":{
 "id":15420,
 "q":"COMMON"
@@ -1157,6 +1169,10 @@
 },
 "Mithril Headed Trout":{
 "id":8364,
+"q":"COMMON"
+},
+"Mithril Ore":{
+"id":3858,
 "q":"COMMON"
 },
 "Mithril Tube":{
@@ -1491,6 +1507,10 @@
 "id":4404,
 "q":"COMMON"
 },
+"Silver Ore":{
+"id":2775,
+"q":"UNCOMMON"
+},
 "Silver Rod":{
 "id":6338,
 "q":"COMMON"
@@ -1667,12 +1687,24 @@
 "id":252484,
 "q":"EPIC"
 },
+"Tin Bar":{
+"id":3576,
+"q":"COMMON"
+},
+"Tin Ore":{
+"id":2771,
+"q":"COMMON"
+},
 "Torbernite":{
 "id":248820,
 "q":"UNCOMMON"
 },
 "Truesilver Bar":{
 "id":6037,
+"q":"UNCOMMON"
+},
+"Truesilver Ore":{
+"id":7911,
 "q":"UNCOMMON"
 },
 "Truesilver Rod":{
