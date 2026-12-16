@@ -2,6 +2,10 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.5
+
+- **Ore counts toward the bars you need.** Blacksmithing and Engineering shopping lists now take ore in your bags and bank into account: a miner with 120 Mithril Ore is asked to buy 244 Mithril Bars instead of 364, and a line under the list says what to smelt first (Bronze from Copper and Tin Ore, Steel from Iron Ore plus Coal). Without enough Mining the counts stay the same and the line says what skill smelting needs.
+
 ## 2.16.4
 
 - **The Artisan Cooking quest is now in the shopping list.** At Cooking 225 the list includes the 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss that Clamlette Surprise asks for, and drops them once you're past 225.

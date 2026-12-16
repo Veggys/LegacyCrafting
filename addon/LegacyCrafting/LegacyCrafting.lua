@@ -237,6 +237,38 @@ local function primaryCount()
   return (p1 and 1 or 0) + (p2 and 1 or 0)
 end
 
+-- Bars you can smelt from ore you hold (Mining). per: ore per bar. Bronze: 1 Copper + 1 Tin bar make 2.
+-- Steel: an Iron Bar plus a Coal (sold by vendors) makes 1. skill: Mining needed to smelt it.
+local SMELT = {
+  ["Copper Bar"] = { ore = "Copper Ore", per = 1, skill = 1 },
+  ["Tin Bar"] = { ore = "Tin Ore", per = 1, skill = 65 },
+  ["Silver Bar"] = { ore = "Silver Ore", per = 1, skill = 75 },
+  ["Iron Bar"] = { ore = "Iron Ore", per = 1, skill = 125 },
+  ["Gold Bar"] = { ore = "Gold Ore", per = 1, skill = 155 },
+  ["Mithril Bar"] = { ore = "Mithril Ore", per = 1, skill = 175 },
+  ["Truesilver Bar"] = { ore = "Truesilver Ore", per = 1, skill = 230 },
+  ["Dark Iron Bar"] = { ore = "Dark Iron Ore", per = 8, skill = 230 },
+  ["Thorium Bar"] = { ore = "Thorium Ore", per = 1, skill = 250 },
+  ["Bronze Bar"] = { pair = { "Copper Ore", "Tin Ore" }, yield = 2, skill = 65 },
+  ["Steel Bar"] = { ore = "Iron Ore", per = 1, skill = 165, coal = true, late = true },
+}
+
+-- Mining skill, or nil if this character doesn't have Mining.
+local function miningSkill()
+  if GetNumSkillLines and GetSkillLineInfo then
+    for i = 1, GetNumSkillLines() do
+      local name, isHeader, _, rank = GetSkillLineInfo(i)
+      if name == "Mining" and not isHeader then return rank or 0 end
+    end
+  end
+  if GetProfessions and GetProfessionInfo then
+    for _, idx in pairs({ GetProfessions() }) do
+      local ok, name, _, rank = pcall(GetProfessionInfo, idx)
+      if ok and name == "Mining" then return rank or 0 end
+    end
+  end
+end
+
 -- Materials still needed for the rest of the current range.
 local function shoppingList(p, v)
   local b = band(v)
@@ -323,6 +355,34 @@ local function shoppingList(p, v)
       local take = math.min(bank, short)
       list[#list + 1] = { name = k, need = total, have = bags, bank = bank, take = take,
                           buy = math.max(0, short - take), vendor = D.vendor[k] }
+    end
+  end
+  -- Ore in your bags and bank covers bars still to buy: smelt it rather than buy bars. Bars made
+  -- straight from one ore go first, then Bronze and Steel from what's left. Without enough Mining
+  -- the ore is listed but the bars stay on the list to buy.
+  local mine = miningSkill()
+  local pool = {}
+  local function ore(nm) if pool[nm] == nil then local a, c = have(nm); pool[nm] = a + c end return pool[nm] end
+  for pass = 1, 2 do
+    for _, it in ipairs(list) do
+      local s = SMELT[it.name]
+      if s and it.buy > 0 and ((pass == 2) == (s.pair ~= nil or s.late == true)) then
+        local can = s.pair and math.min(ore(s.pair[1]), ore(s.pair[2])) * s.yield or math.floor(ore(s.ore) / s.per)
+        local k = math.min(it.buy, can)
+        if k > 0 then
+          local ok = (mine or -1) >= s.skill
+          it.smelt, it.smeltOK, it.smeltSkill = k, ok, s.skill
+          if s.pair then
+            local n2 = math.ceil(k / s.yield)
+            it.smeltFrom = string.format("%d %s + %d %s", n2, (s.pair[1]:gsub(" Ore$", "")), n2, s.pair[2])
+            if ok then pool[s.pair[1]] = pool[s.pair[1]] - n2; pool[s.pair[2]] = pool[s.pair[2]] - n2 end
+          else
+            it.smeltFrom = string.format("%d %s", k * s.per, s.ore) .. (s.coal and string.format(" + %d Coal", k) or "")
+            if ok then pool[s.ore] = pool[s.ore] - k * s.per end
+          end
+          if ok then it.buy = it.buy - k end
+        end
+      end
     end
   end
   return list, b
@@ -1956,6 +2016,36 @@ function ui.applyRoutes()
   end
 end
 
+-- One line under the shopping list naming the ore to smelt. The bar counts above already leave out
+-- what your ore covers. Without enough Mining, it says what it would take instead.
+function ui.drawSmelt(list, y, n)
+  ui.lastRow = n
+  local ok, no = {}, {}
+  for _, it in ipairs(list) do
+    if it.smelt then
+      if it.smeltOK then ok[#ok + 1] = string.format("%d %s from %s", it.smelt, it.name, it.smeltFrom)
+      else no[#no + 1] = string.format("%s (Mining %d)", it.smeltFrom, it.smeltSkill) end
+    end
+  end
+  if #ok == 0 and #no == 0 then return y end
+  table.sort(ok); table.sort(no)
+  if not ui.smeltFS then
+    ui.smeltFS = ui.body:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    ui.smeltFS:SetJustifyH("LEFT")
+    ui.smeltFS:SetWordWrap(true)
+  end
+  local fs = ui.smeltFS
+  local parts = {}
+  if #ok > 0 then parts[#parts + 1] = "|cffd7b45aSmelt first:|r " .. table.concat(ok, ", ") .. "." end
+  if #no > 0 then parts[#parts + 1] = "|cff8e8b9bYour ore could also cover bars, with the Mining skill shown: " .. table.concat(no, ", ") .. ".|r" end
+  fs:SetWidth(ui.dim.cw - 8)
+  fs:ClearAllPoints()
+  fs:SetPoint("TOPLEFT", ui.body, "TOPLEFT", 4, -y)
+  fs:SetText(table.concat(parts, " "))
+  fs:Show()
+  return y + fs:GetStringHeight() + 10
+end
+
 -- Makes section gi's header fold its rows away on click. Returns true if it's folded.
 function ui.foldHeader(gi)
   local h = ui.secHit[gi]
@@ -1974,6 +2064,7 @@ end
 function ui.resetList()
   for _, r in ipairs(ui.rows) do r:Hide() end
   if PR.topHide then PR.topHide() end
+  if ui.smeltFS then ui.smeltFS:SetText(""); ui.smeltFS:Hide() end
   for i = 1, 6 do ui.secTitle[i]:SetText(""); ui.secTotal[i]:SetText(""); ui.secBand[i]:Hide(); ui.secIcon[i]:Hide(); ui.secRule[i]:Hide(); ui.secHit[i]:Hide() end
   ui.haveFS:SetText("")
   ui.grabBtn:Hide()
@@ -2315,7 +2406,7 @@ Render = function()
       it.gtake = math.min(it.buy, gb[it.name] or 0)
       if it.gtake > 0 then table.insert(groups[4], it) end
       if it.take > 0 then table.insert(groups[3], it) end
-      if it.buy <= 0 and it.take <= 0 then owned[#owned + 1] = it.name end
+      if it.buy <= 0 and it.take <= 0 and not it.smelt then owned[#owned + 1] = it.name end
     end
     for _, g in ipairs(groups) do table.sort(g, function(x, z) return x.name < z.name end) end
     table.sort(owned)
@@ -2414,6 +2505,7 @@ Render = function()
         y = y + 10
       end
     end
+    y = ui.drawSmelt(list, y, n); n = ui.lastRow or n
     ui.shopTotal:ClearAllPoints()
     ui.shopTotal:SetPoint("TOPRIGHT", ui.body, "TOPLEFT", ui.dim.cw - 2, -titleY - 2)
     ui.shopTotal:SetText(grandKnown and ("About " .. money(grand) .. (missing > 0 and " +" or "")) or "")
