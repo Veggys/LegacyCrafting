@@ -1,0 +1,1334 @@
+{
+"note": "Where the vendors and trainers named by legacycraftingguide.com stand. Positions are map coordinates (0-100) on the zone's map. src 'cmangos': converted from the CMaNGOS Classic database (GPL-3.0, https://github.com/cmangos/classic-db); src 'forever': WoW: Forever-only NPCs, from published Forever coordinates. x/y are null where no position is known yet.",
+"license": "GPL-3.0",
+"npcs": {
+"Ainethil": {
+"fac": "alliance",
+"id": 4160,
+"src": "cmangos",
+"x": 54.9,
+"y": 24.0,
+"zone": "Darnassus"
+},
+"Alard Schmied": {
+"fac": "alliance",
+"id": null,
+"src": "forever",
+"x": 19.6,
+"y": 63.3,
+"zone": "Alterac Mountains"
+},
+"Alchemist Pestlezugg": {
+"fac": null,
+"id": 5594,
+"src": "cmangos",
+"x": 50.9,
+"y": 27.0,
+"zone": "Tanaris"
+},
+"Alegorn": {
+"fac": "alliance",
+"id": 4210,
+"src": "cmangos",
+"x": 49.0,
+"y": 21.2,
+"zone": "Darnassus"
+},
+"Annora": {
+"fac": null,
+"id": null,
+"src": "forever",
+"x": null,
+"y": null,
+"zone": "Uldaman"
+},
+"Arnok": {
+"fac": "horde",
+"id": 3373,
+"src": "cmangos",
+"x": 34.2,
+"y": 84.6,
+"zone": "Orgrimmar"
+},
+"Arthur Moore": {
+"fac": "horde",
+"id": 4588,
+"src": "cmangos",
+"x": 70.2,
+"y": 57.4,
+"zone": "Undercity"
+},
+"Aska Mistrunner": {
+"fac": "horde",
+"id": 3026,
+"src": "cmangos",
+"x": 50.7,
+"y": 53.1,
+"zone": "Thunder Bluff"
+},
+"Balai Lok'Wein": {
+"fac": "horde",
+"id": 13476,
+"src": "cmangos",
+"x": 36.5,
+"y": 30.4,
+"zone": "Dustwallow Marsh"
+},
+"Basil Frye": {
+"fac": "horde",
+"id": 4605,
+"src": "cmangos",
+"x": 60.2,
+"y": 29.1,
+"zone": "Undercity"
+},
+"Bena Winterhoof": {
+"fac": "horde",
+"id": 3009,
+"src": "cmangos",
+"x": 46.6,
+"y": 33.2,
+"zone": "Thunder Bluff"
+},
+"Bengus Deepforge": {
+"fac": "alliance",
+"id": 4258,
+"src": "cmangos",
+"x": 52.5,
+"y": 41.5,
+"zone": "Ironforge"
+},
+"Betty Quin": {
+"fac": "alliance",
+"id": 11068,
+"src": "cmangos",
+"x": 53.0,
+"y": 73.7,
+"zone": "Stormwind City"
+},
+"Brikk Keencraft": {
+"fac": null,
+"id": 2836,
+"src": "cmangos",
+"x": 29.0,
+"y": 75.6,
+"zone": "Stranglethorn Vale"
+},
+"Bronk": {
+"fac": "horde",
+"id": 8158,
+"src": "cmangos",
+"x": 76.1,
+"y": 43.3,
+"zone": "Feralas"
+},
+"Buzzek Bracketswing": {
+"fac": null,
+"id": 8736,
+"src": "cmangos",
+"x": 52.3,
+"y": 27.7,
+"zone": "Tanaris"
+},
+"Catherine Leland": {
+"fac": "alliance",
+"id": 5494,
+"src": "cmangos",
+"x": 55.1,
+"y": 69.8,
+"zone": "Stormwind City"
+},
+"Charles Worth": {
+"fac": "alliance",
+"id": null,
+"src": "forever",
+"x": 17.8,
+"y": 60.6,
+"zone": "Alterac Mountains"
+},
+"Corporal Bluth": {
+"fac": "alliance",
+"id": 734,
+"src": "cmangos",
+"x": 38.0,
+"y": 3.0,
+"zone": "Stranglethorn Vale"
+},
+"Dan Golthas": {
+"fac": "horde",
+"id": 223,
+"src": "cmangos",
+"x": 70.9,
+"y": 58.4,
+"zone": "Undercity"
+},
+"Dane Lindgren": {
+"fac": "alliance",
+"id": 957,
+"src": "cmangos",
+"x": 64.1,
+"y": 37.0,
+"zone": "Stormwind City"
+},
+"Daniel Bartlett": {
+"fac": "horde",
+"id": 4561,
+"src": "cmangos",
+"x": 64.0,
+"y": 37.4,
+"zone": "Undercity"
+},
+"Dannelor": {
+"fac": "alliance",
+"id": 4211,
+"src": "cmangos",
+"x": 51.7,
+"y": 12.2,
+"zone": "Darnassus"
+},
+"Darianna": {
+"fac": "alliance",
+"id": 11083,
+"src": "cmangos",
+"x": 64.4,
+"y": 20.9,
+"zone": "Darnassus"
+},
+"Daryl Riknussun": {
+"fac": "alliance",
+"id": 5159,
+"src": "cmangos",
+"x": 60.1,
+"y": 36.4,
+"zone": "Ironforge"
+},
+"Daryl Stack": {
+"fac": "horde",
+"id": 2399,
+"src": "cmangos",
+"x": 63.7,
+"y": 20.8,
+"zone": "Hillsbrad Foothills"
+},
+"Deneb Walker": {
+"fac": "alliance",
+"id": 2805,
+"src": "cmangos",
+"x": 27.0,
+"y": 58.8,
+"zone": "Arathi Highlands"
+},
+"Derak Nightfall": {
+"fac": "horde",
+"id": 2397,
+"src": "cmangos",
+"x": 63.1,
+"y": 19.4,
+"zone": "Hillsbrad Foothills"
+},
+"Derotain Mudsipper": {
+"fac": null,
+"id": 14567,
+"src": "cmangos",
+"x": 51.4,
+"y": 28.7,
+"zone": "Tanaris"
+},
+"Dirge Quikcleave": {
+"fac": null,
+"id": 8125,
+"src": "cmangos",
+"x": 52.6,
+"y": 28.1,
+"zone": "Tanaris"
+},
+"Doctor Gregory Victor": {
+"fac": "horde",
+"id": 12920,
+"src": "cmangos",
+"x": 73.4,
+"y": 36.9,
+"zone": "Arathi Highlands"
+},
+"Doctor Gustaf VanHowzen": {
+"fac": null,
+"id": 12939,
+"src": "cmangos",
+"x": 67.8,
+"y": 49.0,
+"zone": "Dustwallow Marsh"
+},
+"Doctor Herbert Halsey": {
+"fac": "horde",
+"id": 4611,
+"src": "cmangos",
+"x": 47.8,
+"y": 73.3,
+"zone": "Undercity"
+},
+"Doctor Marsh": {
+"fac": "horde",
+"id": 4609,
+"src": "cmangos",
+"x": 50.9,
+"y": 74.6,
+"zone": "Undercity"
+},
+"Doctor Martin Felben": {
+"fac": "horde",
+"id": 11044,
+"src": "cmangos",
+"x": 46.6,
+"y": 74.1,
+"zone": "Undercity"
+},
+"Drakk Stonehand": {
+"fac": "alliance",
+"id": 11097,
+"src": "cmangos",
+"x": 13.4,
+"y": 43.5,
+"zone": "The Hinterlands"
+},
+"Eunice Burch": {
+"fac": "horde",
+"id": 4552,
+"src": "cmangos",
+"x": 62.1,
+"y": 44.9,
+"zone": "Undercity"
+},
+"Faldron": {
+"fac": "alliance",
+"id": 11081,
+"src": "cmangos",
+"x": 64.8,
+"y": 21.8,
+"zone": "Darnassus"
+},
+"Fimble Finespindle": {
+"fac": "alliance",
+"id": 5127,
+"src": "cmangos",
+"x": 40.2,
+"y": 33.7,
+"zone": "Ironforge"
+},
+"Franklin Lloyd": {
+"fac": "horde",
+"id": 11031,
+"src": "cmangos",
+"x": 76.1,
+"y": 74.0,
+"zone": "Undercity"
+},
+"Gearcutter Cogspinner": {
+"fac": "alliance",
+"id": 5175,
+"src": "cmangos",
+"x": 67.8,
+"y": 42.5,
+"zone": "Ironforge"
+},
+"Georgio Bolero": {
+"fac": "alliance",
+"id": 1346,
+"src": "cmangos",
+"x": 53.1,
+"y": 81.4,
+"zone": "Stormwind City"
+},
+"Gikkix": {
+"fac": null,
+"id": 8137,
+"src": "cmangos",
+"x": 66.6,
+"y": 22.1,
+"zone": "Tanaris"
+},
+"Gimble Thistlefuzz": {
+"fac": "alliance",
+"id": 5157,
+"src": "cmangos",
+"x": 59.8,
+"y": 45.4,
+"zone": "Ironforge"
+},
+"Glyx Brewright": {
+"fac": null,
+"id": 2848,
+"src": "cmangos",
+"x": 28.1,
+"y": 78.1,
+"zone": "Stranglethorn Vale"
+},
+"Godan": {
+"fac": "horde",
+"id": 3345,
+"src": "cmangos",
+"x": 53.9,
+"y": 38.7,
+"zone": "Orgrimmar"
+},
+"Graham Van Talen": {
+"fac": "horde",
+"id": 4586,
+"src": "cmangos",
+"x": 75.3,
+"y": 73.1,
+"zone": "Undercity"
+},
+"Gretta Finespindle": {
+"fac": "alliance",
+"id": 1466,
+"src": "cmangos",
+"x": 38.8,
+"y": 32.9,
+"zone": "Ironforge"
+},
+"Gretta Ganter": {
+"fac": "alliance",
+"id": 8508,
+"src": "cmangos",
+"x": 31.5,
+"y": 44.7,
+"zone": "Dun Morogh"
+},
+"Groum Stonebeard": {
+"fac": "alliance",
+"id": 10277,
+"src": "cmangos",
+"x": 52.3,
+"y": 41.9,
+"zone": "Ironforge"
+},
+"Hahrana Ironhide": {
+"fac": "horde",
+"id": 11098,
+"src": "cmangos",
+"x": 74.4,
+"y": 43.1,
+"zone": "Feralas"
+},
+"Hammon Karwn": {
+"fac": "alliance",
+"id": 2810,
+"src": "cmangos",
+"x": 46.5,
+"y": 47.4,
+"zone": "Arathi Highlands"
+},
+"Harn Longcast": {
+"fac": "horde",
+"id": 5940,
+"src": "cmangos",
+"x": 47.5,
+"y": 55.1,
+"zone": "Mulgore"
+},
+"Helenia Olden": {
+"fac": null,
+"id": 4897,
+"src": "cmangos",
+"x": 66.4,
+"y": 51.5,
+"zone": "Dustwallow Marsh"
+},
+"Hgarth": {
+"fac": "horde",
+"id": 11074,
+"src": "cmangos",
+"x": 49.2,
+"y": 57.2,
+"zone": "Stonetalon Mountains"
+},
+"James Van Brunt": {
+"fac": "horde",
+"id": 4596,
+"src": "cmangos",
+"x": 61.3,
+"y": 30.6,
+"zone": "Undercity"
+},
+"Jase Farlane": {
+"fac": null,
+"id": 12941,
+"src": "cmangos",
+"x": 80.6,
+"y": 57.6,
+"zone": "Eastern Plaguelands"
+},
+"Jemma Quikswitch": {
+"fac": "alliance",
+"id": 11028,
+"src": "cmangos",
+"x": 67.7,
+"y": 44.2,
+"zone": "Ironforge"
+},
+"Jessara Cordell": {
+"fac": "alliance",
+"id": 1318,
+"src": "cmangos",
+"x": 52.8,
+"y": 74.3,
+"zone": "Stormwind City"
+},
+"Jhag": {
+"fac": "horde",
+"id": 11066,
+"src": "cmangos",
+"x": 53.5,
+"y": 38.6,
+"zone": "Orgrimmar"
+},
+"Jormund Stonebrow": {
+"fac": "alliance",
+"id": 5153,
+"src": "cmangos",
+"x": 43.1,
+"y": 29.4,
+"zone": "Ironforge"
+},
+"Josef Gregorian": {
+"fac": "horde",
+"id": 4576,
+"src": "cmangos",
+"x": 70.8,
+"y": 30.7,
+"zone": "Undercity"
+},
+"Kamari": {
+"fac": "horde",
+"id": 5811,
+"src": "cmangos",
+"x": 63.3,
+"y": 44.7,
+"zone": "Orgrimmar"
+},
+"Kania": {
+"fac": null,
+"id": 15419,
+"src": "cmangos",
+"x": 52.0,
+"y": 39.7,
+"zone": "Silithus"
+},
+"Karn Stonehoof": {
+"fac": "horde",
+"id": 2998,
+"src": "cmangos",
+"x": 39.4,
+"y": 55.1,
+"zone": "Thunder Bluff"
+},
+"Karolek": {
+"fac": "horde",
+"id": 3365,
+"src": "cmangos",
+"x": 62.8,
+"y": 44.1,
+"zone": "Orgrimmar"
+},
+"Kaylaena Springwhisper": {
+"fac": null,
+"id": null,
+"src": "forever",
+"x": 60.2,
+"y": 61.4,
+"zone": "Mount Hyjal"
+},
+"Keena": {
+"fac": "horde",
+"id": 2821,
+"src": "cmangos",
+"x": 74.1,
+"y": 32.7,
+"zone": "Arathi Highlands"
+},
+"Kelsey Yance": {
+"fac": null,
+"id": 2664,
+"src": "cmangos",
+"x": 28.2,
+"y": 74.3,
+"zone": "Stranglethorn Vale"
+},
+"Khara Deepwater": {
+"fac": "alliance",
+"id": 1684,
+"src": "cmangos",
+"x": 40.3,
+"y": 39.3,
+"zone": "Loch Modan"
+},
+"Killian Sanatha": {
+"fac": "horde",
+"id": 5748,
+"src": "cmangos",
+"x": 33.0,
+"y": 17.8,
+"zone": "Silverpine Forest"
+},
+"Kilxx": {
+"fac": null,
+"id": 3497,
+"src": "cmangos",
+"x": 62.8,
+"y": 38.2,
+"zone": "The Barrens"
+},
+"Kithas": {
+"fac": "horde",
+"id": 3346,
+"src": "cmangos",
+"x": 53.9,
+"y": 38.0,
+"zone": "Orgrimmar"
+},
+"Kitta Firewind": {
+"fac": "alliance",
+"id": 11072,
+"src": "cmangos",
+"x": 64.9,
+"y": 70.7,
+"zone": "Elwynn Forest"
+},
+"Kor'geld": {
+"fac": "horde",
+"id": 3348,
+"src": "cmangos",
+"x": 56.1,
+"y": 34.1,
+"zone": "Orgrimmar"
+},
+"Kray": {
+"fac": "horde",
+"id": 11047,
+"src": "cmangos",
+"x": 46.7,
+"y": 34.4,
+"zone": "Thunder Bluff"
+},
+"Kylanna Windwhisper": {
+"fac": "alliance",
+"id": 7948,
+"src": "cmangos",
+"x": 32.6,
+"y": 43.8,
+"zone": "Feralas"
+},
+"Lalina Summermoon": {
+"fac": "alliance",
+"id": 11070,
+"src": "cmangos",
+"x": 58.8,
+"y": 12.7,
+"zone": "Darnassus"
+},
+"Lavinia Crowe": {
+"fac": "horde",
+"id": 4616,
+"src": "cmangos",
+"x": 62.5,
+"y": 61.8,
+"zone": "Undercity"
+},
+"Lawrence Schneider": {
+"fac": "alliance",
+"id": 1300,
+"src": "cmangos",
+"x": 53.5,
+"y": 81.5,
+"zone": "Stormwind City"
+},
+"Leo Sarn": {
+"fac": "horde",
+"id": 5758,
+"src": "cmangos",
+"x": 53.9,
+"y": 82.2,
+"zone": "Silverpine Forest"
+},
+"Leonard Porter": {
+"fac": "alliance",
+"id": 12942,
+"src": "cmangos",
+"x": 43.1,
+"y": 84.3,
+"zone": "Western Plaguelands"
+},
+"Lilliam Sparkspindle": {
+"fac": "alliance",
+"id": 5518,
+"src": "cmangos",
+"x": 62.1,
+"y": 30.3,
+"zone": "Stormwind City"
+},
+"Lilly": {
+"fac": "horde",
+"id": 5757,
+"src": "cmangos",
+"x": 43.0,
+"y": 50.8,
+"zone": "Silverpine Forest"
+},
+"Lilyssia Nightbreeze": {
+"fac": "alliance",
+"id": 5499,
+"src": "cmangos",
+"x": 55.7,
+"y": 86.1,
+"zone": "Stormwind City"
+},
+"Lindea Rabonne": {
+"fac": "alliance",
+"id": 2383,
+"src": "cmangos",
+"x": 50.6,
+"y": 60.9,
+"zone": "Hillsbrad Foothills"
+},
+"Lizbeth Cromwell": {
+"fac": "horde",
+"id": 4574,
+"src": "cmangos",
+"x": 81.0,
+"y": 30.8,
+"zone": "Undercity"
+},
+"Logannas": {
+"fac": "alliance",
+"id": 8157,
+"src": "cmangos",
+"x": 32.7,
+"y": 44.0,
+"zone": "Feralas"
+},
+"Lorelae Wintersong": {
+"fac": null,
+"id": 12022,
+"src": "cmangos",
+"x": 48.2,
+"y": 40.1,
+"zone": "Moonglade"
+},
+"Lucan Cordell": {
+"fac": "alliance",
+"id": 1317,
+"src": "cmangos",
+"x": 52.9,
+"y": 74.5,
+"zone": "Stormwind City"
+},
+"Magar": {
+"fac": "horde",
+"id": 3363,
+"src": "cmangos",
+"x": 63.6,
+"y": 49.9,
+"zone": "Orgrimmar"
+},
+"Mak": {
+"fac": "horde",
+"id": 3008,
+"src": "cmangos",
+"x": 42.1,
+"y": 43.5,
+"zone": "Thunder Bluff"
+},
+"Malcomb Wynn": {
+"fac": "horde",
+"id": 11067,
+"src": "cmangos",
+"x": 62.5,
+"y": 60.3,
+"zone": "Undercity"
+},
+"Martine Tramblay": {
+"fac": "horde",
+"id": 3550,
+"src": "cmangos",
+"x": 65.9,
+"y": 59.6,
+"zone": "Tirisfal Glades"
+},
+"Mary Edras": {
+"fac": "horde",
+"id": 4591,
+"src": "cmangos",
+"x": 73.2,
+"y": 55.1,
+"zone": "Undercity"
+},
+"Master Mycologist Shurome": {
+"fac": null,
+"id": null,
+"src": "forever",
+"x": 51.5,
+"y": 81.9,
+"zone": "Felwood"
+},
+"Me'lynn": {
+"fac": "alliance",
+"id": 4159,
+"src": "cmangos",
+"x": 63.4,
+"y": 22.4,
+"zone": "Darnassus"
+},
+"Milla Fairancora": {
+"fac": "alliance",
+"id": 11041,
+"src": "cmangos",
+"x": 55.4,
+"y": 22.7,
+"zone": "Darnassus"
+},
+"Mot Dawnstrider": {
+"fac": "horde",
+"id": 11071,
+"src": "cmangos",
+"x": 44.6,
+"y": 38.5,
+"zone": "Thunder Bluff"
+},
+"Mythrin'dir": {
+"fac": "alliance",
+"id": 4229,
+"src": "cmangos",
+"x": 61.0,
+"y": 17.7,
+"zone": "Darnassus"
+},
+"Naal Mistrunner": {
+"fac": "horde",
+"id": 3027,
+"src": "cmangos",
+"x": 51.0,
+"y": 52.5,
+"zone": "Thunder Bluff"
+},
+"Nata Dawnstrider": {
+"fac": "horde",
+"id": 3012,
+"src": "cmangos",
+"x": 45.0,
+"y": 38.8,
+"zone": "Thunder Bluff"
+},
+"Nerrist": {
+"fac": "horde",
+"id": 1148,
+"src": "cmangos",
+"x": 32.7,
+"y": 29.2,
+"zone": "Stranglethorn Vale"
+},
+"Nissa Firestone": {
+"fac": "alliance",
+"id": 5150,
+"src": "cmangos",
+"x": 55.1,
+"y": 58.3,
+"zone": "Ironforge"
+},
+"Nogg": {
+"fac": "horde",
+"id": 3412,
+"src": "cmangos",
+"x": 76.0,
+"y": 25.4,
+"zone": "Orgrimmar"
+},
+"Nyalah Brightfire": {
+"fac": null,
+"id": null,
+"src": "forever",
+"x": null,
+"y": null,
+"zone": "Zephras Isle"
+},
+"Nyoma": {
+"fac": "alliance",
+"id": 4265,
+"src": "cmangos",
+"x": 57.2,
+"y": 61.3,
+"zone": "Teldrassil"
+},
+"Ogg'marr": {
+"fac": "horde",
+"id": 4879,
+"src": "cmangos",
+"x": 36.7,
+"y": 31.0,
+"zone": "Dustwallow Marsh"
+},
+"Pand Stonebinder": {
+"fac": "horde",
+"id": 2798,
+"src": "cmangos",
+"x": 29.7,
+"y": 21.2,
+"zone": "Thunder Bluff"
+},
+"Randal Worth": {
+"fac": "alliance",
+"id": 11096,
+"src": "cmangos",
+"x": 72.1,
+"y": 62.9,
+"zone": "Stormwind City"
+},
+"Rhiannon Davis": {
+"fac": "horde",
+"id": 11049,
+"src": "cmangos",
+"x": 70.0,
+"y": 30.6,
+"zone": "Undercity"
+},
+"Rogvar": {
+"fac": "horde",
+"id": 1386,
+"src": "cmangos",
+"x": 48.5,
+"y": 55.8,
+"zone": "Swamp of Sorrows"
+},
+"Ronald Burch": {
+"fac": "horde",
+"id": 4553,
+"src": "cmangos",
+"x": 62.3,
+"y": 43.1,
+"zone": "Undercity"
+},
+"Rotgath Stonebeard": {
+"fac": "alliance",
+"id": 10276,
+"src": "cmangos",
+"x": 52.4,
+"y": 42.6,
+"zone": "Ironforge"
+},
+"Roxxik": {
+"fac": "horde",
+"id": 11017,
+"src": "cmangos",
+"x": 76.2,
+"y": 25.2,
+"zone": "Orgrimmar"
+},
+"Saru Steelfury": {
+"fac": "horde",
+"id": 3355,
+"src": "cmangos",
+"x": 82.3,
+"y": 23.0,
+"zone": "Orgrimmar"
+},
+"Sellandus": {
+"fac": "alliance",
+"id": 5567,
+"src": "cmangos",
+"x": 52.2,
+"y": 83.1,
+"zone": "Stormwind City"
+},
+"Sewa Mistrunner": {
+"fac": "horde",
+"id": 3029,
+"src": "cmangos",
+"x": 55.8,
+"y": 47.0,
+"zone": "Thunder Bluff"
+},
+"Shaina Fuller": {
+"fac": "alliance",
+"id": 2327,
+"src": "cmangos",
+"x": 53.0,
+"y": 44.7,
+"zone": "Stormwind City"
+},
+"Shandrina": {
+"fac": "alliance",
+"id": 3955,
+"src": "cmangos",
+"x": 49.5,
+"y": 67.1,
+"zone": "Ashenvale"
+},
+"Shankys": {
+"fac": "horde",
+"id": 3333,
+"src": "cmangos",
+"x": 70.0,
+"y": 29.8,
+"zone": "Orgrimmar"
+},
+"Sheendra Tallgrass": {
+"fac": "horde",
+"id": 8145,
+"src": "cmangos",
+"x": 74.5,
+"y": 42.7,
+"zone": "Feralas"
+},
+"Simon Tanner": {
+"fac": "alliance",
+"id": 5564,
+"src": "cmangos",
+"x": 71.7,
+"y": 63.0,
+"zone": "Stormwind City"
+},
+"Snang": {
+"fac": "horde",
+"id": 2855,
+"src": "cmangos",
+"x": 62.9,
+"y": 49.2,
+"zone": "Orgrimmar"
+},
+"Snarl": {
+"fac": "horde",
+"id": 1383,
+"src": "cmangos",
+"x": 79.6,
+"y": 23.3,
+"zone": "Orgrimmar"
+},
+"Soolie Berryfizz": {
+"fac": "alliance",
+"id": 5178,
+"src": "cmangos",
+"x": 66.2,
+"y": 54.5,
+"zone": "Ironforge"
+},
+"Sovik": {
+"fac": "horde",
+"id": 3413,
+"src": "cmangos",
+"x": 75.5,
+"y": 25.4,
+"zone": "Orgrimmar"
+},
+"Springspindle Fizzlegear": {
+"fac": "alliance",
+"id": 5174,
+"src": "cmangos",
+"x": 68.5,
+"y": 43.5,
+"zone": "Ironforge"
+},
+"Sprite Jumpsprocket": {
+"fac": "alliance",
+"id": 11026,
+"src": "cmangos",
+"x": 61.9,
+"y": 30.6,
+"zone": "Stormwind City"
+},
+"Stephen Ryback": {
+"fac": "alliance",
+"id": 5482,
+"src": "cmangos",
+"x": 78.2,
+"y": 53.1,
+"zone": "Stormwind City"
+},
+"Super-Seller 680": {
+"fac": null,
+"id": null,
+"src": "forever",
+"x": null,
+"y": null,
+"zone": "Desolace"
+},
+"Sylvanna Forestmoon": {
+"fac": "alliance",
+"id": 11042,
+"src": "cmangos",
+"x": 56.4,
+"y": 24.2,
+"zone": "Darnassus"
+},
+"Taladan": {
+"fac": "alliance",
+"id": 4213,
+"src": "cmangos",
+"x": 58.4,
+"y": 13.1,
+"zone": "Darnassus"
+},
+"Tally Berryfizz": {
+"fac": "alliance",
+"id": 5177,
+"src": "cmangos",
+"x": 66.6,
+"y": 55.7,
+"zone": "Ironforge"
+},
+"Tansy Puddlefizz": {
+"fac": "alliance",
+"id": 5162,
+"src": "cmangos",
+"x": 48.2,
+"y": 6.5,
+"zone": "Ironforge"
+},
+"Tarn": {
+"fac": "horde",
+"id": 11084,
+"src": "cmangos",
+"x": 42.3,
+"y": 42.6,
+"zone": "Thunder Bluff"
+},
+"Teg Dawnstrider": {
+"fac": "horde",
+"id": 3011,
+"src": "cmangos",
+"x": 44.9,
+"y": 37.5,
+"zone": "Thunder Bluff"
+},
+"Tel'Athir": {
+"fac": "alliance",
+"id": 5500,
+"src": "cmangos",
+"x": 55.5,
+"y": 85.7,
+"zone": "Stormwind City"
+},
+"Telonis": {
+"fac": "alliance",
+"id": 4212,
+"src": "cmangos",
+"x": 64.4,
+"y": 21.5,
+"zone": "Darnassus"
+},
+"Tepa": {
+"fac": "horde",
+"id": 3004,
+"src": "cmangos",
+"x": 44.5,
+"y": 45.4,
+"zone": "Thunder Bluff"
+},
+"Thaddeus Webb": {
+"fac": "horde",
+"id": 4617,
+"src": "cmangos",
+"x": 62.4,
+"y": 61.0,
+"zone": "Undercity"
+},
+"Tharynn Bouden": {
+"fac": "alliance",
+"id": 66,
+"src": "cmangos",
+"x": 41.8,
+"y": 67.2,
+"zone": "Elwynn Forest"
+},
+"Therum Deepforge": {
+"fac": "alliance",
+"id": 5511,
+"src": "cmangos",
+"x": 63.7,
+"y": 37.0,
+"zone": "Stormwind City"
+},
+"Thonys Pillarstone": {
+"fac": "alliance",
+"id": 11065,
+"src": "cmangos",
+"x": 60.3,
+"y": 45.4,
+"zone": "Ironforge"
+},
+"Thrag Stonehoof": {
+"fac": "horde",
+"id": 10278,
+"src": "cmangos",
+"x": 39.4,
+"y": 56.7,
+"zone": "Thunder Bluff"
+},
+"Thund": {
+"fac": "horde",
+"id": 2857,
+"src": "cmangos",
+"x": 76.0,
+"y": 24.1,
+"zone": "Orgrimmar"
+},
+"Tilli Thistlefuzz": {
+"fac": "alliance",
+"id": 5158,
+"src": "cmangos",
+"x": 61.0,
+"y": 44.0,
+"zone": "Ironforge"
+},
+"Timothy Worthington": {
+"fac": null,
+"id": 11052,
+"src": "cmangos",
+"x": 66.2,
+"y": 51.8,
+"zone": "Dustwallow Marsh"
+},
+"Trianna": {
+"fac": "alliance",
+"id": 11050,
+"src": "cmangos",
+"x": 63.5,
+"y": 21.2,
+"zone": "Darnassus"
+},
+"Trixie Quikswitch": {
+"fac": "alliance",
+"id": 11029,
+"src": "cmangos",
+"x": 67.5,
+"y": 42.9,
+"zone": "Ironforge"
+},
+"Ug'thok": {
+"fac": "horde",
+"id": 10266,
+"src": "cmangos",
+"x": 80.8,
+"y": 23.7,
+"zone": "Orgrimmar"
+},
+"Ulthaan": {
+"fac": "alliance",
+"id": 3960,
+"src": "cmangos",
+"x": 50.0,
+"y": 66.6,
+"zone": "Ashenvale"
+},
+"Una": {
+"fac": "horde",
+"id": 3007,
+"src": "cmangos",
+"x": 41.5,
+"y": 42.6,
+"zone": "Thunder Bluff"
+},
+"Uthrar Threx": {
+"fac": "alliance",
+"id": 1703,
+"src": "cmangos",
+"x": 43.8,
+"y": 27.9,
+"zone": "Ironforge"
+},
+"Vaean": {
+"fac": "alliance",
+"id": 4228,
+"src": "cmangos",
+"x": 58.6,
+"y": 14.7,
+"zone": "Darnassus"
+},
+"Vendor-Tron 1000": {
+"fac": null,
+"id": null,
+"src": "forever",
+"x": null,
+"y": null,
+"zone": "Desolace"
+},
+"Vhan": {
+"fac": "horde",
+"id": 11051,
+"src": "cmangos",
+"x": 44.3,
+"y": 44.3,
+"zone": "Thunder Bluff"
+},
+"Victor Ward": {
+"fac": "horde",
+"id": 11048,
+"src": "cmangos",
+"x": 70.1,
+"y": 29.8,
+"zone": "Undercity"
+},
+"Vivianna": {
+"fac": "alliance",
+"id": 7947,
+"src": "cmangos",
+"x": 31.3,
+"y": 43.5,
+"zone": "Feralas"
+},
+"Vosur Brakthel": {
+"fac": "alliance",
+"id": 1246,
+"src": "cmangos",
+"x": 66.3,
+"y": 55.7,
+"zone": "Ironforge"
+},
+"Werg Thickblade": {
+"fac": "horde",
+"id": 12943,
+"src": "cmangos",
+"x": 83.3,
+"y": 69.7,
+"zone": "Tirisfal Glades"
+},
+"Whuut": {
+"fac": "horde",
+"id": 11046,
+"src": "cmangos",
+"x": 55.8,
+"y": 32.9,
+"zone": "Orgrimmar"
+},
+"Wulan": {
+"fac": "horde",
+"id": 12033,
+"src": "cmangos",
+"x": 26.2,
+"y": 69.6,
+"zone": "Desolace"
+},
+"Xizzer Fizzbolt": {
+"fac": null,
+"id": 11185,
+"src": "cmangos",
+"x": 60.8,
+"y": 38.6,
+"zone": "Winterspring"
+},
+"Yelmak": {
+"fac": "horde",
+"id": 3347,
+"src": "cmangos",
+"x": 56.8,
+"y": 33.0,
+"zone": "Orgrimmar"
+},
+"Zamja": {
+"fac": "horde",
+"id": 3399,
+"src": "cmangos",
+"x": 57.4,
+"y": 54.0,
+"zone": "Orgrimmar"
+}
+}
+}

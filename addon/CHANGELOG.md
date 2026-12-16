@@ -2,6 +2,13 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.16.8
+
+- **Exact vendor positions.** The addon now knows where the vendors and trainers it names actually stand (about 160 of them, from the CMaNGOS Classic database plus Forever-only NPCs), so "nearest" is measured to the NPC, not the middle of its zone.
+- **Guide me to recipe vendors.** When the next step needs a recipe, the card has a "Guide me here" button for the nearest vendor or trainer, with the arrow and Target & mark, like trainers already had.
+- **Help fix NPC data.** Opening a vendor or trainer that the guide places wrongly, or a vendor it doesn't know that sells recipes, is noted. `/lc export` lists them under "NPC positions to check" so they can be corrected.
+- The addon is now licensed under the GPL-3.0 (see LICENSE.txt and NOTICE.md).
+
 ## 2.16.7
 
 - **Recipe locations are shorter and only show your faction.** Where several vendors or trainers have a recipe, the card names the one closest to where you're standing and says how many there are; hover over the card for the full list. Horde characters no longer see Alliance vendors, and the other way round.

@@ -720,7 +720,9 @@ VENDORS = {
  'enchanting': {
   'Minor Mana Oil': ('Formula from', '', [
       ('Jessara Cordell', 'Stormwind', SW_), ('Tilli Thistlefuzz', 'Ironforge', IF_), ('Vaean', 'Darnassus', DN_), ('Kania', 'Cenarion Hold, Silithus', 'Silithus')], [
-      ('Kithas', 'Orgrimmar', OG_), ('Thaddeus Webb', 'Undercity', UC_), ('Nata Dawnstrider', 'Thunder Bluff', TB_), ('Kania', 'Cenarion Hold, Silithus', 'Silithus')])},
+      ('Kithas', 'Orgrimmar', OG_), ('Thaddeus Webb', 'Undercity', UC_), ('Nata Dawnstrider', 'Thunder Bluff', TB_),
+      ('Lilly', 'the Sepulcher, Silverpine Forest', 'Silverpine Forest'), ('Leo Sarn', 'Silverpine Forest', 'Silverpine Forest'),
+      ('Kania', 'Cenarion Hold, Silithus', 'Silithus')])},
  'engineering': {
   'Unstable Trigger': ('Taught by', '.', [
       ('Springspindle Fizzlegear', 'Ironforge', IF_), ('Buzzek Bracketswing', 'Gadgetzan', 'Tanaris'), ('Kaylaena Springwhisper', 'Mount Hyjal', 'Mount Hyjal')], [
@@ -753,6 +755,31 @@ for _pid, _d in RECIPE_F.items():
         _x = _rest(RECIPE.get(_pid, {}).get(_r, ''))
         if _x and not _a.endswith(_x):
             _d[_r] = (_a + _x, _h + _x)
+# Where the NPCs the guide names stand: build/npcs.json, made by npcdb/make_table.py from the CMaNGOS Classic
+# database (GPL-3.0) with world positions converted to map coordinates, plus a few Forever-only NPCs.
+NPCS = __import__('json').load(open('/home/claude/build/npcs.json'))
+_NPC_RX = None
+def recipe_npcs(pid, r, fac):
+    """The NPCs a step's recipe line names for one faction, in order: [(name, place, zone, x, y)]."""
+    global _NPC_RX
+    v = VENDORS.get(pid, {}).get(r)
+    if v:
+        lst = v[2] if fac == 'alliance' else v[3]
+        out = []
+        for n, pl, z in lst:
+            e = NPCS.get(n) or {}
+            out.append((n, pl, e.get('zone') or z, e.get('x'), e.get('y')))
+        return out
+    t = recipe_for(pid, r, fac) or ''
+    if _NPC_RX is None:
+        _NPC_RX = re.compile('|'.join(re.escape(n) for n in sorted(NPCS, key=len, reverse=True)))
+    out, seen = [], set()
+    for m in _NPC_RX.finditer(t):
+        n = m.group(0)
+        if n in seen: continue
+        seen.add(n); e = NPCS[n]
+        out.append((n, e['zone'], e['zone'], e.get('x'), e.get('y')))
+    return out
 def recipe_for(pid, r, fac):
     f = RECIPE_F.get(pid, {}).get(r)
     return (f[0] if fac == 'alliance' else f[1]) if f else RECIPE.get(pid, {}).get(r)
@@ -1096,6 +1123,7 @@ addon_section = f'''<section class="band addon" id="addon"><div class="wrap">
 notes = '''<section class="band" id="notes" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2 style="font-size:28px">Notes</h2>
   <p>Prices come from the auction house you pick at the top (US or EU, Normal, PvP, RP or RP-PvP, Alliance or Horde), last refreshed <span class="asof">December 3, 2026</span>, and updated every 3 hours straight from Blizzard's auction house data. Each price is the average of the cheapest 15% of units listed (at least 20 for materials, 3 for gear), so one lucky listing doesn't skew it. If an item has no listings in your market, the US Normal price is used. Vendor prices don't change. "After selling" counts only the crafts you don't need for later steps, at the auction price after the 5% cut or the vendor price, whichever is higher. Each profession lists both prices so you can choose; auction listings cost a deposit and take time to sell, so treat it as a best case. Craft counts with a ~ are estimates where a guide step was split at a training stop or a Legacy point. Prices marked est. are estimates for rare items with no price data yet. Material counts come from the <a href="https://www.wow-professions.com/forever" style="color:var(--green)">wow-professions.com Forever leveling guides</a>; Cooking and First Aid routes follow Wowhead's Forever guides, checked against each recipe's skill colors in the Forever client data. Header art from Kalponic Studio's <a href="https://kalponic-studio.itch.io/painterly-battle-backgrounds" style="color:var(--green)">Painterly Battle Backgrounds</a> (CC0). Profession header textures from <a href="https://ambientcg.com" style="color:var(--green)">ambientCG</a> and <a href="https://polyhaven.com" style="color:var(--green)">Poly Haven</a>, and the Enchanting nebula from the Wenrexa space backgrounds pack on OpenGameArt, all CC0. Icons by Lorc and Delapouite from <a href="https://game-icons.net" style="color:var(--green)">game-icons.net</a>, licensed <a href="https://creativecommons.org/licenses/by/3.0/" style="color:var(--green)">CC BY 3.0</a> and recolored. The enchanting macro uses Forever's modern professions window. If a patch renames that window, the macro will stop working until it's updated.</p>
+  <p class="muted">Vendor and trainer positions come from the <a href="https://github.com/cmangos/classic-db">CMaNGOS Classic database</a> (GPL-3.0), converted to map coordinates, plus published coordinates for NPCs that exist only in WoW: Forever. Machine-readable: <a href="data/npcs.json">npcs.json</a>. This site and the Legacy Crafting Companion addon are free software under the <a href="https://github.com/Veggys/LegacyCrafting/blob/main/LICENSE">GPL-3.0</a>. World of Warcraft is a trademark of Blizzard Entertainment; this project isn't affiliated with Blizzard.</p>
 </div></section>'''
 
 extra_css = '''<style>

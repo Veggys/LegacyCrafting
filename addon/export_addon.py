@@ -76,12 +76,14 @@ def export_steps(p, step_list):
             f = G['RECIPE_F'].get(pid, {}).get(st[1])
             d['recipe'] = {'a': f[0], 'h': f[1]} if f else RECIPE[pid][st[1]]
             v = G['VENDORS'].get(pid, {}).get(st[1])
-            if v:   # several sellers or trainers: the addon shows the nearest and lists the rest on hover
-                pre, post, al, hl = v
-                post = post + G['_rest'](RECIPE[pid][st[1]])
-                d['rv'] = {'pre': pre, 'post': post,
-                           'a': [{'n': n, 'p': pl, 'z': z} for n, pl, z in al],
-                           'h': [{'n': n, 'p': pl, 'z': z} for n, pl, z in hl]}
+            if v:   # several sellers or trainers: the addon names the nearest and lists the rest on hover
+                d['rv'] = {'pre': v[0], 'post': v[1] + G['_rest'](RECIPE[pid][st[1]])}
+            # the NPCs named, per faction, with map positions (from build/npcs.json) for distance and the arrow
+            rn = {}
+            for fk, fac in (('a', 'alliance'), ('h', 'horde')):
+                rn[fk] = [dict(n=n, p=pl, z=z, **({'x': x, 'y': y} if x is not None else {}))
+                          for n, pl, z, x, y in G['recipe_npcs'](pid, st[1], fac)]
+            if rn['a'] or rn['h']: d['rn'] = rn
         if st[1] in ANVIL.get(pid, set()): d['anvil'] = True
         if plan.get(si):
             d['sell'] = { PRODUCTS[st[1]]['name']: plan[si] }

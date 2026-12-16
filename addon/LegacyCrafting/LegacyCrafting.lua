@@ -269,13 +269,14 @@ function recipeWhere(st)
   local fac = (UnitFactionGroup and UnitFactionGroup("player") == "Horde") and "h" or "a"
   local r = st.recipe
   if type(r) == "table" then r = r[fac] end
-  local rv, list = st.rv, st.rv and st.rv[fac]
-  if not (list and #list > 1) then return r end
+  local list = st.rn and st.rn[fac]
+  if not (list and #list > 0) then return r end
   local zone = (GetRealZoneText and GetRealZoneText()) or ""
-  local cont, pick = playerContinent(zone), nil
+  local pick
   for _, e in ipairs(list) do if e.z == zone then pick = e; break end end
+  -- else the closest: the NPC's own spot when we have it, the middle of its zone when we don't
   local g = ns.geo
-  if not pick and g then
+  if not pick and g and #list > 1 then
     local pmap, px, py = g.playerPos()
     local pc, wx, wy
     if pmap then pc, wx, wy = g.worldPos(pmap, px, py) end
@@ -284,7 +285,7 @@ function recipeWhere(st)
       for _, e in ipairs(list) do
         local m = g.findMap(e.z)
         local c, ex, ey
-        if m then c, ex, ey = g.worldPos(m, 0.5, 0.5) end
+        if m then c, ex, ey = g.worldPos(m, (e.x or 50) / 100, (e.y or 50) / 100) end
         if c == pc then
           local d = (ex - wx) ^ 2 + (ey - wy) ^ 2
           if not best or d < best then best, pick = d, e end
@@ -292,12 +293,17 @@ function recipeWhere(st)
       end
     end
   end
-  if not pick and cont then for _, e in ipairs(list) do if CONTINENT[e.z] == cont then pick = e; break end end end
+  if not pick then
+    local cont = playerContinent(zone)
+    if cont then for _, e in ipairs(list) do if CONTINENT[e.z] == cont then pick = e; break end end end
+  end
   pick = pick or list[1]
+  if not (st.rv and #list > 1) then return r, nil, #list, pick end
   local tip = {}
-  for _, e in ipairs(list) do tip[#tip + 1] = e.n .. " - " .. e.p end
-  local text = rv.pre .. " " .. pick.n .. " (" .. pick.p .. ")" .. rv.post
-  return text, tip, #list
+  for _, e in ipairs(list) do
+    tip[#tip + 1] = e.n .. " - " .. e.p .. (e.x and string.format(" (%.1f, %.1f)", e.x, e.y) or "")
+  end
+  return st.rv.pre .. " " .. pick.n .. " (" .. pick.p .. ")" .. st.rv.post, tip, #list, pick
 end
 end
 
@@ -2345,11 +2351,16 @@ Render = function()
     ui.cardKicker:SetText(string.format("Next: learn the recipe  ·  skill %d-%d", cur.s, cur.e))
     ui.cardTitle:SetText("Learn " .. cur.r)
     if cur.recipe then
-      local w, tip, n = recipeWhere(cur)
+      local w, tip, n, pick = recipeWhere(cur)
       bodyLines[#bodyLines + 1] = "|cffc39bffWhere:|r " .. w
       if tip then
         bodyLines[#bodyLines + 1] = string.format("|cff8e8b9bNearest of %d. Hover here for all of them.|r", n)
         ui.card.tipTitle, ui.card.tip = "Sold or taught by", tip
+      end
+      if pick and pick.x and nBtn < #ui.cardBtns then
+        nBtn = nBtn + 1
+        ui.cardBtns[nBtn]:SetTrainer({ name = pick.n, zone = pick.z, x = pick.x, y = pick.y },
+          pick.p .. string.format("  (%.1f, %.1f)", pick.x, pick.y))
       end
     else
       local cost = PR.trainCost(cur.r)
@@ -3148,6 +3159,68 @@ end)()
     DB.bankItems = DB.bankItems or {}
     DB.bankItems[charKey()] = { counts = countBags(bankBags()), time = time() }
   end
+  -- NPC positions: when a vendor or trainer window opens, compare where you're standing with where the
+  -- guide has that NPC. NPCs the guide names but places wrongly (or not at all), and unknown vendors that
+  -- sell recipes, are kept for /lc export so the guide's NPC data can be corrected.
+  local npcIndex
+  local function guideNpc(name)
+    if not npcIndex then
+      npcIndex = {}
+      local data = ns.DATA or {}
+      local function scan(steps)
+        for _, st in ipairs(steps or {}) do
+          for _, f in ipairs({ "a", "h" }) do
+            for _, e in ipairs((st.rn and st.rn[f]) or {}) do npcIndex[e.n] = e end
+          end
+        end
+      end
+      for _, p in ipairs(data.profs or {}) do
+        scan(p.steps)
+        for _, rt in ipairs(p.routes or {}) do scan(rt.steps) end
+      end
+      for _, lst in pairs(data.trainers or {}) do
+        for _, t in ipairs(lst) do npcIndex[t.name] = npcIndex[t.name] or { n = t.name, z = t.zone, x = t.x, y = t.y } end
+      end
+    end
+    return npcIndex[name]
+  end
+  local RECIPE_PREFIX = { "Recipe:", "Pattern:", "Plans:", "Formula:", "Schematic:", "Manual:" }
+  local function recipesSold()
+    local out = {}
+    if not (GetMerchantNumItems and GetMerchantItemInfo) then return out end
+    for i = 1, GetMerchantNumItems() do
+      local nm = GetMerchantItemInfo(i)
+      if nm then
+        for _, pre in ipairs(RECIPE_PREFIX) do
+          if nm:sub(1, #pre) == pre then out[#out + 1] = nm; break end
+        end
+      end
+    end
+    return out
+  end
+  local npcEv = CreateFrame("Frame")
+  for _, e in ipairs({ "MERCHANT_SHOW", "TRAINER_SHOW" }) do pcall(npcEv.RegisterEvent, npcEv, e) end
+  npcEv:SetScript("OnEvent", function(_, e)
+    if not DB or not UnitName then return end
+    local name = UnitName("npc")
+    if not name then return end
+    local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    local ok, pos = pcall(C_Map.GetPlayerMapPosition, map, "player")
+    if not (map and ok and pos) then return end
+    local x, y = pos:GetXY()
+    x, y = math.floor(x * 1000 + 0.5) / 10, math.floor(y * 1000 + 0.5) / 10
+    local zone = (GetRealZoneText and GetRealZoneText()) or "?"
+    local k = guideNpc(name)
+    local sold = (e == "MERCHANT_SHOW") and recipesSold() or {}
+    if k and k.x and k.z == zone and math.abs(k.x - x) < 3 and math.abs(k.y - y) < 3 then return end
+    if not k and #sold == 0 then return end
+    local guid = UnitGUID and UnitGUID("npc")
+    local id = guid and tonumber((select(6, strsplit("-", guid))))
+    DB.npcSeen = DB.npcSeen or {}
+    DB.npcSeen[name] = { id = id, zone = zone, x = x, y = y, t = time(), sells = (#sold > 0) and sold or nil,
+                         was = k and (k.x and string.format("%s %.1f, %.1f", k.z, k.x, k.y) or (k.z or "?") .. " (no position)") or nil }
+  end)
+
   local ev = CreateFrame("Frame")
   ev:RegisterEvent("BANKFRAME_OPENED")
   ev:RegisterEvent("BANKFRAME_CLOSED")
@@ -3233,6 +3306,19 @@ end)()
       end
     else
       add("Known recipes: (open each profession window once so they're saved)")
+    end
+    if DB.npcSeen and next(DB.npcSeen) then
+      add("")
+      add("NPC positions to check (new, or not where the guide has them):")
+      local names = {}
+      for nm in pairs(DB.npcSeen) do names[#names + 1] = nm end
+      table.sort(names)
+      for _, nm in ipairs(names) do
+        local r = DB.npcSeen[nm]
+        add(string.format("- %s%s: %s %.1f, %.1f%s%s", nm, r.id and (" [" .. r.id .. "]") or "", r.zone, r.x, r.y,
+          r.was and (" (guide: " .. r.was .. ")") or " (not in the guide)",
+          r.sells and (" sells " .. table.concat(r.sells, ", ")) or ""))
+      end
     end
     return table.concat(L, "\n")
   end
