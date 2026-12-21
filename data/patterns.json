@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T07:16:20Z",
+"updated": "2026-12-21T19:39:58Z",
 "note": "Profession recipe items seen on WoW: Forever auction houses. ids: item ids (a few names have more than one). teaches: the item or enchant the recipe makes.",
 "items": {
 "Blueprint: Alchemy Laboratory": {
@@ -271,6 +271,15 @@
 "teaches": "Enchant Boots - Spirit",
 "quality": "UNCOMMON",
 "skill": "Requires Enchanting (275)"
+},
+"Formula: Enchant Bracer - Agility": {
+"ids": [
+249488
+],
+"profession": "enchanting",
+"teaches": "Enchant Bracer - Agility",
+"quality": "UNCOMMON",
+"skill": "Requires Enchanting (190)"
 },
 "Formula: Enchant Bracer - Deflection": {
 "ids": [
@@ -4718,6 +4727,24 @@
 "quality": "COMMON",
 "skill": "Requires Cooking (275)"
 },
+"Recipe: Bat Hachee": {
+"ids": [
+250175
+],
+"profession": "cooking",
+"teaches": "Bat Hachee",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
+},
+"Recipe: Bear Bruscitti": {
+"ids": [
+250178
+],
+"profession": "cooking",
+"teaches": "Bear Bruscitti",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
+},
 "Recipe: Beer Basted Boar Ribs": {
 "ids": [
 2889
@@ -4762,6 +4789,15 @@
 "teaches": "Clam Chowder",
 "quality": "COMMON",
 "skill": "Requires Cooking (90)"
+},
+"Recipe: Clam Linguine": {
+"ids": [
+250189
+],
+"profession": "cooking",
+"teaches": "Clam Linguine",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
 },
 "Recipe: Cleric's Elixir": {
 "ids": [
@@ -5059,6 +5095,15 @@
 "teaches": "Fillet of Frenzy",
 "quality": "COMMON",
 "skill": "Requires Cooking (50)"
+},
+"Recipe: Flank au Poivre": {
+"ids": [
+250177
+],
+"profession": "cooking",
+"teaches": "Flank au Poivre",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
 },
 "Recipe: Flask of Chromatic Resistance": {
 "ids": [
@@ -5519,6 +5564,15 @@
 "quality": "COMMON",
 "skill": "Requires Alchemy (195)"
 },
+"Recipe: Prehistoric Pulled Raptor": {
+"ids": [
+250183
+],
+"profession": "cooking",
+"teaches": "Prehistoric Pulled Raptor",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
+},
 "Recipe: Rage Potion": {
 "ids": [
 5640
@@ -5581,6 +5635,15 @@
 "teaches": "Savory Deviate Delight",
 "quality": "UNCOMMON",
 "skill": "Requires Cooking (85)"
+},
+"Recipe: Savory Turtle Stew": {
+"ids": [
+250176
+],
+"profession": "cooking",
+"teaches": "Savory Turtle Stew",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
 },
 "Recipe: Savory Whimsyfin Delight": {
 "ids": [
@@ -5734,6 +5797,15 @@
 "teaches": "Swiftness Potion",
 "quality": "UNCOMMON",
 "skill": "Requires Alchemy (60)"
+},
+"Recipe: Swiftstrike Steak": {
+"ids": [
+250180
+],
+"profession": "cooking",
+"teaches": "Swiftstrike Steak",
+"quality": "COMMON",
+"skill": "Requires Cooking (275)"
 },
 "Recipe: Tasty Lion Steak": {
 "ids": [
