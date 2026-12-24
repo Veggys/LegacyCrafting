@@ -2225,7 +2225,7 @@ end
 do
   local RANKS = {  -- cap now -> next rank: learn from skill, character level, cost
     [75] = { name = "Journeyman", at = 50, lvl = 10, cost = "5s", cap = 150 },
-    [150] = { name = "Expert", at = 125, lvl = 20, cost = "45s", cap = 225 },
+    [150] = { name = "Expert", at = 125, lvl = 20, cost = "50s", cap = 225 },
     [225] = { name = "Artisan", at = 200, lvl = 35, cost = "5g", cap = 300 },
   }
   -- Mining trainers of your faction, nearest first (your city's first when we can't measure).
@@ -2330,6 +2330,10 @@ do
       if #sm > 0 then
         lines[#lines + 1] = " "
         lines[#lines + 1] = "|cffd7b45aSmelt for skill:|r " .. table.concat(sm, ", ") .. " |cff8e8b9b(at a forge)|r"
+      end
+      if v >= 20 and v < 25 then
+        lines[#lines + 1] = " "
+        lines[#lines + 1] = "|cffd7b45aLodestone:|r trainers teach it now. 1 Rough Stone and 1 Copper Bar, a melee attack power buff for your camp. |cff8e8b9bGives skill until 25.|r"
       end
       local nr = RANKS[max]
       if nr then after = string.format("Train %s from %d (level %d)", nr.name, nr.at, nr.lvl) end

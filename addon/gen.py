@@ -451,14 +451,14 @@ FEES = {
             'Silvered Bronze Gauntlets':1000,'Green Iron Bracers':1000,'Solid Grinding Stone':2500,'Solid Sharpening Stone':2500,'Golden Scale Bracers':1000,'Mithril Plate Pants':5000,'Heavy Mithril Axe':10000,
             'Mithril Coif':15000,'Dense Sharpening Stone':10000,'Big Black Mace':15000,'Imperial Plate Belt':0,'Imperial Plate Bracers':0,'Imperial Plate Boots':0,'Imperial Plate Leggings':0},
  'tailoring':{'Bolt of Linen Cloth':None,'Linen Belt':50,'Bolt of Woolen Cloth':100,'Woolen Cape':250,'Double-Stitched Woolen Shoulders':500,'Bolt of Silk Cloth':500,'Azure Silk Hood':600,'Small Silk Pack':800,
-            'Bolt of Mageweave':1000,'Crimson Silk Vest':2250,'Crimson Silk Pantaloons':3000,'Black Mageweave Leggings':4000,'Black Mageweave Shoulders':6000,'Bolt of Runecloth':10000,'Red Mageweave Bag':6500,
+            'Bolt of Mageweave':1000,'Crimson Silk Vest':2500,'Crimson Silk Pantaloons':3000,'Black Mageweave Leggings':4000,'Black Mageweave Shoulders':6000,'Bolt of Runecloth':10000,'Red Mageweave Bag':6500,
             'Runecloth Belt':10000,'Runecloth Gloves':16000,'Runecloth Cuffs':100000,'Runecloth Shoulders':None},
 }
 FEES['firstaid']={'Linen Bandage':None,'Heavy Linen Bandage':None,'Wool Bandage':None,'Heavy Wool Bandage':None,'Silk Bandage':None,
  'Heavy Silk Bandage':None,'Mageweave Bandage':None,'Heavy Mageweave Bandage':0,'Runecloth Bandage':0,'Heavy Runecloth Bandage':0,
  'Minor Healing Potion':None,'Lesser Healing Potion':None,'Healing Potion':842}
 FEES['cooking']={'Brilliant Smallfish':40,'Longjaw Mud Snapper':400,'Bristle Whisker Catfish':1200,'Mithril Headed Trout':None,
- 'Spotted Yellowtail':None,'Mightfish Steak':20000,'Charred Wolf Meat':0,'Coyote Steak':None,'Crab Cake':200,'Big Bear Steak':None,
+ 'Spotted Yellowtail':None,'Mightfish Steak':20000,'Charred Wolf Meat':0,'Coyote Steak':100,'Crab Cake':200,'Big Bear Steak':None,
  'Goblin Deviled Clams':300,'Roast Raptor':None,'Goldthorn Tea':None,'Spider Sausage':4000}
 RANKFEE = {'75':500,'140':5000,'150':5000,'200':50000,'205':50000,'210':50000,'225':50000}
 for p in profs:
@@ -1063,13 +1063,14 @@ mining_panel = f'''<div class="panel" id="mining" role="tabpanel" aria-labelledb
   <table class="stack"><thead><tr><th>Rank</th><th class="n">Learn from skill</th><th class="n">Character level</th><th class="n">Cost</th><th class="n">Skill cap</th></tr></thead><tbody>
     <tr><td>Apprentice</td><td class="n">1</td><td class="n">—</td><td class="n">10c</td><td class="n">75</td></tr>
     <tr><td>Journeyman</td><td class="n">50</td><td class="n">10</td><td class="n">5s</td><td class="n">150</td></tr>
-    <tr><td>Expert</td><td class="n">125</td><td class="n">20</td><td class="n">45s</td><td class="n">225</td></tr>
+    <tr><td>Expert</td><td class="n">125</td><td class="n">20</td><td class="n">50s</td><td class="n">225</td></tr>
     <tr><td>Artisan</td><td class="n">200</td><td class="n">35</td><td class="n">5g</td><td class="n">300</td></tr>
   </tbody></table>
   <p class="muted">Train each rank as soon as you can, so a vein never gives you nothing because you're at the cap. The same trainer also teaches each new Smelt recipe when you reach its skill.</p>
   <h3>Smelting for skill</h3>
   <p>Smelting ore at a forge gives Mining skill too, but only for the early bars. Past 185 every point comes from veins.</p>
   <table class="stack"><thead><tr><th>Bar</th><th class="n">Learn at</th><th class="n">Gives skill</th><th>Uses</th></tr></thead><tbody>{_srows}</tbody></table>
+  <p><b>Lodestone</b> is new in Forever and also under Mining. Trainers teach it from skill 20 (1s), and it takes 1 Rough Stone and 1 Copper Bar. It's a camp item, not a bar: placed at your campfire, it gives everyone sitting nearby a melee attack power buff. It stops giving skill at 25, so make one for the buff, not to level.</p>
   <p class="muted">Smelting levels from the WoW: Forever mining page on warcraft.wiki.gg. Smelt Dark Iron needs the Black Forge in Blackrock Depths.</p>
   <h3>Sell the ore or the bars?</h3>
   <p>What one ore is worth on your auction house, raw or smelted. Smelting is free once you know the recipe, so sell whichever is worth more.</p>
