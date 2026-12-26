@@ -198,6 +198,8 @@ body .crmode button{background:none;border:0;color:var(--muted);font:600 14px va
 body .crmode button+button{border-left:1px solid var(--line2)}
 body .crmode button[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}
 body .crmode button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+body .crcdt{display:flex;width:fit-content;align-items:center;gap:9px;min-height:40px;font-size:14px;color:var(--ink2);cursor:pointer}
+body .crcdt input{width:17px;height:17px;margin:0;accent-color:var(--gold);cursor:pointer}
 body .crmodenote{font-size:13.5px;max-width:80ch;margin:6px 0 0}
 body .crrow .crv{display:inline-block;margin-left:8px;vertical-align:2px;font-size:10px;padding:1px 6px}
 body .crrow .crs small{display:block;font-family:inherit;font-size:11px;color:var(--muted)}

@@ -1143,6 +1143,7 @@ craft_panel = f'''<section class="band panel" id="crafting" role="tabpanel" aria
     <button type="button" data-mode="buy" aria-pressed="true">Buying materials</button>
     <button type="button" data-mode="own" aria-pressed="false">Using my own materials</button>
   </div>
+  <label class="crcdt"><input type="checkbox" id="crnocd"> Hide recipes with a cooldown</label>
   <p class="muted crmodenote" id="crmodenote"></p>
   <div class="mkgrid crgrid">{''.join(_crcard(p) for p in CRAFT_NAMES if CRAFT_RECIPES.get(p))}</div>
   <script type="application/json" id="crdata">{_jj.dumps(CRAFT_RECIPES, ensure_ascii=False, separators=(',', ':'))}</script>
@@ -1703,12 +1704,15 @@ script = '''<script>
   // Crafting tab: buy the materials, craft, sell after the 5%% cut
   const crOpen={};let crMode='buy';try{if(localStorage.getItem('lc-crmode')==='own')crMode='own'}catch(err){}
   let crArgs=null;
-  document.addEventListener('click',e=>{const b=e.target.closest('.crmode button');if(!b)return;crMode=b.dataset.mode;try{localStorage.setItem('lc-crmode',crMode)}catch(err){}if(crArgs)renderCraft(...crArgs)});
+  document.addEventListener('click',e=>{const b=e.target.closest('.crmode button[data-mode]');if(!b)return;crMode=b.dataset.mode;try{localStorage.setItem('lc-crmode',crMode)}catch(err){}if(crArgs)renderCraft(...crArgs)});
+  const crNo=document.getElementById('crnocd');
+  if(crNo){try{crNo.checked=localStorage.getItem('lc-crnocd')==='1'}catch(err){}
+    crNo.addEventListener('change',()=>{try{localStorage.setItem('lc-crnocd',crNo.checked?'1':'0')}catch(err){}if(crArgs)renderCraft(...crArgs)})}
   function renderCraft(D,mkey,fac,m,ic,qc,SOLDf,P){
     crArgs=[D,mkey,fac,m,ic,qc,SOLDf,P];
     let R={};try{R=JSON.parse(document.getElementById('crdata').textContent)}catch(err){return}
     const own=crMode==='own';
-    for(const b of document.querySelectorAll('.crmode button'))b.setAttribute('aria-pressed',b.dataset.mode===crMode?'true':'false');
+    for(const b of document.querySelectorAll('.crmode button[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===crMode?'true':'false');
     for(const h of document.querySelectorAll('.crhead')){const sp=h.querySelectorAll('span');sp[1].textContent=own?'Materials, if sold':'Materials';sp[3].textContent=own?'Extra from crafting':'Profit'}
     const note=document.getElementById('crmodenote');
     if(note)note.textContent=own?'Your materials are valued at what you would get for selling them on the auction house, after the 5%% cut (vendor items still at the vendor\u2019s price). The last column is what crafting earns on top of that. Craft it means crafting pays more; Sell the materials means selling them as they are pays more.':'Materials at what they cost to buy today. The last column is what you make if you buy everything and sell the craft.';
@@ -1720,7 +1724,7 @@ script = '''<script>
     const cdTxt=h=>h>=24?h+'-hour cooldown (about '+Math.round(h/24)+' days)':h>=1?h+'-hour cooldown':Math.round(h*60)+'-minute cooldown';
     for(const pid in R){
       const box=document.querySelector('.crrows[data-prof="'+pid+'"]');if(!box)continue;
-      const rows=R[pid].map(r=>{
+      let rows=R[pid].map(r=>{
         let cost=0,miss=[];const parts=r.mats.map(([n,q])=>{const p0=price(n),p=p0==null?null:valOf(n,p0);if(p==null)miss.push(n);else cost+=p*q;return {n,q,p}});
         const sp=price(r.item),sell=sp!=null?Math.floor(sp*0.95)*r.qty:null;
         const profit=(sell!=null&&!miss.length)?sell-cost:null;
@@ -1728,6 +1732,7 @@ script = '''<script>
         {let bc=0,bm=0;for(const[n,q]of r.mats){const p=price(n);if(p==null)bm=1;else bc+=p*q}if(!bm&&sell!=null)(window.__crp=window.__crp||{})[r.item]=sell-bc}  // buy-mode profit, for pattern payback
         return {r,parts,cost,miss,sell,profit,be,perDay:(profit!=null&&r.cd>=20)?profit*24/r.cd:null};
       });
+      if(crNo&&crNo.checked)rows=rows.filter(x=>!x.r.cd);
       rows.sort((a,b)=>(b.profit==null?-1e15:b.profit)-(a.profit==null?-1e15:a.profit));
       const out=rows.map((x,i)=>{
         const r=x.r,sd=SOLDf(r.item);
