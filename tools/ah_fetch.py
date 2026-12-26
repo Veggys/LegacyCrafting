@@ -33,6 +33,7 @@ or everything listed if less), so a few lowball listings don't set the price.
 import base64, datetime, gzip, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ah_history as HX
+import pattern_crafts as PC
 
 HOUSES = {  # ruleset key -> (Alliance house id, Horde house id)
     "PvP": (110, 113),
@@ -220,6 +221,14 @@ def main():
     pat_id = {i: nm for nm, v in PAT.items() for i in v.get("ids") or []}
     id_name = {iid: nm for nm, iid in names.items()}
     id_name.update({i: nm for i, nm in pat_id.items() if i not in id_name})
+    # What each pattern crafts (tools/pattern_crafts.py), to work out when it pays for itself
+    PCR = PC.recipes(PAT) if PAT else {}
+    pc_ids = {r["id"]: r["item"] for r in PCR.values() if r.get("id")}
+    pc_new = {i: nm for i, nm in pc_ids.items() if i not in id_name}  # crafts nothing else tracks
+    id_name.update(pc_new)
+    if pc_new:
+        state.setdefault("pc_since", now)
+    pc_px, pc_sold = {}, {}
     tracked = set(id_name)
     psold_out = {}
     if PAT:
@@ -261,6 +270,9 @@ def main():
                     ph = min(hours, (now - state.setdefault("pat_since", now)) / 3600)  # patterns tracked since then
                     if PAT and ph >= MIN_HOURS:
                         psold_out.setdefault(key, {})[fac] = {nm: round(tot.get(nm, 0) * 24 / ph) for nm in PAT}
+                    ch = min(hours, (now - state.get("pc_since", now)) / 3600)
+                    pc_sold[(key, fac)] = {i: round(tot.get(nm, 0) * 24 / (ch if i in pc_new else hours))
+                                           for i, nm in pc_ids.items() if i not in pc_new or ch >= MIN_HOURS}
                     sold_hours.setdefault(key, {})[fac] = round(min(hours, 24), 1)
                 got = {}
                 for nm, iid in names.items():
@@ -270,6 +282,12 @@ def main():
                     if p:
                         got[nm] = p
                         listed_out.setdefault(key, {}).setdefault(fac, {})[nm] = q
+                px = pc_px[(key, fac)] = {}
+                for r in PCR.values():
+                    for nm, iid in ([(r["item"], r["id"])] + [(a, b) for a, b, _ in r["mats"]]) if r.get("id") else []:
+                        if iid not in px:
+                            ent = L.get(iid) or []
+                            px[iid] = got.get(nm) if names.get(nm) == iid else price_of(ent, COMMODITY_WANT if any(q > 1 for _, q in ent) else ITEM_WANT)[0]
                 mk_out.setdefault(key, {})[fac] = {k: v for k, v in got.items() if k in MARKET or k in CRAFT}
                 # Daily history, medians, flips and the published JSON for this auction house
                 pent, pgot = {}, {}
@@ -406,6 +424,30 @@ def main():
                 k = len(others)
                 pr["otherMarketsMedian"] = others[k // 2] if k % 2 else (others[k // 2 - 1] + others[k // 2]) // 2
                 pr["otherMarkets"] = k
+    # When each pattern pays for itself: profit of one craft on this auction house
+    vids, vpx = PC.vendor_ids(), state.setdefault("vbuy", {})
+    for nm, iid in vids.items():
+        if nm in vb or nm in vpx:
+            continue
+        js = api(tok, "us", f"/data/wow/item/{iid}", ns="static-forever") or api(tok, "us", f"/data/wow/item/{iid}", ns="static")
+        pp, pq = (js or {}).get("purchase_price"), (js or {}).get("purchase_quantity") or 1
+        if isinstance(pp, int) and pp > 0:
+            vpx[nm] = max(1, round(pp / max(1, pq)))
+    why = {}
+    for hk2, v in pub.items():
+        px, sold2 = pc_px.get(hk2) or {}, pc_sold.get(hk2) or {}
+        price = lambda nm, iid: vb.get(nm) or (vpx.get(nm) if nm in vids else None) or px.get(iid)
+        for nm, pr in (v.get("patterns") or {}).items():
+            r = PCR.get(nm)
+            if not r:
+                continue
+            oth = [q[r["id"]] for h, q in pc_px.items() if h != hk2 and q.get(r["id"])] if r.get("id") else []
+            pr["craft"] = PC.payoff(r, price, oth, sold2.get(r.get("id")))
+            if hk2 == ("US-PvE", "alliance"):
+                w = pr["craft"].get("why") or ("profit" if pr["craft"]["profit"] > 0 else "loss")
+                why[w] = why.get(w, 0) + 1
+    print(f"pattern payback (US Normal Alliance): {why}")
+    save_state(state)  # keeps the vendor prices just looked up
     HX.write_files(pub, updated, names)
     blk = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
     page = page[:m.start(2)] + blk + page[m.end(2):]

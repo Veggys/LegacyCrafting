@@ -1107,7 +1107,7 @@ market_panel = f'''<section class="band panel" id="market" role="tabpanel" aria-
   <p class="mkintro">Items that sell at least 10 a day and whose cheapest listing is at or below 75% of their 7-day median price, with at least 1s profit each and at least 5g in total. The total counts the cheap listings or a day's sales, whichever is smaller. Buy the cheap ones and relist near the median. Profit is per item after the 5% auction cut, before the deposit, and assumes the price returns to its median, which it may not.</p>
   <div class="flips" id="flips"><div class="flipsbody"></div><p class="flipbar"><button type="button" class="crmore" id="flipcopy" hidden>Copy Auctionator list</button> <span class="muted" id="flipmsg" role="status"></span></p></div>
   <h3>Patterns and plans</h3>
-  <p class="mkintro">Recipe items for sale on this auction house, most valuable first, with their price over the last 30 days. Most valuable means the 30-day median, or while history builds, the lower of the lowest listing and its usual price on the other auction houses. The percentage compares the lowest listing with the 30-day median, and a red note marks a listing at three or more times what the pattern costs elsewhere. Where the Crafting tab knows the craft, the last column shows how many crafts it takes for the profit to cover the pattern, buying materials at today's prices.</p>
+  <p class="mkintro">Recipe items for sale on this auction house, most valuable first, with their price over the last 30 days. Most valuable means the 30-day median, or while history builds, the lower of the lowest listing and its usual price on the other auction houses. The percentage compares the lowest listing with the 30-day median, and a red note marks a listing at three or more times what the pattern costs elsewhere. The last column shows how many crafts it takes for the profit to cover the pattern, buying materials at today's prices and selling the craft here. Enchants and soulbound crafts can't be sold on the auction house, so they have no number.</p>
   <div class="patterns" id="patterns"><div class="crmode patprof" id="patprof" role="group" aria-label="Profession"></div><div class="patbody"></div><p class="flipbar"><button type="button" class="crmore" id="patmore" hidden>Show all</button></p></div>
   <h3>Leveling materials</h3>
   <p class="mkintro">Materials the profession leveling guides use, compared with their average over the last week.</p>
@@ -1799,8 +1799,15 @@ script = '''<script>
         const d=pts.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
         const tc=med&&cur<=med*0.85?'hold':med&&cur>=med*1.15?'sell':'mid';
         tr='<span class="mkrange" title="Daily price over the last '+pts.length+' days; the dot is the lowest listing now"><svg class="spark" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+d+'"/><circle class="'+tc+'" cx="'+X(pts.length-1)+'" cy="'+Y(cur)+'" r="3.5"/></svg><small>'+mg(mn)+' – '+mg(mx)+'</small></span>'}
-      const cp=CRP[p.teaches];let pay='<span class="muted">—</span><small>Not in the Crafting tab</small>';
-      if(cp!=null){const n=Math.max(1,Math.ceil(cur/cp));pay=cp>0?'After '+n+' craft'+(n>1?'s':'')+'<small>~'+m(cp)+' profit each</small>':'<span class="neg">Not yet</span><small>The craft loses money at today’s prices</small>'}
+      // craft: worked out by the price job for this auction house (tools/pattern_crafts.py)
+      const cr=p.craft||(CRP[p.teaches]!=null?{profit:CRP[p.teaches]}:{why:'wait'});
+      const WHY={enchant:'Enchants can’t be auctioned',soulbound:'Soulbound, can’t be sold',unknown:'No recipe data from Blizzard',nosell:'The craft isn’t listed right now',high:'The craft’s price here is 3× other markets or more',wait:'Fills in at the next price update'};
+      let pay;
+      if(cr.why)pay='<span class="muted">—</span><small>'+(cr.why==='nomat'?'No price for '+esc(cr.missing||'a material'):WHY[cr.why]||'')+'</small>';
+      else if(cr.profit>0){const n=Math.max(1,Math.ceil(cur/cr.profit));
+        const ex=cr.cd>=20?', '+cr.cd+'-hour cooldown':cr.soldPerDay===0?', but it rarely sells':'';
+        pay='After '+n.toLocaleString('en-US')+' craft'+(n>1?'s':'')+'<small>~'+mg(cr.profit)+' profit each'+ex+'</small>'}
+      else pay='<span class="neg">Not yet</span><small>The craft loses money at today’s prices</small>';
       const ql=QL[p.quality]||'c';
       return '<div class="patrow"><img class="ii q-'+ql+'" src="icons/items/'+(p.ids&&p.ids[0])+'.jpg" onerror="this.onerror=null;this.src=\\'icons/prof/'+p.profession+'.jpg\\'" alt="" loading="lazy" width="28" height="28"><span class="nm q-'+ql+'">'+esc(p.name)+'<small>'+(sub.join(' · ')||'&nbsp;')+'</small></span>'
         +'<span class="pp">'+m(cur)+(rel?'<small>'+rel+'</small>':'')+'</span>'+tr+'<span class="pb">'+pay+'</span></div>'}).join('');

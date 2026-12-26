@@ -47,7 +47,7 @@
 "mats": [
 [
 "Ghost Mushroom",
-3
+2
 ],
 [
 "Crystal Vial",
@@ -103,7 +103,7 @@
 "mats": [
 [
 "Dreamfoil",
-3
+2
 ],
 [
 "Mountain Silversage",
@@ -147,7 +147,7 @@
 ],
 [
 "Gromsblood",
-2
+1
 ],
 [
 "Leaded Vial",
@@ -167,7 +167,7 @@
 ],
 [
 "Sungrass",
-4
+2
 ],
 [
 "Crystal Vial",
@@ -183,7 +183,7 @@
 "mats": [
 [
 "Arthas' Tears",
-3
+2
 ],
 [
 "Purple Lotus",
@@ -203,7 +203,7 @@
 "mats": [
 [
 "Sungrass",
-4
+3
 ],
 [
 "Crystal Vial",
@@ -223,7 +223,7 @@
 ],
 [
 "Dreamfoil",
-2
+1
 ],
 [
 "Crystal Vial",
@@ -239,14 +239,14 @@
 "mats": [
 [
 "Dreamfoil",
-4
+3
 ],
 [
 "Mountain Silversage",
 2
 ],
 [
-"Imbued Vial",
+"Crystal Vial",
 1
 ]
 ],
@@ -259,14 +259,14 @@
 "mats": [
 [
 "Dreamfoil",
-4
+3
 ],
 [
 "Golden Sansam",
 2
 ],
 [
-"Imbued Vial",
+"Crystal Vial",
 1
 ]
 ],
@@ -279,11 +279,11 @@
 "mats": [
 [
 "Blindweed",
-3
+2
 ],
 [
 "Arthas' Tears",
-2
+1
 ],
 [
 "Crystal Vial",
@@ -299,11 +299,11 @@
 "mats": [
 [
 "Golden Sansam",
-4
+3
 ],
 [
 "Sungrass",
-2
+1
 ],
 [
 "Crystal Vial",
@@ -319,7 +319,7 @@
 "mats": [
 [
 "Dreamfoil",
-3
+2
 ],
 [
 "Gromsblood",
@@ -339,7 +339,7 @@
 "mats": [
 [
 "Gromsblood",
-3
+2
 ],
 [
 "Ghost Mushroom",
@@ -359,11 +359,11 @@
 "mats": [
 [
 "Dreamfoil",
-3
+2
 ],
 [
 "Icecap",
-2
+1
 ],
 [
 "Crystal Vial",
@@ -379,7 +379,7 @@
 "mats": [
 [
 "Gromsblood",
-3
+2
 ],
 [
 "Crystal Vial",
@@ -502,7 +502,7 @@
 1
 ],
 [
-"Imbued Vial",
+"Crystal Vial",
 1
 ]
 ],
@@ -515,14 +515,14 @@
 "mats": [
 [
 "Plaguebloom",
-3
+2
 ],
 [
 "Blindweed",
 2
 ],
 [
-"Imbued Vial",
+"Crystal Vial",
 1
 ]
 ],
@@ -783,11 +783,11 @@
 "mats": [
 [
 "Gromsblood",
-30
+20
 ],
 [
 "Stonescale Oil",
-10
+6
 ],
 [
 "Black Lotus",
@@ -807,11 +807,11 @@
 "mats": [
 [
 "Dreamfoil",
-30
+20
 ],
 [
 "Icecap",
-10
+6
 ],
 [
 "Black Lotus",
@@ -831,11 +831,11 @@
 "mats": [
 [
 "Dreamfoil",
-30
+20
 ],
 [
 "Mountain Silversage",
-10
+6
 ],
 [
 "Black Lotus",
@@ -855,11 +855,11 @@
 "mats": [
 [
 "Icecap",
-30
+20
 ],
 [
 "Mountain Silversage",
-10
+6
 ],
 [
 "Black Lotus",
@@ -2066,34 +2066,6 @@
 "cd": null
 },
 {
-"n": "Might of the Timbermaw",
-"item": "Might of the Timbermaw",
-"qty": 1.0,
-"mats": [
-[
-"Rugged Leather",
-30
-],
-[
-"Powerful Mojo",
-2
-],
-[
-"Living Essence",
-4
-],
-[
-"Cured Rugged Hide",
-2
-],
-[
-"Rune Thread",
-2
-]
-],
-"cd": null
-},
-{
 "n": "Timbermaw Tunic",
 "item": "Timbermaw Tunic",
 "qty": 1.0,
@@ -2265,6 +2237,34 @@
 [
 "Thick Leather",
 6
+]
+],
+"cd": null
+},
+{
+"n": "Might of the Timbermaw",
+"item": "Might of the Timbermaw",
+"qty": 1.0,
+"mats": [
+[
+"Rugged Leather",
+30
+],
+[
+"Powerful Mojo",
+2
+],
+[
+"Living Essence",
+4
+],
+[
+"Cured Rugged Hide",
+2
+],
+[
+"Rune Thread",
+2
 ]
 ],
 "cd": null
@@ -3035,14 +3035,6 @@
 [
 "Rune Thread",
 1
-],
-[
-"Magenta Dye",
-4
-],
-[
-"Cerulean Dye",
-2
 ]
 ],
 "cd": null
@@ -3110,7 +3102,7 @@
 "mats": [
 [
 "Bolt of Runecloth",
-5
+4
 ],
 [
 "Rugged Leather",
