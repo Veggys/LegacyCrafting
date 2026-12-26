@@ -98,8 +98,8 @@ def patterns_media(tok, tips, icon_dir):
                 js = item_js(pid)
                 if js:
                     out[str(pid)] = tooltip(js) + ([extra] if extra else [])
-            elif extra and len(tips[str(pid)]) < 4:
-                out[str(pid)] = tips[str(pid)] + [extra]
+            elif extra and tips[str(pid)][3:] != [extra]:  # new, or Blizzard changed the recipe
+                out[str(pid)] = tips[str(pid)][:3] + [extra]
             if not os.path.exists(path):
                 md = api(tok, "us", f"/data/wow/media/item/{pid}", ns="static-forever") or api(tok, "us", f"/data/wow/media/item/{pid}", ns="static") or {}
                 url = next((a.get("value") for a in md.get("assets", []) if a.get("key") == "icon"), None)
