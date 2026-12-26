@@ -583,7 +583,7 @@
 [
 "Ghost Mushroom",
 8845,
-3
+2
 ],
 [
 "Crystal Vial",
@@ -734,7 +734,7 @@
 [
 "Dreamfoil",
 13463,
-3
+2
 ],
 [
 "Mountain Silversage",
@@ -869,7 +869,7 @@
 [
 "Gromsblood",
 8846,
-2
+1
 ],
 [
 "Leaded Vial",
@@ -937,7 +937,7 @@
 [
 "Gromsblood",
 8846,
-2
+1
 ],
 [
 "Crystal Vial",
@@ -963,7 +963,7 @@
 [
 "Sungrass",
 8838,
-4
+2
 ],
 [
 "Crystal Vial",
@@ -1062,7 +1062,7 @@
 [
 "Arthas' Tears",
 8836,
-3
+2
 ],
 [
 "Purple Lotus",
@@ -1109,7 +1109,7 @@
 [
 "Sungrass",
 8838,
-4
+3
 ],
 [
 "Crystal Vial",
@@ -1135,7 +1135,7 @@
 [
 "Dreamfoil",
 13463,
-2
+1
 ],
 [
 "Crystal Vial",
@@ -1156,7 +1156,7 @@
 [
 "Dreamfoil",
 13463,
-4
+3
 ],
 [
 "Mountain Silversage",
@@ -1164,8 +1164,8 @@
 2
 ],
 [
-"Imbued Vial",
-18256,
+"Crystal Vial",
+8925,
 1
 ]
 ],
@@ -1182,7 +1182,7 @@
 [
 "Dreamfoil",
 13463,
-4
+3
 ],
 [
 "Golden Sansam",
@@ -1190,8 +1190,8 @@
 2
 ],
 [
-"Imbued Vial",
-18256,
+"Crystal Vial",
+8925,
 1
 ]
 ],
@@ -1250,12 +1250,12 @@
 [
 "Blindweed",
 8839,
-3
+2
 ],
 [
 "Arthas' Tears",
 8836,
-2
+1
 ],
 [
 "Crystal Vial",
@@ -1297,12 +1297,12 @@
 [
 "Golden Sansam",
 13464,
-4
+3
 ],
 [
 "Sungrass",
 8838,
-2
+1
 ],
 [
 "Crystal Vial",
@@ -1401,7 +1401,7 @@
 [
 "Arthas' Tears",
 8836,
-3
+2
 ],
 [
 "Purple Lotus",
@@ -1427,7 +1427,7 @@
 [
 "Dreamfoil",
 13463,
-3
+2
 ],
 [
 "Gromsblood",
@@ -1479,7 +1479,7 @@
 [
 "Gromsblood",
 8846,
-3
+2
 ],
 [
 "Ghost Mushroom",
@@ -1505,7 +1505,7 @@
 [
 "Gromsblood",
 8846,
-3
+2
 ],
 [
 "Blindweed",
@@ -1776,12 +1776,12 @@
 [
 "Sungrass",
 8838,
-2
+1
 ],
 [
 "Blindweed",
 8839,
-2
+1
 ],
 [
 "Crystal Vial",
@@ -1802,12 +1802,12 @@
 [
 "Dreamfoil",
 13463,
-3
+2
 ],
 [
 "Icecap",
 13467,
-2
+1
 ],
 [
 "Crystal Vial",
@@ -2457,7 +2457,7 @@
 [
 "Gromsblood",
 8846,
-3
+2
 ],
 [
 "Crystal Vial",
@@ -2881,8 +2881,8 @@
 1
 ],
 [
-"Imbued Vial",
-18256,
+"Crystal Vial",
+8925,
 1
 ]
 ],
@@ -3029,7 +3029,7 @@
 [
 "Plaguebloom",
 13466,
-3
+2
 ],
 [
 "Blindweed",
@@ -3037,8 +3037,8 @@
 2
 ],
 [
-"Imbued Vial",
-18256,
+"Crystal Vial",
+8925,
 1
 ]
 ],
@@ -3185,7 +3185,7 @@
 [
 "Dreamfoil",
 13463,
-3
+2
 ],
 [
 "Sungrass",
@@ -3193,8 +3193,8 @@
 1
 ],
 [
-"Imbued Vial",
-18256,
+"Crystal Vial",
+8925,
 1
 ]
 ],
@@ -4236,12 +4236,12 @@
 [
 "Gromsblood",
 8846,
-30
+20
 ],
 [
 "Stonescale Oil",
 13423,
-10
+6
 ],
 [
 "Black Lotus",
@@ -4267,12 +4267,12 @@
 [
 "Dreamfoil",
 13463,
-30
+20
 ],
 [
 "Icecap",
 13467,
-10
+6
 ],
 [
 "Black Lotus",
@@ -4298,12 +4298,12 @@
 [
 "Dreamfoil",
 13463,
-30
+20
 ],
 [
 "Mountain Silversage",
 13465,
-10
+6
 ],
 [
 "Black Lotus",
@@ -4329,12 +4329,12 @@
 [
 "Icecap",
 13467,
-30
+20
 ],
 [
 "Mountain Silversage",
 13465,
-10
+6
 ],
 [
 "Black Lotus",
@@ -5518,7 +5518,7 @@
 [
 "Golden Pearl",
 13926,
-2
+1
 ]
 ],
 "rank": null
@@ -10945,7 +10945,7 @@
 [
 "Black Pearl",
 7971,
-4
+2
 ]
 ],
 "rank": null
@@ -10981,7 +10981,7 @@
 [
 "Golden Pearl",
 13926,
-4
+1
 ]
 ],
 "rank": null
@@ -11017,7 +11017,7 @@
 [
 "Globe of Water",
 7079,
-4
+2
 ]
 ],
 "rank": null
@@ -11722,7 +11722,7 @@
 [
 "Thorium Bar",
 12359,
-30
+18
 ],
 [
 "Heavy Thorium Bar",
@@ -12804,7 +12804,7 @@
 [
 "Mithril Bar",
 3860,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -12845,7 +12845,7 @@
 [
 "Mithril Bar",
 3860,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -12886,7 +12886,7 @@
 [
 "Mithril Bar",
 3860,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -12906,7 +12906,7 @@
 [
 "Black Pearl",
 7971,
-8
+4
 ],
 [
 "Large Glowing Shard",
@@ -12927,7 +12927,7 @@
 [
 "Mithril Bar",
 3860,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -12947,7 +12947,7 @@
 [
 "Golden Pearl",
 13926,
-8
+1
 ],
 [
 "Large Glowing Shard",
@@ -12968,7 +12968,7 @@
 [
 "Mithril Bar",
 3860,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -12988,7 +12988,7 @@
 [
 "Globe of Water",
 7079,
-8
+4
 ],
 [
 "Large Glowing Shard",
@@ -13619,7 +13619,7 @@
 [
 "Golden Pearl",
 13926,
-4
+1
 ]
 ],
 "rank": null
@@ -14242,7 +14242,7 @@
 [
 "Heavy Thorium Bar",
 251291,
-20
+12
 ],
 [
 "Essence of Air",
@@ -14884,7 +14884,7 @@
 [
 "Heavy Thorium Bar",
 251291,
-16
+10
 ],
 [
 "Essence of Fire",
@@ -15402,7 +15402,7 @@
 [
 "Heavy Thorium Bar",
 251291,
-24
+16
 ],
 [
 "Essence of Air",
@@ -15775,7 +15775,7 @@
 [
 "Golden Pearl",
 13926,
-4
+1
 ]
 ],
 "rank": null
@@ -15817,7 +15817,7 @@
 [
 "Thorium Bar",
 12359,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -15858,7 +15858,7 @@
 [
 "Thorium Bar",
 12359,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -15899,7 +15899,7 @@
 [
 "Thorium Bar",
 12359,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -15919,7 +15919,7 @@
 [
 "Black Pearl",
 7971,
-6
+3
 ],
 [
 "Pristine Leather",
@@ -15940,7 +15940,7 @@
 [
 "Thorium Bar",
 12359,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -15960,7 +15960,7 @@
 [
 "Golden Pearl",
 13926,
-6
+1
 ],
 [
 "Pristine Leather",
@@ -15981,7 +15981,7 @@
 [
 "Thorium Bar",
 12359,
-20
+12
 ],
 [
 "Solid Grinding Stone",
@@ -16001,7 +16001,7 @@
 [
 "Globe of Water",
 7079,
-6
+3
 ],
 [
 "Pristine Leather",
@@ -16497,7 +16497,7 @@
 [
 "Heavy Thorium Bar",
 251291,
-8
+6
 ],
 [
 "Azerothium Bar",
@@ -16648,7 +16648,7 @@
 [
 "Thorium Bar",
 12359,
-24
+16
 ],
 [
 "Solid Grinding Stone",
@@ -16684,7 +16684,7 @@
 [
 "Thorium Bar",
 12359,
-24
+16
 ],
 [
 "Solid Grinding Stone",
@@ -16720,7 +16720,7 @@
 [
 "Thorium Bar",
 12359,
-24
+16
 ],
 [
 "Solid Grinding Stone",
@@ -16740,7 +16740,7 @@
 [
 "Black Pearl",
 7971,
-10
+5
 ]
 ],
 "rank": null
@@ -16756,7 +16756,7 @@
 [
 "Thorium Bar",
 12359,
-24
+16
 ],
 [
 "Solid Grinding Stone",
@@ -16776,7 +16776,7 @@
 [
 "Golden Pearl",
 13926,
-10
+1
 ]
 ],
 "rank": null
@@ -16792,7 +16792,7 @@
 [
 "Thorium Bar",
 12359,
-24
+16
 ],
 [
 "Solid Grinding Stone",
@@ -16812,7 +16812,7 @@
 [
 "Globe of Water",
 7079,
-10
+5
 ]
 ],
 "rank": null
@@ -17020,7 +17020,7 @@
 [
 "Thorium Bar",
 12359,
-16
+10
 ],
 [
 "Solid Grinding Stone",
@@ -17061,7 +17061,7 @@
 [
 "Thorium Bar",
 12359,
-16
+10
 ],
 [
 "Solid Grinding Stone",
@@ -17102,7 +17102,7 @@
 [
 "Thorium Bar",
 12359,
-16
+10
 ],
 [
 "Solid Grinding Stone",
@@ -17122,7 +17122,7 @@
 [
 "Black Pearl",
 7971,
-6
+3
 ],
 [
 "Large Glowing Shard",
@@ -17143,7 +17143,7 @@
 [
 "Thorium Bar",
 12359,
-16
+10
 ],
 [
 "Solid Grinding Stone",
@@ -17163,7 +17163,7 @@
 [
 "Golden Pearl",
 13926,
-6
+1
 ],
 [
 "Large Glowing Shard",
@@ -17184,7 +17184,7 @@
 [
 "Thorium Bar",
 12359,
-16
+10
 ],
 [
 "Solid Grinding Stone",
@@ -17204,7 +17204,7 @@
 [
 "Globe of Water",
 7079,
-6
+3
 ],
 [
 "Large Glowing Shard",
@@ -17385,12 +17385,12 @@
 [
 "Thorium Bar",
 12359,
-20
+12
 ],
 [
 "Heavy Thorium Bar",
 251291,
-8
+6
 ],
 [
 "Essence of Air",
@@ -21909,7 +21909,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Sulfuric Acid",
@@ -22228,7 +22228,7 @@
 [
 "Fel Crystal",
 248819,
-4
+2
 ],
 [
 "Greater Eternal Essence",
@@ -22248,7 +22248,7 @@
 [
 "Nexus Crystal",
 20725,
-4
+2
 ],
 [
 "Torbernite",
@@ -23254,12 +23254,12 @@
 [
 "Stratholme Holy Water",
 13180,
-5
+2
 ],
 [
 "Frayed Abomination Stitching",
 12735,
-2
+1
 ]
 ],
 "rank": null
@@ -23285,7 +23285,7 @@
 [
 "Skin of Shadow",
 12753,
-2
+1
 ]
 ],
 "rank": null
@@ -23358,7 +23358,7 @@
 [
 "Essence of Earth",
 7076,
-4
+2
 ]
 ],
 "rank": null
@@ -25432,7 +25432,7 @@
 [
 "Large Radiant Shard",
 11178,
-3
+2
 ],
 [
 "Greater Nether Essence",
@@ -25473,7 +25473,7 @@
 [
 "Large Radiant Shard",
 11178,
-4
+2
 ],
 [
 "Greater Nether Essence",
@@ -25529,12 +25529,12 @@
 [
 "Viridian Dye",
 249431,
-8
+4
 ],
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
@@ -25575,12 +25575,12 @@
 [
 "Viridian Dye",
 249431,
-8
+4
 ],
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
@@ -25621,12 +25621,12 @@
 [
 "Viridian Dye",
 249431,
-8
+4
 ],
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
@@ -25889,7 +25889,7 @@
 [
 "Large Radiant Shard",
 11178,
-6
+4
 ],
 [
 "Small Radiant Shard",
@@ -25919,7 +25919,7 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ]
 ],
 "rank": null
@@ -25940,7 +25940,7 @@
 [
 "Small Radiant Shard",
 11177,
-4
+2
 ],
 [
 "Star Wood",
@@ -25965,7 +25965,7 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ]
 ],
 "rank": null
@@ -26038,7 +26038,7 @@
 [
 "Small Radiant Shard",
 11177,
-1
+2
 ],
 [
 "Star Wood",
@@ -26120,7 +26120,7 @@
 [
 "Large Radiant Shard",
 11178,
-4
+2
 ],
 [
 "Dream Dust",
@@ -26156,7 +26156,7 @@
 [
 "Large Radiant Shard",
 11178,
-3
+2
 ],
 [
 "Dream Dust",
@@ -26166,12 +26166,12 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Magenta Dye",
 249430,
-4
+2
 ]
 ],
 "rank": null
@@ -26192,7 +26192,7 @@
 [
 "Large Radiant Shard",
 11178,
-5
+2
 ],
 [
 "Dream Dust",
@@ -26228,7 +26228,7 @@
 [
 "Large Radiant Shard",
 11178,
-8
+2
 ],
 [
 "Dream Dust",
@@ -26243,7 +26243,7 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ]
 ],
 "rank": null
@@ -26274,12 +26274,12 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Magenta Dye",
 249430,
-4
+2
 ]
 ],
 "rank": null
@@ -28270,9 +28270,9 @@
 1
 ],
 [
-"Enchanted Thorium Bar",
-12655,
-2
+"Thorium Bar",
+12359,
+1
 ],
 [
 "Dense Blasting Powder",
@@ -30249,7 +30249,7 @@
 [
 "Bolt of Mageweave",
 4339,
-4
+2
 ]
 ],
 "rank": null
@@ -30920,7 +30920,7 @@
 [
 "Thorium Bar",
 12359,
-8
+6
 ]
 ],
 "rank": null
@@ -30934,29 +30934,19 @@
 "qty": 1.0,
 "reagents": [
 [
-"Essence of Air",
-7082,
-6
+"Thorium Widget",
+15994,
+2
 ],
 [
 "Illusion Dust",
 16204,
-6
-],
-[
-"Torbernite",
-248820,
 2
 ],
 [
-"Legionite Bar",
-251290,
+"Dense Blasting Powder",
+15992,
 2
-],
-[
-"Marefoil",
-248823,
-4
 ]
 ],
 "rank": null
@@ -31304,7 +31294,7 @@
 [
 "Thorium Bar",
 12359,
-3
+2
 ],
 [
 "Mithril Bar",
@@ -34321,7 +34311,7 @@
 [
 "Elemental Water",
 7070,
-6
+2
 ],
 [
 "Pristine Leather",
@@ -34362,7 +34352,7 @@
 [
 "Elemental Earth",
 7067,
-6
+2
 ],
 [
 "Pristine Leather",
@@ -34703,7 +34693,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+1
 ]
 ],
 "rank": 1
@@ -34739,7 +34729,7 @@
 [
 "Sulfuric Acid",
 249410,
-3
+2
 ]
 ],
 "rank": 1
@@ -36045,7 +36035,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+1
 ]
 ],
 "rank": 1
@@ -36081,7 +36071,7 @@
 [
 "Sulfuric Acid",
 249410,
-8
+4
 ]
 ],
 "rank": 1
@@ -36241,7 +36231,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ]
 ],
 "rank": 1
@@ -38251,42 +38241,6 @@
 "rank": null
 },
 {
-"id": 12696,
-"name": "Might of the Timbermaw",
-"category": "Leather Chestguards",
-"item": "Might of the Timbermaw",
-"itemId": 19044,
-"qty": 1.0,
-"reagents": [
-[
-"Rugged Leather",
-8170,
-30
-],
-[
-"Powerful Mojo",
-12804,
-2
-],
-[
-"Living Essence",
-12803,
-4
-],
-[
-"Cured Rugged Hide",
-15407,
-2
-],
-[
-"Rune Thread",
-14341,
-2
-]
-],
-"rank": null
-},
-{
 "id": 12819,
 "name": "Blood Tiger Breastplate",
 "category": "Leather Chestguards",
@@ -38646,7 +38600,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+1
 ]
 ],
 "rank": 1
@@ -38682,7 +38636,7 @@
 [
 "Sulfuric Acid",
 249410,
-6
+3
 ]
 ],
 "rank": 1
@@ -39874,7 +39828,7 @@
 [
 "Elemental Water",
 7070,
-4
+2
 ]
 ],
 "rank": 1
@@ -39900,7 +39854,7 @@
 [
 "Elemental Earth",
 7067,
-4
+2
 ]
 ],
 "rank": 1
@@ -40055,7 +40009,7 @@
 [
 "Elemental Water",
 7070,
-2
+1
 ],
 [
 "Pristine Leather",
@@ -40137,7 +40091,7 @@
 [
 "Elemental Earth",
 7067,
-2
+1
 ],
 [
 "Pristine Leather",
@@ -40178,7 +40132,7 @@
 [
 "Elemental Air",
 7069,
-2
+1
 ],
 [
 "Pristine Leather",
@@ -40337,7 +40291,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ]
 ],
 "rank": 1
@@ -40373,7 +40327,7 @@
 [
 "Sulfuric Acid",
 249410,
-2
+1
 ]
 ],
 "rank": 1
@@ -41408,6 +41362,42 @@
 "rank": null
 },
 {
+"id": 12696,
+"name": "Might of the Timbermaw",
+"category": "Leather Belts",
+"item": "Might of the Timbermaw",
+"itemId": 19044,
+"qty": 1.0,
+"reagents": [
+[
+"Rugged Leather",
+8170,
+30
+],
+[
+"Powerful Mojo",
+12804,
+2
+],
+[
+"Living Essence",
+12803,
+4
+],
+[
+"Cured Rugged Hide",
+15407,
+2
+],
+[
+"Rune Thread",
+14341,
+2
+]
+],
+"rank": null
+},
+{
 "id": 12700,
 "name": "Lava Belt",
 "category": "Leather Belts",
@@ -41629,7 +41619,7 @@
 [
 "Elemental Water",
 7070,
-8
+3
 ],
 [
 "Pristine Leather",
@@ -41670,7 +41660,7 @@
 [
 "Elemental Earth",
 7067,
-8
+3
 ],
 [
 "Pristine Leather",
@@ -42906,7 +42896,7 @@
 [
 "Elemental Water",
 7070,
-3
+1
 ],
 [
 "Pristine Leather",
@@ -42947,7 +42937,7 @@
 [
 "Elemental Earth",
 7067,
-3
+1
 ],
 [
 "Pristine Leather",
@@ -43784,7 +43774,7 @@
 [
 "Elemental Water",
 7070,
-4
+2
 ],
 [
 "Pristine Leather",
@@ -43825,7 +43815,7 @@
 [
 "Elemental Earth",
 7067,
-4
+2
 ],
 [
 "Pristine Leather",
@@ -44670,7 +44660,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+1
 ]
 ],
 "rank": 1
@@ -44846,7 +44836,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+1
 ]
 ],
 "rank": 1
@@ -44882,7 +44872,7 @@
 [
 "Sulfuric Acid",
 249410,
-4
+2
 ]
 ],
 "rank": 1
@@ -45528,7 +45518,7 @@
 [
 "Elemental Water",
 7070,
-4
+2
 ]
 ],
 "rank": 1
@@ -45554,7 +45544,7 @@
 [
 "Elemental Air",
 7069,
-4
+2
 ]
 ],
 "rank": 1
@@ -46706,7 +46696,7 @@
 [
 "Elemental Water",
 7070,
-4
+1
 ],
 [
 "Pristine Leather",
@@ -46747,7 +46737,7 @@
 [
 "Elemental Air",
 7069,
-4
+1
 ],
 [
 "Pristine Leather",
@@ -47314,7 +47304,7 @@
 [
 "Elemental Water",
 7070,
-6
+2
 ],
 [
 "Pristine Leather",
@@ -47355,7 +47345,7 @@
 [
 "Elemental Air",
 7069,
-6
+2
 ],
 [
 "Pristine Leather",
@@ -48455,7 +48445,7 @@
 [
 "Elemental Water",
 7070,
-3
+1
 ],
 [
 "Pristine Leather",
@@ -48496,7 +48486,7 @@
 [
 "Elemental Air",
 7069,
-3
+1
 ],
 [
 "Pristine Leather",
@@ -48821,7 +48811,7 @@
 [
 "Elemental Water",
 7070,
-8
+3
 ],
 [
 "Pristine Leather",
@@ -48862,7 +48852,7 @@
 [
 "Elemental Air",
 7069,
-8
+3
 ],
 [
 "Pristine Leather",
@@ -53415,7 +53405,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Pristine Leather",
@@ -53446,7 +53436,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Spider's Silk",
@@ -53477,7 +53467,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Fire Oil",
@@ -53508,7 +53498,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Shadowgem",
@@ -53539,7 +53529,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Small Lustrous Pearl",
@@ -53570,7 +53560,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Pyrite",
@@ -53591,7 +53581,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-12
+6
 ],
 [
 "Silken Thread",
@@ -53601,7 +53591,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Pristine Leather",
@@ -53616,7 +53606,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -53632,7 +53622,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-12
+6
 ],
 [
 "Silken Thread",
@@ -53642,7 +53632,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Spider's Silk",
@@ -53657,7 +53647,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -53673,7 +53663,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-12
+6
 ],
 [
 "Silken Thread",
@@ -53683,7 +53673,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Fire Oil",
@@ -53698,7 +53688,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -53714,7 +53704,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-12
+6
 ],
 [
 "Silken Thread",
@@ -53724,7 +53714,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Shadowgem",
@@ -53739,7 +53729,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -53755,7 +53745,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-12
+6
 ],
 [
 "Silken Thread",
@@ -53765,7 +53755,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Small Lustrous Pearl",
@@ -53780,7 +53770,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -53796,7 +53786,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-12
+6
 ],
 [
 "Silken Thread",
@@ -53806,7 +53796,7 @@
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Pyrite",
@@ -53821,7 +53811,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -54758,17 +54748,17 @@
 [
 "Magenta Dye",
 249430,
-2
+1
 ],
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Gold Bar",
 3577,
-2
+1
 ]
 ],
 "rank": null
@@ -54794,17 +54784,17 @@
 [
 "Magenta Dye",
 249430,
-2
+1
 ],
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Globe of Water",
 7079,
-2
+1
 ]
 ],
 "rank": null
@@ -54835,7 +54825,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Heart of Fire",
@@ -54866,12 +54856,12 @@
 [
 "Magenta Dye",
 249430,
-2
+1
 ],
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Black Pearl",
@@ -54902,17 +54892,17 @@
 [
 "Magenta Dye",
 249430,
-2
+1
 ],
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Golden Pearl",
 13926,
-2
+1
 ]
 ],
 "rank": null
@@ -54938,17 +54928,17 @@
 [
 "Magenta Dye",
 249430,
-2
+1
 ],
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Large Radiant Shard",
 11178,
-2
+1
 ]
 ],
 "rank": null
@@ -55026,7 +55016,7 @@
 [
 "Bolt of Runecloth",
 14048,
-10
+6
 ],
 [
 "Heavy Silken Thread",
@@ -55036,17 +55026,17 @@
 [
 "Magenta Dye",
 249430,
-10
+6
 ],
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Gold Bar",
 3577,
-14
+6
 ],
 [
 "Pristine Leather",
@@ -55067,7 +55057,7 @@
 [
 "Bolt of Runecloth",
 14048,
-10
+6
 ],
 [
 "Heavy Silken Thread",
@@ -55077,17 +55067,17 @@
 [
 "Magenta Dye",
 249430,
-10
+6
 ],
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Globe of Water",
 7079,
-14
+6
 ],
 [
 "Pristine Leather",
@@ -55108,7 +55098,7 @@
 [
 "Bolt of Runecloth",
 14048,
-10
+6
 ],
 [
 "Heavy Silken Thread",
@@ -55118,17 +55108,17 @@
 [
 "Magenta Dye",
 249430,
-10
+6
 ],
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Heart of Fire",
 7077,
-14
+6
 ],
 [
 "Pristine Leather",
@@ -55149,7 +55139,7 @@
 [
 "Bolt of Runecloth",
 14048,
-10
+6
 ],
 [
 "Heavy Silken Thread",
@@ -55159,17 +55149,17 @@
 [
 "Magenta Dye",
 249430,
-10
+6
 ],
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Black Pearl",
 7971,
-14
+6
 ],
 [
 "Pristine Leather",
@@ -55190,7 +55180,7 @@
 [
 "Bolt of Runecloth",
 14048,
-10
+6
 ],
 [
 "Heavy Silken Thread",
@@ -55200,17 +55190,17 @@
 [
 "Magenta Dye",
 249430,
-10
+6
 ],
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Golden Pearl",
 13926,
-14
+2
 ],
 [
 "Pristine Leather",
@@ -55231,7 +55221,7 @@
 [
 "Bolt of Runecloth",
 14048,
-10
+6
 ],
 [
 "Heavy Silken Thread",
@@ -55241,17 +55231,17 @@
 [
 "Magenta Dye",
 249430,
-10
+6
 ],
 [
 "Cerulean Dye",
 249409,
-6
+4
 ],
 [
 "Large Radiant Shard",
 11178,
-14
+2
 ],
 [
 "Pristine Leather",
@@ -56837,7 +56827,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Pristine Leather",
@@ -56868,7 +56858,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Spider's Silk",
@@ -56899,7 +56889,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Fire Oil",
@@ -56930,7 +56920,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Shadowgem",
@@ -56961,7 +56951,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Small Lustrous Pearl",
@@ -56992,7 +56982,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Pyrite",
@@ -57039,7 +57029,7 @@
 [
 "Bolt of Mageweave",
 4339,
-12
+6
 ],
 [
 "Heavy Silken Thread",
@@ -57075,7 +57065,7 @@
 [
 "Bolt of Mageweave",
 4339,
-12
+6
 ],
 [
 "Heavy Silken Thread",
@@ -57095,7 +57085,7 @@
 [
 "Globe of Water",
 7079,
-4
+2
 ]
 ],
 "rank": null
@@ -57111,7 +57101,7 @@
 [
 "Bolt of Mageweave",
 4339,
-12
+6
 ],
 [
 "Heavy Silken Thread",
@@ -57131,7 +57121,7 @@
 [
 "Heart of Fire",
 7077,
-4
+2
 ]
 ],
 "rank": null
@@ -57147,7 +57137,7 @@
 [
 "Bolt of Mageweave",
 4339,
-12
+6
 ],
 [
 "Heavy Silken Thread",
@@ -57167,7 +57157,7 @@
 [
 "Black Pearl",
 7971,
-4
+2
 ]
 ],
 "rank": null
@@ -57183,7 +57173,7 @@
 [
 "Bolt of Mageweave",
 4339,
-12
+6
 ],
 [
 "Heavy Silken Thread",
@@ -57203,7 +57193,7 @@
 [
 "Golden Pearl",
 13926,
-4
+1
 ]
 ],
 "rank": null
@@ -57219,7 +57209,7 @@
 [
 "Bolt of Mageweave",
 4339,
-12
+6
 ],
 [
 "Heavy Silken Thread",
@@ -57239,7 +57229,7 @@
 [
 "Large Radiant Shard",
 11178,
-4
+2
 ]
 ],
 "rank": null
@@ -57291,17 +57281,17 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Gold Bar",
 3577,
-4
+2
 ]
 ],
 "rank": null
@@ -57327,17 +57317,17 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Globe of Water",
 7079,
-4
+2
 ]
 ],
 "rank": null
@@ -57363,12 +57353,12 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Heart of Fire",
@@ -57399,12 +57389,12 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Black Pearl",
@@ -57435,17 +57425,17 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Golden Pearl",
 13926,
-4
+1
 ]
 ],
 "rank": null
@@ -57471,17 +57461,17 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Large Radiant Shard",
 11178,
-4
+1
 ]
 ],
 "rank": null
@@ -57870,7 +57860,7 @@
 [
 "Bolt of Mageweave",
 4339,
-18
+10
 ],
 [
 "Heavy Silken Thread",
@@ -57880,22 +57870,22 @@
 [
 "Magenta Dye",
 249430,
-6
+4
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Gold Bar",
 3577,
-10
+6
 ],
 [
 "Greater Nether Essence",
 11175,
-4
+0
 ]
 ],
 "rank": null
@@ -57911,7 +57901,7 @@
 [
 "Bolt of Mageweave",
 4339,
-18
+10
 ],
 [
 "Heavy Silken Thread",
@@ -57921,22 +57911,22 @@
 [
 "Magenta Dye",
 249430,
-6
+4
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Globe of Water",
 7079,
-10
+6
 ],
 [
 "Greater Nether Essence",
 11175,
-4
+0
 ]
 ],
 "rank": null
@@ -57952,7 +57942,7 @@
 [
 "Bolt of Mageweave",
 4339,
-18
+10
 ],
 [
 "Heavy Silken Thread",
@@ -57962,22 +57952,22 @@
 [
 "Magenta Dye",
 249430,
-6
+4
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Heart of Fire",
 7077,
-10
+6
 ],
 [
 "Greater Nether Essence",
 11175,
-4
+0
 ]
 ],
 "rank": null
@@ -57993,7 +57983,7 @@
 [
 "Bolt of Mageweave",
 4339,
-18
+10
 ],
 [
 "Heavy Silken Thread",
@@ -58003,22 +57993,22 @@
 [
 "Magenta Dye",
 249430,
-6
+4
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Black Pearl",
 7971,
-10
+6
 ],
 [
 "Greater Nether Essence",
 11175,
-4
+0
 ]
 ],
 "rank": null
@@ -58034,7 +58024,7 @@
 [
 "Bolt of Mageweave",
 4339,
-18
+10
 ],
 [
 "Heavy Silken Thread",
@@ -58044,22 +58034,22 @@
 [
 "Magenta Dye",
 249430,
-6
+4
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Golden Pearl",
 13926,
-10
+1
 ],
 [
 "Greater Nether Essence",
 11175,
-4
+0
 ]
 ],
 "rank": null
@@ -58075,7 +58065,7 @@
 [
 "Bolt of Mageweave",
 4339,
-18
+10
 ],
 [
 "Heavy Silken Thread",
@@ -58085,22 +58075,22 @@
 [
 "Magenta Dye",
 249430,
-6
+4
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Large Radiant Shard",
 11178,
-10
+2
 ],
 [
 "Greater Nether Essence",
 11175,
-4
+0
 ]
 ],
 "rank": null
@@ -58844,7 +58834,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Pristine Leather",
@@ -58875,7 +58865,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Spider's Silk",
@@ -58906,7 +58896,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Fire Oil",
@@ -58937,7 +58927,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Shadowgem",
@@ -58968,7 +58958,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Small Lustrous Pearl",
@@ -58999,7 +58989,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Pyrite",
@@ -59020,7 +59010,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-14
+8
 ],
 [
 "Fine Thread",
@@ -59030,7 +59020,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+4
 ],
 [
 "Pristine Leather",
@@ -59045,7 +59035,7 @@
 [
 "Greater Astral Essence",
 11082,
-3
+0
 ]
 ],
 "rank": null
@@ -59061,7 +59051,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-14
+8
 ],
 [
 "Fine Thread",
@@ -59071,7 +59061,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+4
 ],
 [
 "Spider's Silk",
@@ -59086,7 +59076,7 @@
 [
 "Greater Astral Essence",
 11082,
-3
+0
 ]
 ],
 "rank": null
@@ -59102,7 +59092,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-14
+8
 ],
 [
 "Fine Thread",
@@ -59112,7 +59102,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+4
 ],
 [
 "Fire Oil",
@@ -59127,7 +59117,7 @@
 [
 "Greater Astral Essence",
 11082,
-3
+0
 ]
 ],
 "rank": null
@@ -59143,7 +59133,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-14
+8
 ],
 [
 "Fine Thread",
@@ -59153,7 +59143,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+4
 ],
 [
 "Shadowgem",
@@ -59168,7 +59158,7 @@
 [
 "Greater Astral Essence",
 11082,
-3
+0
 ]
 ],
 "rank": null
@@ -59184,7 +59174,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-14
+8
 ],
 [
 "Fine Thread",
@@ -59194,7 +59184,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+4
 ],
 [
 "Small Lustrous Pearl",
@@ -59209,7 +59199,7 @@
 [
 "Greater Astral Essence",
 11082,
-3
+0
 ]
 ],
 "rank": null
@@ -59225,7 +59215,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-14
+8
 ],
 [
 "Fine Thread",
@@ -59235,7 +59225,7 @@
 [
 "Cerulean Dye",
 249409,
-8
+4
 ],
 [
 "Pyrite",
@@ -59250,7 +59240,7 @@
 [
 "Greater Astral Essence",
 11082,
-3
+0
 ]
 ],
 "rank": null
@@ -59982,7 +59972,7 @@
 [
 "Bolt of Mageweave",
 4339,
-16
+8
 ],
 [
 "Heavy Silken Thread",
@@ -59992,22 +59982,22 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Gold Bar",
 3577,
-8
+4
 ],
 [
 "Greater Nether Essence",
 11175,
-2
+0
 ]
 ],
 "rank": null
@@ -60023,7 +60013,7 @@
 [
 "Bolt of Mageweave",
 4339,
-16
+8
 ],
 [
 "Heavy Silken Thread",
@@ -60033,22 +60023,22 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Globe of Water",
 7079,
-8
+4
 ],
 [
 "Greater Nether Essence",
 11175,
-2
+0
 ]
 ],
 "rank": null
@@ -60064,7 +60054,7 @@
 [
 "Bolt of Mageweave",
 4339,
-16
+8
 ],
 [
 "Heavy Silken Thread",
@@ -60074,22 +60064,22 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Heart of Fire",
 7077,
-8
+4
 ],
 [
 "Greater Nether Essence",
 11175,
-2
+0
 ]
 ],
 "rank": null
@@ -60105,7 +60095,7 @@
 [
 "Bolt of Mageweave",
 4339,
-16
+8
 ],
 [
 "Heavy Silken Thread",
@@ -60115,22 +60105,22 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Black Pearl",
 7971,
-8
+4
 ],
 [
 "Greater Nether Essence",
 11175,
-2
+0
 ]
 ],
 "rank": null
@@ -60146,7 +60136,7 @@
 [
 "Bolt of Mageweave",
 4339,
-16
+8
 ],
 [
 "Heavy Silken Thread",
@@ -60156,22 +60146,22 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Golden Pearl",
 13926,
-8
+1
 ],
 [
 "Greater Nether Essence",
 11175,
-2
+0
 ]
 ],
 "rank": null
@@ -60187,7 +60177,7 @@
 [
 "Bolt of Mageweave",
 4339,
-16
+8
 ],
 [
 "Heavy Silken Thread",
@@ -60197,22 +60187,22 @@
 [
 "Magenta Dye",
 249430,
-4
+2
 ],
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Large Radiant Shard",
 11178,
-8
+2
 ],
 [
 "Greater Nether Essence",
 11175,
-2
+0
 ]
 ],
 "rank": null
@@ -60912,7 +60902,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-10
+6
 ],
 [
 "Silken Thread",
@@ -60922,7 +60912,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Pristine Leather",
@@ -60937,7 +60927,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -60953,7 +60943,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-10
+6
 ],
 [
 "Silken Thread",
@@ -60963,7 +60953,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Spider's Silk",
@@ -60978,7 +60968,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -60994,7 +60984,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-10
+6
 ],
 [
 "Silken Thread",
@@ -61004,7 +60994,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Fire Oil",
@@ -61019,7 +61009,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -61035,7 +61025,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-10
+6
 ],
 [
 "Silken Thread",
@@ -61045,7 +61035,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Shadowgem",
@@ -61060,7 +61050,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -61076,7 +61066,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-10
+6
 ],
 [
 "Silken Thread",
@@ -61086,7 +61076,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Small Lustrous Pearl",
@@ -61101,7 +61091,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -61117,7 +61107,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-10
+6
 ],
 [
 "Silken Thread",
@@ -61127,7 +61117,7 @@
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Pyrite",
@@ -61142,7 +61132,7 @@
 [
 "Greater Astral Essence",
 11082,
-2
+0
 ]
 ],
 "rank": null
@@ -61168,7 +61158,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Pristine Leather",
@@ -61199,7 +61189,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Spider's Silk",
@@ -61230,7 +61220,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Fire Oil",
@@ -61261,7 +61251,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Shadowgem",
@@ -61292,7 +61282,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Small Lustrous Pearl",
@@ -61323,7 +61313,7 @@
 [
 "Cerulean Dye",
 249409,
-2
+1
 ],
 [
 "Pyrite",
@@ -61902,7 +61892,7 @@
 [
 "Bolt of Linen Cloth",
 2996,
-12
+8
 ],
 [
 "Fine Thread",
@@ -61928,7 +61918,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-8
+4
 ],
 [
 "Fine Thread",
@@ -61938,7 +61928,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Pristine Leather",
@@ -61959,7 +61949,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-8
+4
 ],
 [
 "Fine Thread",
@@ -61969,7 +61959,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Spider's Silk",
@@ -61990,7 +61980,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-8
+4
 ],
 [
 "Fine Thread",
@@ -62000,7 +61990,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Fire Oil",
@@ -62021,7 +62011,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-8
+4
 ],
 [
 "Fine Thread",
@@ -62031,7 +62021,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Shadowgem",
@@ -62052,7 +62042,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-8
+4
 ],
 [
 "Fine Thread",
@@ -62062,7 +62052,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Small Lustrous Pearl",
@@ -62083,7 +62073,7 @@
 [
 "Bolt of Silk Cloth",
 4305,
-8
+4
 ],
 [
 "Fine Thread",
@@ -62093,7 +62083,7 @@
 [
 "Cerulean Dye",
 249409,
-3
+2
 ],
 [
 "Pyrite",
@@ -62114,7 +62104,7 @@
 [
 "Bolt of Mageweave",
 4339,
-28
+8
 ],
 [
 "Heavy Silken Thread",
@@ -62124,17 +62114,17 @@
 [
 "Magenta Dye",
 249430,
-6
+3
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Gold Bar",
 3577,
-12
+6
 ]
 ],
 "rank": null
@@ -62150,7 +62140,7 @@
 [
 "Bolt of Mageweave",
 4339,
-28
+8
 ],
 [
 "Heavy Silken Thread",
@@ -62160,17 +62150,17 @@
 [
 "Magenta Dye",
 249430,
-6
+3
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Globe of Water",
 7079,
-12
+6
 ]
 ],
 "rank": null
@@ -62186,7 +62176,7 @@
 [
 "Bolt of Mageweave",
 4339,
-28
+8
 ],
 [
 "Heavy Silken Thread",
@@ -62196,17 +62186,17 @@
 [
 "Magenta Dye",
 249430,
-6
+3
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Heart of Fire",
 7077,
-12
+6
 ]
 ],
 "rank": null
@@ -62222,7 +62212,7 @@
 [
 "Bolt of Mageweave",
 4339,
-28
+8
 ],
 [
 "Heavy Silken Thread",
@@ -62232,17 +62222,17 @@
 [
 "Magenta Dye",
 249430,
-6
+3
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Black Pearl",
 7971,
-12
+6
 ]
 ],
 "rank": null
@@ -62258,7 +62248,7 @@
 [
 "Bolt of Mageweave",
 4339,
-28
+8
 ],
 [
 "Heavy Silken Thread",
@@ -62268,17 +62258,17 @@
 [
 "Magenta Dye",
 249430,
-6
+3
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Golden Pearl",
 13926,
-12
+1
 ]
 ],
 "rank": null
@@ -62294,7 +62284,7 @@
 [
 "Bolt of Mageweave",
 4339,
-28
+8
 ],
 [
 "Heavy Silken Thread",
@@ -62304,17 +62294,17 @@
 [
 "Magenta Dye",
 249430,
-6
+3
 ],
 [
 "Cerulean Dye",
 249409,
-4
+2
 ],
 [
 "Large Radiant Shard",
 11178,
-12
+2
 ]
 ],
 "rank": null
@@ -62387,7 +62377,7 @@
 [
 "Bolt of Runecloth",
 14048,
-8
+4
 ],
 [
 "Heavy Silken Thread",
@@ -62397,17 +62387,17 @@
 [
 "Magenta Dye",
 249430,
-8
+4
 ],
 [
 "Cerulean Dye",
 249409,
-5
+4
 ],
 [
 "Gold Bar",
 3577,
-12
+6
 ]
 ],
 "rank": null
@@ -62423,7 +62413,7 @@
 [
 "Bolt of Runecloth",
 14048,
-8
+4
 ],
 [
 "Heavy Silken Thread",
@@ -62433,17 +62423,17 @@
 [
 "Magenta Dye",
 249430,
-8
+4
 ],
 [
 "Cerulean Dye",
 249409,
-5
+4
 ],
 [
 "Globe of Water",
 7079,
-12
+6
 ]
 ],
 "rank": null
@@ -62459,7 +62449,7 @@
 [
 "Bolt of Runecloth",
 14048,
-8
+4
 ],
 [
 "Heavy Silken Thread",
@@ -62469,17 +62459,17 @@
 [
 "Magenta Dye",
 249430,
-8
+4
 ],
 [
 "Cerulean Dye",
 249409,
-5
+4
 ],
 [
 "Heart of Fire",
 7077,
-12
+6
 ]
 ],
 "rank": null
@@ -62495,7 +62485,7 @@
 [
 "Bolt of Runecloth",
 14048,
-8
+4
 ],
 [
 "Heavy Silken Thread",
@@ -62505,17 +62495,17 @@
 [
 "Magenta Dye",
 249430,
-8
+4
 ],
 [
 "Cerulean Dye",
 249409,
-5
+4
 ],
 [
 "Black Pearl",
 7971,
-12
+6
 ]
 ],
 "rank": null
@@ -62531,7 +62521,7 @@
 [
 "Bolt of Runecloth",
 14048,
-8
+4
 ],
 [
 "Heavy Silken Thread",
@@ -62541,17 +62531,17 @@
 [
 "Magenta Dye",
 249430,
-8
+4
 ],
 [
 "Cerulean Dye",
 249409,
-5
+4
 ],
 [
 "Golden Pearl",
 13926,
-12
+2
 ]
 ],
 "rank": null
@@ -62567,7 +62557,7 @@
 [
 "Bolt of Runecloth",
 14048,
-8
+4
 ],
 [
 "Heavy Silken Thread",
@@ -62577,17 +62567,17 @@
 [
 "Magenta Dye",
 249430,
-8
+4
 ],
 [
 "Cerulean Dye",
 249409,
-5
+4
 ],
 [
 "Large Radiant Shard",
 11178,
-12
+2
 ]
 ],
 "rank": null
@@ -62994,16 +62984,6 @@
 "Rune Thread",
 14341,
 1
-],
-[
-"Magenta Dye",
-249430,
-4
-],
-[
-"Cerulean Dye",
-249409,
-2
 ]
 ],
 "rank": null
@@ -63692,7 +63672,7 @@
 [
 "Bolt of Mageweave",
 4339,
-4
+2
 ],
 [
 "Heavy Silken Thread",
@@ -63723,7 +63703,7 @@
 [
 "Bolt of Runecloth",
 14048,
-5
+4
 ],
 [
 "Rugged Leather",
@@ -63800,7 +63780,7 @@
 [
 "Mooncloth",
 14342,
-12
+4
 ],
 [
 "Large Brilliant Shard",
@@ -65558,6 +65538,3454 @@
 ]
 ],
 "rank": 1
+}
+],
+"cooking": [
+{
+"id": 1535,
+"name": "Charred Wolf Meat",
+"category": "Everyday Meals",
+"item": "Charred Wolf Meat",
+"itemId": 2679,
+"qty": 1.0,
+"reagents": [
+[
+"Stringy Wolf Meat",
+2672,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1904,
+"name": "Soothing Turtle Bisque",
+"category": "Everyday Meals",
+"item": "Soothing Turtle Bisque",
+"itemId": 3729,
+"qty": 1.0,
+"reagents": [
+[
+"Turtle Meat",
+3712,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3926,
+"name": "Kaldorei Spider Kabob",
+"category": "Everyday Meals",
+"item": "Kaldorei Spider Kabob",
+"itemId": 5472,
+"qty": 1.0,
+"reagents": [
+[
+"Small Spider Leg",
+5465,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3931,
+"name": "Dig Rat Stew",
+"category": "Everyday Meals",
+"item": "Dig Rat Stew",
+"itemId": 5478,
+"qty": 2.0,
+"reagents": [
+[
+"Dig Rat",
+5051,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8621,
+"name": "Carrion Surprise",
+"category": "Everyday Meals",
+"item": "Carrion Surprise",
+"itemId": 12213,
+"qty": 1.0,
+"reagents": [
+[
+"Mystery Meat",
+12037,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8622,
+"name": "Mystery Stew",
+"category": "Everyday Meals",
+"item": "Mystery Stew",
+"itemId": 12214,
+"qty": 1.0,
+"reagents": [
+[
+"Mystery Meat",
+12037,
+1
+],
+[
+"Skin of Dwarven Stout",
+2596,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8623,
+"name": "Dragonbreath Chili",
+"category": "Everyday Meals",
+"item": "Dragonbreath Chili",
+"itemId": 12217,
+"qty": 1.0,
+"reagents": [
+[
+"Mystery Meat",
+12037,
+1
+],
+[
+"Small Flame Sac",
+4402,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 11997,
+"name": "Spider Sausage",
+"category": "Everyday Meals",
+"item": "Spider Sausage",
+"itemId": 17222,
+"qty": 1.0,
+"reagents": [
+[
+"White Spider Meat",
+12205,
+2
+]
+],
+"rank": null
+},
+{
+"id": 55023,
+"name": "Cleansing Stew",
+"category": "Everyday Meals",
+"item": "Cleansing Stew",
+"itemId": 252683,
+"qty": 1.0,
+"reagents": [
+[
+"Cleansed Felbloom",
+252948,
+1
+],
+[
+"Stag Meat",
+5471,
+1
+],
+[
+"Giant Egg",
+12207,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1536,
+"name": "Spiced Wolf Meat",
+"category": "Agility Food",
+"item": "Spiced Wolf Meat",
+"itemId": 2680,
+"qty": 1.0,
+"reagents": [
+[
+"Stringy Wolf Meat",
+2672,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1538,
+"name": "Coyote Steak",
+"category": "Agility Food",
+"item": "Coyote Steak",
+"itemId": 2684,
+"qty": 1.0,
+"reagents": [
+[
+"Coyote Meat",
+2673,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1548,
+"name": "Seasoned Wolf Kabob",
+"category": "Agility Food",
+"item": "Seasoned Wolf Kabob",
+"itemId": 1017,
+"qty": 3.0,
+"reagents": [
+[
+"Lean Wolf Flank",
+1015,
+2
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1871,
+"name": "Crocolisk Steak",
+"category": "Agility Food",
+"item": "Crocolisk Steak",
+"itemId": 3662,
+"qty": 1.0,
+"reagents": [
+[
+"Crocolisk Meat",
+2924,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1874,
+"name": "Crocolisk Gumbo",
+"category": "Agility Food",
+"item": "Crocolisk Gumbo",
+"itemId": 3664,
+"qty": 1.0,
+"reagents": [
+[
+"Tender Crocolisk Meat",
+3667,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1902,
+"name": "Hot Lion Chops",
+"category": "Agility Food",
+"item": "Hot Lion Chops",
+"itemId": 3727,
+"qty": 1.0,
+"reagents": [
+[
+"Lion Meat",
+3731,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1903,
+"name": "Tasty Lion Steak",
+"category": "Agility Food",
+"item": "Tasty Lion Steak",
+"itemId": 3728,
+"qty": 1.0,
+"reagents": [
+[
+"Lion Meat",
+3731,
+2
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8617,
+"name": "Lean Wolf Steak",
+"category": "Agility Food",
+"item": "Lean Wolf Steak",
+"itemId": 12209,
+"qty": 1.0,
+"reagents": [
+[
+"Lean Wolf Flank",
+1015,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8619,
+"name": "Hot Wolf Ribs",
+"category": "Agility Food",
+"item": "Hot Wolf Ribs",
+"itemId": 13851,
+"qty": 1.0,
+"reagents": [
+[
+"Red Wolf Meat",
+12203,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8620,
+"name": "Jungle Stew",
+"category": "Agility Food",
+"item": "Jungle Stew",
+"itemId": 12212,
+"qty": 2.0,
+"reagents": [
+[
+"Tiger Meat",
+12202,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+],
+[
+"Shiny Red Apple",
+4536,
+2
+]
+],
+"rank": null
+},
+{
+"id": 12236,
+"name": "Tender Wolf Steak",
+"category": "Agility Food",
+"item": "Tender Wolf Steak",
+"itemId": 18045,
+"qty": 1.0,
+"reagents": [
+[
+"Tender Wolf Meat",
+12208,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 12905,
+"name": "Heavy Crocolisk Stew",
+"category": "Agility Food",
+"item": "Heavy Crocolisk Stew",
+"itemId": 20074,
+"qty": 1.0,
+"reagents": [
+[
+"Tender Crocolisk Meat",
+3667,
+2
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54494,
+"name": "Flank au Poivre",
+"category": "Agility Food",
+"item": "Flank au Poivre",
+"itemId": 250069,
+"qty": 1.0,
+"reagents": [
+[
+"Red Wolf Meat",
+12203,
+3
+],
+[
+"Soothing Spices",
+3713,
+3
+]
+],
+"rank": null
+},
+{
+"id": 54497,
+"name": "Swiftstrike Steak",
+"category": "Agility Food",
+"item": "Swiftstrike Steak",
+"itemId": 250072,
+"qty": 1.0,
+"reagents": [
+[
+"Tiger Meat",
+12202,
+3
+],
+[
+"Soothing Spices",
+3713,
+2
+]
+],
+"rank": null
+},
+{
+"id": 1537,
+"name": "Roasted Boar Meat",
+"category": "Strength Food",
+"item": "Roasted Boar Meat",
+"itemId": 2681,
+"qty": 1.0,
+"reagents": [
+[
+"Chunk of Boar Meat",
+769,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1539,
+"name": "Goretusk Liver Pie",
+"category": "Strength Food",
+"item": "Goretusk Liver Pie",
+"itemId": 724,
+"qty": 1.0,
+"reagents": [
+[
+"Goretusk Liver",
+723,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1545,
+"name": "Dry Pork Ribs",
+"category": "Strength Food",
+"item": "Dry Pork Ribs",
+"itemId": 2687,
+"qty": 1.0,
+"reagents": [
+[
+"Boar Ribs",
+2677,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1547,
+"name": "Succulent Pork Ribs",
+"category": "Strength Food",
+"item": "Succulent Pork Ribs",
+"itemId": 2685,
+"qty": 1.0,
+"reagents": [
+[
+"Boar Ribs",
+2677,
+2
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1674,
+"name": "Beer Basted Boar Ribs",
+"category": "Strength Food",
+"item": "Beer Basted Boar Ribs",
+"itemId": 2888,
+"qty": 1.0,
+"reagents": [
+[
+"Crag Boar Rib",
+2886,
+1
+],
+[
+"Rhapsody Malt",
+2894,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1872,
+"name": "Blood Sausage",
+"category": "Strength Food",
+"item": "Blood Sausage",
+"itemId": 3220,
+"qty": 2.0,
+"reagents": [
+[
+"Bear Meat",
+3173,
+1
+],
+[
+"Boar Intestines",
+3172,
+1
+],
+[
+"Spider Ichor",
+3174,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1901,
+"name": "Big Bear Steak",
+"category": "Strength Food",
+"item": "Big Bear Steak",
+"itemId": 3726,
+"qty": 1.0,
+"reagents": [
+[
+"Big Bear Meat",
+3730,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3933,
+"name": "Lean Venison",
+"category": "Strength Food",
+"item": "Lean Venison",
+"itemId": 5480,
+"qty": 2.0,
+"reagents": [
+[
+"Stag Meat",
+5471,
+1
+],
+[
+"Mild Spices",
+2678,
+4
+]
+],
+"rank": null
+},
+{
+"id": 4787,
+"name": "Smoked Bear Meat",
+"category": "Strength Food",
+"item": "Smoked Bear Meat",
+"itemId": 6890,
+"qty": 1.0,
+"reagents": [
+[
+"Bear Meat",
+3173,
+1
+]
+],
+"rank": null
+},
+{
+"id": 13056,
+"name": "Smoked Desert Dumplings",
+"category": "Strength Food",
+"item": "Smoked Desert Dumplings",
+"itemId": 20452,
+"qty": 1.0,
+"reagents": [
+[
+"Sandworm Meat",
+20424,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54490,
+"name": "Savory Stag Sliders",
+"category": "Strength Food",
+"item": "Savory Stag Sliders",
+"itemId": 250065,
+"qty": 1.0,
+"reagents": [
+[
+"Stag Meat",
+5471,
+2
+],
+[
+"Hot Spices",
+2692,
+3
+]
+],
+"rank": null
+},
+{
+"id": 54495,
+"name": "Bear Bruscitti",
+"category": "Strength Food",
+"item": "Bear Bruscitti",
+"itemId": 250070,
+"qty": 1.0,
+"reagents": [
+[
+"Big Bear Meat",
+3730,
+3
+],
+[
+"Soothing Spices",
+3713,
+3
+]
+],
+"rank": null
+},
+{
+"id": 54496,
+"name": "Steaming Stag Steak",
+"category": "Strength Food",
+"item": "Steaming Stag Steak",
+"itemId": 250071,
+"qty": 1.0,
+"reagents": [
+[
+"Stag Meat",
+5471,
+3
+],
+[
+"Soothing Spices",
+3713,
+4
+]
+],
+"rank": null
+},
+{
+"id": 54499,
+"name": "Bear Brisket",
+"category": "Strength Food",
+"item": "Bear Brisket",
+"itemId": 250074,
+"qty": 1.0,
+"reagents": [
+[
+"Big Bear Meat",
+3730,
+2
+],
+[
+"Hot Spices",
+2692,
+3
+]
+],
+"rank": null
+},
+{
+"id": 58469,
+"name": "Plain Ol' Paletusk",
+"category": "Strength Food",
+"item": "Plain Ol' Paletusk",
+"itemId": 274976,
+"qty": 1.0,
+"reagents": [
+[
+"Chunk of Boar Meat",
+769,
+2
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1540,
+"name": "Westfall Stew",
+"category": "Miscellaneous Cuisines",
+"item": "Westfall Stew",
+"itemId": 733,
+"qty": 1.0,
+"reagents": [
+[
+"Stringy Vulture Meat",
+729,
+1
+],
+[
+"Murloc Eye",
+730,
+1
+],
+[
+"Goretusk Snout",
+731,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3927,
+"name": "Scorpid Surprise",
+"category": "Miscellaneous Cuisines",
+"item": "Scorpid Surprise",
+"itemId": 5473,
+"qty": 1.0,
+"reagents": [
+[
+"Scorpid Stinger",
+5466,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4569,
+"name": "Savory Deviate Delight",
+"category": "Miscellaneous Cuisines",
+"item": "Savory Deviate Delight",
+"itemId": 6657,
+"qty": 1.0,
+"reagents": [
+[
+"Deviate Fish",
+6522,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 5149,
+"name": "Thistle Tea",
+"category": "Miscellaneous Cuisines",
+"item": "Thistle Tea",
+"itemId": 7676,
+"qty": 1.0,
+"reagents": [
+[
+"Swiftthistle",
+2452,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 7181,
+"name": "Goldthorn Tea",
+"category": "Miscellaneous Cuisines",
+"item": "Goldthorn Tea",
+"itemId": 10841,
+"qty": 4.0,
+"reagents": [
+[
+"Goldthorn",
+3821,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 13343,
+"name": "Dirge's Kickin' Chimaerok Chops",
+"category": "Miscellaneous Cuisines",
+"item": "Dirge's Kickin' Chimaerok Chops",
+"itemId": 21023,
+"qty": 5.0,
+"reagents": [
+[
+"Hot Spices",
+2692,
+1
+],
+[
+"Goblin Rocket Fuel",
+9061,
+1
+],
+[
+"Deeprock Salt",
+8150,
+1
+],
+[
+"Chimaerok Tenderloin",
+21024,
+1
+]
+],
+"rank": null
+},
+{
+"id": 56880,
+"name": "Critter Cookie",
+"category": "Miscellaneous Cuisines",
+"item": "Critter Cookie",
+"itemId": 263507,
+"qty": 1.0,
+"reagents": [
+[
+"Simple Flour",
+10284,
+5
+]
+],
+"rank": null
+},
+{
+"id": 56882,
+"name": "Pincer Bites",
+"category": "Miscellaneous Cuisines",
+"item": "Pincer Bites",
+"itemId": 263512,
+"qty": 1.0,
+"reagents": [
+[
+"Crawler Claw",
+2675,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 58426,
+"name": "Sweetpaw Jam",
+"category": "Miscellaneous Cuisines",
+"item": "Sweetpaw Jam",
+"itemId": 267341,
+"qty": 1.0,
+"reagents": [
+[
+"Hyjal Berries",
+249796,
+3
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 58479,
+"name": "Savory Whimsyfin Delight",
+"category": "Miscellaneous Cuisines",
+"item": "Savory Whimsyfin Delight",
+"itemId": 251525,
+"qty": 1.0,
+"reagents": [
+[
+"Whimsyfin",
+251524,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1543,
+"name": "Crab Cake",
+"category": "Intellect Food",
+"item": "Crab Cake",
+"itemId": 2683,
+"qty": 1.0,
+"reagents": [
+[
+"Crawler Meat",
+2674,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1544,
+"name": "Cooked Crab Claw",
+"category": "Intellect Food",
+"item": "Cooked Crab Claw",
+"itemId": 2682,
+"qty": 1.0,
+"reagents": [
+[
+"Crawler Claw",
+2675,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1546,
+"name": "Redridge Goulash",
+"category": "Intellect Food",
+"item": "Redridge Goulash",
+"itemId": 1082,
+"qty": 1.0,
+"reagents": [
+[
+"Crisp Spider Meat",
+1081,
+1
+],
+[
+"Tough Condor Meat",
+1080,
+1
+]
+],
+"rank": null
+},
+{
+"id": 2499,
+"name": "Barbecued Buzzard Wing",
+"category": "Intellect Food",
+"item": "Barbecued Buzzard Wing",
+"itemId": 4457,
+"qty": 1.0,
+"reagents": [
+[
+"Buzzard Wing",
+3404,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3930,
+"name": "Strider Stew",
+"category": "Intellect Food",
+"item": "Strider Stew",
+"itemId": 5477,
+"qty": 2.0,
+"reagents": [
+[
+"Strider Meat",
+5469,
+1
+],
+[
+"Shiny Red Apple",
+4536,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8616,
+"name": "Crispy Bat Wing",
+"category": "Intellect Food",
+"item": "Crispy Bat Wing",
+"itemId": 12224,
+"qty": 1.0,
+"reagents": [
+[
+"Meaty Bat Wing",
+12223,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8618,
+"name": "Roast Raptor",
+"category": "Intellect Food",
+"item": "Roast Raptor",
+"itemId": 12210,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Flesh",
+12184,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8625,
+"name": "Spiced Chili Crab",
+"category": "Intellect Food",
+"item": "Spiced Chili Crab",
+"itemId": 12216,
+"qty": 1.0,
+"reagents": [
+[
+"Tender Crab Meat",
+12206,
+1
+],
+[
+"Hot Spices",
+2692,
+2
+]
+],
+"rank": null
+},
+{
+"id": 12304,
+"name": "Runn Tum Tuber Surprise",
+"category": "Intellect Food",
+"item": "Runn Tum Tuber Surprise",
+"itemId": 18254,
+"qty": 1.0,
+"reagents": [
+[
+"Runn Tum Tuber",
+18255,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54491,
+"name": "Soaring Pamplona",
+"category": "Intellect Food",
+"item": "Soaring Pamplona",
+"itemId": 250066,
+"qty": 1.0,
+"reagents": [
+[
+"Buzzard Wing",
+3404,
+3
+],
+[
+"Soothing Spices",
+3713,
+3
+]
+],
+"rank": null
+},
+{
+"id": 54492,
+"name": "Bat Hachee",
+"category": "Intellect Food",
+"item": "Bat Hachee",
+"itemId": 250067,
+"qty": 1.0,
+"reagents": [
+[
+"Meaty Bat Wing",
+12223,
+3
+],
+[
+"Soothing Spices",
+3713,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54498,
+"name": "Raging Raptor Ribs",
+"category": "Intellect Food",
+"item": "Raging Raptor Ribs",
+"itemId": 250073,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Flesh",
+12184,
+2
+],
+[
+"Hot Spices",
+2692,
+3
+]
+],
+"rank": null
+},
+{
+"id": 54500,
+"name": "Prehistoric Pulled Raptor",
+"category": "Intellect Food",
+"item": "Prehistoric Pulled Raptor",
+"itemId": 250075,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Flesh",
+12184,
+3
+],
+[
+"Soothing Spices",
+3713,
+4
+]
+],
+"rank": null
+},
+{
+"id": 54501,
+"name": "Raptor Rouladen",
+"category": "Intellect Food",
+"item": "Raptor Rouladen",
+"itemId": 250076,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Flesh",
+12184,
+2
+],
+[
+"Hot Spices",
+2692,
+4
+]
+],
+"rank": null
+},
+{
+"id": 54502,
+"name": "Twice-Spiced Raptor Slice",
+"category": "Intellect Food",
+"item": "Twice-Spiced Raptor Slice",
+"itemId": 250077,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Flesh",
+12184,
+1
+],
+[
+"Mild Spices",
+2678,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54504,
+"name": "Tasty Raptor Bites",
+"category": "Intellect Food",
+"item": "Tasty Raptor Bites",
+"itemId": 250079,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Egg",
+3685,
+1
+],
+[
+"Mild Spices",
+2678,
+4
+]
+],
+"rank": null
+},
+{
+"id": 1873,
+"name": "Murloc Fin Soup",
+"category": "Stamina Food",
+"item": "Murloc Fin Soup",
+"itemId": 3663,
+"qty": 1.0,
+"reagents": [
+[
+"Murloc Fin",
+1468,
+2
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1875,
+"name": "Curiously Tasty Omelet",
+"category": "Stamina Food",
+"item": "Curiously Tasty Omelet",
+"itemId": 3665,
+"qty": 1.0,
+"reagents": [
+[
+"Raptor Egg",
+3685,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1876,
+"name": "Gooey Spider Cake",
+"category": "Stamina Food",
+"item": "Gooey Spider Cake",
+"itemId": 3666,
+"qty": 1.0,
+"reagents": [
+[
+"Gooey Spider Leg",
+2251,
+2
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3928,
+"name": "Roasted Kodo Meat",
+"category": "Stamina Food",
+"item": "Roasted Kodo Meat",
+"itemId": 5474,
+"qty": 2.0,
+"reagents": [
+[
+"Kodo Meat",
+5467,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3932,
+"name": "Crispy Lizard Tail",
+"category": "Stamina Food",
+"item": "Crispy Lizard Tail",
+"itemId": 5479,
+"qty": 2.0,
+"reagents": [
+[
+"Thunder Lizard Tail",
+5470,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3962,
+"name": "Clam Chowder",
+"category": "Stamina Food",
+"item": "Clam Chowder",
+"itemId": 5526,
+"qty": 1.0,
+"reagents": [
+[
+"Clam Meat",
+5503,
+1
+],
+[
+"Ice Cold Milk",
+1179,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3963,
+"name": "Goblin Deviled Clams",
+"category": "Stamina Food",
+"item": "Goblin Deviled Clams",
+"itemId": 5527,
+"qty": 1.0,
+"reagents": [
+[
+"Tangy Clam Meat",
+5504,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3964,
+"name": "Boiled Clams",
+"category": "Stamina Food",
+"item": "Boiled Clams",
+"itemId": 5525,
+"qty": 1.0,
+"reagents": [
+[
+"Clam Meat",
+5503,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4204,
+"name": "Giant Clam Scorcho",
+"category": "Stamina Food",
+"item": "Giant Clam Scorcho",
+"itemId": 6038,
+"qty": 1.0,
+"reagents": [
+[
+"Giant Clam Meat",
+4655,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4786,
+"name": "Herb Baked Egg",
+"category": "Stamina Food",
+"item": "Herb Baked Egg",
+"itemId": 6888,
+"qty": 1.0,
+"reagents": [
+[
+"Small Egg",
+6889,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8624,
+"name": "Heavy Kodo Stew",
+"category": "Stamina Food",
+"item": "Heavy Kodo Stew",
+"itemId": 12215,
+"qty": 2.0,
+"reagents": [
+[
+"Heavy Kodo Meat",
+12204,
+2
+],
+[
+"Soothing Spices",
+3713,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 8626,
+"name": "Monster Omelet",
+"category": "Stamina Food",
+"item": "Monster Omelet",
+"itemId": 12218,
+"qty": 1.0,
+"reagents": [
+[
+"Giant Egg",
+12207,
+1
+],
+[
+"Soothing Spices",
+3713,
+2
+]
+],
+"rank": null
+},
+{
+"id": 11740,
+"name": "Undermine Clam Chowder",
+"category": "Stamina Food",
+"item": "Undermine Clam Chowder",
+"itemId": 16766,
+"qty": 2.0,
+"reagents": [
+[
+"Zesty Clam Meat",
+7974,
+2
+],
+[
+"Hot Spices",
+2692,
+1
+],
+[
+"Ice Cold Milk",
+1179,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54493,
+"name": "Savory Turtle Stew",
+"category": "Stamina Food",
+"item": "Savory Turtle Stew",
+"itemId": 250068,
+"qty": 1.0,
+"reagents": [
+[
+"Turtle Meat",
+3712,
+3
+],
+[
+"Soothing Spices",
+3713,
+3
+]
+],
+"rank": null
+},
+{
+"id": 54503,
+"name": "Giant Scrambled Eggs",
+"category": "Stamina Food",
+"item": "Giant Scrambled Eggs",
+"itemId": 250078,
+"qty": 1.0,
+"reagents": [
+[
+"Giant Egg",
+12207,
+2
+],
+[
+"Hot Spices",
+2692,
+4
+]
+],
+"rank": null
+},
+{
+"id": 54505,
+"name": "Breakfast Omelette",
+"category": "Stamina Food",
+"item": "Breakfast Omelette",
+"itemId": 250080,
+"qty": 1.0,
+"reagents": [
+[
+"Small Egg",
+6889,
+1
+],
+[
+"Mild Spices",
+2678,
+4
+]
+],
+"rank": null
+},
+{
+"id": 54506,
+"name": "Clam Linguine",
+"category": "Stamina Food",
+"item": "Clam Linguine",
+"itemId": 250081,
+"qty": 1.0,
+"reagents": [
+[
+"Zesty Clam Meat",
+7974,
+3
+],
+[
+"Soothing Spices",
+3713,
+4
+]
+],
+"rank": null
+},
+{
+"id": 56881,
+"name": "Skywall Souffle",
+"category": "Stamina Food",
+"item": "Skywall Souffle",
+"itemId": 263509,
+"qty": 1.0,
+"reagents": [
+[
+"Small Egg",
+6889,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 3929,
+"name": "Fillet of Frenzy",
+"category": "Fisherman's Delights",
+"item": "Fillet of Frenzy",
+"itemId": 5476,
+"qty": 2.0,
+"reagents": [
+[
+"Soft Frenzy Flesh",
+5468,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4356,
+"name": "Loch Frenzy Delight",
+"category": "Fisherman's Delights",
+"item": "Loch Frenzy Delight",
+"itemId": 6316,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Loch Frenzy",
+6317,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4359,
+"name": "Bristle Whisker Catfish",
+"category": "Fisherman's Delights",
+"item": "Bristle Whisker Catfish",
+"itemId": 4593,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Bristle Whisker Catfish",
+6308,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4392,
+"name": "Rockscale Cod",
+"category": "Fisherman's Delights",
+"item": "Rockscale Cod",
+"itemId": 4594,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Rockscale Cod",
+6362,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10245,
+"name": "Filet of Redgill",
+"category": "Fisherman's Delights",
+"item": "Filet of Redgill",
+"itemId": 13930,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Redgill",
+13758,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54336,
+"name": "Spinefin Halibut",
+"category": "Fisherman's Delights",
+"item": "Spinefin Halibut",
+"itemId": 8957,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Spinefin Halibut",
+8959,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4353,
+"name": "Brilliant Smallfish",
+"category": "Attack Power Food",
+"item": "Brilliant Smallfish",
+"itemId": 6290,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Brilliant Smallfish",
+6291,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4354,
+"name": "Slitherskin Mackerel",
+"category": "Attack Power Food",
+"item": "Slitherskin Mackerel",
+"itemId": 787,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Slitherskin Mackerel",
+6303,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4355,
+"name": "Longjaw Mud Snapper",
+"category": "Attack Power Food",
+"item": "Longjaw Mud Snapper",
+"itemId": 4592,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Longjaw Mud Snapper",
+6289,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10243,
+"name": "Cooked Glossy Mightfish",
+"category": "Attack Power Food",
+"item": "Cooked Glossy Mightfish",
+"itemId": 13927,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Glossy Mightfish",
+13754,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10249,
+"name": "Poached Sunscale Salmon",
+"category": "Attack Power Food",
+"item": "Poached Sunscale Salmon",
+"itemId": 13932,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Sunscale Salmon",
+13760,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10251,
+"name": "Mightfish Steak",
+"category": "Attack Power Food",
+"item": "Mightfish Steak",
+"itemId": 13934,
+"qty": 1.0,
+"reagents": [
+[
+"Large Raw Mightfish",
+13893,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 11873,
+"name": "Mithril Headed Trout",
+"category": "Attack Power Food",
+"item": "Mithril Head Trout",
+"itemId": 8364,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Mithril Head Trout",
+8365,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4391,
+"name": "Rainbow Fin Albacore",
+"category": "Spell Damage Food",
+"item": "Rainbow Fin Albacore",
+"itemId": 5095,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Rainbow Fin Albacore",
+6361,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10244,
+"name": "Spotted Yellowtail",
+"category": "Spell Damage Food",
+"item": "Spotted Yellowtail",
+"itemId": 6887,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Spotted Yellowtail",
+4603,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10248,
+"name": "Nightfin Soup",
+"category": "Spell Damage Food",
+"item": "Nightfin Soup",
+"itemId": 13931,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Nightfin Snapper",
+13759,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10250,
+"name": "Lobster Stew",
+"category": "Spell Damage Food",
+"item": "Lobster Stew",
+"itemId": 13933,
+"qty": 1.0,
+"reagents": [
+[
+"Darkclaw Lobster",
+13888,
+1
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10252,
+"name": "Baked Salmon",
+"category": "Spell Damage Food",
+"item": "Baked Salmon",
+"itemId": 13935,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Whitescale Salmon",
+13889,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 13344,
+"name": "Smoked Sagefish",
+"category": "Spell Damage Food",
+"item": "Smoked Sagefish",
+"itemId": 21072,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Sagefish",
+21071,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+]
+],
+"rank": null
+},
+{
+"id": 13375,
+"name": "Sagefish Delight",
+"category": "Spell Damage Food",
+"item": "Sagefish Delight",
+"itemId": 21217,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Greater Sagefish",
+21153,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 58468,
+"name": "Briny Seafood Stew",
+"category": "Spell Damage Food",
+"item": "Briny Seafood Stew",
+"itemId": 274971,
+"qty": 1.0,
+"reagents": [
+[
+"Murloc Eye",
+730,
+2
+],
+[
+"Tender Crab Meat",
+12206,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10246,
+"name": "Grilled Squid",
+"category": "Combat Prowess Food",
+"item": "Grilled Squid",
+"itemId": 13928,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Winter Squid",
+13755,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10247,
+"name": "Hot Smoked Bass",
+"category": "Combat Prowess Food",
+"item": "Hot Smoked Bass",
+"itemId": 13929,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Summer Bass",
+13756,
+1
+],
+[
+"Hot Spices",
+2692,
+2
+]
+],
+"rank": null
+},
+{
+"id": 11976,
+"name": "Egg Nog",
+"category": "Winter Veil Treats",
+"item": "Egg Nog",
+"itemId": 17198,
+"qty": 1.0,
+"reagents": [
+[
+"Small Egg",
+6889,
+1
+],
+[
+"Ice Cold Milk",
+1179,
+1
+],
+[
+"Holiday Spirits",
+17196,
+1
+],
+[
+"Holiday Spices",
+17194,
+1
+]
+],
+"rank": null
+},
+{
+"id": 11977,
+"name": "Gingerbread Cookie",
+"category": "Winter Veil Treats",
+"item": "Gingerbread Cookie",
+"itemId": 17197,
+"qty": 1.0,
+"reagents": [
+[
+"Small Egg",
+6889,
+1
+],
+[
+"Holiday Spices",
+17194,
+1
+]
+],
+"rank": null
+},
+{
+"id": 51732,
+"name": "Darkclaw Bisque",
+"category": "SEASON OF DISCOVERY",
+"item": "Darkclaw Bisque",
+"itemId": 232436,
+"qty": 1.0,
+"reagents": [
+[
+"Darkclaw Lobster",
+13888,
+1
+],
+[
+"Drinkable Stratholme Holy Water",
+227813,
+1
+]
+],
+"rank": null
+},
+{
+"id": 51733,
+"name": "Smoked Redgill",
+"category": "SEASON OF DISCOVERY",
+"item": "Smoked Redgill",
+"itemId": 232438,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Redgill",
+13758,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52010,
+"name": "Prowler Steak",
+"category": "SEASON OF DISCOVERY",
+"item": "Prowler Steak",
+"itemId": 238637,
+"qty": 2.0,
+"reagents": [
+[
+"Tiger Meat",
+12202,
+2
+],
+[
+"Holy Salts",
+239016,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52011,
+"name": "Filet o' Flank",
+"category": "SEASON OF DISCOVERY",
+"item": "Filet o' Flank",
+"itemId": 238638,
+"qty": 2.0,
+"reagents": [
+[
+"Red Wolf Meat",
+12203,
+2
+],
+[
+"Holy Salts",
+239016,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52012,
+"name": "Sunrise Omelette",
+"category": "SEASON OF DISCOVERY",
+"item": "Sunrise Omelette",
+"itemId": 238639,
+"qty": 2.0,
+"reagents": [
+[
+"Giant Egg",
+12207,
+2
+],
+[
+"Holy Salts",
+239016,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52014,
+"name": "Specklefin Feast",
+"category": "SEASON OF DISCOVERY",
+"item": "Specklefin Feast",
+"itemId": 238641,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Spotted Yellowtail",
+4603,
+12
+],
+[
+"Raptor Flesh",
+12184,
+4
+],
+[
+"Raw Rockscale Cod",
+6362,
+3
+],
+[
+"Exquisite Spices",
+239017,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52015,
+"name": "Grand Lobster Banquet",
+"category": "SEASON OF DISCOVERY",
+"item": "Grand Lobster Banquet",
+"itemId": 238642,
+"qty": 1.0,
+"reagents": [
+[
+"Darkclaw Lobster",
+13888,
+12
+],
+[
+"Turtle Meat",
+3712,
+4
+],
+[
+"Buzzard Wing",
+3404,
+3
+],
+[
+"Exquisite Spices",
+239017,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52640,
+"name": "Basic Campfire",
+"category": "Camping",
+"item": "Basic Campfire Kit",
+"itemId": 279981,
+"qty": 1.0,
+"reagents": [
+[
+"Simple Wood",
+4470,
+1
+]
+],
+"rank": null
+},
+{
+"id": 57021,
+"name": "Cookie's Feast",
+"category": "Camping",
+"item": "Cookie's Feast",
+"itemId": 279957,
+"qty": 1.0,
+"reagents": [
+[
+"Mystery Meat",
+12037,
+2
+],
+[
+"Heavy Kodo Meat",
+12204,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+},
+{
+"id": 57033,
+"name": "Iron Oven",
+"category": "Camping",
+"item": "Iron Oven",
+"itemId": 279982,
+"qty": 1.0,
+"reagents": [
+[
+"Simple Flour",
+10284,
+10
+],
+[
+"Refreshing Spring Water",
+159,
+5
+],
+[
+"Soothing Spices",
+3713,
+4
+]
+],
+"rank": null
+},
+{
+"id": 57200,
+"name": "Journeyman Campfire",
+"category": "Camping",
+"item": "Journeyman Campfire Kit",
+"itemId": 279961,
+"qty": 1.0,
+"reagents": [
+[
+"Star Wood",
+11291,
+1
+]
+],
+"rank": null
+},
+{
+"id": 58290,
+"name": "Expert Campfire",
+"category": "Camping",
+"item": "Expert Campfire Kit",
+"itemId": 279974,
+"qty": 1.0,
+"reagents": [
+[
+"Thick Logs",
+272941,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54473,
+"name": "Peace Tea",
+"category": "Soothing Drinks",
+"item": "Peace Tea",
+"itemId": 249865,
+"qty": 1.0,
+"reagents": [
+[
+"Refreshing Spring Water",
+159,
+1
+],
+[
+"Peacebloom",
+2447,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54474,
+"name": "Royal Tea",
+"category": "Soothing Drinks",
+"item": "Royal Tea",
+"itemId": 249866,
+"qty": 1.0,
+"reagents": [
+[
+"Ice Cold Milk",
+1179,
+1
+],
+[
+"Mageroyal",
+785,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54475,
+"name": "Root Tea",
+"category": "Soothing Drinks",
+"item": "Root Tea",
+"itemId": 249867,
+"qty": 1.0,
+"reagents": [
+[
+"Melon Juice",
+1205,
+1
+],
+[
+"Liferoot",
+3357,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54476,
+"name": "Triage Tea",
+"category": "Soothing Drinks",
+"item": "Triage Tea",
+"itemId": 249868,
+"qty": 1.0,
+"reagents": [
+[
+"Sweet Nectar",
+1708,
+1
+],
+[
+"Fadeleaf",
+3818,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54477,
+"name": "Sunny Tea",
+"category": "Soothing Drinks",
+"item": "Sunny Tea",
+"itemId": 249869,
+"qty": 1.0,
+"reagents": [
+[
+"Moonberry Juice",
+1645,
+1
+],
+[
+"Sungrass",
+8838,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54478,
+"name": "Sage's Tea",
+"category": "Soothing Drinks",
+"item": "Sage's Tea",
+"itemId": 249870,
+"qty": 1.0,
+"reagents": [
+[
+"Morning Glory Dew",
+8766,
+1
+],
+[
+"Mountain Silversage",
+13465,
+2
+]
+],
+"rank": null
+},
+{
+"id": 54479,
+"name": "Venomous Smoothie",
+"category": "Delightful Drinks",
+"item": "Venomous Smoothie",
+"itemId": 249871,
+"qty": 1.0,
+"reagents": [
+[
+"Refreshing Spring Water",
+159,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+],
+[
+"Small Venom Sac",
+1475,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54480,
+"name": "Slimy Smoothie",
+"category": "Delightful Drinks",
+"item": "Slimy Smoothie",
+"itemId": 249872,
+"qty": 1.0,
+"reagents": [
+[
+"Ice Cold Milk",
+1179,
+1
+],
+[
+"Mild Spices",
+2678,
+2
+],
+[
+"Spider Ichor",
+3174,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54481,
+"name": "Mrrggl Smrrthle",
+"category": "Delightful Drinks",
+"item": "Mrrggl Smrrthle",
+"itemId": 249873,
+"qty": 1.0,
+"reagents": [
+[
+"Melon Juice",
+1205,
+1
+],
+[
+"Hot Spices",
+2692,
+2
+],
+[
+"Murloc Fin",
+1468,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54482,
+"name": "Calcified Smoothie",
+"category": "Delightful Drinks",
+"item": "Calcified Smoothie",
+"itemId": 249874,
+"qty": 1.0,
+"reagents": [
+[
+"Sweet Nectar",
+1708,
+1
+],
+[
+"Hot Spices",
+2692,
+3
+],
+[
+"Large Fang",
+5637,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54483,
+"name": "Spicy Smoothie",
+"category": "Delightful Drinks",
+"item": "Spicy Smoothie",
+"itemId": 249875,
+"qty": 1.0,
+"reagents": [
+[
+"Moonberry Juice",
+1645,
+1
+],
+[
+"Soothing Spices",
+3713,
+3
+],
+[
+"Small Flame Sac",
+4402,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54484,
+"name": "Wicked Smoothie",
+"category": "Delightful Drinks",
+"item": "Wicked Smoothie",
+"itemId": 249876,
+"qty": 1.0,
+"reagents": [
+[
+"Morning Glory Dew",
+8766,
+1
+],
+[
+"Soothing Spices",
+3713,
+4
+],
+[
+"Wicked Claw",
+8146,
+1
+]
+],
+"rank": null
+},
+{
+"id": 59518,
+"name": "Plated Armorfish",
+"category": "Armor Food",
+"item": "Plated Armorfish",
+"itemId": 286152,
+"qty": 1.0,
+"reagents": [
+[
+"Raw Plated Armorfish",
+13890,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+]
+],
+"rank": null
+}
+],
+"firstaid": [
+{
+"id": 1838,
+"name": "Linen Bandage",
+"category": "Bandages",
+"item": "Linen Bandage",
+"itemId": 1251,
+"qty": 1.0,
+"reagents": [
+[
+"Linen Cloth",
+2589,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1839,
+"name": "Heavy Linen Bandage",
+"category": "Bandages",
+"item": "Heavy Linen Bandage",
+"itemId": 2581,
+"qty": 1.0,
+"reagents": [
+[
+"Linen Cloth",
+2589,
+2
+]
+],
+"rank": null
+},
+{
+"id": 1840,
+"name": "Wool Bandage",
+"category": "Bandages",
+"item": "Wool Bandage",
+"itemId": 3530,
+"qty": 1.0,
+"reagents": [
+[
+"Wool Cloth",
+2592,
+1
+]
+],
+"rank": null
+},
+{
+"id": 1841,
+"name": "Heavy Wool Bandage",
+"category": "Bandages",
+"item": "Heavy Wool Bandage",
+"itemId": 3531,
+"qty": 1.0,
+"reagents": [
+[
+"Wool Cloth",
+2592,
+2
+]
+],
+"rank": null
+},
+{
+"id": 4414,
+"name": "Silk Bandage",
+"category": "Bandages",
+"item": "Silk Bandage",
+"itemId": 6450,
+"qty": 1.0,
+"reagents": [
+[
+"Silk Cloth",
+4306,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4415,
+"name": "Heavy Silk Bandage",
+"category": "Bandages",
+"item": "Heavy Silk Bandage",
+"itemId": 6451,
+"qty": 1.0,
+"reagents": [
+[
+"Silk Cloth",
+4306,
+2
+]
+],
+"rank": null
+},
+{
+"id": 5767,
+"name": "Mageweave Bandage",
+"category": "Bandages",
+"item": "Mageweave Bandage",
+"itemId": 8544,
+"qty": 1.0,
+"reagents": [
+[
+"Mageweave Cloth",
+4338,
+1
+]
+],
+"rank": null
+},
+{
+"id": 5768,
+"name": "Heavy Mageweave Bandage",
+"category": "Bandages",
+"item": "Heavy Mageweave Bandage",
+"itemId": 8545,
+"qty": 1.0,
+"reagents": [
+[
+"Mageweave Cloth",
+4338,
+2
+]
+],
+"rank": null
+},
+{
+"id": 10488,
+"name": "Runecloth Bandage",
+"category": "Bandages",
+"item": "Runecloth Bandage",
+"itemId": 14529,
+"qty": 1.0,
+"reagents": [
+[
+"Runecloth",
+14047,
+1
+]
+],
+"rank": null
+},
+{
+"id": 10489,
+"name": "Heavy Runecloth Bandage",
+"category": "Bandages",
+"item": "Heavy Runecloth Bandage",
+"itemId": 14530,
+"qty": 1.0,
+"reagents": [
+[
+"Runecloth",
+14047,
+2
+]
+],
+"rank": null
+},
+{
+"id": 14274,
+"name": "Crystal Infused Bandage",
+"category": "Bandages",
+"item": "Crystal Infused Bandage",
+"itemId": 23684,
+"qty": 4.0,
+"reagents": [
+[
+"DEPRECATED ITEM",
+23567,
+1
+],
+[
+"Runecloth",
+14047,
+10
+]
+],
+"rank": null
+},
+{
+"id": 51728,
+"name": "Dense Runecloth Bandage",
+"category": "Bandages",
+"item": "Dense Runecloth Bandage",
+"itemId": 232433,
+"qty": 1.0,
+"reagents": [
+[
+"Heavy Runecloth Bandage",
+14530,
+2
+]
+],
+"rank": null
+},
+{
+"id": 4417,
+"name": "Anti-Venom",
+"category": "Curatives",
+"item": "Anti-Venom",
+"itemId": 6452,
+"qty": 3.0,
+"reagents": [
+[
+"Small Venom Sac",
+1475,
+1
+]
+],
+"rank": null
+},
+{
+"id": 4418,
+"name": "Strong Anti-Venom",
+"category": "Curatives",
+"item": "Strong Anti-Venom",
+"itemId": 6453,
+"qty": 3.0,
+"reagents": [
+[
+"Large Venom Sac",
+1288,
+1
+]
+],
+"rank": null
+},
+{
+"id": 12716,
+"name": "Powerful Anti-Venom",
+"category": "Curatives",
+"item": "Powerful Anti-Venom",
+"itemId": 19440,
+"qty": 3.0,
+"reagents": [
+[
+"Huge Venom Sac",
+19441,
+1
+]
+],
+"rank": null
+},
+{
+"id": 55741,
+"name": "Surgical Tourniquet",
+"category": "Curatives",
+"item": "Surgical Tourniquet",
+"itemId": 255722,
+"qty": 1.0,
+"reagents": [
+[
+"Rugged Leather",
+8170,
+2
+],
+[
+"Runecloth",
+14047,
+2
+],
+[
+"Heavy Silken Thread",
+8343,
+2
+]
+],
+"rank": null
+},
+{
+"id": 55742,
+"name": "Leather Tourniquet",
+"category": "Curatives",
+"item": "Leather Tourniquet",
+"itemId": 255721,
+"qty": 1.0,
+"reagents": [
+[
+"Thick Leather",
+4304,
+2
+],
+[
+"Silken Thread",
+4291,
+2
+]
+],
+"rank": null
+},
+{
+"id": 55743,
+"name": "Woolen Tourniquet",
+"category": "Curatives",
+"item": "Woolen Tourniquet",
+"itemId": 255720,
+"qty": 1.0,
+"reagents": [
+[
+"Wool Cloth",
+2592,
+2
+],
+[
+"Fine Thread",
+2321,
+2
+]
+],
+"rank": null
+},
+{
+"id": 55744,
+"name": "Powerful Poultice",
+"category": "Curatives",
+"item": "Powerful Poultice",
+"itemId": 255719,
+"qty": 3.0,
+"reagents": [
+[
+"Essence of Water",
+7080,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+],
+[
+"Flagon of Dwarven Honeymead",
+2594,
+1
+]
+],
+"rank": null
+},
+{
+"id": 55745,
+"name": "Superior Poultice",
+"category": "Curatives",
+"item": "Superior Poultice",
+"itemId": 255718,
+"qty": 3.0,
+"reagents": [
+[
+"Elemental Water",
+7070,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+],
+[
+"Skin of Dwarven Stout",
+2596,
+1
+]
+],
+"rank": null
+},
+{
+"id": 55746,
+"name": "Clever Poultice",
+"category": "Curatives",
+"item": "Clever Poultice",
+"itemId": 255717,
+"qty": 3.0,
+"reagents": [
+[
+"Murloc Fin",
+1468,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+],
+[
+"Thunder Ale",
+2686,
+1
+]
+],
+"rank": null
+},
+{
+"id": 55747,
+"name": "Simple Poultice",
+"category": "Curatives",
+"item": "Simple Poultice",
+"itemId": 255716,
+"qty": 3.0,
+"reagents": [
+[
+"Spider Ichor",
+3174,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+],
+[
+"Bottle of Dalaran Noir",
+2723,
+1
+]
+],
+"rank": null
+},
+{
+"id": 55748,
+"name": "Potent Anti-Venom",
+"category": "Curatives",
+"item": "Potent Anti-Venom",
+"itemId": 255715,
+"qty": 3.0,
+"reagents": [
+[
+"Swollen Venom Sac",
+255645,
+1
+]
+],
+"rank": null
+},
+{
+"id": 52641,
+"name": "First Aid Kit",
+"category": "Camping",
+"item": "First Aid Kit",
+"itemId": 279968,
+"qty": 1.0,
+"reagents": [
+[
+"Linen Bandage",
+1251,
+3
+],
+[
+"Refreshing Spring Water",
+159,
+1
+]
+],
+"rank": null
+},
+{
+"id": 57024,
+"name": "Toxin Study",
+"category": "Camping",
+"item": "Toxin Study",
+"itemId": 279940,
+"qty": 1.0,
+"reagents": [
+[
+"Anti-Venom",
+6452,
+1
+],
+[
+"Mageweave Bandage",
+8544,
+2
+],
+[
+"Simple Wood",
+4470,
+2
+]
+],
+"rank": null
+},
+{
+"id": 57036,
+"name": "Plague Doctor's Laboratory",
+"category": "Camping",
+"item": "Plague Doctor's Laboratory",
+"itemId": 279951,
+"qty": 1.0,
+"reagents": [
+[
+"Simple Wood",
+4470,
+2
+],
+[
+"Strong Anti-Venom",
+6453,
+2
+],
+[
+"Heavy Runecloth Bandage",
+14530,
+5
+]
+],
+"rank": null
+},
+{
+"id": 54191,
+"name": "Minor Healing Potion",
+"category": "Healing Potions",
+"item": "Minor Healing Potion",
+"itemId": 118,
+"qty": 1.0,
+"reagents": [
+[
+"Empty Vial",
+3371,
+1
+],
+[
+"Mild Spices",
+2678,
+1
+],
+[
+"Peacebloom",
+2447,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54192,
+"name": "Lesser Healing Potion",
+"category": "Healing Potions",
+"item": "Lesser Healing Potion",
+"itemId": 858,
+"qty": 1.0,
+"reagents": [
+[
+"Empty Vial",
+3371,
+1
+],
+[
+"Mild Spices",
+2678,
+2
+],
+[
+"Briarthorn",
+2450,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54193,
+"name": "Healing Potion",
+"category": "Healing Potions",
+"item": "Healing Potion",
+"itemId": 929,
+"qty": 1.0,
+"reagents": [
+[
+"Leaded Vial",
+3372,
+1
+],
+[
+"Hot Spices",
+2692,
+1
+],
+[
+"Bruiseweed",
+2453,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54194,
+"name": "Greater Healing Potion",
+"category": "Healing Potions",
+"item": "Greater Healing Potion",
+"itemId": 1710,
+"qty": 1.0,
+"reagents": [
+[
+"Leaded Vial",
+3372,
+1
+],
+[
+"Hot Spices",
+2692,
+3
+],
+[
+"Liferoot",
+3357,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54195,
+"name": "Superior Healing Potion",
+"category": "Healing Potions",
+"item": "Superior Healing Potion",
+"itemId": 3928,
+"qty": 1.0,
+"reagents": [
+[
+"Crystal Vial",
+8925,
+1
+],
+[
+"Soothing Spices",
+3713,
+1
+],
+[
+"Sungrass",
+8838,
+1
+]
+],
+"rank": null
+},
+{
+"id": 54196,
+"name": "Major Healing Potion",
+"category": "Healing Potions",
+"item": "Major Healing Potion",
+"itemId": 13446,
+"qty": 1.0,
+"reagents": [
+[
+"Crystal Vial",
+8925,
+1
+],
+[
+"Soothing Spices",
+3713,
+3
+],
+[
+"Golden Sansam",
+13464,
+1
+]
+],
+"rank": null
 }
 ]
 }
