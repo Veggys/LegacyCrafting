@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ah_fetch as A
 
 PROFS = {"alchemy": 171, "blacksmithing": 164, "enchanting": 333, "engineering": 202,
-         "leatherworking": 165, "tailoring": 197}
+         "leatherworking": 165, "tailoring": 197,
+         "cooking": 185, "firstaid": 129}  # these two only for pattern profits; craft_list.py skips them
 NS = ("static-forever", "static-classic", "static")
 
 def get(tok, path):

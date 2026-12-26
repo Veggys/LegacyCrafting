@@ -32,6 +32,8 @@ def main():
     ids = {}
     out = {}
     for pid, recs in R.items():
+        if pid in ("cooking", "firstaid"):
+            continue  # not on the Crafting tab
         keep = []
         for r in recs:
             if not r["item"] or r["item"] not in scan:
