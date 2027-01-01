@@ -2,6 +2,11 @@
 
 Newest first. CurseForge gets new minor and major versions (2.13.0, 3.0.0); patch versions (2.12.3) go to GitHub only, and their notes are included in the next CurseForge release's changelog.
 
+## 2.17.2
+
+- **Cheaper Engineering from 250 to 260.** The route now makes 15 Dense Blasting Powder and 4 Mithril Gyro-Shot instead of 44 Dense Blasting Powder. Make 69 Solid Blasting Powder at 175 (was 61) so you have enough for the Gyro-Shot.
+- **Engineering anvil reminders** now cover the steps from 160 to 300 that need one.
+
 ## 2.17.1
 
 - **Expert Mining costs 50s.** The Mining card said 45s.

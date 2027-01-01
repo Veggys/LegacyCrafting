@@ -185,7 +185,7 @@ profs.append(dict(
   ('150–160','Bronze Framework','15','30 Bronze Bar, 15 Medium Leather, 15 Wool Cloth'),
   ('160–175','Explosive Sheep','15','30 Heavy Blasting Powder (make first from 30 Heavy Stone), 15 Whirring Bronze Gizmo, 15 Bronze Framework, 30 Wool Cloth',
    {'Heavy Stone':30,'Wool Cloth':30}),
-  ('175–193','Solid Blasting Powder','61','122 Solid Stone'),
+  ('175–193','Solid Blasting Powder','69','138 Solid Stone'),
   ('193–194','Gyromatic Micro-Adjustor','1','4 Steel Bar'),
   ('194–195','Iron Grenade','3','3 Iron Bar, 3 Heavy Blasting Powder (from 3 Heavy Stone), 3 Silk Cloth',{'Iron Bar':3,'Heavy Stone':3,'Silk Cloth':3}),
   ('195–200','Mithril Tube','6','18 Mithril Bar'),
@@ -194,7 +194,8 @@ profs.append(dict(
   ('T','225',''),
   ('225–238','Mithril Casing','~23','69 Mithril Bar'),
   ('238–250','Hi-Explosive Bomb','20','40 Mithril Casing, 20 Unstable Trigger, 40 Solid Blasting Powder'),
-  ('250–260','Dense Blasting Powder','44','88 Dense Stone'),
+  ('250–258','Dense Blasting Powder','15','30 Dense Stone'),
+  ('258–260','Mithril Gyro-Shot','4','8 Mithril Bar, 8 Solid Blasting Powder'),
   ('260–286','Thorium Widget','28','84 Thorium Bar, 28 Runecloth'),
   ('286–300','Thorium Tube','15','90 Thorium Bar'),
  ],
@@ -443,7 +444,7 @@ FEES = {
             'Enchant Gloves - Agility':4400,'Lesser Mana Oil':None,'Enchant Shield - Greater Stamina':None,'Wizard Oil':None,'Runed Arcanite Rod':None},
  'engineering':{'Rough Blasting Powder':None,'Handful of Copper Bolts':115,'Arclight Spanner':150,'Rough Copper Bomb':130,'Coarse Blasting Powder':250,'Coarse Dynamite':250,'Silver Contact':300,'Bronze Tube':450,
             'Standard Scope':475,'Whirring Bronze Gizmo':500,'Bronze Framework':600,'Explosive Sheep':750+500,'Solid Blasting Powder':1000,'Gyromatic Micro-Adjustor':1000,'Iron Grenade':1000,'Mithril Tube':1300,
-            'Unstable Trigger':1500,'Mithril Casing':1800,'Hi-Explosive Bomb':2400,'Dense Blasting Powder':4000,'Thorium Widget':12000,'Thorium Tube':16000},
+            'Unstable Trigger':1500,'Mithril Casing':1800,'Hi-Explosive Bomb':2400,'Dense Blasting Powder':4000,'Mithril Gyro-Shot':2800,'Thorium Widget':12000,'Thorium Tube':16000},
  'leatherworking':{'Light Leather':None,'Cured Light Hide':50,'Embossed Leather Gloves':150,'Embossed Leather Pants':200,'Cured Medium Hide':200,'Fine Leather Belt':300,'Dark Leather Belt':400,'Heavy Leather':1000,
             'Cured Heavy Hide':500,"Hillman's Leather Gloves":500,'Barbaric Shoulders':1200,'Guardian Gloves':2400,'Barbaric Harness':1800,'Nightscape Headband':3000,'Nightscape Pants':4000,
             'Wicked Leather Gauntlets':12000,'Runic Leather Headband':22000},
@@ -501,12 +502,12 @@ def item_table(items, vendor=False):
 KEEP={
  'alchemy':{'Fire Oil':'Keep 32: the Elixir of Fire Power at 150 uses them','Stonescale Oil':'Keep all 47: Elixir of Superior Defense at 265–300 uses them',"Philosopher's Stone":'A tool for transmutes. Keep it in your bags'},
  'enchanting':{'Runed Copper Rod':'A tool: the enchants need it in your bags','Runed Silver Rod':'A tool, and the Runed Golden Rod at 150 is made from it','Runed Golden Rod':'A tool, and the Runed Truesilver Rod at 200 is made from it','Runed Truesilver Rod':'A tool, and the Runed Arcanite Rod at 299 is made from it','Runed Arcanite Rod':'A tool: high-level enchants need it in your bags'},
- 'engineering':{'Rough Blasting Powder':'Used in Rough Copper Bomb at 56–75','Handful of Copper Bolts':'Used in Rough Copper Bomb at 56–75','Arclight Spanner':'A tool: most Engineering recipes need it in your bags','Coarse Blasting Powder':'Used in Coarse Dynamite at 95–100','Bronze Tube':'Keep 10 for Standard Scope at 125–135. The other 15 can be sold','Whirring Bronze Gizmo':'Keep 15 for Explosive Sheep at 160–175','Bronze Framework':'Used in Explosive Sheep at 160–175','Solid Blasting Powder':'Keep all 61: Unstable Trigger and Hi-Explosive Bomb use them','Gyromatic Micro-Adjustor':'A tool: later recipes need it in your bags','Unstable Trigger':'Keep 20 for Hi-Explosive Bomb at 238–250','Mithril Casing':'Keep all 40 for Hi-Explosive Bomb at 238–250'},
+ 'engineering':{'Rough Blasting Powder':'Used in Rough Copper Bomb at 56–75','Handful of Copper Bolts':'Used in Rough Copper Bomb at 56–75','Arclight Spanner':'A tool: most Engineering recipes need it in your bags','Coarse Blasting Powder':'Used in Coarse Dynamite at 95–100','Bronze Tube':'Keep 10 for Standard Scope at 125–135. The other 15 can be sold','Whirring Bronze Gizmo':'Keep 15 for Explosive Sheep at 160–175','Bronze Framework':'Used in Explosive Sheep at 160–175','Solid Blasting Powder':'Keep all 69: Unstable Trigger, Hi-Explosive Bomb and Mithril Gyro-Shot use them','Gyromatic Micro-Adjustor':'A tool: later recipes need it in your bags','Unstable Trigger':'Keep 20 for Hi-Explosive Bomb at 238–250','Mithril Casing':'Keep all 40 for Hi-Explosive Bomb at 238–250'},
  'leatherworking':{'Light Leather':'Used in later steps','Cured Light Hide':'Used in Embossed Leather Pants at 70–80','Cured Medium Hide':'Used in Dark Leather Belt at 105–125','Fine Leather Belt':'Used in Dark Leather Belt at 105–125','Heavy Leather':'Keep all 8 for the Barbaric steps past 150','Cured Heavy Hide':'Keep all 25 for Barbaric Shoulders and Guardian Gloves at 150–175'},
  'blacksmithing':{'Coarse Grinding Stone':'Keep all 60: the bronze steps use them','Heavy Grinding Stone':'Keep all 30 for Golden Scale Bracers at 185–195','Solid Grinding Stone':'Keep: 6 for Heavy Mithril Axe at 210–215 and 2 for Big Black Mace at 235–240'},
  'tailoring':{'Bolt of Linen Cloth':'Used in Linen Belt at 30–55','Bolt of Woolen Cloth':'Used in Woolen Cape and Shoulders at 80–100','Bolt of Silk Cloth':'Used in Azure Silk Hood and Small Silk Pack at 120–140','Bolt of Mageweave':'Keep all 23 for Black Mageweave Leggings at 185–200','Bolt of Runecloth':'Keep all 23 for Runecloth Belt at 225–240'},
 }
-ANVIL={'engineering':{'Handful of Copper Bolts','Rough Copper Bomb','Bronze Tube','Whirring Bronze Gizmo'},
+ANVIL={'engineering':{'Handful of Copper Bolts','Rough Copper Bomb','Bronze Tube','Whirring Bronze Gizmo','Explosive Sheep','Iron Grenade','Mithril Tube','Unstable Trigger','Mithril Casing','Hi-Explosive Bomb','Mithril Gyro-Shot','Thorium Widget','Thorium Tube'},
        'blacksmithing':{'Rough Bronze Leggings','Patterned Bronze Bracers','Silvered Bronze Boots','Silvered Bronze Gauntlets','Green Iron Bracers','Golden Scale Bracers','Mithril Plate Pants','Heavy Mithril Axe','Mithril Coif','Big Black Mace','Imperial Plate Belt','Imperial Plate Bracers','Imperial Plate Boots','Imperial Plate Leggings'}}
 RECIPE={
  'alchemy':{'Nature Protection Potion':'Recipe from a vendor: Logannas (Feathermoon, Feralas) for Alliance, Bronk (Camp Mojache, Feralas) for Horde, or Glyx Brewright (Booty Bay) and Alchemist Pestlezugg (Gadgetzan) for both, 20s. Limited stock',
